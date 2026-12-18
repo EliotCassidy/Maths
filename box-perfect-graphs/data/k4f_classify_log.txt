@@ -1,0 +1,89 @@
+G?Su\[  holes [4] faces [(3, 4, True)] split 3 unf 1 clean 5
+G?hPm[ Sigma_5 holes [4] faces [(3, 4, True)] split 6 unf 1 clean 5
+G?Lsu[  holes [4] faces [(3, 4, True)] split 5 unf 1 clean 5
+G@YP}w Z2 holes [4] faces [(3, 4, False)] split 4 unf 0 clean 5
+G@hP~w Z'2 holes [4] faces [(3, 4, False)] split 2 unf 0 clean 5
+GQDh~o  holes [4] faces [(3, 4, False)] split 4 unf 0 clean 5
+I?B@dJGFw  holes [4] faces [(3, 4, True)] split 70 unf 2 clean 7
+I?B@dIWRW  holes [4, 6] faces [(3, 4, True)] split 64 unf 3 clean 7
+I?B@dIWRw  holes [4, 6] faces [(3, 4, True)] split 74 unf 2 clean 7
+I?B@dHYRo  holes [4, 6] faces [(3, 4, True)] split 32 unf 2 clean 7
+I?B@cZ_Fo  holes [4, 6] faces [(3, 4, True)] split 54 unf 2 clean 7
+I?B@cZ_Fw  holes [4] faces [(3, 4, True)] split 67 unf 2 clean 7
+I?B@cXaFO  holes [6] faces [(3, 4, True)] split 31 unf 2 clean 7
+I?B@cXaFg  holes [4] faces [(3, 4, True)] split 40 unf 2 clean 7
+I?B@cZaFO  holes [4, 6] faces [(3, 4, True)] split 26 unf 2 clean 7
+I?B@cWmSw  holes [4] faces [(3, 4, True)] split 47 unf 2 clean 7
+I?B@cXdeg  holes [4] faces [(3, 4, True)] split 37 unf 2 clean 7
+I?B@cXdFg  holes [4] faces [(3, 4, True)] split 58 unf 2 clean 7
+I?B@`YQRw  holes [4, 6] faces [(3, 4, True)] split 73 unf 2 clean 7
+I?B@`ZHdo  holes [4] faces [(3, 4, True)] split 88 unf 2 clean 7
+I?B@`YRRw  holes [4] faces [(3, 4, True)] split 66 unf 2 clean 7
+I?B@c]iTW  holes [4] faces [(3, 4, True)] split 42 unf 2 clean 7
+I?B@c[mTW  holes [4] faces [(3, 4, True)] split 61 unf 2 clean 7
+I?B@c\mFo  holes [4] faces [(5, 8, True)] split 103 unf 0 clean 5
+I?bB@bEfO  holes [6] faces [(3, 4, False)] split 47 unf 1 clean 7
+I?bB@bEuo  holes [4] faces [(3, 4, False)] split 64 unf 1 clean 7
+I?bB@bEfo  holes [4] faces [(3, 4, False)] split 52 unf 1 clean 7
+I?bB@bEvo  holes [4] faces [(3, 4, False)] split 48 unf 1 clean 7
+I?bB@b`mO  holes [4, 6] faces [(3, 4, True)] split 51 unf 2 clean 7
+I?bB@b`}O  holes [4] faces [(3, 4, True)] split 59 unf 2 clean 7
+I?bB@bBuo  holes [4] faces [(3, 4, True)] split 60 unf 2 clean 7
+I?bB@axxO  holes [4, 6] faces [(3, 4, False)] split 57 unf 1 clean 7
+I?bB@axwo  holes [4, 6] faces [(3, 4, False)] split 43 unf 1 clean 7
+I?bB@axho  holes [4, 6] faces [(3, 4, False)] split 77 unf 1 clean 7
+I?bB@axxo Z3[a1,b1,b3] holes [4, 6] faces [(3, 4, False)] split 54 unf 0 clean 7
+I?bB@bd}O  holes [4] faces [(3, 4, False)] split 60 unf 1 clean 7
+I?bB@bd~O  holes [4] faces [(3, 4, False)] split 51 unf 1 clean 7
+I?bB@bb}O  holes [4] faces [(3, 4, False)] split 47 unf 1 clean 7
+I?bB@bbuo  holes [4] faces [(3, 4, False)] split 59 unf 1 clean 7
+I?bB@bb}o  holes [4] faces [(3, 4, False)] split 41 unf 1 clean 7
+I?bB@bxxo Z3[a1,a2,a3,b3] holes [4] faces [(3, 4, False)] split 56 unf 0 clean 7
+I?bB@bf~O Z3[a1,b1,a2,a3,b3] holes [4] faces [(3, 4, False)] split 45 unf 0 clean 7
+I?bB@bf}o Z3[a1,b1,a2,b2,b3] holes [4] faces [(3, 4, False)] split 41 unf 0 clean 7
+I?bB@bf~o Z'3[path] holes [4] faces [(3, 4, False)] split 31 unf 0 clean 7
+I?bBErE{_  holes [4] faces [(3, 4, False)] split 34 unf 1 clean 7
+I?bBErE|_  holes [4] faces [(3, 4, False)] split 41 unf 1 clean 7
+I?bBCzE|_  holes [4] faces [(3, 4, False)] split 19 unf 1 clean 7
+I?bBEN[|_  holes [4] faces [(3, 4, False)] split 21 unf 1 clean 7
+I?bBENqv_  holes [4] faces [(3, 4, False)] split 21 unf 1 clean 7
+I?bBENuv_  holes [4] faces [(3, 4, False)] split 21 unf 1 clean 7
+I?`eKpsow  holes [4, 6] faces [(3, 4, False)] split 21 unf 1 clean 7
+I?`eHq\bo  holes [4, 6] faces [(3, 4, False)] split 23 unf 1 clean 7
+I?`eNFW|?  holes [4] faces [(3, 4, False)] split 25 unf 1 clean 7
+I?aJCpThg  holes [4] faces [(3, 4, False)] split 71 unf 1 clean 7
+I?qadQkN_  holes [4] faces [(3, 4, False)] split 27 unf 1 clean 7
+I?qadOuj?  holes [4, 6] faces [(3, 4, False)] split 22 unf 1 clean 7
+I?qadOuj_  holes [4, 6] faces [(3, 4, False)] split 21 unf 1 clean 7
+I?qachkRo  holes [4, 6] faces [(3, 4, False)] split 57 unf 1 clean 7
+I?BDA_mFW  holes [4] faces [(3, 4, True)] split 159 unf 2 clean 7
+I?BDA_mFw  holes [4] faces [(3, 4, True)] split 103 unf 2 clean 7
+I?BDA_jEw  holes [6] faces [(3, 4, True)] split 54 unf 3 clean 7
+I?BDA_jFw  holes [4, 6] faces [(3, 4, True)] split 71 unf 2 clean 7
+I?BDA_nFw  holes [4] faces [(3, 4, True)] split 72 unf 2 clean 7
+I?BD?pSJw  holes [4] faces [(3, 4, True)] split 79 unf 2 clean 7
+I?BD?pPIw Sigma_7 holes [6] faces [(3, 4, True)] split 76 unf 3 clean 7
+I?BD?pPJw  holes [4] faces [(3, 4, True)] split 78 unf 2 clean 7
+I?BD?pUJw  holes [4] faces [(3, 4, True)] split 107 unf 2 clean 7
+I?BD?pTJg  holes [4] faces [(3, 4, True)] split 116 unf 2 clean 7
+I?BDApUJw  holes [4] faces [(3, 4, True)] split 79 unf 2 clean 7
+I?BDAorRg  holes [4, 6] faces [(3, 4, True)] split 95 unf 2 clean 7
+I?BD?|UJw  holes [4] faces [(3, 4, True)] split 52 unf 2 clean 7
+I?BD?|]Lo  holes [4] faces [(3, 4, True)] split 51 unf 2 clean 7
+I?BDIpUJW  holes [4] faces [(3, 4, True)] split 42 unf 2 clean 7
+I?b@b`bm_  holes [4, 6] faces [(3, 4, False)] split 38 unf 1 clean 7
+I?b@b`b}_  holes [4] faces [(3, 4, False)] split 43 unf 1 clean 7
+I?b@bE[pO  holes [6] faces [(3, 4, False)] split 31 unf 1 clean 7
+I?b@bEYbo  holes [4, 6] faces [(3, 4, False)] split 82 unf 1 clean 7
+I?b@bF`ug  holes [4] faces [(3, 4, False)] split 72 unf 1 clean 7
+I?b@bF`mg  holes [4, 6] faces [(3, 4, False)] split 63 unf 1 clean 7
+I?b@bF`}g  holes [4] faces [(3, 4, False)] split 56 unf 1 clean 7
+I?b@bFDvO  holes [4] faces [(3, 4, False)] split 42 unf 1 clean 7
+I?bBbNWpg  holes [4, 6] faces [(3, 4, False)] split 23 unf 1 clean 7
+I?`adIYbo  holes [4, 6] faces [(3, 4, False)] split 30 unf 1 clean 7
+I?`adILf_  holes [4] faces [(3, 4, False)] split 36 unf 1 clean 7
+I?`adMYbo  holes [4] faces [(3, 4, False)] split 42 unf 1 clean 7
+I?`adM]bo  holes [4] faces [(3, 4, False)] split 44 unf 1 clean 7
+
+SUMMARY: 86 graphs; unit-extension 39; reverse split 86; reverse unfolding 77; universal vertex 0; structure conj (op1 or op2) holds for 86; clean odd cycle 86; C4-free 5; simplex bad faces only 85
+exceptions to structure conjecture: []

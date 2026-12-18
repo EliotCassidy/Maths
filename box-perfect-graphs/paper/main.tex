@@ -318,6 +318,43 @@ Theorem~\ref{thm:Y} was found by an AI research agent during this project, after
 \end{itemize}
 Infinite subfamilies include DZZ's split class $\mathcal S$ (e.g.\ the odd suns $S_{2n+1}$) and the extension graphs of $F_3(t)$.
 
+\section{$K_4$-free perfect graphs}\label{sec:k4free}
+
+An \emph{odd clique cycle} is $C=(x_1,K_1,\dots,x_k,K_k)$ with $k\ge3$ odd, distinct vertices $x_i$, distinct maximal cliques $K_i$, and $K_i\cap X=\{x_i,x_{i+1}\}$, where $X=\{x_i\}$; this is an odd-cycle submatrix of $B_G$. Let $F_C=\STAB(G)\cap\{x(K_i)=1\ \forall i\}$. Call $C$ \emph{clean} if: $F_C\ne\emptyset$; every $x_i$ lies in some stable set of $F_C$; and no other maximal clique is tight on all of $F_C$.
+
+\begin{lemma}[odd cycle face lemma]\label{lem:oddcycle}
+A perfect graph with a clean odd clique cycle is not box-perfect.
+\end{lemma}
+\begin{proof}
+Let $Z$ be the set of coordinates that vanish on $F_C$. By cleanness, the row space of every face-defining matrix of $F_C$ is $W=\mathrm{span}\{\chi(K_i),e_z: z\in Z\}$.
+
+Let $v=\sum_i(-1)^i\chi(K_i)$, and let $v'\in W$ be $v$ with its $Z$-entries set to $0$. Then $v'(x_j)=0$ for $j\ge2$ and $v'(x_1)=-2$. Moreover $v'\cdot\chi(S)=-1$ for every vertex $S$ of $F_C$, so $v'$ has an odd entry.
+
+If $w\in W\setminus\{0\}$ has $\mathrm{supp}\,w\subseteq\mathrm{supp}\,v'$, then $w(x_j)=0$ for $j\ge2$ forces the clique coefficients of $w$ to alternate, so $w$ is a multiple of $v'$. Hence $v'$ is an elementary (support-minimal) vector of $W$.
+
+In the row space of an equimodular matrix, elementary vectors are multiples of $\{0,\pm1\}$-vectors: by Cramer's rule their entries are $\pm$ maximal minors. Since $v'$ has entries $-2$ and odd, it is not such a multiple. So no face-defining matrix of $F_C$ is equimodular, and $G$ is not box-perfect by~\cite[Thm.~1.4]{CGR21}.
+\end{proof}
+
+The lemma gives a uniform proof that the $3$-sun, every $\Sigma_m$ and every zigzag graph $Z_k$ are not box-perfect.
+
+\begin{theorem}\label{thm:T}
+Let $\mathcal T$ be the class of $K_4$-free perfect graphs in which no edge of a hole lies in a triangle. This class contains all $K_4$-free chordal graphs and all bipartite graphs. For $G\in\mathcal T$: $G$ is box-perfect $\iff$ $G$ has no induced $3$-sun $\iff$ $B_G$ is TU.
+\end{theorem}
+\begin{proof}
+It suffices to show that a $3$-sun-free $G\in\mathcal T$ with non-TU $B_G$ cannot exist. By Berge's theorem there is an odd clique cycle; take one with $k$ minimum.
+
+Suppose $k\ge5$. If a chord $x_ax_b$ of the cycle lay in a maximal clique meeting the even arc $A$ between $x_a$ and $x_b$ only in $x_a,x_b$, then $A$ together with that clique would be a shorter odd clique cycle. So every chord lies in a triangle with a third cycle vertex. Chords exist, since $G$ has no odd hole. If $G[X]$ had a hole, its edges would lie in no triangle, so they would all be cycle edges, and the hole would be the whole cycle, which has chords. So $G[X]$ is chordal, and the argument of Theorem~\ref{thm:omega3} yields an odd clique cycle with $k=3$, a contradiction.
+
+So $k=3$, and $K_i=\{x_i,x_{i+1},w_i\}$ with distinct $w_i\not\sim x_{i+2}$. If $w_1\sim w_2$, then $w_1x_1x_3w_2$ is a hole whose edge $x_1x_3$ lies in a triangle, which is excluded. So the $w_i$ are pairwise non-adjacent, and they induce a $3$-sun.
+\end{proof}
+
+\paragraph{Census.} The numbers of minimally non-box-perfect $K_4$-free graphs are $1,0,6,0,80$ for $n=6,\dots,10$. Each of the $86$ obstructions on $8$ and $10$ vertices has exactly one bad face. All $87$ obstructions on $\le10$ vertices have a clean odd clique cycle, while none of $1726$ tested box-perfect graphs with non-TU $B_G$ has one. This supports:
+
+\begin{conjecture}
+A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle.
+\end{conjecture}
+The ``if not box-perfect then a clean cycle exists'' direction is open. Theorem~\ref{thm:T} and Lemma~\ref{lem:oddcycle} were found by an AI research agent and checked by us line by line.
+
 \section{All minimal obstructions on at most 9 vertices, and a structure conjecture}\label{sec:census9}
 
 An exhaustive search over all connected graphs, with exact box-perfection tests and two independent testers, gives the number of minimally non-box-perfect graphs: $1,1,9,27$ for $n=6,7,8,9$ and none for $n\le5$. That is $38$ graphs in all. Three operations preserve non-box-perfection:

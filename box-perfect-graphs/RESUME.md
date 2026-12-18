@@ -9,6 +9,8 @@ of box-perfect graphs.
 Start with `notebook.md` (the full research log, §0–14), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
+5. **Odd Cycle Face Lemma and Theorem T** (K₄-free; paper §"K4-free perfect graphs").
+
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
    - r(A) ∈ {0} ∪ [3, m];
    - r⁺(A) ≥ max(3, w_max − 1) and r⁺(A) ≤ m − 1 for m ≥ 4;
@@ -31,7 +33,7 @@ Start with `notebook.md` (the full research log, §0–14), then `paper/main.pdf
     reports in `census9_REPORT.md` and `special_graphs_REPORT.md`.
   - Minimal chordal obstructions: 1, 1, 1, 3, 7 for n = 6..10
     (`minimal_nonTU_chordal_{9,10}.txt`).
-- **K₄-free perfect graphs (census finished, analysis NOT done).**
+- **K₄-free perfect graphs (census and analysis done; `data/k4free_REPORT.md`).**
   - Minimal obstructions: 1, 0, 6, 0 for n = 6..9 (`k4f_minimal_*.txt`).
   - **80 on n = 10** (`k4f_minimal_10.txt`, from `k4f_c10_*.progress`, both halves complete).
 - **Structure conjecture (fits all 38 obstructions on ≤ 9 vertices).** Every minimal
@@ -42,9 +44,14 @@ Start with `notebook.md` (the full research log, §0–14), then `paper/main.pdf
   - G ↦ complement(G) + universal vertex.
 
 ## Open threads (next steps)
-1. **K₄-free:** classify the 80 ten-vertex K₄-free minimal obstructions. Do they fit the
-   three-operation conjecture? Look for an infinite-family pattern (Σ_m, zigzag Z_k) and try
-   to prove a forbidden-subgraph theorem for a subclass (agent scripts: `code/k4f_*.py`).
+1. **K₄-free:** DONE so far:
+   - Odd Cycle Face Lemma (proved): a clean odd clique cycle forces non-box-perfection.
+   - Theorem T (proved): K₄-free perfect graphs with no hole edge in a triangle are
+     box-perfect ⇔ 3-sun-free ⇔ TU.
+   - Census to n = 10 fits the structure conjecture.
+   OPEN: Conjecture K, i.e. K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean
+   odd clique cycle. The missing step: every bad face yields a clean odd cycle. Also the n = 11
+   census.
 2. **Structure conjecture:** prove uniqueness of the bad face, the [A | U | W] shape, and the
    three operations.
 3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;

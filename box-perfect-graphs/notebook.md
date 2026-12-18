@@ -565,3 +565,14 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
   infinite obstruction list (it contains Σ_m, the zigzag graphs, the unfolded 3-sun), unlike
   chordal ω ≤ 3, where the 3-sun alone suffices.
 * Classification of the 80 is NOT done yet (see RESUME.md, open thread 1).
+* **[PROVED, agent; checked line by line by me]** Odd Cycle Face Lemma (any perfect graph):
+  a clean odd clique cycle ⇒ not box-perfect (an elementary vector with entries −2 and odd
+  cannot lie in an equimodular row space). **Theorem T:** for K₄-free perfect graphs in which
+  no edge of a hole lies in a triangle (contains all K₄-free chordal and all bipartite
+  graphs): box-perfect ⇔ 3-sun-free ⇔ TU. Verified on all 21,349 such graphs with 6–10
+  vertices.
+* 86 K₄-free obstructions (n = 8, 10): each has a unique bad face. 39 are unit-vector
+  extensions, 77 are unfoldings, and the remaining 8 are zigzag realisations. The
+  three-operation conjecture holds (reverse splits checked without the face condition).
+  **Conjecture K:** K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean odd
+  clique cycle (true for n ≤ 10). Report: `data/k4free_REPORT.md`.
