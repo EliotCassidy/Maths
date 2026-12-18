@@ -1,0 +1,523 @@
+                                                          Discrete Optimization 50 (2023) 100810
+
+
+                                                        Contents lists available at ScienceDirect
+
+
+                                                          Discrete Optimization
+                                               journal homepage: www.elsevier.com/locate/disopt
+
+
+
+
+Hard problems on box-totally dual integral polyhedra
+Patrick Chervet a , Roland Grappe b,c , Mathieu Lacroix b , Francesco Pisanu b ,∗,
+Roberto Wolfler Calvo b
+a Lycée Olympe de Gouges, rue de Montreuil à Claye, 93130, Noisy le Sec, France
+b Université Sorbonne Paris Nord, LIPN, CNRS UMR 7030, F-93430, Villetaneuse, France
+c LAMSADE (CNRS UMR7243), University Paris-Dauphine, PSL Research University, France
+
+
+
+
+ARTICLE               INFO                            ABSTRACT
+
+Keywords:                                             In this paper, we study the complexity of some fundamental questions regarding box-totally
+Box-TDI polyhedron                                    dual integral (box-TDI) polyhedra. First, although box-TDI polyhedra have strong integrality
+Totally equimodular matrix                            properties, we prove that Integer Programming over box-TDI polyhedra is NP-complete, that
+Incidence matrix
+                                                      is, finding an integer point optimizing a linear function over a box-TDI polyhedron is hard.
+                                                      Second, we complement the result of Ding et al. (2008) who proved that deciding whether a
+                                                      given system is box-TDI is co-NP-complete: we prove that recognizing whether a polyhedron is
+                                                      box-TDI is co-NP-complete.
+                                                           To derive these complexity results, we exhibit new classes of totally equimodular matrices
+                                                      – a generalization of totally unimodular matrices – by characterizing the total equimodularity
+                                                      of incidence matrices of graphs.
+
+
+
+
+1. Introduction
+
+   Totally dual integral systems were introduced in the late 70’s and serve as a general framework for establishing various min–
+max relations in combinatorial optimization [1]. A rational system of linear inequalities 𝐴𝑥 ≤ 𝑏 is totally dual integral (TDI) if the
+minimization problem in the linear programming duality relation:
+
+        max{𝑐 ⊤ 𝑥 ∶ 𝐴𝑥 ≤ 𝑏} = min{𝑏⊤ 𝑦 ∶ 𝐴⊤ 𝑦 = 𝑐, 𝑦 ≥ 𝟎}
+
+admits an integer optimal solution for each integer vector 𝑐 such that the maximum is finite. As is well-known, such systems 𝐴𝑥 ≤ 𝑏
+can be used to define every integer polyhedron, with 𝑏 integral [2].
+    A stronger property is the box-total dual integrality, where a system 𝐴𝑥 ≤ 𝑏 is box-totally dual integral (box-TDI) if 𝐴𝑥 ≤ 𝑏,
+𝓁 ≤ 𝑥 ≤ 𝑢 is TDI for all rational vectors 𝓁 and 𝑢 (with possible infinite components). General properties of such systems can be
+found in Cook [3] and Section 22.4 of Schrijver [1].
+    Box-TDI systems are intimately related to totally unimodular matrices. A matrix is totally unimodular (TU) if every subset of
+linearly independent rows forms a unimodular matrix, a matrix being unimodular if it has full row rank and all its nonzero maximal
+minors have value ±1. A matrix 𝐴 is TU if and only if the system 𝐴𝑥 ≤ 𝑏 is box-TDI for each rational vector 𝑏 [1, Page 318].
+    Until recently, the vast majority of known box-TDI systems were systems associated with TU matrices. For instance, König’s
+Theorem [4] can be seen as a consequence of the fact that the vertex-edge incidence matrix of a graph is TU if and only if the graph
+is bipartite [5].
+
+
+  ∗ Corresponding author.
+     E-mail addresses: grappe@lipn.fr (R. Grappe), lacroix@lipn.fr (M. Lacroix), pisanu@lipn.fr (F. Pisanu), wolfler@lipn.fr (R. Wolfler Calvo).
+
+https://doi.org/10.1016/j.disopt.2023.100810
+Received 16 March 2023; Received in revised form 5 September 2023; Accepted 2 November 2023
+Available online 8 November 2023
+1572-5286/© 2023 Elsevier B.V. All rights reserved.
+P. Chervet et al.                                                                                       Discrete Optimization 50 (2023) 100810
+
+
+     In the last two decades, several new box-TDI systems were exhibited. Chen, Ding, and Zang [6] characterized box-Mengerian
+matroid ports. In [7], they provided a box-TDI system describing the 2-edge-connected spanning subgraph polyhedron for series–
+parallel graphs. Ding, Tan, and Zang [8] characterized the graphs for which the Edmonds system for defining the matching
+polytope [9], which is always TDI as shown by Cunningam and Marsh [10], is box-TDI. Ding, Zang, and Zhao [11] introduced new
+subclasses of box-perfect graphs. Cornaz, Grappe, and Lacroix [12] provided several box-TDI systems in series–parallel graphs. More
+recently, these graphs have also been characterized by the box-TDIness of their flow cone [13] and that of their 𝑘-edge-connected
+polyhedron [14]. These last two results use characterizations of box-TDI polyhedra given by Chervet, Grappe, and Robert [15].
+     As stated before, every integer polyhedron can be defined by a TDI system. Yet, the statement no longer holds if we replace TDI
+by box-TDI. A polyhedron that can be described by a box-TDI system is a box-TDI polyhedron, and every TDI system describing it
+is actually box-TDI [3]. Box-TDI polyhedra characterize the following generalization of TU matrices. A matrix is totally equimodular
+(TE) if every subset of linearly independent rows forms an equimodular matrix, a matrix being equimodular if it has full row rank
+and all its nonzero maximal minors have the same absolute value. A matrix 𝐴 is TE if and only if the polyhedron {𝑥 ∶ 𝐴𝑥 ≤ 𝑏} is
+box-TDI for each rational vector 𝑏 [15].
+     Several complexity results relative to TDIness and box-TDIness are known. Deciding whether a system 𝐴𝑥 ≤ 𝑏 is TDI or whether
+it is box-TDI are two co-NP-complete problems [6]. The first problem remains co-NP-complete even for conic systems [16], that is,
+when 𝑏 = 𝟎. A tractable case for the recognition of box-TDI systems is when 𝐴 is TU, since total unimodularity can be tested in
+polynomial time [17]. We continue along this line by providing two new hardness results.
+
+Contributions. In this paper, we prove that the problem of deciding whether a given polyhedron is box-TDI is co-NP-complete. Our
+proof builds upon the hardness result of Ding et al. [6] about the recognition of box-TDI systems.
+   We also prove that the edge-vertex incidence matrix of any graph is TE. This implies that the edge relaxation of the stable set
+problem is a box-TDI polyhedron. From the NP-hardness of the maximum stable set problem, it follows that optimizing a linear
+function over {𝑥 ∈ Z𝑛 ∶ 𝐴𝑥 ≤ 𝟏} is NP-hard when 𝐴 is TE. Since the latter problem is polynomial when 𝐴 is TU, this unveils a
+major difference between TE and TU matrices. Moreover, this hardness result also implies that integer optimization over box-TDI
+polyhedra is NP-hard.
+   Another difference between TE and TU matrices is that the transpose of a TE matrix is not always TE. We highlight this fact by
+characterizing the equimodularity and the total equimodularity of the vertex-edge incidence matrix of a graph.
+
+Outline. In Section 2, we provide the definitions and some results needed throughout the paper. In Section 3, we characterize the
+equimodularity and the total equimodularity of the edge-vertex and of the vertex-edge incidence matrix of a graph. Based on these
+results, in Section 4, we characterize the box-TDIness of the stable set polytope and that of the edge cover dominant polyhedron
+of a graph. As a consequence, we prove that Integer Programming over box-TDI polyhedra is NP-complete and that recognizing
+whether a polyhedron is box-TDI is co-NP-complete.
+
+2. Preliminaries
+
+2.1. Matrices and polyhedra
+
+    In a given matrix, a minor is the determinant of any square submatrix. When the latter has maximal size, the associated minor
+is maximal.
+    Recall that an integer matrix is unimodular if it has full row rank and all its nonzero maximal minors are ±1. More generally, a
+rational matrix is equimodular if it has full row rank and all its nonzero maximal minors have the same absolute value. As observed
+in [15], checking equimodularity can be done in polynomial time. Indeed, equimodular matrices are TU up to a basis change, and
+checking total unimodularity can be done in polynomial time [17].
+    A face of a polyhedron 𝑃 = {𝑥 ∶ 𝐴𝑥 ≤ 𝑏} is the polyhedron obtained by imposing equality on some inequalities in the description
+of 𝑃 . A matrix 𝑀 is face-defining for a face 𝐹 of 𝑃 if it has full row rank and the affine space generated by 𝐹 can be written as
+{𝑥 ∶ 𝑀𝑥 = 𝑑} for some vector 𝑑 of appropriate size. These matrices characterize box-TDI polyhedra as follows.
+
+Theorem 1 (Chervet et al. [15]). A polyhedron 𝑃 is box-TDI if and only if every face-defining matrix of 𝑃 is equimodular.
+    In our proofs, we will use Theorem 1 combined with the following observation.
+
+Observation 2 (See, for Instance, Chervet et al. [15]). A full row rank matrix 𝑀 is face-defining for a face 𝐹 of a polyhedron 𝑃 ⊆ R𝑛 if
+and only if there exist a vector 𝑑 and a set 𝐻 ⊆ 𝐹 ∩{𝑥 ∶ 𝑀𝑥 = 𝑑} of dim(𝐹 )+1 affinely independent points such that |𝐻|+rank(𝑀) = 𝑛+1.
+   Recall that a matrix is TE if every subset of linearly independent rows forms an equimodular matrix. By Theorem 1, every
+polyhedron whose constraint matrix is TE is box-TDI. It turns out that this characterizes TE matrices.
+
+Theorem 3 (Chervet et al. [15]). A matrix 𝐴 of Q𝑚×𝑛 is totally equimodular if and only if the polyhedron {𝑥 ∶ 𝐴𝑥 ≤ 𝑏} is box-TDI for all
+𝑏 ∈ Q𝑚 .
+    TE matrices are to box-TDI polyhedra what TU matrices are to box-TDI systems.
+
+Theorem 4 (Hoffman et al. [5]). A matrix 𝐴 of Z𝑚×𝑛 is totally unimodular if and only if the system 𝐴𝑥 ≤ 𝑏 is box-TDI for all 𝑏 ∈ Z𝑚 .
+
+                                                                   2
+P. Chervet et al.                                                                                              Discrete Optimization 50 (2023) 100810
+
+
+2.2. Matrices and graphs
+
+    In this paper, all graphs are undirected. Without loss of generality, we assume that they are simple, connected, and have at least
+one edge, as our results extend immediately to general undirected loopless graphs.
+    Let 𝐺 = (𝑉 , 𝐸) be a graph. Given 𝑊 ⊆ 𝑉 , let 𝛿(𝑊 ) (respectively 𝐸(𝑊 )) be the set of edges with exactly one extremity (respectively
+both extremities) in 𝑊 . An edge 𝑢𝑣 is said to cover 𝑢 and 𝑣. Given 𝐹 ⊆ 𝐸, 𝑉 (𝐹 ) is the union of the vertices covered by each edge
+of 𝐹 . A graph 𝐺′ = (𝑉 ′ , 𝐸 ′ ) is a subgraph of 𝐺 if 𝐸 ′ ⊆ 𝐸 and 𝑉 ′ = 𝑉 (𝐸 ′ ). A subgraph 𝐺′ ⊆ 𝐺 is a spanning subgraph of 𝐺 if 𝑉 ′ = 𝑉 .
+The degree of a vertex 𝑣 of 𝐺 is the number of edges of 𝐺 covering 𝑣 and is denoted by 𝑑𝐺 (𝑣). A set of edges 𝐶 ⊆ 𝐸 is a circuit if
+the subgraph (𝑉 (𝐶), 𝐶) is connected and all its vertices have degree 2. A hole is a circuit for which 𝐸(𝑉 (𝐶)) = 𝐶.1 An odd circuit is
+a circuit with an odd number of edges, similarly, an odd hole is a hole with an odd number of edges. A graph is bipartite if it does
+not contain any odd circuit. A perfect matching of a graph is a set of pairwise nonadjacent edges covering all the vertices.
+    Let 𝐴𝐺 denote the edge-vertex incidence matrix of 𝐺, that is the matrix whose rows are the characteristic vectors of the edges of 𝐺,
+where the characteristic vector of an edge 𝑒 = 𝑢𝑣 is the vector 𝜒 𝑒 ∈ {0, 1}𝑉 with 𝜒𝑤𝑒 = 1 if 𝑤 ∈ {𝑢, 𝑣} and 𝜒𝑤𝑢 = 0 otherwise. Similarly,
+𝐴⊤𝐺
+     is the vertex-edge incidence matrix. When a result applies to both the edge-vertex and the vertex-edge incidence matrices, we
+simply write incidence matrix. For 𝐹 ⊆ 𝐸, let 𝐴𝐹 be the edge-vertex incidence matrix of the graph (𝑉 (𝐹 ), 𝐹 ). The characteristic
+vector of a vertex 𝑢 is the vector 𝜒 𝑢 ∈ {0, 1}𝑉 with 𝜒𝑤𝑢 = 1 if 𝑤 = 𝑢 and 𝜒𝑤𝑢 = 0 otherwise.
+    Odd circuits are involved in the value of the determinants of incidence matrices.
+
+Theorem 5 (Grossman et al. [18]). For a connected graph 𝐺 with 𝑛 vertices and 𝑛 edges, | det(𝐴𝐺 )| is equal to 0 if 𝐺 is bipartite, and 2
+otherwise.
+
+    Theorem 5 comes from the fact that since 𝐺 is connected, it has exactly one circuit, and then the value of the determinant of its
+incidence matrix depends on the parity of that circuit. Theorem 5 can be used to deduce a well-known result characterizing bipartite
+graphs, generally referred to as Hoffman and Kruskal’s Theorem [5].
+
+Theorem 6 (Hoffman et al. [5]). The incidence matrix of a graph is totally unimodular if and only if the graph is bipartite.
+
+      In our proofs, we will use the following lemma to show that a matrix is not equimodular.
+                                                                             [        ]
+Lemma 7.            For an odd circuit 𝐶, and for every 𝑢 ∈ 𝑉 (𝐶), the matrix 𝐴⊤
+                                                                               𝐶
+                                                                                 , 𝜒 𝑢 has full row rank but is not equimodular.
+
+                                             [        ]
+Proof. Reordering the rows and the columns of 𝐴⊤
+                                               𝐶
+                                                 , 𝜒 𝑢 , we may assume that the matrix is as follows.
+
+          ⎡     1       1                                     ⎤
+          ⎢                                                   ⎥
+          ⎢                                                   ⎥
+          ⎢             1      1                              ⎥
+          ⎢                                                   ⎥
+          ⎢                   ⋱       ⋱                       ⎥
+          ⎢                                                   ⎥
+          ⎢                                                   ⎥
+          ⎢                            1       1              ⎥
+          ⎢                                                   ⎥
+          ⎢     1                              1      1       ⎥
+          ⎣                                                   ⎦
+              ⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟ ⏟⏟⏟
+                             𝐴⊤                      𝜒𝑢
+                              𝐶
+
+                                                   [        ]
+  Since 𝐶 is an odd circuit, | det(𝐴⊤
+                                    𝐶
+                                      )| = 2, hence 𝐴⊤ , 𝜒 𝑢 has full row rank. Moreover, the last |𝐶| columns form a lower triangular
+matrix with 1s on the main diagonal, thus they have determinant 1. Therefore, the matrix is not equimodular. □
+
+   The definition of bipartite graphs can be generalized as follows. A graph 𝐺 is quasi-bipartite if for each odd circuit 𝐶 of 𝐺, the
+graph 𝐺 ⧵ 𝑉 (𝐶) has at least one isolated vertex. These graphs characterize the box-TDIness of the system given in the following
+theorem, where 𝐾4 denotes the complete graph with 4 vertices.
+
+Theorem 8 (Ding et al. [6]). Given a connected graph 𝐺, the system 𝐴⊤
+                                                                    𝐺
+                                                                      𝑥 ≥ 𝟏, 𝑥 ≥ 𝟎 is box-TDI if and only if 𝐺 is a quasi-bipartite graph
+different from 𝐾4 .
+
+3. Incidence matrices and total equimodularity
+
+   In this section, we characterize when the incidence matrix of a graph is TE. Since total equimodularity is not preserved under
+taking the transpose, this section is divided into two parts: edge-vertex incidence matrices and vertex-edge incidence matrices.
+
+
+  1   In this paper, triangles are considered holes.
+
+
+                                                                          3
+P. Chervet et al.                                                                                                    Discrete Optimization 50 (2023) 100810
+
+
+3.1. Edge-vertex incidence matrices
+
+    Recall that the edge-vertex incidence matrix of a graph is TU if and only if the graph is bipartite. This extends to all graphs as
+follows in the more general context of total equimodularity.
+
+Theorem 9.          The edge-vertex incidence matrix of a graph is totally equimodular.
+
+Proof. Let 𝐺 = (𝑉 , 𝐸) be a graph and let 𝑀 be a full row rank matrix formed by a subset of 𝑘 rows of the edge-vertex incidence
+matrix of 𝐺. Let us prove that 𝑀 is equimodular by induction on its number of rows: the base case is when 𝑀 has one row, and
+then 𝑀 is equimodular since a row has only values in {0, 1}. The matrix 𝑀 encodes a subgraph 𝐻 = (𝑉 , 𝐹 ) of 𝐺 with 𝑘 = |𝐹 | edges.
+    We have |𝑉 (𝐹 )| ≥ |𝐹 |, as otherwise 𝑀 would have too many columns of zeros to have full row rank. If |𝑉 (𝐹 )| = |𝐹 |, then 𝑀
+has exactly one 𝑘 × 𝑘 submatrix which is nonsingular, hence 𝑀 is equimodular. If |𝑉 (𝐹 )| > |𝐹 |, then 𝐻 has a vertex 𝑢 of degree
+                                                                                    ∑
+one. Indeed, if every vertex of 𝑉 (𝐹 ) had degree at least two we would have 2|𝐹 | = 𝑤∈𝑉 (𝐹 ) 𝑑𝐻 (𝑤) ≥ 2|𝑉 (𝐹 )|, a contradiction.
+    The column of 𝑢 in 𝑀 contains a single one, in 𝑢𝑣’s row, where 𝑣 is the neighbor of 𝑢 in 𝐻. Let 𝑀 ′ be the matrix obtained
+from 𝑀 by removing 𝑢𝑣’s row. Note that 𝑀 ′ has full row rank since 𝑀 has it. A nonsingular 𝑘 × 𝑘 submatrix 𝑁 of 𝑀 has to contain
+at least one of 𝑢 and 𝑣, as otherwise it has only zeros in 𝑢𝑣’s row. When 𝑁 contains exactly one of them, then, expand along 𝑢𝑣’s
+row using the cofactor expansion. When 𝑁 contains both of them, then develop, as before, with respect to 𝑢’s column. In both cases,
+the determinant of 𝑁 is equal to a maximal minor of 𝑀 ′ , up to the sign. By the induction hypothesis, 𝑀 ′ is equimodular, so all
+these determinants are equal in absolute value. Therefore, so are the nonzero 𝑘 × 𝑘 determinants of 𝑀, and 𝑀 is equimodular. □
+
+    In [18], the authors proved that the problem of determining the maximum absolute value of a minor of a given incidence matrix
+is NP-hard. Hence, Theorem 9 implies the following.
+
+Corollary 10. Determining the maximum absolute value of a minor of a totally equimodular matrix is NP-hard.
+
+
+3.2. Vertex-edge incidence matrices
+
+    In contrast to edge-vertex incidence matrices, vertex-edge incidence matrices of graphs are rarely TE. We characterize below the
+classes of graphs for which they are. We also characterize when these matrices are equimodular. Note that when the graph 𝐺 is
+bipartite the incidence matrix of 𝐺 does not have full row rank by Theorem 5. Otherwise, the determinant of a square incidence
+matrix is 2𝑘 , where 𝑘 ≥ 1 is the number of vertex-disjoint odd circuits [18]. Therefore, to get an equimodular vertex-edge incidence
+matrix, one should forbid vertex-disjoint odd circuits. It turns out that it is an equivalence, as proved below.
+
+Theorem 11. The vertex-edge incidence matrix of a connected nonbipartite graph 𝐺 = (𝑉 , 𝐸) is equimodular if and only if 𝐺 has no pair
+of vertex-disjoint odd circuits.
+
+Proof. Note that every maximal square submatrix of a vertex-edge incidence matrix induces a spanning subgraph of 𝐺 having |𝑉 |
+edges. Since a spanning tree of 𝐺 has |𝑉 | − 1 edges, this subgraph contains a circuit.
+(⇒) Suppose that 𝐺 has two vertex-disjoint odd circuits 𝐶1 and 𝐶2 , and let 𝑒1 and 𝑒2 be edges of 𝐶1 and 𝐶2 , respectively. Since 𝐺
+is connected, there exists a spanning tree 𝑇 of 𝐺 containing 𝐶1 ∪ 𝐶2 ⧵ {𝑒1 , 𝑒2 }. Since 𝐶1 and 𝐶2 are vertex-disjoint, there exists an
+edge 𝑒 of 𝑇 whose removal splits 𝑇 into two trees 𝑇1 and 𝑇2 with 𝐶1 ⧵ {𝑒1 } ⊆ 𝑇1 and 𝐶2 ⧵ {𝑒2 } ⊆ 𝑇2 .
+    By Theorem 5, | det(𝐴⊤𝑇 ∪{𝑒 }
+                                  )| = | det(𝐴⊤
+                                              𝑇 ∪{𝑒 }
+                                                      )| = 2, for 𝑖 = 1, 2. By construction, | det(𝐴⊤
+                                                                                                    𝑇 ∪{𝑒 ,𝑒 }⧵{𝑒}
+                                                                                                                   )| = | det(𝐴⊤
+                                                                                                                               𝑇 ∪{𝑒 }
+                                                                                                                                       ) det(𝐴⊤
+                                                                                                                                              𝑇 ∪{𝑒 }
+                                                                                                                                                      )| =
+                               𝑖   𝑖                𝑖                                                      1 2                  1   1          2   2
+
+4. The determinants of the maximal nonsingular square submatrices 𝐴⊤   𝑇 ∪{𝑒1 ,𝑒2 }⧵{𝑒}
+                                                                                        and 𝐴⊤
+                                                                                             𝑇 ∪{𝑒1 }
+                                                                                                       of 𝐴⊤𝐺
+                                                                                                              differ in absolute value, thus
+  ⊤
+𝐴𝐺 is not equimodular.
+(⇐) Suppose that 𝐺 is not bipartite and has no two vertex-disjoint odd circuits. Note that since 𝐺 is connected, it contains a
+nonbipartite connected spanning subgraph 𝐻 with |𝑉 | edges. By Theorem 5, we have | det(𝐴⊤       𝐻
+                                                                                                     )| = 2 and 𝐴⊤ 𝐺
+                                                                                                                     has full row rank. This
+holds for every nonbipartite connected spanning subgraph with |𝑉 | edges. The other spanning subgraphs of 𝐺 with |𝑉 | edges are
+either connected and bipartite or a product of smaller minors corresponding to connected subgraphs. In the first case, the associated
+minor is zero by Theorem 5. In the second case, by Theorem 5 and the fact that 𝐺 has no two vertex-disjoint odd circuits, one of
+these smaller minors is zero. Therefore, every maximal minor of 𝐴⊤ 𝐺
+                                                                     belongs to {−2, 0, 2}, and 𝐴⊤      𝐺
+                                                                                                          is equimodular. □
+
+   Theorem 11 gives a characterization of graphs having two vertex-disjoint odd circuits in terms of total equimodularity. A
+graph-theoretic characterization of these graphs was given by Lovász — see [19, page 546], or [20] for a proof without matroid
+decomposition. They also appear in the context of extended formulations [21] and unimodular covers [22]. In particular, since
+equimodularity can be tested in polynomial time [15, Section 4.1], Theorem 11 provides another polynomial-time algorithm for
+their recognition [23].
+
+Theorem 12. The vertex-edge incidence matrix of a connected graph 𝐺 = (𝑉 , 𝐸) is totally equimodular if and only if 𝐺 is an odd hole or
+a bipartite graph.
+
+                                                                            4
+P. Chervet et al.                                                                                           Discrete Optimization 50 (2023) 100810
+
+
+Proof. (⇒) Suppose that 𝐺 is neither bipartite nor an odd hole. Then, 𝐺 contains an odd hole 𝐶 and two edges 𝑢𝑣 and 𝑢𝑤 in 𝐶 and
+𝛿(𝑉 (𝐶)), respectively.
+   The submatrix of 𝐴⊤     restricted to the rows associated with 𝑉 (𝐶) can be reordered such that the first |𝐶| + 1 columns form the
+        [      ]         𝐺
+matrix 𝐴𝐶 , 𝜒 𝑢 . By Lemma 7, it has full row rank but is not equimodular. This implies that 𝐴⊤ 𝐺
+                                                                                                  is not TE.
+(⇐) If 𝐺 is bipartite, then 𝐴⊤
+                             𝐺
+                                is TU by Theorem 6, and hence TE. Now, if 𝐺 is an odd hole, then 𝐴⊤𝐺
+                                                                                                     is also the edge-vertex incidence
+matrix of an odd hole, and hence is TE by Theorem 9. □
+   By Theorem 12, deciding whether a vertex-edge incidence matrix is TE can be done in polynomial time. This might be a first
+step towards the complexity of recognizing TE matrices, which is an open problem raised in [15].
+
+4. Box-TDIness and complexity consequences
+
+   In this section, we provide several complexity results based on the characterization of total equimodularity of incidence matrices
+devised in the previous section.
+
+4.1. Edge relaxation of the stable set polytope
+
+   Given a graph 𝐺 = (𝑉 , 𝐸), a stable set is a set of pairwise nonadjacent vertices. The polytope {𝑥 ∈ R𝑉 ∶ 𝐴𝐺 𝑥 ≤ 𝟏, 𝑥 ≥ 𝟎} is called
+the edge relaxation of the stable set polytope of 𝐺 and its integer points are precisely the characteristic vectors of the stable sets of 𝐺.
+   By Theorems 3 and 9, every polyhedron of the form {𝑥 ∈ R𝑉 ∶ 𝐴𝐺 𝑥 ≤ 𝑏} with 𝑏 rational is box-TDI. As adding 𝑥 ≥ 𝟎 preserves
+box-TDIness, we have the following.
+
+Corollary 13.       The edge relaxation of the stable set polytope is box-TDI.
+   Since finding a maximum stable set in a given graph is NP-hard [24], Corollary 13 implies that integer programming over a
+box-TDI polyhedron is NP-hard.
+
+Corollary 14.       Given a box-TDI polyhedron 𝑃 and a cost vector 𝑐, finding an integer point 𝑥 maximizing 𝑐 ⊤ 𝑥 over 𝑃 is NP-hard.
+
+4.2. Edge relaxation of the edge cover dominant
+
+   Since multiplying a row by −1 preserves total equimodularity, by Theorems 3 and 12, when 𝐺 is an odd hole or a bipartite
+graph, the polyhedron {𝑥 ∈ R𝐸 ∶ 𝐴⊤
+                                 𝐺
+                                   𝑥 ≥ 𝟏} is box-TDI. It turns out that the converse holds.
+
+Theorem 15. Given a connected graph 𝐺 = (𝑉 , 𝐸), the polyhedron {𝑥 ∈ R𝐸 ∶ 𝐴⊤
+                                                                           𝐺
+                                                                             𝑥 ≥ 𝟏} is box-TDI if and only if 𝐺 is an odd hole or a
+bipartite graph.
+
+Proof. To prove the reverse direction, suppose that 𝐺 is neither an odd hole nor a bipartite graph. Let us build a subgraph 𝐻 = (𝑉 , 𝐹 )
+of 𝐺 for which the polytope is not box-TDI. Since {𝑥 ∈ R𝐹 ∶ 𝐴⊤        𝐻
+                                                                        𝑥 ≥ 𝟏} is the projection onto 𝐹 of {𝑥 ∈ R𝐸 ∶ 𝐴⊤   𝐺
+                                                                                                                            𝑥 ≥ 𝟏} intersected
+with {𝑥 ∈ R𝐸 ∶ 𝑥𝑒 = 0, for all 𝑒 ∈ 𝐸 ⧵ 𝐹 }, this will imply that {𝑥 ∈ R𝐸 ∶ 𝐴⊤    𝐺
+                                                                                   𝑥 ≥ 𝟏} is not box-TDI.
+    Since 𝐺 is connected, nonbipartite, and different from an odd hole, it contains an odd hole 𝐶 with 𝛿(𝑉 (𝐶)) nonempty. Denote
+by 𝑈 the set of vertices of 𝑉 ⧵ 𝑉 (𝐶) whose neighbors are all in 𝑉 (𝐶). Let 𝑆 be a subset of 𝛿(𝑈 ) such that each vertex of 𝑈 is covered
+by exactly one edge of 𝑆. Let 𝐹 = (𝐸 ⧵ 𝛿(𝑈 )) ∪ 𝑆, and let 𝐻 = (𝑉 , 𝐹 ). This graph is obtained from 𝐺 by deleting edges so that every
+vertex of 𝑈 has exactly one neighbor in 𝑉 (𝐶), whereas the vertices of 𝑉 ⧵ (𝑉 (𝐶) ∪ 𝑈 ) have at least one neighbor but none in 𝑉 (𝐶).
+    Let 𝑀 be the |𝑉 (𝐶)| × |𝐹 | matrix formed by the rows of 𝐴⊤        associated with the vertices of 𝑉 (𝐶). By considering the columns of
+                                                                    𝐻                             [         ]
+𝑀 associated to 𝐶 and an edge of 𝛿(𝑉 (𝐶)), observe that 𝑀 contains a matrix of the type 𝐴⊤           𝐶
+                                                                                                       , 𝜒 𝑢 for some 𝑢 ∈ 𝑉 (𝐶). Therefore, by
+Lemma 7, 𝑀 has full row rank but is not equimodular.
+    We now show that 𝑀 is face-defining for 𝑃 = {𝑥 ∈ R𝐹 ∶ 𝐴⊤        𝐻
+                                                                       𝑥 ≥ 𝟏}. Since 𝑀 has full row rank, by Observation 2 it is sufficient
+to exhibit |𝐹 | − |𝑉 (𝐶)| + 1 affinely independent points of the face 𝑄 = 𝑃 ∩ {𝑥 ∶ 𝑀𝑥 = 𝟏} of 𝑃 . Let 𝐾 = 𝐹 ⧵ (𝐶 ∪ 𝛿(𝑉 (𝐶))), we define:
+             1                1 ∑
+       𝑝0 = 𝜒 𝐶 + 𝜒 𝑆∪𝐾 +               |𝛿(𝑢) ∩ 𝑆|(𝜒 𝐿𝑢 − 𝜒 𝐶⧵𝐿𝑢 ),
+             2                2 𝑢∈𝑉 (𝐶)
+
+where 𝐿𝑢 is the unique perfect matching of the path 𝐶 ⧵ 𝛿(𝑢). Then, we define two types of points:
+
+     • 𝑝𝑒 = 𝑝0 + 𝜒 𝑒 , for each 𝑒 ∈ 𝐾,
+                           1
+     • 𝑞 𝑢𝑣 = 𝑝0 + 𝜒 𝑢𝑣 + (𝜒 𝐿𝑢 − 𝜒 𝐶⧵𝐿𝑢 ), for each 𝑢𝑣 ∈ 𝛿(𝑉 (𝐶)) with 𝑢 ∈ 𝑉 (𝐶).
+                           2
+    Together with 𝑝0 , the points 𝑝 are affinely independent because 𝑝𝑒 − 𝑝0 = 𝜒 𝑒 , for each 𝑒 in 𝐾. Adding the points 𝑞 maintains
+affine independence since 𝑞 𝑢𝑣 is the only point with 𝑢𝑣’s coordinate different from 1.
+    Moreover, all these points belong to 𝑄 since they satisfy 𝑥(𝛿(𝑢)) = 1 for all 𝑢 ∈ 𝑉 (𝐶) and 𝑥(𝛿(𝑣)) ≥ 1 for all 𝑣 ∈ 𝑉 ⧵ 𝑉 (𝐶). To
+see this, note that for each 𝑢 in 𝑉 (𝐶), 𝜒 𝐿𝑢 − 𝜒 𝐶⧵𝐿𝑢 satisfies 𝑥(𝛿(𝑢)) = −2 and 𝑥(𝛿(𝑣)) = 0 for all 𝑣 ≠ 𝑢. The number of points 𝑝 is
+|𝐾| + 1 = |𝐹 | − |𝑉 (𝐶)| − |𝛿(𝑉 (𝐶))| + 1 and the number of points 𝑞 is |𝛿(𝑉 (𝐶))|, hence 𝑀 is face-defining for 𝐹 .
+    The matrix 𝑀 is nonequimodular and face-defining for {𝑥 ∈ R𝐹 ∶ 𝐴⊤      𝐻
+                                                                             𝑥 ≥ 𝟏}. Therefore, the latter is not box-TDI by Theorem 1,
+and neither is {𝑥 ∈ R𝐸 ∶ 𝐴⊤  𝐺
+                               𝑥 ≥ 𝟏}. □
+
+                                                                        5
+P. Chervet et al.                                                                                            Discrete Optimization 50 (2023) 100810
+
+
+    Given a graph 𝐺 = (𝑉 , 𝐸), an edge cover is a set of edges covering each vertex. The polyhedron {𝑥 ∈ R𝐸 ∶ 𝐴⊤     𝐺
+                                                                                                                       𝑥 ≥ 𝟏, 𝑥 ≥ 𝟎} is
+called the edge relaxation of the edge cover dominant of 𝐺 and its binary points are precisely the characteristic vectors of the edge
+covers of 𝐺.
+    Since adding box constraints preserves box-TDIness, by Theorem 15, the edge relaxation of the edge cover dominant of an odd
+hole or a bipartite graph is box-TDI. The converse does not hold, because adding 𝑥 ≥ 𝟎 might cut off faces defined by nonequimodular
+matrices, such as the one given in the proof of Theorem 15. The larger class of graphs to be considered to get the converse is given
+in Theorem 16 below.
+    The parallel between Theorems 8 and 16 highlights once more the subtle difference between the TDIness of a system and that
+of a polyhedron. In particular, for an odd hole 𝐶𝑛 , the system 𝐴⊤  𝐶𝑛
+                                                                       𝑥 ≥ 𝟏, 𝑥 ≥ 𝟎 is not box-TDI while the associated polyhedron is
+box-TDI. This means that this system is not TDI. This can be seen as the right-hand side is integer but, since 𝑛 is odd, the point
+1
+2
+  𝟏 is a noninteger vertex of the associated polyhedron [2]. A box-TDI system describing this polyhedron is obtained by adding the
+inequality 𝟏⊤ 𝑥 ≥ |𝐶|
+                    2
+                      , which is one half of the sum of every inequality in 𝐴⊤ 𝐶
+                                                                                 𝑥 ≥ 𝟏.
+                                                                                    𝑛
+
+
+Theorem 16. The edge relaxation of the edge cover dominant of a connected graph 𝐺 is box-TDI if and only if 𝐺 is an odd hole or a
+quasi-bipartite graph different from 𝐾4 .
+
+Proof. Let 𝑃𝐺 denote the edge relaxation of the edge cover dominant of 𝐺.
+(⇐) By Theorem 8, if 𝐺 is a quasi-bipartite graph different from 𝐾4 , then the system 𝐴⊤ 𝐺
+                                                                                           𝑥 ≥ 𝟏, 𝑥 ≥ 𝟎 is box-TDI, hence 𝑃𝐺 is box-TDI.
+   If 𝐺 is an odd hole, 𝑃𝐺 is the intersection of the polyhedron stated in Theorem 15 with the box {𝑥 ∶ 𝑥 ≥ 𝟎}. Theorem 15 and the
+definition of box-TDI polyhedra imply that 𝑃𝐺 is box-TDI.
+(⇒) Let us show that 𝑃𝐾4 is not box-TDI. By definition, 𝑃𝐾4 = {𝑥 ∶ 𝐴⊤  𝐾
+                                                                         𝑥 ≥ 𝟏, 𝑥 ≥ 𝟎}, where
+                                                                                4
+
+                    ⎡1     1   1   0   0   0⎤
+                    ⎢                       ⎥
+         𝐴⊤    ⎢1          0   0   1   1   0⎥
+          𝐾4 = ⎢0          1   0   1   0   1⎥
+                                              .
+                    ⎢0     0   1   0   1    ⎥
+                                           1⎦
+                    ⎣
+    The full row rank matrix formed by the last three rows of 𝐴⊤               𝐾4
+                                                                                  , say 𝐵, is not equimodular because the determinant of the
+first three columns is 1, whereas that of the last three is 2. Moreover, the four points 𝑧1 = (1, 0, 0, 0, 0, 1)⊤ , 𝑧2 = (0, 1, 0, 0, 1, 0)⊤ ,
+𝑧3 = (0, 0, 1, 1, 0, 0)⊤ and 𝑧4 = (1, 1, 1, 0, 0, 0)⊤ belong to 𝑃𝐺 , satisfy 𝐵𝑥 = 𝟏, and are affinely independent. Therefore, by Observation 2,
+𝐵 is a face-defining matrix of 𝑃𝐾4 . This implies that 𝑃𝐾4 is not box-TDI by Theorem 1.
+    To complete the proof there remains to show that 𝑃𝐺 is not box-TDI when 𝐺 is neither quasi-bipartite nor an odd hole. In this
+case, there exists an odd circuit 𝐶 such that 𝐺 ⧵ 𝑉 (𝐶) is nonempty and has no isolated vertices. If 𝐶 has a chord 𝑒, then 𝐶 ∪ {𝑒}
+contains a smaller odd circuit 𝐶 ′ . Since 𝐶 ⧵ 𝐶 ′ is a path of length at least two, 𝐺 ⧵ 𝑉 (𝐶 ′ ) has no isolated vertices. Therefore, we may
+assume that 𝐶 is an odd hole.
+    Let 𝑀 be the submatrix of 𝐴⊤           formed by the rows associated with the vertices of 𝑉 (𝐶). By construction, 𝛿(𝑉 (𝐶)) is nonempty,
+                        [        ]       𝐺
+hence 𝑀 contains 𝐴⊤       𝐶
+                            , 𝜒 𝑢 , for some 𝑢 ∈ 𝑉 (𝐶). By Lemma 7, 𝑀 is not equimodular.
+
+    We show that 𝑀 is face-defining for 𝑃𝐺 . Since 𝑀 has full row rank, by Observation 2 it is sufficient to exhibit |𝐸| − |𝑉 (𝐶)| + 1
+affinely independent points of the face 𝐹 = 𝑃𝐺 ∩ {𝑥 ∶ 𝑀𝑥 = 𝟏} of 𝑃𝐺 . We exhibit the same points as in the proof of Theorem 15,
+the difference is that, here, the set 𝑈 is empty since there are no isolated vertices when removing 𝑉 (𝐶):
+
+     • 𝑝0 = 21 𝜒 𝐶 + 𝜒 𝐾 ,
+     • 𝑝𝑒 = 𝑝0 + 𝜒 𝑒 , for each 𝑒 ∈ 𝐾,
+     • 𝑞 𝑢𝑣 = 𝜒 𝑢𝑣 + 𝜒 𝐿𝑢 + 𝜒 𝐾 , for each 𝑢𝑣 ∈ 𝛿(𝑉 (𝐶)) with 𝑢 ∈ 𝑉 (𝐶).
+
+    As shown in the proof of Theorem 15, these points are affinely independent and satisfy 𝐴⊤ 𝐺
+                                                                                                𝑥 ≥ 𝟏, 𝑀𝑥 = 𝟏. Since these points also
+satisfy 𝑥 ≥ 𝟎, they belong to the face 𝑃𝐺 ∩ {𝑥 ∶ 𝑀𝑥 = 𝟏} for which 𝑀 is a face-defining matrix. By Theorem 1, 𝑃𝐺 is not box-TDI. □
+
+    Theorem 16 implies that recognizing box-TDI polyhedra is co-NP-complete since recognizing quasi-bipartite graphs is [6].
+
+Corollary 17.            Recognizing box-TDI polyhedra is co-NP-complete.
+
+
+Conclusion
+
+    In this paper, we provide two hardness results regarding box-TDI polyhedra, and their proofs are based on the exhibition of
+new classes of binary TE matrices. A natural subsequent question is the characterization of binary TE matrices, and further that of
+{0, 1, −1} TE matrices.
+
+Data availability
+
+    No data was used for the research described in the article.
+
+                                                                            6
+P. Chervet et al.                                                                                                        Discrete Optimization 50 (2023) 100810
+
+
+Acknowledgments
+
+  We are indebted to the anonymous referees for their valuable comments. This work has been partially supported by the Jacques
+Hadamard Foundation, France, PGMO project P-2019-0015, ‘‘Matrices Totalement Équimodulaires’’.
+
+References
+
+ [1] A. Schrijver, Theory of linear and integer programming, in: Wiley-Interscience Series in Discrete Mathematics and Optimization, 1986.
+ [2] J. Edmonds, R. Giles, A min-max relation for submodular functions on graphs, in: P. Hammer, E. Johnson, B. Korte, G. Nemhauser (Eds.), Studies in
+     Integer Programming, in: Annals of Discrete Mathematics, vol. 1, Elsevier, 1977, pp. 185–204.
+ [3] W.J. Cook, On box totally dual integral polyhedra, Math. Programmming 34 (1) (1986) 48–61.
+ [4] D. König, Gráfok és mátrixok, Mate. Fizikai Lapok 38 (1931) 116–119.
+ [5] A.J. Hoffman, J.B. Kruskal, Integral boundary points of convex polyhedra, in: 50 Years of Integer Programming 1958-2008: From the Early Years To the
+     State-of-the-Art, Springer Berlin Heidelberg, Berlin, Heidelberg, 2010, pp. 49–76.
+ [6] G. Ding, L. Feng, W. Zang, The complexity of recognizing linear systems with certain integrality properties, Math. Program. 114 (2) (2008) 321–334.
+ [7] X. Chen, G. Ding, W. Zang, The box-TDI system associated with 2-edge connected spanning subgraphs, Discrete Appl. Math. 157 (1) (2009) 118–125.
+ [8] G. Ding, L. Tan, W. Zang, When is the matching polytope box-totally dual integral? Math. Oper. Res. 43 (1) (2018) 64–99.
+ [9] J. Edmonds, Maximum matching and a polyhedron with 0,1-vertices, J. Res. Natl. Bur. Stand. 69B (1965).
+[10] W.H. Cunningham, A.B. Marsh, A primal algorithm for optimum matching, in: Polyhedral Combinatorics: Dedicated To the Memory of D.R. Fulkerson,
+     Springer Berlin Heidelberg, Berlin, Heidelberg, 1978, pp. 50–72.
+[11] G. Ding, W. Zang, Q. Zhao, On box-perfect graphs, J. Combin. Theory Ser. B 128 (2018) 17–46.
+[12] D. Cornaz, R. Grappe, M. Lacroix, Trader multiflow and box-TDI systems in series-parallel graphs, Discrete Optim. 31 (1) (2019).
+[13] M. Barbato, R. Grappe, M. Lacroix, E. Lancini, R. Wolfler Calvo, The Schrijver system of the flow cone in series–parallel graphs, Discrete Appl. Math. 308
+     (2022) 162–167.
+[14] M. Barbato, R. Grappe, M. Lacroix, E. Lancini, Box-total dual integrality and edge-connectivity, Math. Program. 197 (2023) 307–336.
+[15] P. Chervet, R. Grappe, L. Robert, Box-total dual integrality, box-integrality, and equimodular matrices, Math. Program. 188 (1) (2021) 319–349.
+[16] J. Pap, Recognizing conic TDI systems is hard, Math. Program. 128 (1) (2011) 43–48.
+[17] P.D. Seymour, Decomposition of regular matroids, J. Comb. Theory. Ser. B 28 (3) (1980) 305–359.
+[18] J.W. Grossman, D.M. Kulkarni, I.E. Schochetman, On the minors of an incidence matrix and its smith normal form, Linear Algebra Appl. 218 (1995)
+     213–224.
+[19] P.D. Seymour, Matroid minors, in: Handbook of Combinatorics, Elsevier, Amsterdam, 1995, pp. 527–550.
+[20] K. Kawarabayashi, K. Ozeki, A simpler proof for the two disjoint odd cycles theorem, J. Combin. Theory Ser. B 103 (3) (2013) 313–319.
+[21] M. Conforti, S. Fiorini, T. Huynh, S. Weltge, Extended formulations for stable set polytopes of graphs without two disjoint odd cycles, in: D. Bienstock,
+     G. Zambelli (Eds.), Integer Programming and Combinatorial Optimization, Springer International Publishing, Cham, 2020, pp. 104–116.
+[22] C. Haase, A. Paffenholz, L. Piechnik, F. Santos, Existence of unimodular triangulations - positive results, Mem. Amer. Math. Soc. 270 (2014).
+[23] K. Kawarabayashi, B. Reed, Odd cycle packing, in: Proceedings of the Forty-Second ACM Symposium on Theory of Computing, STOC ’10, Association for
+     Computing Machinery, New York, NY, USA, 2010, pp. 695–704.
+[24] R.M. Karp, Reducibility among combinatorial problems, in: R.E. Miller, J.W. Thatcher, J.D. Bohlinger (Eds.), Complexity of Computer Computations,
+     Springer US, Boston, MA, 1972, pp. 85–103.
+
+
+
+
+                                                                              7
+

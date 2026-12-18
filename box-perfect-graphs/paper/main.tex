@@ -368,7 +368,20 @@ In addition, unit-vector extensions (Question~1) produce obstructions directly.
 \begin{conjecture}[structure of minimal obstructions]\label{conj:structure}
 Every minimally non-box-perfect graph is a unit-vector extension (it has a face with face-defining matrix $[A\mid U]$, $|\det A|=2$, $U$ unit columns), or is obtained from a smaller non-box-perfect graph by an unfolding, a split, or $G\mapsto\bar G^+$.
 \end{conjecture}
-This holds for all $38$ obstructions on $\le9$ vertices. Exactly three of them ($9$ vertices) need the third operation: they are $\bar H^+$ for the three unfoldings $H$ of the $3$-sun. It also holds for twelve further known obstructions on $10$ and $12$ vertices. Proved facts about bad faces: they have dimension $\ge3$, and a bad $3$-dimensional face always has maximal minors exactly $\{1,2\}$.
+This holds for all $38$ obstructions on $\le9$ vertices. Exactly three of them ($9$ vertices) need the third operation: they are $\bar H^+$ for the three unfoldings $H$ of the $3$-sun. It also holds for twelve further known obstructions on $10$ and $12$ vertices.
+
+\paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free graphs on $8$ and $10$ vertices (Section~\ref{sec:k4free}). The $80$ on $10$ vertices are new data beyond the general census above. The findings:
+\begin{itemize}
+\item every one of the $86$ has \emph{exactly one} bad face;
+\item for $85$ of them this face is a $3$-simplex; the exception \verb|I?B@c\mFo|, the extension $[C_5\mid I_5]$, has a $5$-dimensional bad face;
+\item $39$ are unit-vector extensions $[A\mid U]$ with $|\det A|=2$;
+\item $77$ are unfoldings~\cite[Lemma~6.4]{CGR21} of a smaller non-box-perfect graph;
+\item the $8$ that are neither are exactly the zigzag realisations ($Z_2$, $Z'_2$, \verb|GCZNNo| and the five realisations with $k=3$), each a split of a smaller obstruction;
+\item none has a universal vertex, so the operation $G\mapsto\bar G^+$ is never needed.
+\end{itemize}
+Hence Conjecture~\ref{conj:structure} holds for all $86$, with one caveat: for the reverse splits we checked the graph operation but not the face condition of the Split Lemma. Together with the census above, the conjecture is confirmed on $118$ distinct minimal obstructions ($38$ on $\le9$ vertices and the $80$ $K_4$-free ones on $10$ vertices), and on the $12$-vertex zigzag examples.
+
+Proved facts about bad faces: they have dimension $\ge3$, and a bad $3$-dimensional face always has maximal minors exactly $\{1,2\}$.
 
 \section{Computational results and a refuted conjecture}
 

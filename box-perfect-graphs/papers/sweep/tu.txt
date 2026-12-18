@@ -1,0 +1,214 @@
+                                                                    Operations Research Letters 66 (2026) 107426
+
+
+                                                                      Contents lists available at ScienceDirect
+
+
+                                                                 Operations Research Letters
+                                                                journal homepage: www.elsevier.com/locate/orl
+
+
+
+
+Total unimodularity: Adding a row or a column to the incidence matrix of
+a directed graph
+Roland Grappe                  a , Jules Nicolas-Thouvenin                      b,c,∗
+
+a
+    Université Paris Dauphine, PSL Research University, LAMSADE, CNRS UMR 7243, Pl. du Maréchal de Lattre de Tassigny, Paris, 75016, France
+b Orange, 46 Av. de la République, Châtillon, 92320, France
+c
+    Université Sorbonne Paris Nord, LIPN, CNRS UMR 7030, 99 Av. Jean-Baptiste Clément, Villetaneuse, 93430, France
+
+
+
+
+a r t i c l e             i n f o                             a b s t r a c t
+2020 MSC:                                                     In this short note, we characterize when the addition of a single 0,±1 row or column to the incidence matrix of
+90C27                                                         a directed graph yields a totally unimodular matrix. By considering the 0,±1 values as signs on the arcs or the
+05C50
+                                                              vertices, the characterizations can be stated in graph theoretic terms only.
+Keywords:
+Incidence matrix
+Total unimodularity
+
+
+
+
+1. Introduction                                                                                      A matrix 𝐴 is minimally non-totally unimodular if it is not totally uni-
+                                                                                                 modular, but every proper submatrix is totally unimodular. We will use
+    A matrix is totally unimodular if all its subdeterminants are 0,±1.                          the following consequence of Theorem 1 (see also [5, Theorem 6.6]): a
+These matrices play a fundamental role in combinatorial optimization                             minimally non-totally unimodular matrix is a square matrix of determi-
+as they yield combinatorial min-max theorems, such as König’s theo-                              nant ±2, has even row and column sums, and the sum of its entries is 2
+rem about matchings in bipartite graphs [1], and more generally the                              (mod 4).
+MaxFlow-MinCut theorem of Ford and Fulkerson [2]. Examples of to-                                    Given a directed graph 𝐷 = (𝑉 , 𝐴) and 𝑈 ⊆ 𝑉 , 𝛿 + (𝑈 ) denotes the set
+tally unimodular matrices are incidence matrices of bipartite graphs and                         of arcs with their tail in 𝑈 and their head in 𝑉 ⧵ 𝑈 , 𝛿 − (𝑈 ) = 𝛿 + (𝑉 ⧵
+of directed graphs, and those respectively give the two aforementioned                           𝑈 ), and 𝛿(𝑈 ) = 𝛿 + (𝑈 ) ∪ 𝛿 − (𝑈 ). The incidence matrix of 𝐷 is the 𝑉 × 𝐴
+results. Totally unimodular matrices are well understood thanks to a                             matrix 𝑀 such that 𝑀𝑢,𝑎 = −1 if 𝑎 = 𝑢𝑣, 1 if 𝑎 = 𝑣𝑢, and 0 otherwise. The
+decomposition theorem of Seymour [3].                                                            undirected graph associated with a directed graph is the graph obtained
+    In this short note, we characterize the vectors whose addition to the                        by replacing each arc by an edge. An undirected circuit is a connected
+incidence matrix of a directed graph, as a row or a column, yields a to-                         undirected graph in which all the vertices have degree two. A directed
+tally unimodular matrix. The proofs are short and combine standard ma-                           graph is connected if the associated undirected graph is connected.
+tricial arguments with the structure of the underlying undirected graph.
+The characterizations can be stated in graph theory terms only. To the                           2. Adding a row
+best of our knowledge, these statements do not appear in the literature.
+                                                                                                     Let 𝑀 be the incidence matrix of a directed graph 𝐷 = (𝑉 , 𝐴) and
+Outline. After providing a few necessary deﬁnitions and useful results                           𝑐 ⊤ ∈ {−1, 0, 1}𝐴 . Let 𝑀 ′ be the matrix obtained from 𝑀 by adding 𝑐 ⊤ as
+just below, we characterize the totally unimodular addition of a row in                          a new row. The coeﬃcients of this new row 𝑐 ⊤ are used to classify the
+Section 2, and that of a column in Section 3.                                                    arcs of 𝐷 as follows. An arc 𝑎 ∈ 𝐴 is positive if 𝑐𝑎 = 1, negative if 𝑐𝑎 = −1,
+                                                                                                 and neutral if 𝑐𝑎 = 0. Let us call a set of neutral arcs an arc-neutral 𝑢𝑣-
+Useful results. We will use the following well-known result of                                   path if forgetting the orientation of these arcs yields an undirected 𝑢𝑣-
+Camion [4].                                                                                      path. We allow 𝑢 = 𝑣, that is, the 𝑢𝑣-path may have no edges or form an
+Theorem 1 (Camion [4]). A 0,±1 matrix is totally unimodular if and only                          undirected cycle.
+if the sum of the entries in any square submatrix with even row and column                           Let 𝑃 = 𝑎1 , … , 𝑎𝑘 be an arc-neutral 𝑢𝑣-path, 𝑎 a non-neutral arc inci-
+sums is divisible by four.                                                                       dent to 𝑢 and no other vertices of 𝑃 , and 𝑏 ≠ 𝑎 a non-neutral arc incident
+
+    ∗ Corresponding author.
+
+       E-mail addresses: roland.grappe@lamsade.dauphine.fr (R. Grappe), jules.nicolasthouvenin@gmail.com (J. Nicolas-Thouvenin).
+
+https://doi.org/10.1016/j.orl.2026.107426
+Received 24 February 2025; Received in revised form 14 January 2026; Accepted 11 February 2026
+Available online 13 February 2026
+0167-6377/© 2026 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.
+R. Grappe and J. Nicolas-Thouvenin                                                                                            Operations Research Letters 66 (2026) 107426
+
+
+to 𝑣 and no other vertices of 𝑃 . Denote by 𝑢 = 𝑢1 , … , 𝑢𝑘+1 = 𝑣 the vertices          contradicting that det(𝑁) = ±2. Neither can they be both the heads of 𝑎
+of 𝑃 . Then, the following is a submatrix of 𝑀 ′ , where in each column                 and 𝑏, as otherwise all the rows of 𝑁 but 𝑐 ⊤ would sum up to 𝑐 ⊤ , and
+𝑎𝑖 one ⋆ equals 1 and the other −1, and in the columns 𝑎 and 𝑏 each ⋆                   we would have again det(𝑁) = 0. Without loss of generality, one of these
+equals ±1:                                                                              ends is the head 𝑢 of 𝑎 and the other is the tail 𝑣 of 𝑏. Given the structure
+                                                                                        of 𝑁, the only possible common endpoints of 𝑎 and 𝑏 are either 𝑢 = 𝑣 or a
+                                                                                        vertex not indexing a row of 𝑁. Therefore, 𝑎 and 𝑏 are head-disjoint and
+                                                                                        tail-disjoint. Since 𝑎 and 𝑏 are both positive, we are in the bottom-left
+                                                                                        situation of Fig. 1, and 𝑁 is indeed minimally non-totally unimodular
+                                                                                        as explained above Fig. 1.
+                                                                                            Let us show that such an 𝑁 exists if and only if, for every 𝑈 ⊆ 𝑉 ,
+                                                                                        either 𝛿 + (𝑈 ) misses some positive arc or 𝛿(𝑈 ) contains some unsafe arc.
+                                                                             (1)            Suppose that such an 𝑁 exists. Then, there are two cases. If 𝑢 = 𝑣,
+    We claim that 𝑁 is minimally non-totally unimodular if and only if                  then no 𝑈 ⊆ 𝑉 can have both 𝑎 and 𝑏 in 𝛿 + (𝑈 ). If 𝑢 ≠ 𝑣, then the set of
+there are either one or three −1 among the ⋆ entries of the columns                     neutral arcs indexing columns of 𝑁 forms an arc-neutral 𝑢𝑣-path which
+𝑎 and 𝑏. First, every proper submatrix of 𝑁 is totally unimodular by                    connects the head and the tail of two positive arcs 𝑎 and 𝑏, which are
+Theorem 1. Moreover, det(𝑁) = ±2 if the total number of −1 entries in                   head-disjoint and tail-disjoint. Then, for every 𝑈 ⊆ 𝑉 with 𝑎, 𝑏 ∈ 𝛿 + (𝑈 ),
+the columns 𝑎 and 𝑏 is odd, and det(𝑁) = 0 otherwise. Indeed, in the                    𝛿(𝑈 ) contains an arc of this path, which is unsafe by deﬁnition.
+column 𝑎𝑖 there is precisely one −1, for 𝑖 = 1, … , 𝑘. Thus, the number of                  Conversely, if 𝛿(𝑈 ) contains an unsafe arc for some 𝑈 ⊆ 𝑉 , then such
+−1 entries in 𝑁 equals 𝑘 plus the number of −1 entries in the columns                   an 𝑁 exists by deﬁnition. Otherwise, 𝛿 + (𝑈 ) misses a positive arc for
+𝑎 and 𝑏. In particular, its parity diﬀers from that of the size of 𝑁 if and             every 𝑈 ⊆ 𝑉 . In particular, for the set 𝑈 composed of the tail of each
+only if the number of −1 entries in the columns 𝑎 and 𝑏 is odd. Now, the                positive arc, there exists a positive arc 𝑎 = 𝑢𝑣 ∉ 𝛿 + (𝑈 ). By construction,
+claim follows from a well-known exercise [6, Lemma 2]: take the 𝑛 × 𝑛                   both 𝑢 and 𝑣 belong to 𝑈 , thus 𝑣 is the tail of some positive arc 𝑏. Hence,
+incidence matrix of an undirected circuit, and change the sign of some                  𝑎 and 𝑏 form the bottom-left situation of Fig. 1 with 𝑃 empty.
+entries: the resulting matrix 𝐴 has det(𝐴) = ±2 if the parity of its number                 Negating both sides of the previous equivalence yields: 𝑀 ′ is totally
+of −1 entries diﬀers from the parity of 𝑛, and det(𝐴) = 0 otherwise.                    unimodular if and only if there exists 𝑈 ⊆ 𝑉 such that 𝛿 + (𝑈 ) contains
+    Then, up to relabeling 𝑎 as 𝑏 and 𝑢 as 𝑣, here are the four possible                every positive arc and the neutral arcs of 𝛿(𝑈 ) are safe. Then, returning
+situations in which 𝑁 is minimally non-totally unimodular:                              to the original signs of 𝑐 ⊤ yields the desired statement.
+                                                                                             Checking the conditions of Theorem 2 can be done in (|𝐴|). First,
+                                                                                        reverse negative arcs to have only positive arcs, and let 𝑈 be the set of
+                                                                                        tails of positive arcs. As seen in the proof, 𝑀 ′ is totally unimodular if
+                                                                                        and only if 𝑈 satisﬁes the conditions of Theorem 2. We may assume that
+                                                                                        𝛿 + (𝑈 ) contains every positive arc, as otherwise we are done. Now, if an
+Fig. 1. The four possible situations where 𝑁 is not totally unimodular: blue arcs       unsafe arc exists, then there is one in 𝛿(𝑈 ), as the bottom-left situation
+are positive, red arcs are negative, and the dashes represent a path composed of        of Fig. 1 occurs. Thus, contracting the neutral arcs which are not in 𝛿(𝑈 )
+neutral arcs.                                                                           does not impact the existence of unsafe arcs. In the resulting graph, an
+                                                                                        arc is unsafe if and only if it connects the head and the tail of two disjoint
+   A neutral arc that belongs to some arc-neutral path 𝑃 associated                     positive arcs.
+with one of the possibilities of Fig. 1 is called unsafe. Other neutral arcs
+are safe.                                                                               3. Adding a column
+Theorem 2. The matrix 𝑀 ′ obtained from the incidence matrix 𝑀 of a
+connected directed graph 𝐷 = (𝑉 , 𝐴) by adding a row 𝑐 ⊤ ∈ {−1, 0, 1}𝐴 is                   Let 𝑀 be the incidence matrix of a directed graph 𝐷 = (𝑉 , 𝐴) and
+totally unimodular if and only if there exists 𝑈 ⊆ 𝑉 such that 𝛿 + (𝑈 ) contains        𝑐 ∈ {−1, 0, 1}𝑉 . Let 𝑀 ′ be the matrix obtained from 𝑀 by adding 𝑐 as
+every positive arc, 𝛿 − (𝑈 ) contains every negative arc, and the neutral arcs of       a new column. The coeﬃcients of this new column allow us to classify
+𝛿(𝑈 ) are safe.                                                                         the vertices of 𝐷 as follows. A vertex 𝑣 ∈ 𝑉 is called positive if 𝑐𝑣 = 1,
+                                                                                        negative if 𝑐𝑣 = −1, and neutral if 𝑐𝑣 = 0.
+Proof. Multiplying columns of 𝑀 ′ by −1 does not impact its total uni-                      Given two non-neutral vertices 𝑢 and 𝑣, consider a set of arcs such
+modularity, hence we may assume 𝑐 ⊤ ∈ {0, 1}𝐴 , as it amounts to revers-                that forgetting their orientation yields an undirected 𝑢𝑣-path whose in-
+ing negative arcs and making them positive. Note that 𝑀 ′ is not totally                ternal vertices are all neutral. Such a set of arcs is a balanced 𝑢𝑣-path if
+unimodular if and only if 𝑀 ′ contains a minimally non-totally unimod-                  𝑢 and 𝑣 have opposite signs, and unbalanced otherwise.
+ular matrix 𝑁.                                                                              Three balanced 𝑢𝑣𝑖 -paths for 𝑖 = 1, 2, 3 form a long claw if 𝑢 is their
+    Let us show that if such an 𝑁 exists, it has the same form as in (1) up             only common vertex. Then, all the vertices 𝑣𝑖 have the same sign, oppo-
+to row and column permutations, and the bottom-left situation of Fig. 1                 site to that of 𝑢. There are two types of long claws according to whether
+occurs.                                                                                 𝑢 is positive or negative. An illustration with 𝑢 negative is given in Fig. 2.
+    If such an 𝑁 exists, then it is square with det(𝑁) = ±2, has even row                   We show below that unbalanced paths and long claws are the only
+and column sums, and has a row indexed by 𝑐 ⊤ because 𝑀 is totally                      structures to be forbidden to ensure total unimodularity. Given an undi-
+unimodular. Since 𝑀 ′ has at most three non-zero entries in each column,                rected graph 𝐺 = (𝑉 , 𝐸) and 𝑇 ⊆ 𝑉 with |𝑇 | even, a subset 𝐽 ⊆ 𝐸 is a
+𝑁 has exactly two non-zero entries in each column. Forgetting the signs                 𝑇 -join if 𝑇 is the set of vertices of odd degree in (𝑉 , 𝐽 ). Each 𝑇 -join is
+in 𝑁 yields the incidence matrix of an undirected graph in which all                    the edge-disjoint union of circuits and of 12 |𝑇 | paths connecting disjoint
+the degrees are even, with as many edges as vertices. By minimality of                  pairs of vertices in 𝑇 .
+𝑁, this graph is connected, hence is an undirected circuit. In particular,
+the row of 𝑁 indexed by 𝑐 ⊤ has exactly two non-zero entries, whose                     Theorem 3. The matrix obtained from the incidence matrix of a connected
+indices correspond to two non-neutral arcs 𝑎 and 𝑏, both positive because               directed graph by adding a 0,±1 column is totally unimodular if and only if
+𝑐 ⊤ ∈ {0, 1}𝐴 . Moreover, exactly one endpoint of 𝑎 and one endpoint of                 there is neither an unbalanced path nor a long claw.
+𝑏 index a row of 𝑁. Thus, 𝑁 has the same form as in (1).                                Proof. Let 𝑀 be the incidence matrix of a directed graph 𝐷 = (𝑉 , 𝐴),
+    These two endpoints cannot be both the tails of 𝑎 and 𝑏, as otherwise               𝑐 ∈ {−1, 0, 1}𝑉 , and 𝑀 ′ the matrix obtained from 𝑀 by adding 𝑐 as a
+the rows of 𝑁 would sum up to zero, and we would have det(𝑁) = 0,                       new column.
+
+                                                                                    2
+R. Grappe and J. Nicolas-Thouvenin                                                                                                Operations Research Letters 66 (2026) 107426
+
+
+                                                                                       set of non-neutral vertices indexing a row of 𝑁. Moreover, 𝐽 is a forest.
+                                                                                       Indeed, suppose 𝐽 contains an undirected circuit 𝐶 and let 𝐶 ′ be the cor-
+                                                                                       responding circuit in 𝐷. The square submatrix 𝑃 of 𝑁 whose rows and
+                                                                                       columns are respectively the vertices and the arcs of 𝐶 ′ has det(𝑃 ) = 0,
+                                                                                       since its rows sum up to zero. Since 𝑃 contains all the nonzero coeﬃ-
+                                                                                       cients of the columns of 𝑁 associated with the arcs of 𝐶 ′ , these columns
+                                                                                       are linearly dependent, contradicting det(𝑁) ≠ 0.
+                                                                                            In the subgraph associated with 𝑁, the number of positive and neg-
+                                                                                       ative vertices diﬀer. Indeed, if they were equal, then each column of 𝑁
+Fig. 2. A long claw: the red vertex is negative, the blue ones are positive, and       would have as many −1 as +1 entries, hence the rows of 𝑁 would sum
+the dashes represent paths whose internal vertices are neutral.                        up to zero, contradicting that the sum of the entries of 𝑁 is 2 (mod 4).
+                                                                                            Therefore, there exists a connected component 𝐹 of 𝐽 in which the
+                                                                                       number of positive and negative vertices diﬀer. Recall that 𝐹 is a tree,
+                                                                                       and note that the leaves of 𝐹 are non-neutral. If 𝐹 has exactly two leaves,
+                                                                                       then all the non-leaf vertices of 𝐹 have even degree, and hence are neu-
+                                                                                       tral. Then, as the number of positive and negative vertices in 𝐹 diﬀer,
+                                                                                       the two leaves of 𝐹 have the same sign, hence 𝐹 is an unbalanced path.
+                                                                                       Otherwise, let 𝓁1 , 𝓁2 , and 𝓁3 be three leaves of 𝐹 . Let 𝑢 be the unique
+                                                                                       vertex that is common to the three 𝓁𝑖 𝓁𝑗 -paths in 𝐹 for 𝑖, 𝑗 ∈ {1, 2, 3} with
+                                                                                       𝑖 ≠ 𝑗. For 𝑖 ∈ {1, 2, 3}, let 𝑣𝑖 ≠ 𝑢 be the non-neutral vertex of the 𝑢𝓁𝑖 -path
+                                                                                       which is the closest to 𝑢. If 𝑢 is neutral, then 𝐹 contains an unbalanced
+                                                                                       path as two of the 𝑣𝑖 have the same sign. Otherwise, 𝑢 is non-neutral,
+                                                                                       and there are two cases. If 𝑢 has the same sign as one of the 𝑣𝑖 , then 𝐹
+                                                                                       contains an unbalanced path. If 𝑢 has a sign opposite to that of all the
+                                                                                       𝑣𝑖 , then 𝐹 contains a long claw.
+
+Fig. 3. The matrix associated with a long claw when 𝑢 is negative: in each                 Checking the condition of Theorem 3 can be done in (|𝐴|). First,
+column, one ⋆ equals 1 and the other −1. The diagonals of dots (⋱) contain             contract arcs incident to a neutral vertex, the sign of the resulting vertex
+only ⋆.                                                                                being the sign of the other extremity of the arc. This operation does not
+                                                                                       impact the existence of unbalanced paths and long claws. The resulting
+                                                                                       graph contains no unbalanced path and no long claw if and only if all
+    First, let us prove that the existence of an unbalanced path or a long             its connected components are paths and cycles with no arcs between
+claw yields a non-totally unimodular submatrix of 𝑀 ′ .                                vertices of the same sign.
+    Let 𝑃 be a unbalanced 𝑢𝑣-path. Let 𝑁 be the submatrix of 𝑀 ′ whose
+rows are indexed by the vertices of 𝑃 and whose columns are indexed                    CRediT authorship contribution statement
+by 𝑐 and by the arcs of 𝑃 . Since 𝑢 and 𝑣 are either both positive or both
+negative, 𝑁 has even row and column sums and the sum of the entries                       Roland Grappe: Writing – original draft; Jules Nicolas-Thouvenin:
+of 𝑁 is 2 (mod 4). By Theorem 1, 𝑁 is not totally unimodular.                          Writing – original draft.
+    Let 𝑃1 , 𝑃2 , and 𝑃3 be three balanced paths forming a long claw, whose
+common vertex is 𝑢, and respective other endpoints 𝑣1 , 𝑣2 , and 𝑣3 . Let              Data availability
+𝑁 be the submatrix of 𝑀 ′ whose rows are indexed by the vertices of
+𝑃1 , 𝑃2 , and 𝑃3 , and whose columns are indexed by 𝑐 and by the arcs                      No data was used for the research described in the article.
+of 𝑃1 , 𝑃2 , and 𝑃3 . By construction, 𝑁 has exactly two non-zero entries
+in each row and column, except in the row 𝑢 and the column 𝑐 where                     Acknowledgement
+there are four, see Fig. 3. Therefore, 𝑁 has even row and column sums.
+In each column of 𝑁 except 𝑐, there is precisely one 1 and one −1, thus                  We are grateful to the anonymous reviewer for their valuable com-
+the sum of the entries of 𝑁 equals the sum of its entries in column 𝑐.                 ments, which signiﬁcantly improved the presentation of the paper.
+Since the sign of 𝑢 is opposite to the sign of 𝑣1 , 𝑣2 , and 𝑣3 , the latter sum
+equals ±2 = 2 (mod 4). By Theorem 1, 𝑁 is not totally unimodular.                      References
+    To prove the remaining direction, suppose that 𝑀 ′ is not totally uni-
+modular. Then, 𝑀 ′ contains a minimally non-totally unimodular matrix                  [1] D. König, Graphen und Matrices, Mat. Fiz. Lapok 38 (1931) 116–119.
+                                                                                       [2] L.R. Ford, D.R. Fulkerson, Maximal Flow Through a Network, Can. J. Math. 8 (1956)
+𝑁 which is square, has even row and column sums, and the sum of the
+                                                                                           399-404.
+entries of 𝑁 equals 2 (mod 4). Since 𝑀 is totally unimodular, 𝑁 has a                  [3] P.D. Seymour, Decomposition of regular matroids, J. Comb. Theory B 28 (3) (1980)
+column indexed by 𝑐, and its other columns are arcs of 𝐷 with both ex-                     305–359.
+tremities indexing a row of 𝑁. Forgetting the orientation of these arcs                [4] P. Camion, Characterization of Totally Unimodular Matrices, Proc. Am. Math. Soc.
+                                                                                           16 (5) (1965) 1068–1073.
+yields a set of edges 𝐽 . By the parity of the sum of each row of 𝑁, the               [5] G. Cornuéjols, Combinatorial Optimization: Packing and Covering, 2001.
+vertices incident to an even number of edges of 𝐽 are neutral, and the                 [6] A.M.H. Gerards, A short proof of Tutte’s characterization of totally unimodular ma-
+other ones are non-neutral. In other words, 𝐽 is a 𝑇 -join, where 𝑇 is the                 trices, Linear Algebra Appl. 114-115 (1989) 207–212.
+
+
+
+
+                                                                                   3
+

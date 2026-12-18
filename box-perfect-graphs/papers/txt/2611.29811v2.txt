@@ -1,0 +1,2014 @@
+                                                      Notes on Generative AI for Mathematical Research
+                                                                                       Shurui Liu
+                                                                                  srliu@stanford.edu
+
+                                                                    Department of Mathematics, Stanford University
+arXiv:2611.29811v2 [math.HO] 29 Nov 2026
+
+
+
+
+                                                                                      November 2026
+
+
+                                                                                          Abstract
+                                                     These notes describe how generative AI is now used to solve and to check research-level
+                                                 mathematics, with a focus on agents and their harnesses. For the proving agents Rethlas,
+                                                 Danus, and Pharos and the verification agent OSVerify, we explain the design principles,
+                                                 compare each with its base model, present case studies, and show how to use and contribute to
+                                                 them. We also briefly review the history of AI for mathematics and the community’s reactions
+                                                 to it.
+                                                2020 Mathematics Subject Classification. Primary 68T42; Secondary 68T20, 68T50, 68V15,
+                                                00A35, 01A61.
+
+
+                                           Contents
+                                           1 Introduction                                                                                        3
+                                             1.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+                                             1.2 Organization of the paper . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         4
+                                             1.3 Declaration of human usage and AI usage . . . . . . . . . . . . . . . . . . . . . .             4
+                                             1.4 Acknowledgements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          5
+
+                                           2 A brief history of AI for mathematics                                                                5
+                                             2.1 The old era: computer-assisted proofs . . . . . . . . . . . . . . . . . . . . . . . .            5
+                                             2.2 The not-so-old era: machine learning methods . . . . . . . . . . . . . . . . . . . .             6
+                                             2.3 The language-model and agent era . . . . . . . . . . . . . . . . . . . . . . . . . .             6
+                                             2.4 Sentiment about AI for mathematics . . . . . . . . . . . . . . . . . . . . . . . . .             8
+                                             2.5 Philosophy perspectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         10
+
+                                           3 What is mathematical research                                                                       11
+                                             3.1 The research loop . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       11
+                                             3.2 Why research is different from competitions . . . . . . . . . . . . . . . . . . . . .           12
+
+                                           4 What are harnesses and agents                                                                       13
+                                             4.1 What is an LLM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          13
+                                             4.2 A first definition: agent = model + harness . . . . . . . . . . . . . . . . . . . . .           13
+                                             4.3 A second definition: harness = context management . . . . . . . . . . . . . . . .               14
+                                             4.4 General-purpose harnesses (Codex, Claude Code) and their limitations . . . . . .                15
+
+
+                                                                                              1
+   4.5 Why work on harnesses and agents . . . . . . . . . . . . . . . . . . . . . . . . . .       16
+   4.6 Design principles: how to design harnesses and agents . . . . . . . . . . . . . . .        16
+
+5 Agents for proving and problem solving: Rethlas, Danus, Pharos                                  17
+  5.1 Rethlas: a generate–verify loop . . . . . . . . . . . . . . . . . . . . . . . . . . . .     17
+      5.1.1 Comparison with base models . . . . . . . . . . . . . . . . . . . . . . . . .         17
+      5.1.2 Agentic workflow design . . . . . . . . . . . . . . . . . . . . . . . . . . . .       18
+      5.1.3 Design principles in Rethlas . . . . . . . . . . . . . . . . . . . . . . . . . .      19
+      5.1.4 Case studies: copyright and understanding . . . . . . . . . . . . . . . . .           20
+      5.1.5 Why a generate–verify loop is not enough . . . . . . . . . . . . . . . . . .          21
+  5.2 Danus: a research group of agents . . . . . . . . . . . . . . . . . . . . . . . . . .       21
+      5.2.1 Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    21
+      5.2.2 Case study: tangent classes of matroid building sets . . . . . . . . . . . .          24
+      5.2.3 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     25
+  5.3 Pharos: Danus for stronger models . . . . . . . . . . . . . . . . . . . . . . . . . .       25
+      5.3.1 Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    25
+      5.3.2 Case study 1: an algebraic proof of the Hartshorne conjecture . . . . . . .           26
+      5.3.3 Case study 2: creating a framework to unify two problems . . . . . . . . .            27
+
+6 Agents for verification: OSVerify                                                               28
+  6.1 Motivation and objective . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    28
+  6.2 Design: a propose–validate loop . . . . . . . . . . . . . . . . . . . . . . . . . . . .     28
+  6.3 Comparison with LLM-as-a-judge and majority voting . . . . . . . . . . . . . . .            29
+  6.4 Comparison with frontier models: case studies in research mathematics . . . . .             30
+  6.5 OSVerify as a meta-algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      31
+
+7 How to use and contribute as a mathematician                                                    31
+  7.1 Choosing a tool: don’t use a sledgehammer to crack a nut . . . . . . . . . . . . .          31
+  7.2 Installing and running the agents via a coding agent . . . . . . . . . . . . . . . .        32
+  7.3 Running and customizing the agents manually . . . . . . . . . . . . . . . . . . . .         32
+  7.4 Pharos via its operator agent . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     34
+  7.5 Good practice . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   34
+  7.6 How to contribute . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     35
+
+8 Future directions and applications in other domains                                             35
+  8.1 Open directions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   35
+
+A Glossary                                                                                        36
+
+
+
+
+                                                 2
+1     Introduction
+1.1      Overview
+1.1.1. Motivation. These notes summarize my exploration of AI for mathematical research in
+2026. They are expanded from talks I gave at Stanford University, Duke Kunshan University,
+and Cursor, to audiences of both mathematicians and computer scientists, and they also draw on
+my experience teaching Math 289, a course on AI and mathematics at Stanford. Their purpose is
+to record my understanding and to help bridge the information gap between mathematicians and
+AI researchers.
+
+1.1.2. Natural-language agents for mathematical research. We focus on the informal side of AI
+for mathematics rather than the formal side. That is, problem solving, proof generation, and
+verification here mean reasoning in natural language (such as English), not in a formal language
+(such as Lean 4).
+
+1.1.3. Bias and limitations. Most of the material and the views in these notes come from my own
+research in mathematics and in AI for mathematics up to November 2026. They are therefore
+biased and represent only my own perspective. They are not meant to represent the mathematical
+community, nor to cover all related work or approaches.
+
+1.1.4. Agents discussed in this paper. Table 1 gives an overview of the systems discussed in
+Sections 5 and 6. All of them are open source. Section 5 treats the systems that solve problems
+and prove theorems: Rethlas, Danus, and Pharos. Section 6 treats OSVerify, a verification agent
+that checks proofs. For each system we first compare its capabilities with those of the base model,
+then describe the design, then discuss case studies, and finally its limitations.
+
+System     Idea                                     What it mimics                         Reference
+Rethlas    a generator and a verifier in a loop     one mathematician and a referee        [Ju+26]
+Danus      a research group of agents sharing a     a research group of junior students    [Liu+26]
+           DAG of verified facts                    with a administrator and an external
+                                                    expert consultant
+Pharos     re-designed Danus for stronger models:   a research group of top PhDs with a    [Don+26]
+           route board, numerical tools, deeper     PI
+           thinking, etc.
+OSVerify   one agent proposes errors, another       a careful and strict referee           [Nie+26]
+           validates them
+
+                       Table 1: The systems discussed in Sections 5 and 6.
+
+
+
+
+                                                    3
+1.1.5. Selected comparison. Table 2 collects representative case studies comparing base models
+with our systems. More details are discussed in §5 and §6.
+
+Problem                           Field           Model alone            With our system
+
+Cocharacters [Ju+26]              algebraic       GPT-5.5 Pro: wrong     Rethlas (GPT-5.5): correct
+                                  groups          proof                  proof, 44 min
+Matroid KL polynomials [CL26]     combinatorics   GPT-5.6 Sol Ultra:     Rethlas (GPT-5.6 Sol):
+                                                  incomplete             counterexample, 5 h
+Matroid tangent classes           combinatorics   GPT-5.5 Pro: no        Danus (GPT-5.5): solved,
+[CLG26]                                           solution               ∼5 days
+Hartshorne conjecture, reproved   algebraic       GPT-6-Astra with       Pharos (GPT-6 Astra):
+[Don+26]                          geometry        expert guidance: no    new proof via jets, 20 h,
+                                                  solution               autonomous
+Manin constant, review            number          Claude Opus 5.5,       OSVerify (GPT-5.6 Sol):
+[CLN26]                           theory          Claude Fable 5.1,      one error found, fixes
+                                                  Codex (GPT-6 Astra):   suggested
+                                                  12 rounds, no error
+                                                  found
+11 OpenAI preprints [Ope26d]      various         OpenAI’s internal      OSVerify (GPT-6-Astra):
+                                                  model: mistakes        found mistakes in each
+                                                  overlooked
+
+                Table 2: Base models alone versus our systems: selected results.
+
+1.2   Organization of the paper
+Section 2 briefly reviews the history of AI for mathematical research, reactions of the math
+community, and some philosophical perspectives. Section 3 discusses what mathematical research
+is and why we believe it differs from competition mathematics and from chess. Section 4 reviews
+the basic notions of LLMs, harnesses, and agents, and discusses the motivation and design
+principles of agents for mathematics. Sections 5 and 6 describe our agents for problem solving
+and for verification: their designs, comparisons with the base models, and case studies. Section 7
+explains how to use and contribute to these systems, and Section 8 points out some future
+directions.
+
+1.3   Declaration of human usage and AI usage
+This paper was written primarily by the author. The tables and figures were generated with
+AI tools under the author’s direction and then revised by the author. Generative AI tools were
+also used to improve the exposition (correcting typos and grammar, rephrasing sentences), to
+detect imprecisions and to help find relevant references. All philosophical views and conceptual
+understanding presented here were developed by the author through independent thought and
+discussions with other people; some of the technical computer science background was learned
+with the help of AI tools. The author takes full responsibility for the correctness of the content.
+
+
+
+
+                                                  4
+1.4   Acknowledgements
+These notes are expanded from talks at the AI for Mathematics seminar and in Math 289 at the
+Stanford Department of Mathematics, at the Graphics Cafe seminar in the Stanford Department
+of Computer Science, at the AI for Mathematics seminar at Duke Kunshan University, and
+at Cursor. S. Liu thanks the organizers and hosts, and the audiences for inspiring discussions,
+especially Otis Chodosh, Andrea Montanari, Ravi Vakil, Lexing Ying, George Nakayama, Zander
+Majercik, Jiajun Ma, Xiaoqian Xu, and Shengtong Zhang.
+    S. Liu thanks his collaborators for teaching him through practice, especially Bin Dong,
+Guoxiong Gao, Haocheng Ju, James Zou, Haotian Ye, Fan Nie, Bin Wu, Zeming Sun, and Jiedong
+Jiang. He also thanks Brian Conrad, Fred Rajasekaran, Henry Bosch, Ronnie Cheng, Haosen Wu,
+Rosie Shen, Vaughan McDonald, Richard Taylor, Yanan Jiang, Travor Liu, Qiyue Tang, Zhuo
+Zhang, Carl Schildkraut, Michael Ren, Zeyu Wang, Romain Speciel, Judson Kuhrman, Selim
+Amar, Yizhen Chen, Hongrui Chen, and Alec Shelley, for meaningful discussions, and his advisor,
+Xinwen Zhu, for constant support.
+
+
+2     A brief history of AI for mathematics
+This section is not meant to be a comprehensive survey of AI-assisted results. We select some
+examples, and discuss what they indicate and our personal sentiment about the rapid progress.
+
+2.1   The old era: computer-assisted proofs
+Long before large language models and agents, there were many computer-assisted proofs.
+
+2.1.1. Examples.
+
+Exhaustive symbolic search in equational logic In 1996, McCune’s prover EQP showed
+that every Robbins algebra is Boolean, a question open since the 1930s [McC97].
+
+Exhausting a huge finite number of cases Appel and Haken’s proof of the Four Color
+Theorem (1976) [AH77] started a long debate on whether a proof that no human can survey is
+a proof. The computer, however, relied on a human proof strategy that reduced the original
+problem to finitely many cases.
+
+Formal languages and interactive theorem provers Lean [MKADR15] is an interactive
+theorem prover: definitions, statements, and proofs are written in a formal language and me-
+chanically checked by a small trusted kernel. Its community-maintained library Mathlib [The20]
+provides a large, unified body of formalized mathematics, covering much of the undergraduate
+curriculum and substantial graduate-level material. The Liquid Tensor Experiment, posed as a
+challenge by Scholze [Sch22] and completed by a team led by Commelin, was to formalize in Lean
+a difficult theorem of Clausen and Scholze on liquid vector spaces.
+
+2.1.2. Brute force and deterministic programs. All the examples above are, more or less, brute-
+force searches by deterministic programs. The computer did not propose new ideas; it only
+computed faster than humans. Given enough time, a human could in principle carry out the
+same task.
+
+                                              5
+2.2   The not-so-old era: machine learning methods
+From about 2016, machine learning entered mathematics in several roles.
+
+2.2.1. Guiding Lean provers. Neural premise selection [Irv+16] and then language models trained
+on formal proofs [PS20] learned to suggest the next tactic or lemma. Tools such as LeanDojo
+[Yan+23] and semantic search engines for Mathlib [GJJQD24] were built with machine learning.
+A sequence of increasingly strong formal provers followed (DeepSeek-Prover, Kimina, Seed-Prover
+[Che+25], Aristotle [Ach+25]), as did statement autoformalization [Gao+24; Wan+25].
+
+2.2.2. Numerical discovery of examples. Davies et al. [Dav+21] used attribution methods on
+trained networks to guide mathematicians to a new theorem in knot theory and to progress
+on the combinatorial invariance conjecture for Kazhdan–Lusztig polynomials. Wagner used
+reinforcement learning to find counterexamples in graph theory [Wag21]. PatternBoost [CEWW24]
+and AlphaEvolve [Nov+25] extended the idea to many constructions in combinatorics and analysis.
+In these systems the model proposes and a program scores; they work best when the objective is
+a computable number.
+
+2.2.3. Symbolic deduction for IMO geometry. AlphaGeometry [TWLHL24] combined a language
+model with a symbolic deduction engine and solved 25 of 30 IMO geometry problems. In July
+2024 AlphaProof and AlphaGeometry 2 reached silver-medal level at the IMO, with proofs in
+Lean [Hub+25].
+
+2.2.4. The boundary between intelligence and brute force. These methods go beyond the determin-
+istic programs of the previous era: a learned model, rather than a fixed rule, decides which tactic
+to try, which example to examine, or which construction to add next. This is a form of intuition,
+and it makes searches feasible that brute force could not finish. Yet the examples above still
+share features with brute force. The search takes place in a narrow space fixed in advance; every
+candidate is checked automatically, by the Lean kernel, a scoring program, or a symbolic engine.
+The model is to prune a search tree. The examples of the next era differ in nature although where
+exactly the line between clever search and genuine intelligence lies is debatable.
+
+2.3   The language-model and agent era
+2.3.1. Math competitions and low-hanging Erdős problems.
+ • July 2025: IMO gold. An experimental general-purpose reasoning model from OpenAI
+   solved five of the six problems at the IMO (35/42, gold-medal level), writing natural-language
+   proofs under contest time limits; the proofs were graded by former IMO medalists rather
+   than by the IMO [Wei25]. Google DeepMind’s Gemini Deep Think obtained the same score
+   with official certification.
+ • January 2026: Erdős problems. GPT-5.2 Pro produced proofs of several Erdős problems,
+   formalized in Lean by Harmonic’s Aristotle [Ach+25]; Tao’s public wiki tracks AI contributions
+   to Erdős problems [Tao+26]. These are generally regarded as low-hanging fruit. Some had
+   in fact already been solved in the literature: Erdős Problem #397, for instance, turned out
+   to be Problem 3 of Day 1 of the 2012 Chinese IMO Team Selection Test. Others were open
+   but minor and yielded to known methods, such as Erdős Problem #728.
+
+
+                                                6
+2.3.2. Combinatorics and small research results.
+ • February 2026: Aletheia. Google DeepMind’s Aletheia, a research agent built on Gemini
+   Deep Think that generates, verifies, and revises proofs in natural language, produced a paper
+   on eigenweights in arithmetic geometry without human intervention [Fen26], contributed
+   to several papers written with mathematicians, and autonomously solved four open Erdős
+   problems in a study of 700 of them [Fen+26b].
+ • February 2026: First Proof. Eleven mathematicians released 10 lemmas from their
+   current research [Abo+26]. OpenAI’s internal model produced solutions judged correct for
+   about 5 of them after expert review [Ope26b], and Aletheia had 6 accepted by a majority of
+   assessors [Fen+26a].
+ • August 2026: a Hadamard matrix of order 668. On 12 August, L. Alpöge, P. Voinov
+   and S. Reynolds-Haertle, assisted by Claude, announced Hadamard matrices of all twelve
+   orders below 2000 for which none was known [AVR26]. These include order 668, the smallest
+   open case of the Hadamard conjecture since the construction of order 428 in 2005. The
+   structure of the matrices was later analyzed by Egan, Kotsireas, London and Ó Catháin
+   [EKLÓ26].
+
+2.3.3. Publishable and important results. Several online lists keep track of major AI-assisted
+results in mathematical research, for example [Mat26]. Here we list only some that received
+public attention.
+ • May 2026: unit distances. An internal OpenAI model disproved Erdős’s conjecture
+   that n points in the plane determine at most n1+o(1) unit distances, by a construction from
+   algebraic number theory (number fields and a Golod–Shafarevich argument) [Ope26c]. A
+   group of nine mathematicians verified and explained the argument [Alo+26]. Because of the
+   novelty of the method, many mathematicians consider the result worthy of a top journal
+   such as the Annals. Days later, Anthropic reported that Claude Mythos had independently
+   found a (slightly weaker) disproof.
+ • July 2026: the Jacobian conjecture. L. Alpöge (Anthropic) announced an explicit
+   polynomial map C3 → C3 of degree 7 with constant Jacobian determinant that is not injective,
+   found with Claude Fable 5, disproving the Jacobian conjecture in every dimension n ≥ 3.
+   The counterexample was verified in Isabelle within a day [RHQ26] and explained by Tao
+   [Tao26]. The conjecture is famous, but experts mostly care about the two-dimensional case,
+   which remains wide open.
+ • August 2026: ten advances. On 1 August, OpenAI released results of its unreleased
+   model Astra on ten open problems in mathematics and theoretical computer science, with
+   Lean certificates for all ten [Ope26e]. They include the existence of a non-sofic group and a
+   disproof of Connes’s rigidity conjecture. However, researchers in the field raised the possibility
+   that key ideas came from their unpublished work.
+ • August 2026: a complex structure on S 6 . On 23 August, L. Alpöge posted a 108-page
+   manuscript, produced by an internal version of Claude under his direction, constructing
+   a one-parameter family of compact complex threefolds diffeomorphic to S 6 . This answers
+   Hopf’s 1947 question of whether the six-sphere admits a complex structure. P. Engel gave a
+   self-contained exposition [Eng26], and B. Alexeev formalized the proof in Lean. As of this
+   writing, experts consider the construction plausible, and scrutiny continues.
+
+                                                 7
+  • September 2026: Navier–Stokes with a force term. OpenAI released a proof of
+    finite-time blowup for the forced three-dimensional Navier–Stokes equations, with a Lean
+    certificate of about 230,000 lines, produced by a large swarm of agents [Ope26a]. It is not
+    the unforced Millennium Problem: the forced version is expected to be much easier, and it is
+    not as interesting as the unforced one. It was also disputed on credit and on whether the
+    formal statement faithfully captures the informal one [BCH26].
+  • October 2026: 722 manuscripts. OpenAI released 722 manuscripts in 372 families of
+    results, produced by an internal model from about 4,000 attempted problems, credited to
+    “OpenAI” with no human authors; about half were unverified at release [Ope26d]. Within
+    days, three were withdrawn for a sign error and fourteen were revised [Ret26]. The claimed
+    results include full dimension for Kakeya sets in R4 and a quasi-Riemann hypothesis. If
+    correct, many of them would be publishable in top journals and would be milestones in their
+    areas.
+  • November 2026: the Riemann hypothesis. On 20 November, L. Alpöge announced that,
+    working with Claude, he had found a proof of the Riemann hypothesis, and that the method
+    extends to the generalized Riemann hypothesis [Alp26; Sci26]. The proof was released not
+    as a conventional paper but as a Lean formalization, reportedly of about 17 million lines,
+    together with a short explanatory note.
+  • November 2026: Navier–Stokes without a force term. The same day, T. Buckmaster
+    and L. Alpöge posted a heavily AI-assisted proof of finite-time blowup for the unforced
+    three-dimensional Navier–Stokes equations, with a Lean library of about 600,000 lines [BA26].
+    As of this writing it has not been independently checked, and the numerical part of the proof
+    has not been released.
+
+2.4   Sentiment about AI for mathematics
+2.4.1. A divided community. Opinions in the mathematical community are sharply divided. For
+example, see the communal blog Proofs and Prompts [26] and also the AMS pages on mathematics
+and artificial intelligence [Ame26]. For the views of graduate students and postdocs, see the
+survey [BMW26]. Reactions span a full spectrum. At one extreme is total opposition. For
+example, in August 2026, M. Weinreich made the case for total opposition to the use of AI in
+mathematics [Wei26]. The Association for Human Mathematics, founded in September 2026,
+aims to protect mathematics as a human endeavor [Ass26]. At the other extreme is wholesale
+promotion of AI-generated mathematics without human involvement. In between, many people
+call for using AI with transparency and responsibility; see, for example, the recommendations in
+[CJOTV26]. As base models improve and more important problems are solved, these opinions
+keep evolving.
+
+2.4.2. An analogy from science fiction. Cixin Liu’s Remembrance of Earth’s Past trilogy [Liu14;
+Liu15] begins when humanity learns that the Trisolarans, a far more advanced alien civilization,
+have launched a fleet that will reach Earth in roughly four centuries. Ahead of the fleet they send
+“sophons”, particle-sized computers that observe everything humans say or write, though not what
+they think. Most of the story concerns the long wait: how a society reorganizes itself around a
+superior intelligence that has not yet arrived. People split into factions that agree on the facts
+and disagree on what follows. Adventists want the aliens to replace a humanity they regard as
+beyond repair, Redemptionists revere the aliens and hope to save their world, triumphalists and
+
+                                                8
+defeatists argue over whether resistance can succeed, and a few “Wallfacers” are asked to plan in
+the one place that cannot be observed, their own minds. The second volume adds the image of
+the universe as a “dark forest”, in which any civilization that reveals itself risks destruction.
+    We find the parallel with mathematics useful for three reasons. First, the situation has the
+same shape: a non-human intelligence whose abilities are growing on an uncertain timetable, and
+a community that must decide how to respond before it knows how capable that intelligence
+will become. Second, the interesting variation is among the human responses, which is what
+a taxonomy of factions records. Third, the sophons have a direct counterpart: anything a
+mathematician posts can be read, and possibly used, by AI systems and used in their training.
+However, the analogy is to the pattern of reactions only. The labels below are caricatures that
+describe attitudes without endorsing or condemning them. We borrow the names loosely, and
+take a few from elsewhere where the novels run out.
+
+2.4.3. A taxonomy of reactions.
+
+Adventists hold that AI has already superseded human mathematics entirely, so that doing
+    mathematics by hand is a waste of time and resources. A milder version holds that human
+    mathematics is itself flawed, or at least too slow [DAR25], and that AI working alongside
+    humans will accelerate it enormously and so rescue us.
+
+Redemptionists believe we should spend our effort improving AI, and help it escape the “convex
+    hull” of its training data and the “discrimination” against AI-generated work in publications.
+
+Triumphalists expect a quick victory [Liu15]. They believe that AI’s current abilities are a
+    passing phase: it will hit a ceiling sooner or later, or it can never leave the convex hull of its
+    training data, or industry will lose interest and stop investing. In each case humans regain
+    the lead.
+
+Capitulationists concede that human mathematics still has value and a future, but see none in
+    themselves, and conclude that all they can do is embrace AI to make a living.
+
+The Protracted-War school accepts that AI keeps improving, but observes that it is still
+    weak at exposition, theory-building and real innovation. Its strategy is to keep finding what
+    AI does badly and to add human value there.
+
+Wallfacers [Liu15] keep their thoughts to themselves, like their namesakes in the novel, who
+     plan only inside their own heads because everything spoken or written is overheard. For
+     them mathematics has become a dark forest: any idea that is disclosed may be taken and
+     scooped, by other people or by AI, so ideas must stay secret until the work is finished.
+
+Wanderers, named after the xiaoyao (“free and easy wandering”) of the Zhuangzi [Zhu13],
+   simply enjoy life and the pleasure of understanding mathematics (cf. [Thu94]). Their model
+   is literature, which has professional writers and amateurs alike, and whose golden age comes
+   only when everyone can read and write.
+
+The Steam faction sees an industrial revolution in mathematics, in which the subject enters
+    an era of mass production, close to what Tao has described as mathematics on an industrial
+    scale [Won24].
+
+
+
+                                                  9
+2.4.4. Evaluation and hiring. Whatever one’s position, the community’s systems of evaluation
+and hiring will have to change. Some hiring committees have begun to publish advice and describe
+changes in how they assess applications [Sev26]. For doctoral training, a group of symplectic
+geometers has published recommendations on the use of AI for PhD students and supervisors
+[SG26].
+
+2.5   Philosophy perspectives
+2.5.1. Some general opinions. The mathematical community holds a range of opinions on using
+AI in research. I suspect that most people would agree with the following.
+  1. A diversity of ideas and perspectives is good for mathematics and for humanity.
+  2. AI is already very good at solving problems and generating proofs, although its ability varies
+     across problems and areas. But mathematical research is not only about problem solving.
+  3. AI is not yet a magic box that solves every problem and completes every task, although
+     people predict different futures.
+  4. Mathematicians value intellectually interesting and challenging work; work that machines
+     can easily do will eventually lose its value (say, at least when hiring committees evaluate
+     candidates; see Section 2.4.4).
+  5. One should always at least intend to serve the advancement of mathematics, science, and
+     humanity, even though people see this differently and act differently.
+  6. Honesty and reputation always matter in the community.
+
+2.5.2. Some personal opinions. My own position consists of the list above together with the
+following.
+  1. The advancement of mathematics and the survival of mathematicians may diverge. We
+     should certainly aim at the former. But mathematicians, especially those who prefer not to
+     use AI and choose to rely on their own creativity, should be respected and protected, since
+     no one can be sure that they will not be needed in the long run.
+  2. Humans, or at least some humans, can still add value on top of AI. For this to remain true,
+     we must act responsibly toward the younger generation, who are shaped by education, by
+     the community’s system of evaluation, by social media, and by leading mathematicians.
+  3. In an AI-assisted proof, three groups of people contribute to the human understanding of
+     the mathematics: (i) those who build the AI tools, (ii) those who solve the problem with the
+     tools, and (iii) those who understand the solution and help others understand it. I believe
+     their contributions compare as (i) ≪ (ii) < (iii).
+
+2.5.3. Suggestions. These notes focus on technical practice rather than philosophical debate. Still,
+I would like to make a few gentle suggestions. I believe these mistakes are usually made without
+bad intent, since AI tools make them easy to make.
+ • Please take care not to scoop other people’s work. An AI system will not ask whether others
+   are working on the same problem, so we have to ask ourselves. In particular, if someone has
+   announced a result and its main strategy in a seminar or at a conference, or has shared their
+   ideas with you, please do not use AI to finish the work before they do.
+
+                                                10
+ • Please avoid producing piles of AI slop in areas you do not understand, and please do not
+   advertise or hype a result before it has been carefully verified. An AI system writes just as
+   fluently when it is wrong, and in an unfamiliar area it is hard to tell the difference.
+ • If an AI system solves a weak or uninteresting variant of a famous conjecture, please do not
+   advertise or hype it as major progress on the conjecture itself. An AI system will not tell
+   you whether a variant is interesting; that is for experts in the area to judge.
+
+
+3      What is mathematical research
+This section is non-technical. In Section 3.1 we decompose mathematical research into six stages,
+and in Section 3.2 we discuss why research-level mathematics differs from competitions.
+
+3.1     The research loop
+3.1.1. The six stages. Mathematical research can be roughly decomposed into a loop of six stages
+(Figure 1).
+
+
+
+                   Problem
+     Discovery                  Verification   Understanding    Communication      Application
+                    solving
+
+       propose     (dis)prove    check the      conceptually     write and teach    joy, job, . . .
+     conjectures   or compute     solution       internalize
+
+
+Figure 1: The research loop. The systems in this paper target the two highlighted stages, problem
+solving and verification, which have traditionally been the most visible part of research.
+
+    1. Discovery: Observing phenomena and proposing conjectures to explain them in a unified
+       or conceptual way.
+    2. Problem solving: Proving or disproving a conjecture, or computing an answer.
+    3. Verification: Checking whether a solution is correct.
+    4. Understanding: Internalizing why a proof works, which idea is essential and novel, and
+       how it connects to other results.
+    5. Communication: Writing papers, giving talks, and teaching.
+    6. Application: Applications to other problems within mathematics and to other subjects.
+       This stage also includes the joy that mathematical exploration brings.
+
+3.1.2. Other expository writings. Thurston’s essay On proof and progress in mathematics (1994)
+[Thu94] is a beautiful account of what understanding means for mathematicians. I also personally
+like Larry Guth’s essay What math means to me [Gut26].
+
+3.1.3. Beyond problem solving. The systems in these notes target problem solving and verification.
+Research, however, is much more than problem solving: a good mathematician is not the same as
+a good problem solver.
+
+                                                11
+3.2   Why research is different from competitions
+3.2.1. The chess analogy and competition math. Mathematics is sometimes compared with chess.
+The comparison fits competitions (IMO, Putnam, . . . ) reasonably well: the syllabus is fixed;
+every problem is guaranteed to have a solution; and there is a large archive of past problems to
+train on.
+
+3.2.2. How research differs. However, research problems differ from competition problems in at
+least five ways.
+  1. Open scope. There is no fixed set of moves, and no guarantee that a solution exists, or
+     that it can be reached with methods from the existing literature. A statement may even be
+     undecidable from the standard axioms, as the continuum hypothesis is in ZFC.
+  2. Generalization. In competitions, the techniques behind past problems are reused on new
+     ones. In research, a technique that solved one problem often does not transfer, and a new
+     problem may need a brand new idea.
+  3. Long horizon. Proofs run from a few pages to hundreds, and explorations take days for an
+     agent and months or years for a human. A wrong lemma or a bad route wastes everything
+     built on it.
+  4. Sparse reward. It is hard to tell whether a partial result or step is meaningful, or to
+     confirm that a long proof is fully correct.
+  5. Evolving and noisy data. Papers on arXiv and in journals contain errors, and they record
+     finished proofs, not the reasoning or intuition that led to them or the attempts that failed.
+     Moreover, the frontier is by definition not in the training data, so a system must learn at
+     test time.
+
+3.2.3. Math research varies across areas. Research also varies greatly from one area of mathematics
+to another. For example:
+ • Combinatorics tends to be technique-heavy, without a single central theme.
+ • The geometric and categorical Langlands programs tend to be theory-heavy, organized around
+   a central theme and a guiding dream.
+ • Low-dimensional topology and symplectic geometry tend to be intuition-heavy; some geo-
+   metric arguments are hard to write down rigorously, and visualization is essential.
+   It is unclear whether ability in one area, for humans or for models, transfers to another. Yet
+the areas interact: an insight or result from one field may solve a problem in another.
+
+3.2.4. Transfer to other domains. For computer scientists, these properties make research mathe-
+matics a valuable testbed for long-horizon agents and reasoning: the tasks are hard, yet correctness
+is objective in principle and the domain is free of physical-world noise. Techniques that work
+here are likely to transfer to other long-horizon tasks, such as automated research in software
+engineering, GPU-kernel optimization, and theoretical physics.
+
+
+
+
+                                                12
+4     What are harnesses and agents
+Roughly speaking, harness engineering is the art of using large language models (LLMs) to solve
+specific tasks.
+
+4.1    What is an LLM
+In one sentence, an LLM is a machine that predicts the next token, where a token is roughly a
+word. We first recall what a token is.
+
+4.1.1. What is a token. The word token has different meanings in different contexts. In natural
+language processing (NLP) and large language models (LLMs), a token is a basic unit of text,
+typically a word or a piece of a word. For example:
+ • apple.
+ • un, believ, able.
+There are also special tokens, such as <EOS>, which marks the end of a sentence.
+
+4.1.2. Tokens are determined before model training. The vocabulary V is the set of all tokens,
+and it is learned from a text corpus before training and then fixed once and for all. Together
+with the vocabulary one obtains a deterministic program, the tokenizer, that translates between
+text and tokens. One of the most popular choices is the byte-pair encoding (BPE) tokenizer; see
+[Ras25] for details.
+
+4.1.3. Three views of an LLM. There are several ways to think about an LLM:
+ • An LLM is a machine that completes a sentence by predicting the next token to say.
+ • An LLM is a function
+                                           pθ : V Fin −→ ∆(V),
+      where V Fin is the set of finite sequences of tokens, and ∆(V) is the set of probability
+      distributions over V. It completes a sentence autoregressively: it repeatedly samples the next
+      token given the input tokens and the tokens generated so far.
+ • An LLM pθ is a map V Fin −→ ∆(V) built by composing fixed nonlinear functions with linear
+   maps, where θ denotes the parameters of the linear maps. Training updates θ so that the
+   model’s predictions improve.
+Remark 4.1. Large language model is a fixed term: “large” does not necessarily mean that the
+model, that is, its parameter set θ, is large.
+
+4.2    A first definition: agent = model + harness
+There are also several ways to define agents and harnesses. The following is the most popular.
+
+4.2.1. The definition from computer science.
+
+Definition 4.2. Agent = model + harness.
+
+
+
+                                                 13
+    In the words of V. Trivedy (LangChain, 2026): “If you’re not the model, you’re the harness”
+[Tri26].
+Remark 4.3. The defining equation involves two undefined terms. It reminds me of Newton’s
+second law F = ma (force and mass), and both are useful in practice. This one splits the work of
+improving an AI system into two parts: improving the model (pre-, mid-, and post-training to
+update θ), and improving the harness (θ unchanged).
+
+4.2.2. The harness lets the model use tools. As in Figure 2, the model reads its context and
+produces text. When the output contains a structured tool call, say
+
+ <tool_call>{"name": "search", "query": "quasi-complete local ring"}</tool_call>
+
+
+the harness executes the call (here a literature search), appends the result to the context, and the
+model continues generating tokens.
+                                                                        no
+           Task (prompt)         Model thinks            Tool call?            Final answer
+
+                           new context:                        yes
+                            tool results
+                                           Harness: run tool, recall memory, . . .
+
+
+Figure 2: The tool-use loop. The model sees only its context, and the harness decides what enters
+the context next.
+
+
+4.3   A second definition: harness = context management
+4.3.1. Definition from first principles. A language model is, at bottom, a machine for continuing
+text. Everything it does depends on its context window. This suggests a working definition from
+first principles.
+
+Definition 4.4. A harness is a context-management system: a system external to the model
+whose aim is to give the model, at every step, exactly the context it needs for the task, namely
+everything useful and nothing irrelevant or misleading.
+
+4.3.2. A “set-theoretic” definition of harness. A harness may contain the following components.
+
+Infrastructure: a sandbox and a workspace in which the agent can read and write files and run
+     programs safely; process management (run, session and job IDs; CPU, memory, disk and
+     wall-clock limits per process); browser and computer use.
+
+Loop support: keeping the agent going until a goal is met; compaction of the context.
+
+Tools: code execution, Lean, web search, and so on, usually exposed through the Model Context
+     Protocol (MCP).
+
+Memory: plain text (Markdown files), append-only structured notes (searchable JSONL files),
+   or SQLite databases, organized in short- and long-term tiers.
+
+
+                                                 14
+Prompts and skills: role descriptions (AGENTS.md, CLAUDE.md) and skills, which are Markdown
+    instruction files that give guidance or procedures for a task.
+
+Orchestration: how several agents collaborate, and how work is distributed among them.
+
+4.3.3. All components serve context management. All the components of a harness (Figure 3)
+ultimately serve context management.
+
+
+         Infrastructure                   Loop support                        Tools
+        sandbox, workspace             compaction, keep going       search, code execution, MCP
+
+
+
+            Memory                     Prompts and skills                Orchestration
+         md, JSONL, sqlite              roles, SKILL.md files       subagents, handoff, routing
+
+
+                                                   all serve
+
+                                     Context management
+
+
+                               Figure 3: Components of a harness.
+
+
+4.4   General-purpose harnesses (Codex, Claude Code) and their limitations
+Most readers have already used a harness.
+
+4.4.1. Frontier models ship inside general-purpose harnesses. Claude Fable 5, GPT-6 Astra and
+other frontier models all ship inside general-purpose harnesses:
+ • Chat interfaces (ChatGPT Pro, Claude): extended thinking, web search, code execution,
+   and memory managed in the cloud.
+ • Coding agents (Codex, Claude Code): they run shell commands and read and write files
+   on your own computer, with memory files kept there too.
+
+4.4.2. Built-in controls are small harness features.
+ • /goal: keeps the agent working until a goal is reached.
+ • Reasoning-effort levels up to max: deeper reasoning per step.
+ • ultra mode: runs more subagents in parallel.
+
+4.4.3. What still needs improvement. Even the strongest model in a strong general harness still
+needs improvement in at least four places.
+  1. Workflow for math research. Their multi-agent orchestration and procedures are built
+     for general purposes, not for research mathematics.
+  2. Context engineering. Irrelevant or misleading information should not enter the context.
+
+
+                                                 15
+  3. Long horizon. With several lines of work in one context (topic A, then topic B), the model
+     loses track of which one it is pursuing.
+  4. Efficient use of compute. A better-engineered harness can use compute more effectively
+     than /goal or ultra, and can align better with human standards, saving both money and
+     human effort.
+
+4.4.4. Summary. The harness matters at least whenever the task exceeds the context window, or
+when the context confuses the model’s attention.
+
+4.5   Why work on harnesses and agents
+4.5.1. Why harnesses rather than model training.
+  1. The CS reason. For most tasks, training-free methods should be tried before training. A
+     harness is cheaper and faster to iterate on than a model. Moreover, an effective harness can
+     help with training, by generating trajectories to use as synthetic training data, or through
+     agentic reinforcement learning.
+  2. The financial reason. Training a model with frontier mathematical ability is not a viable
+     path for most research groups because of its huge cost. An effective harness scales compute
+     more efficiently and gets more out of a model on the same budget. It may also make cheaper
+     or open-source models capable of certain tasks.
+  3. Other reasons. A good harness relies on an understanding of the base model’s strengths and
+     weaknesses, and designing one produces intuitions about how base models should improve.
+     It may also improve our high-level understanding of the tasks themselves.
+
+4.5.2. The harness evolves as foundation models improve. As models improve, they absorb
+the simpler parts of the harness and make more ambitious ones possible. A step-by-step skill
+instruction written for a weaker model may be unnecessary for a stronger one, which can instead
+exploit a harness built for harder tasks, such as recursive self-improvement.
+
+4.5.3. Which components survive stronger models? Components that compensate for weaknesses
+of the model (such as detailed skills or retrieval tricks) tend to become unnecessary as models
+improve; Pharos, for example, removed several of Danus’s. Components that encode structure
+or manage context (such as bounded context per agent, or separation of roles) do not obviously
+depend on model strength. Whenever a task is longer than the context window, some harness
+will be needed.
+
+4.6   Design principles: how to design harnesses and agents
+4.6.1. Beyond trial and error. Designing an effective harness is largely empirical and requires
+trial and error. Still, a few principles can guide the design. The systems of Sections 5 and 6 were
+designed with the three below.
+
+4.6.2. First principles: context engineering.
+
+Principle 1. Provide the correct context: everything the model needs to solve the task, and
+nothing irrelevant.
+
+                                                16
+    For example, a validation agent should start from a fresh context that does not contain the
+reasoning trace of the solution; and low-quality information should be compacted away.
+
+4.6.3. Mathematical intuition: mimic the human workflow.
+Principle 2. Mimic how human experts solve the task.
+   For example, human habits are distilled into skills, external resources become tools, and the
+notebook becomes memory. The multi-agent orchestration of Danus and Pharos mimics a research
+group.
+
+4.6.4. Computer-science intuition: scale the compute meaningfully.
+Principle 3. Scale compute without too much waste, and compute can buy intelligence.
+   The hope is that 10 smart people with IQ 140, organized into a well-designed collaboration,
+can match one person with IQ 400.
+
+
+5     Agents for proving and problem solving: Rethlas, Danus,
+      Pharos
+This section discusses three agents for proving or disproving conjectures: Rethlas, Danus, and
+Pharos. For each agent we begin with results comparing the base model alone with the harness,
+then describe the design, examine case studies in detail, and conclude with the limitations that
+motivate the next system.
+
+5.1     Rethlas: a generate–verify loop
+Rethlas is fully open source, with a technical report [Ju+26] and code at https://github.com/
+frenzymath/Rethlas.
+
+5.1.1    Comparison with base models
+5.1.1.1. Comparison. Table 3 compares the same base model with and without the Rethlas
+harness on three problems. In each case Rethlas was given only the statement.
+
+5.1.1.2. Other results. A partial, growing list of results obtained with Rethlas is maintained at
+https://github.com/frenzymath/Rethlas_results. For example:
+ • commutative algebra: Anderson’s question [Ju+26, §4]; eight problems from the
+   Cahen–Fontana–Frisch–Glaz collection [CFFG14; Jia+26]; questions of Erman–Sam on
+   Boij–Söderberg theory;
+ • p-adic Hodge theory: a refined lift-independence theorem [PY26];
+ • analysis and probability: two problems from Brezis’s list [DJ26]; injectivity of phase retrieval;
+ • combinatorics: inverse Kazhdan–Lusztig polynomials of matroids need not be log-concave;
+   inverse Z-polynomials of loopless matroids have unimodal coefficients.
+ • relative geometric Langlands (with OSVerify as verifier): the automorphic commutator
+   relation [Liu26a]; properties of Plancherel algebras [Liu26b].
+
+                                                17
+Problem                                        Field                 Model alone                          With Rethlas
+
+Rational conjugacy of                          algebraic             GPT-5.5 Pro: wrong                   GPT-5.5: correct proof,
+cocharacters [Ju+26, §5.1.1]                   groups                proof                                44 min
+Unimodality of matroid KL                      combinatorics         GPT-5.6 Sol Ultra:                   GPT-5.6 Sol:
+polynomials [CL26]                                                   incomplete                           counterexample,
+                                                                                                          4 h 59 min
+Manin constant conjecture                      algebraic             GPT-6 Astra: needed                  GPT-6 Astra, with
+[CLN26]                                        number theory         many rounds of human                 OSVerify as verifier:
+                                                                     guidance                             correct proof, fully
+                                                                                                          automated
+
+Table 3: The same model with and without the harness. “Model alone” means the model’s web
+interface at its strongest setting.
+
+
+5.1.2          Agentic workflow design
+
+
+                                                                                    Propose subgoal
+ Skills            Construct examples          Construct counterexamples
+                                                                                  decomposition plans
+                                                                                                                Indentify key failures
+
+
+
+
+                         Generation Agent                                                       Verification Agent
+                        Propose Candidate Proofs                                                Verify Candidate Proofs
+        call
+                                                                                                                                     call
+
+
+
+
+  Tools                         Matlas
+                           Theorem Retrieval
+                                                                     Web Search
+                                                                   Reference Lookup
+                                                                                                        Memory Manage
+                                                                                                        Reading & Logging
+                                                                                                                                         ⋯
+                               Figure 4: The workflow design of Rethlas [Ju+26].
+
+   Rethlas (Figure 4) consists of two agents.
+
+5.1.2.1. Generation. The generation agent writes a candidate proof, called a blueprint: a
+paper-like Markdown file of lemmas, each with a statement and a proof, ending with the main
+theorem in its verbatim original form.
+
+5.1.2.2. Verification. The verification agent referees the blueprint. Each submission is judged
+by an agent with a fresh context, which returns a structured report: a summary, a list of critical
+errors, a list of gaps, and repair hints.
+
+5.1.2.3. Iteration. The generate-verify loop repeats until acceptance, which requires zero critical
+errors and zero gaps.
+
+                                                                    18
+5.1.3   Design principles in Rethlas
+The design follows the principles of Section 4.6 closely.
+
+5.1.3.1. Mimic the human workflow: skills are habits. Rethlas encodes some habits of a mathe-
+matician attacking a hard problem as skills: Markdown instruction files that the generation agent
+loads when it judges them relevant.
+
+            Exploration     construct toy examples; construct counterexamples;
+                            search relevant results; query memory
+            Planning        propose subgoal decomposition plans
+            Proving         obtain immediate conclusions; direct proving; recursive proving
+            Iteration       identify key failures; verify proof
+
+There is no fixed order: the agent loops over assess the state, choose a skill, act. In recursive
+proving, competing decomposition plans run in parallel as subagents, each told the difficulties
+found in all plans; if all fail, the identify key failures skill extracts their common obstructions to
+seed the next round of plans.
+   Here is an example of a skill:
+                                       construct-toy-examples
+ ## Procedure
+ 1. Construct simpler cases (low degree, small dimension,
+    special forms, canonical objects).
+ 2. Ensure the toy example satisfies all assumptions of
+    the target statement or subgoal.
+ 3. Check that the conclusion also holds in the toy example.
+
+
+The verifier has its own skills. It checks the smallest deduction steps for validity, applicability,
+and missing hypotheses, and it checks that references are correct: external results must be cited
+with their full statement and source.
+
+5.1.3.2. Mimic the human workflow: search the literature, and think independently. The central
+tool is Matlas (https://matlas.ai), a semantic search engine over mathematical statements.
+It is built from 8.51 million statements drawn from 435K published papers in 180 journals and
+over 1,900 textbooks, with dependency extraction so that retrieved statements are self-contained
+[Ju+26]. Rethlas blocks search in odd iterations and re-enables it in even ones, to balance thinking
+deeply against learning from the literature.
+
+5.1.3.3. Mimic the human workflow: the notebook is memory. Raw logs are scratch paper.
+Structured notes are kept in append-only JSONL channels per problem (toy_examples,
+counterexamples, failed_paths, verification_reports, . . . ) and retrieved by BM25 search.
+
+5.1.3.4. Mimic the human workflow: the author is not the referee. Authors believe their own proofs,
+and so do models; self-checking suppresses errors only mildly. The mathematical community’s
+answer is the referee, someone with no stake in the proof being true.
+
+
+
+
+                                                  19
+5.1.3.5. Context engineering: continuous author, fresh referee.
+ • the generator has a continuous context, so intuition, partial progress, and dead ends persist
+   across iterations;
+ • the verifier has a fresh context per submission: it only sees the blueprint and the references,
+   and nothing of how the blueprint was produced, so it is not distracted by the reasoning trace.
+
+5.1.3.6. Scale compute effectively. The generation agent searches over candidate solutions. Because
+failed paths are recorded, compute is not wasted on repeating old mistakes.
+
+5.1.4   Case studies: copyright and understanding
+The technical report [Ju+26] contains three case studies: an open problem of D. D. Anderson in
+commutative algebra, a problem in p-adic Hodge theory [PY26], and the algebraic-group problem
+discussed below. The report analyzes the reasoning trajectories of Rethlas; here we discuss instead
+two phenomena that we observed.
+
+5.1.4.1. Case study 1: hallucination or galaxy-brain move? The prompt is the following algebraic
+group question.
+
+Question 5.1 (suggested by B. Conrad). Let G be a connected smooth affine group over a
+field k, and X∗ (G) = Homk-gp (GL1 , G). For a field extension K/k, is the map X∗ (G)/G(k) →
+X∗ (GK )/G(K) injective?
+
+    The answer was known for reductive G and for perfect k; the general case was not in the
+literature. Both Rethlas and GPT-5.5 Pro solved the easy cases. On the general case, GPT-5.5
+Pro (web) gave a wrong proof with no meaningful progress, while Rethlas (GPT-5.5 xhigh)
+proved injectivity in 44 minutes.
+    The strategy was to reduce to the quasi-reductive case (the agent coined the phrase “wound
+unipotent case”) and then comparing relative and absolute roots and Weyl groups.
+    There was, however, one small mistake. The proof needs a key ingredient, [CGP15, Theorem
+C.2.15], from a copyrighted book. Rethlas requires the agent to quote the full statement of
+every external result it cites, which here would have meant reproducing copyrighted text. So the
+agent did not cite [CGP15]. Instead it searched the web for CGP Thm C.2.15, found the survey
+[CP17] of [CGP15] on Conrad’s homepage, and cited [CP17, Theorem 5.3.2(iv)]. The proof of
+that theorem refers back to [CGP15, Theorem C.2.15], but its statement is partial and does not
+contain the assertion the proof needed.
+
+5.1.4.2. Case study 2: can the agent extract the method? This case study shows that understanding
+still needs human experts: the agent solved exactly the task it was given, but the general method
+behind its solution had to be extracted by humans.
+     There are two conjectures in matroid theory:
+
+Conjecture 5.2 (Gedeon–Proudfoot–Young 2017). The Kazhdan–Lusztig polynomial PM (t) of a
+matroid M is real-rooted.
+
+Conjecture 5.3 (Elias–Proudfoot–Wakefield 2016). The Kazhdan–Lusztig polynomial PM (t) of
+a matroid M is log-concave.
+
+
+                                                20
+    We tried only the first one with Rethlas. The prompt to Rethlas contained only the definition
+of PM and the instruction “prove or disprove that all zeros of PM (t) lie on the negative real axis.”
+Rethlas (GPT-5.6 Sol, max) found an explicit counterexample to Conjecture 5.2 in 4 h 59 min.
+GPT-5.6 Sol Ultra in the web interface, given two prompts, did not finish.
+    However, the agent did only the minimum needed for the task it was given. The human
+authors of [CL26] turned its construction into a method ([CL26, Theorem 1.1]), gave it a geometric
+interpretation ([CL26, §3]), and used it to prove that PM need not even be unimodal, which
+refutes Conjecture 5.2, 5.3 at once. The agent did not generalize its construction, explain it
+geometrically, or notice that it bore on the second conjecture.
+
+5.1.5    Why a generate–verify loop is not enough
+A single loop has several limitations, which motivate the next systems.
+
+5.1.5.1. No decomposition of the problem. A mathematician accumulates many small facts and
+adjusts strategy as they come in. Rethlas pursues one hypothesis at a time, as a single depth-first
+search with no mixture of expertise.
+
+5.1.5.2. Linear logical structure. A problem may need several people on different routes, and
+the routes interact, so the logical structure of the work need not be linear. A single Markdown
+blueprint cannot hold this, and two agents cannot safely edit it at once, so the loop cannot simply
+be parallelized.
+
+5.1.5.3. Context engineering. Every round, the generator rereads the whole draft, with all verified
+partial results and their proofs, even when only the statements are needed and the lemmas should
+be used as black boxes.
+
+5.1.5.4. Scale compute to buy intelligence. Rethlas has two components, generation and verifica-
+tion, and each can be scaled. Danus (Section 5.2) and Pharos (Section 5.3) scale compute on
+generation, from a single author–referee loop to a research group. OSVerify (Section 6) scales
+compute on verification, to obtain a stricter verifier.
+
+5.2     Danus: a research group of agents
+Danus is fully open source, with a paper [Liu+26] and code at https://github.com/frenzymath/
+Danus. Since GPT-6 Astra came out, Danus has been superseded by Pharos, but it may still be
+useful with open-source or weaker models.
+
+5.2.1    Design
+5.2.1.1. Agentic workflow. Danus mimics a research group (Figure 5).
+ • The main agent is the group leader (Claude Code with Opus 4.8 in the paper’s experiments).
+   It plans routes, assigns and monitors work, and reports to the human. It does no mathematics.
+ • A senior expert (GPT-5.5 Pro) is consulted at most about once an hour on a distilled
+   summary of the state.
+ • The verifier is stateless: a fresh instance judges each submitted claim.
+
+
+                                                 21
+   Mathematician                                Main agent
+                                 talk                                      consult            GPT-5.5 Pro
+   poses a problem in                           global planning
+                                                                                            high-level strategy
+    natural language                           and orchestration
+
+                                                        assign · start · stop
+
+ Worker swarm modified Codex agents ×N
+                                                                         submit statement
+                                                                             + proof
+    worker          worker                worker         worker                                    Verifier
+   high effort     high effort          xhigh effort    xhigh effort                            stateless service
+                                                                                                 sole authority
+                                                                                                 on correctness
+  local memory    local memory          local memory   local memory             feedback
+
+                                                                                                            writes
+                                                                                                         verified fact
+                          read · write
+
+ Shared storage
+
+                 global memory                                                     fact graph
+            plans · findings · dead ends                           verified facts · the single source of truth
+
+
+
+                    Figure 5: The Danus architecture (redrawn from [Liu+26]).
+
+
+ • Workers are Rethlas generation agents (Codex with GPT-5.5), three to nine per project.
+   Each owns one small problem at a time, assigned by the main agent.
+
+5.2.1.2. The fact graph. The deliverable is no longer a single document but a directed acyclic
+graph, whose nodes are facts (a statement with a proof accepted by the verifier) and whose edges
+are logical dependencies.
+
+5.2.1.3. Why a fact graph? The fact graph serves several purposes:
+  1. it decomposes the problem into small steps, so that each worker faces an easier task;
+  2. it is a communication channel of verified results between workers;
+  3. it gives cleaner context: a worker loads only the facts it needs, by statement, and reads a
+     proof only when its technique is needed;
+  4. mistakes are easier to fix: revoking a fact removes it and every fact that depends on it;
+  5. it scales compute on generation: each worker, together with the stateless verifier, forms a
+     Rethlas loop (Figure 6), and since the deliverable is modular, parallel edits do not collide.
+
+
+5.2.1.4. Three-tier memory. Danus separates truth from awareness:
+
+
+
+
+                                                         22
+                                                                             reads cited facts
+                                                                                                    fact graph
+                                                                                                 verified fact stored
+
+                                                                      Verifier             accept
+       worker          submit
+                                statement + proof
+                                                                      stateless: a
+      proves one                 citing facts already
+                                                                    fresh instance
+   claim at a time                   in the graph                                          reject
+                                                                    per submission
+
+                                                                                                    repair hints
+                                                                                                    proof rejected
+
+
+                                               revise and resubmit
+
+
+                                 Figure 6: A Rethlas loop inside Danus.
+
+Tier                 Contents                                         Status                     Human analogue
+Fact graph           verified facts and their dependencies            the only truth             the group’s verified
+                                                                                                 draft (e.g. an
+                                                                                                 Overleaf Project)
+Global memory        plans, examples, counterexamples, dead           shared, not truth          ideas shared in the
+                     ends                                                                        group
+Local memory         each worker’s notes and logs                     scratch paper              personal notes
+
+5.2.1.5. Compaction at every boundary. Raw worker logs are compacted into global memory,
+global memory into the main agent’s checkpoint summaries, and those into reports for the human.
+A worker sees only its task, the compacted global memory, and the facts it retrieves from the fact
+graph. What any single agent reads stays bounded.
+
+5.2.1.6. Separation of powers, enforced by tools. At scale, separation of roles becomes separation of
+powers. In Danus it is enforced by which MCP tools each role can call, rather than by instructions
+in Markdown files:
+                                                             main     worker      verifier
+                         read facts                           ✓          ✓            ✓
+                         write memory                         ✓          ✓            ×
+                         submit a fact (fact_submit)          ×          ✓            ×
+                         decide truth                         ×          ×            ✓
+
+In particular, the main agent cannot submit facts to the fact graph.
+
+5.2.1.7. Scaling generation in both width and depth. Width: the fact graph splits the proof into
+units a worker can own, so contributions accumulate, and the main agent diversifies directions.
+Depth: per-fact verification and the memory hierarchy extend the reasoning horizon beyond one
+context window.
+
+5.2.1.8. Completion and paper writing. Danus declares success when the original statement of
+the problem enters the fact graph. The main agent then writes a paper from the fact graph and
+submits it to the verifier; this write–verify loop continues until the verifier accepts the paper.
+
+                                                        23
+5.2.2   Case study: tangent classes of matroid building sets
+The paper [Liu+26] contains six case studies; here we discuss one of them, tangent classes of
+matroid building sets, in more detail.
+
+5.2.2.1. Problem statement. Let M be a loopless matroid (not necessarily realizable) of rank
+d + 1 and G a building set. Construct a class TM,G in the combinatorial K-ring K(M, G) such
+that (i) if M is realizable, TM,G is the tangent class of the wonderful compactification; (ii) a
+Hirzebruch–Riemann–Roch formula dim       Ai (M, G) = (−1)i χ(∧i T ∨ ) holds; and (iii) the Chern
+                             d−k     d+1
+numbers satisfy deg(ck (T )α ) ≥ k .
+    This is the main result of Cheng’s paper [Che26], obtained independently.
+
+5.2.2.2. Comparison with base models. With the same verbatim prompt, GPT-5.5 Pro (web)
+produced no progress and no strategy plan; three runs of Rethlas produced proof drafts, none of
+which passed the internal verification agent (0/3); Danus produced a verified solution [CLG26].
+
+5.2.2.3. How we selected this problem. By coincidence. Over lunch on California Avenue in May
+2026, Ronnie Cheng told me that he had just completed his paper [Che26], and that GPT-5.5
+Pro could not prove its main results. He generously agreed to let us try our systems on them,
+and delayed posting his paper to arXiv. GPT-5.5 Pro and Rethlas both failed; Danus re-proved
+the main results [CLG26].
+
+5.2.2.4. Experiment setup. The run used 7 workers (3 at xhigh and 4 at high effort). It took
+about five days, with about 50 active hours and 13 GPT-5.5 Pro consultations.
+
+5.2.2.5. Danus scales width and depth of generation. The fact graph (Figure 7) has 3,157 verified
+facts and 8,616 dependency edges, with chains up to 54 facts deep. Only 499 facts are needed for
+the main theorem, so about six times more facts were proved than the final proof uses.
+
+
+
+
+                  Figure 7: The fact graph of the tangent-class run [Liu+26].
+
+
+
+
+                                               24
+5.2.2.6. Compute can buy intelligence. The logs of the Rethlas runs show that Rethlas conflated
+nearby notions (realizable matroids, wonderful models, toric varieties; integral versus rational
+K-theory). This suggests that mathematical subtlety, such as the difference between nearby
+notions, can be overcome by scaling compute in width and depth: thinking longer and more
+carefully.
+
+5.2.3    Limitations
+Danus has several limitations.
+ • Occasional verifier false positives. Once compute on generation is scaled, compute on
+   verification must be scaled too, so that errors in the fact graph do not ruin the run. This
+   motivates OSVerify (Section 6).
+ • Outdated by stronger base models. When the base model improves, each worker should be
+   assigned harder tasks rather than tiny steps. This motivates Pharos (Section 5.3).
+ • Writing and communication with human experts. The papers and reports are hard for humans
+   to read quickly, because of over-compressed steps, unconventional notation, and so on.
+
+5.3     Pharos: Danus for stronger models
+Pharos is fully open source, with code at https://github.com/frenzymath/Pharos, a techni-
+cal report at https://frenzymath.com/news/pharos-preview/, and a paper in preparation
+[Gao+26]; see also [Gao26].
+
+5.3.1    Design
+5.3.1.1. Overview of comparison with Danus. Pharos inherits Danus’s fact graph, workers, and
+verifier, but rebuilds the rest for GPT-6 Astra and other stronger models. Some components that
+compensated for weaker models were removed. Table 4 lists selected changes.
+
+              Danus (July 2026)             Pharos v3.1 (Sept. 2026)
+Main agent    Claude Code, Opus 4.8         Codex, ultra effort
+Consultant    GPT-5.5 Pro consulted every   consultant removed
+              1–2 h
+Planning      periodic summaries            route board
+Writing       one write-verify loop         outline → per-section writer–verifier pairs → whole-paper
+                                            verifier; distilled expert writing style
+Computation   no large numerical            allowed, with compute caps and a progress monitor
+              computations
+Workers       per-round rhythm              multi-round work on one result
+Memory        full scans of memory          incremental index for memory search
+Human input   ad hoc                        recorded verbatim
+Models        GPT-5.5 workers               GPT-6 Astra workers
+
+                                 Table 4: From Danus to Pharos.
+
+
+
+
+                                               25
+5.3.1.2. The route board. The main new structure is a route board (the file ROUTES.md), the main
+agent’s live record of strategies and plans. Figure 8 shows the update cycle.
+
+                                           2. Propose routes
+
+
+   1. Survey known methods                                              3. Test special cases
+
+        refine into
+        sub-routes
+                                            Route board
+
+
+     6. Find the obstruction                                            4. Work out details
+
+
+                                           5. Judge progress
+              continue · reassign · stop                             Fact graph: verified, reusable
+
+
+                      Figure 8: How the Pharos route board is updated [Gao26].
+
+
+Known routes first. Every technique from the literature is tried before new routes are invented.
+
+Live status. The board states the current status and what to try next. This addresses the
+     long-context confusion of Section 4.4.3: each worker sees only its own route’s briefing.
+
+5.3.1.3. Other improvements.
+ • Deeper facts. Danus workers spent on the order of ten minutes on each small fact; Pharos
+   workers spend one to two hours on harder facts, which suits GPT-6 Astra.
+ • Helper agents digest literature, scout routes, and assess progress.
+ • Computation. Workers run code and numerical experiments with budget caps.
+ • Working with experts. An expert can follow a run and steer it through the main agent.
+ • Efficiency. Lossless context compression lowers cost and raises throughput.
+ • Improved writing pipeline. Once the target is a fact, the main agent writes an outline
+   and assigns sections; each section writer revises against its own verifier; a whole-paper verifier
+   checks the assembled argument; the paper is then polished and built as a PDF.
+
+5.3.1.4. New role: operations agent. The implementation adds an operations agent at the reposi-
+tory root, which deploys and monitors several projects and implements user customizations.
+
+5.3.2   Case study 1: an algebraic proof of the Hartshorne conjecture
+The first case study is an algebraic, characteristic-zero proof of the Miyaoka–Mori criterion, which
+reproves the Hartshorne conjecture [Don+26]. How Pharos was used is described in [Don+26,
+Appendix B].
+
+
+
+                                                  26
+5.3.2.1. Problem statement. For a smooth projective variety X in characteristic zero and a curve
+f : C → X, does −KX · f∗ [C] > 0 alone give a rational curve through every point of f (C), under
+a strict degree bound?
+
+5.3.2.2. Comparison with base model. Du, Guo, and Xie tried GPT-6 Astra Pro in the web
+interface and did not obtain a solution, even after many rounds of mathematical guidance. In
+contrast, Pharos with GPT-6 Astra solved the problem fully automatically, in 19 h 57 min with
+no human intervention [Don+26].
+
+5.3.2.3. Experiment setup. The main agent ran at ultra effort, 3 workers at xhigh and 4 at max.
+The total cost was under twice the weekly Pro usage limit.
+
+5.3.2.4. Deeper facts and exploration. The fact graph has 273 verified facts (one revoked and
+re-proved), of which only 4 are in the final proof.
+
+5.3.2.5. Different routes and interactions. There were 7 routes, refined into 30 sub-routes, and
+facts were reused across routes. The final proof combines routes R3 and R6 through a new
+sub-route, R3-6.
+
+5.3.2.6. Human hints can save compute. With expert hints at launch, Pharos found the same
+proof in 11 h 38 min.
+
+5.3.3   Case study 2: creating a framework to unify two problems
+This case study was carried out by A. Shelley and H. Bosch, using Pharos [SB26]. The loc.cit
+cites Danus because at that time Pharos was not named.
+
+5.3.3.1. Background. Shelley had several related lower bounds for two problems: stationary
+geodesic networks, and Newtonian point billiards. Bosch had proved a superexponential bound in
+his work on stationary geodesic networks [Bos26]. They wanted to place the two problems in a
+common light, and to optimize the constructions.
+
+5.3.3.2. From one bound to a framework. On its first attempt, Pharos did not improve the
+construction. Given Bosch’s paper and the new lower bound, it found, after about an hour, a
+proof that improved Bosch’s bound from superexponential to exponential. Bosch then suggested
+that the two problems might fit a common framework. Given this as a prompt, Pharos worked
+for between half an hour and an hour and produced a manuscript unifying the two problems
+under a common definition, using the formalism of Hamiltonian mechanics. The name collision
+systems came from a human; the definition that makes the framework work came from the agent.
+
+5.3.3.3. Optimizing the bounds. Asked next to optimize the bounds, Pharos improved the lower
+bound on the optimal base from 21/3 to 31/4 (under a relaxation of the problem), and the upper
+bound from 8 to 3.98. The authors then spent several days cleaning up the proof with Claude
+Fable, reducing its complexity and improving its clarity, before posting it on Hexagon [SB26].
+
+
+
+
+                                              27
+          5.3.3.4. Comparison with base model. According to the authors, Claude Fable 5.1 alone failed to
+          find a common framework for the two problems.
+
+
+          6        Agents for verification: OSVerify
+          OSVerify is fully open source, with a paper [Nie+26], a website at https://osverify.github.io,
+          and code at https://github.com/OSVerify.
+
+          6.1      Motivation and objective
+          6.1.1. For human experts. Verification has become the expensive step. Papers can now be
+          generated much faster than they can be refereed, so we need to reduce the human effort spent on
+          refereeing.
+
+          6.1.2. For reasoning agents. Once an agentic system scales up generation (as Danus and Pharos
+          do), a weak verifier ruins the run: false lemmas pile up in the fact graph like a denial-of-service
+          attack. Test-time compute should therefore be scaled on the verifier as well.
+
+          6.1.3. Objective: a stricter reviewer. We want a stricter verifier that reliably rejects wrong
+          solutions while rarely rejecting correct ones. Formally, a verifier V (x, y) ∈ {Reject, Pass} judges
+          a solution y to a problem x, and we want it to be one-sided in the following sense.
+
+          Definition 6.1 (One-sided verification). Maximize the true negative rate TNR subject to
+          FNR ≤ τ for a small tolerance τ , where
+
+                                 TNR = Pr[Reject | y invalid],                      FNR = Pr[Reject | y valid].
+
+          6.2      Design: a propose–validate loop
+
+① Error proposal                                                    ② Error validation                                                   ③ Decision
+
+
+    problem x       solution y
+
+
+                                                                                                                                            any vᵢ ≥ t
+0    u₀
+                                                                                                        Error validator
+                                   Error                              eᵢ                                                                        Reject
+                                                                                                             V(x, y, eᵢ)
+                                  proposer                            location
+1    u₁            u₂                                                                         eᵢ
+                                                                      target                                                                otherwise
+                                  P(x, y, u)                          description
+2    u₃       u₄    u₅   u₆                                           impact                              vᵢ = 11 of n = 15
+                                                                                                                                                 Pass
+                                                                                                        vᵢ ≥ t ⇒ confirmed
+     Solution decomposition                    proposed errors eᵢ   validated independently
+
+
+                                                                                                   Substantial   Minor        Not-Real
+
+
+
+
+          Figure 9: OSVerify [Nie+26]: an error proposer decomposes the solution and proposes errors; an
+          error validator judges each proposed error.
+
+
+
+
+                                                                               28
+6.2.1. Agentic workflow. OSVerify consists of two agents (Figure 9).
+
+Error proposer (goal: coverage). Decomposes the solution hierarchically and proposes candidate
+     errors.
+
+Error validator (goal: no false alarms). Classifies each candidate error as Not-Real, Minor,
+     or Substantial.
+
+6.2.2. Reasons for the design. Several observations motivate this design.
+ • Mimic the human workflow. A human referee first suspects a step and then checks whether it
+   is a real, fatal error. OSVerify assigns a separate agent to each task.
+ • Errors are easier to confirm than to find. LLMs that fail to locate a reasoning error can
+   often correct it once told where it is [TMCCM24].
+ • Context engineering. The proposer examines one piece at a time while the whole solution
+   stays available; each validator call concentrates on a single error.
+ • Scale compute. The generate–verify principle of Rethlas is applied inside verification. The
+   resulting second-order generate–verify loop scales compute and yields a stricter referee.
+
+6.3   Comparison with LLM-as-a-judge and majority voting
+6.3.1. Benchmarks. The benchmarks are Putnam100 (58 invalid and 50 valid solutions),
+Hard2Verify (H2V) [Pan+26] (163 invalid, 37 valid), and FirstProof-Eval, built from the twenty
+First Proof problems [Abo+26] (59 invalid, 35 valid). H2V and First Proof were released after
+both backbones.
+
+6.3.2. Backbones. The backbones are deliberately weak (gpt-oss-120b and gpt-5-mini), to
+simulate problems beyond the model’s reliable ability.
+
+6.3.3. Training the validator. The validator can also be trained by reinforcement learning (GRPO
+with LoRA) on a dataset of labeled (problem, solution, error) triples; First Proof was not used in
+this dataset. See [Nie+26, Appendix D] for details.
+
+6.3.4. Results. Table 5 compares OSVerify with LLM-as-a-judge and majority voting.
+
+                Method (gpt-oss-120b)      Putnam100     H2V     FirstProof-Eval
+                LLM-as-a-judge                 0          54.4          0
+                Voting (16 samples)           38.4        69.2         35.9
+                OSVerify                      70.4        84.7         58.0
+                  + RL-trained validator      89.6        83.2         62.3
+
+Table 5: TNR (%) at FNR ≤ 5% [Nie+26]. A 0 means that only the always-pass rule meets the
+constraint.
+
+
+
+
+                                               29
+             6.3.5. Scaling the proposer and the validator. Both components benefit from more compute
+             (Figure 10). Deeper decomposition raises TNR, with most of the gain reached by depth two.
+             More validator votes also raise TNR, and stricter FNR constraints need more votes. At every
+             matched token budget OSVerify beats voting, and the RL-trained validator reaches the same
+             TNR with about a quarter of the compute.
+(a)          Putnam100 FNR ≤ 5%                           Putnam100 FNR ≤ 10%                            FirstProof-Eval FNR ≤ 5%             FirstProof-Eval FNR ≤ 10%
+            90                               +12                                        +14                                             +14                                  +12
+                              Trained validator          90                                                                                   65                             +15
+  TNR (%)
+
+
+
+
+                                                                                               TNR (%)
+            80                                                                                           60                             +14
+                                                                                                                                              60
+                                                         80                             +12
+            70                                    +10                                                                                         55
+                                                                                                         50
+                              Training-free              70                                                                                   50
+            60
+                  0     1       2         3   4               0   1    2        3   4                         0   1    2        3   4              0   1    2        3   4
+                               Maximum decomposition depth                                                             Maximum decomposition depth
+
+(b) Putnam100 gpt-oss-120b                                Putnam100 gpt-5-mini                      FirstProof-Eval gpt-oss-120b FirstProof-Eval gpt-5-mini
+          100                                           100                                              80                                   80
+                                FNR ≤ 10%
+TNR (%)
+
+
+
+
+                                                                                               TNR (%)
+            50                                           50                                              40                                   40
+                                    FNR ≤ 5%
+                                     FNR = 0
+             0                                            0                                               0                                    0
+                 1       10          20       30              1   10       20       30                        1   10       20       30             1   10       20       30
+                                    Validation votes per error n                                                           Validation votes per error n
+
+
+                     Figure 10: Scaling compute on verification [Nie+26]: (a) proposer depth; (b) validator votes.
+
+
+                 6.4        Comparison with frontier models: case studies in research mathematics
+                 With frontier backbones, OSVerify has been used to referee research papers.
+
+                 6.4.1. AI-generated papers. OpenAI released eleven preprints, each claiming progress on a central
+                 problem (Kakeya in dimension 4, planar unit distances, the trilinear Hilbert transform, quantum
+                 geometric Langlands, . . . ). OSVerify found a nontrivial mistake in each of them. The mistakes
+                 had been overlooked by OpenAI’s internal review and were confirmed by experts, although the
+                 main conclusions survived revision. See https://osverify.github.io/case-studies.html.
+
+                 6.4.2. Kamnitzer’s ICM 2022 conjecture. Q. Tang wrote an AI-assisted manuscript proving that
+                 the Mirković–Vilonen basis and the theta basis coincide [Tan26]. In round 1, GPT-6 Pro drafted
+                 the proof and Codex reviewed it; OSVerify caught a major error. In round 2, GPT-6 Pro repaired
+                 the proof, and three further reviews by ChatGPT and Codex found nothing; OSVerify caught
+                 another error that broke the proof.
+
+             6.4.3. The Manin constant conjecture. Z. Chi, S. Liu and P. Nie obtained an AI-assisted proof of
+             the Manin constant conjecture [CLN26], which arose in the study of the Birch and Swinnerton-
+             Dyer conjecture and had been open for over 55 years. Twelve independent rounds of AI checks
+             (Claude Opus 5.5, Claude Fable 5.1, and Codex with GPT-6 Astra) found no error in an early
+             draft. OSVerify (with GPT-5.6 Sol) found one and suggested fixes for the three places it affected.
+             See [CLN26, Appendix A].
+
+
+                                                                                          30
+6.5   OSVerify as a meta-algorithm
+6.5.1. For verification. Any verifier that raises errors, such as multi-agent debate [DLTTM24] or
+pseudo-formalization [BBWAM26], can serve as the proposer, with OSVerify’s validator on top.
+On H2V at 0% FNR, this raised the TNR of multi-agent debate from 71.2% to 80.8%, and that
+of pseudo-formalization from 0 to 92.6%.
+
+6.5.2. For problem solving. OSVerify can replace the simple verifier in problem-solving agents
+such as Rethlas, Danus, and Pharos; Rethlas-OSV (Section 7) is an example.
+
+
+7     How to use and contribute as a mathematician
+This section first explains how to use the agents introduced in this paper, and then how to
+contribute to improving them. It focuses on the systems introduced in this paper. For general
+advice on using AI in mathematical research, we refer to other sources, for example Etingof’s
+guide for young mathematicians [Eti26].
+    The agents are designed for Linux and macOS, and the instructions below are written for
+these two systems. On Windows one can use WSL or a virtual machine, and ask a coding agent
+for help, but performance is not guaranteed.
+
+7.1   Choosing a tool: don’t use a sledgehammer to crack a nut
+7.1.1. Empirical suggestions. Table 6 gives the author’s empirical estimates as of November 2026.
+Runtimes and quotas vary widely with the problem and the model.
+
+System                        Use it for                                   Typical runtime
+
+Chat (GPT Pro, web)           discussion, small questions, literature      minutes
+Codex / Claude Code (/goal)   a problem you expect to be solvable          30 min – 3 h
+Rethlas                       a problem whose solution may have a simple   1–5 h
+                              logical structure
+Danus / Pharos                a complicated problem needing many           about a weekly Pro
+                              lemmas                                       quota per 12 h
+OSVerify                      checking a paper or a proof                  1–5 h (<10% of a
+                                                                           weekly quota)
+Rethlas + OSVerify            solving with a stricter verifier             1–5 h (<20% of a
+                                                                           weekly quota with 1
+                                                                           branch)
+
+                              Table 6: Which tool for which job.
+
+
+7.1.2. Danus or Pharos. With stronger models, such as GPT-6 Astra, GPT-6.1 Sol, or Claude
+Opus 5.5, Pharos is strongly preferred: Danus has been observed to limit the performance of
+stronger models. With weaker models, such as GPT-5.5 or open-source models, Danus may be
+the better choice, and a strong model can serve as its external consultant agent.
+
+
+
+
+                                                 31
+7.1.3. OSVerify as the verifier. Pharos can also be combined with OSVerify, but this may be very
+expensive.
+
+7.2   Installing and running the agents via a coding agent
+The easiest way is to ask Codex or Claude Code to download, install, and run these systems for
+you from source. Here are some template prompts.
+
+7.2.1. Install Rethlas.
+
+ Help me download Rethlas from https://github.com/frenzymath/Rethlas.          Check that it
+ runs correctly on my laptop and that its MCP tools work.
+
+
+7.2.2. Run Rethlas.
+
+ Help me run Rethlas, with GPT-5.6 Sol at max effort as the generation agent and
+ GPT-5.6 Sol at xhigh effort as the verification agent, on the following problem:
+ prove or disprove the BSD conjecture.
+
+
+7.2.3. Pharos on macOS. By default, Danus and Pharos run only on Linux. You can run them
+on a server (for example an AWS, or FarmShare at Stanford; most servers run Linux), or ask
+your coding agent to adapt them to macOS:
+
+ Help me install Pharos from https://github.com/frenzymath/Pharos and adapt it to
+ macOS. Check that it runs correctly on my laptop and that its MCP tools work.
+
+
+7.2.4. Desktop app: Rethlas-OSV. Rethlas-OSV is a desktop app for macOS and Linux. It
+runs Rethlas with OSVerify for problem solving, and OSVerify alone for refereeing papers.
+Download it from https://github.com/OSVerify/Rethlas-OSV/releases; a step-by-step guide
+is at https://srliu.com/blog/rethlas-osv-guide/. For a first attempt we suggest one to
+three parallel branches and 20 rounds; you can later resume the run with more rounds.
+
+7.3   Running and customizing the agents manually
+More detailed guidance is kept at https://srliu.com/blog.
+
+7.3.1. Prerequisites. You need the Codex CLI (see https://learn.chatgpt.com/docs/codex/
+cli#getting-started) and some familiarity with the terminal (see https://srliu.com/blog/
+terminal-guide/).
+
+7.3.2. Rethlas. The verifier runs as a local web service, and the generator is a Codex agent that
+calls it. Using tmux is convenient but not required.
+    Installation:
+
+ git clone https://github.com/frenzymath/Rethlas.git && cd Rethlas
+
+ # 1. set up the verification agent
+ cd agents/verification && python3 -m venv .venv && source .venv/bin/activate
+
+
+                                               32
+ pip install -r requirements.txt && deactivate && cd ../..
+
+ # 2. set up the generation agent
+ cd agents/generation && python3 -m venv .venv && source .venv/bin/activate
+ pip install -r mcp/requirements.txt
+
+
+Usage:
+
+ # 1. start the verification service
+ cd Rethlas/agents/verification && source .venv/bin/activate
+ uvicorn api.server:app --host 0.0.0.0 --port 8091
+
+ # 2. in another shell: run the generation agent on a problem
+ cd Rethlas/agents/generation && source .venv/bin/activate
+ PROBLEM_FILE=data/my_problem.md ./tests/run_example.sh
+
+
+Write each problem in a Markdown file and set PROBLEM_FILE to its path. The environment
+variables MODEL, REASONING_EFFORT, and VERIFY_URL select the model, the effort level, and the
+verifier. References can be placed in data/<problem>.refs/; Markdown and LaTeX files are
+preferred over PDF.
+    The outputs are the logs in logs/<id>/, the notebook in memory/<id>/, and the blueprint
+in results/<id>/blueprint.md, which is renamed blueprint_verified.md once it passes veri-
+fication.
+
+7.3.3. Danus. Clone the repository https://github.com/frenzymath/Danus, and then run the
+following from its root.
+
+ # 1. install the toolchain (Node, Python venv, Codex CLI) into runtime/
+ bash scripts/bootstrap.sh
+
+ # 2. copy the config templates and fill in YOUR keys (never committed)
+ cp config/danus.env.example config/danus.env
+ cp config/codex.env.example config/codex.env   # OpenAI-compatible endpoint
+
+ # 3. health check, then start the verify service (required for proving)
+ bash scripts/doctor.sh
+ bash scripts/services.sh up verify
+
+ # 4. start Codex at the repository root; the first run calls ‘initialize‘.
+ #    The flag below lets the main agent act without approval prompts, with
+ #    your shell privileges: run Danus on an isolated, disposable host, and
+ #    read docs/security-and-trust.md first.
+ codex --dangerously-bypass-approvals-and-sandbox
+
+
+7.3.4. OSVerify. Clone the repository https://github.com/OSVerify/OSVerify. You need
+Python 3.12+, uv, an authenticated Codex CLI, and XeLaTeX or LuaLaTeX for PDF reports.
+
+ uv sync
+ uv run osverifier demo --run-dir runs/demo        # offline demo, no model calls
+
+
+                                             33
+ # review a solution
+ uv run osverifier verify --question question.md --solution solution.md \
+   --request-id problem-001 --model MODEL_ID --decompose \
+   --run-dir runs/problem-001
+
+ # review a paper
+ uv run osverifier verify --review-type paper --decompose --question scope.md \
+   --solution paper.tex --request-id paper-v1 --model MODEL_ID \
+   --run-dir runs/paper-v1
+
+ # solve with Rethlas, using OSVerify as verifier
+ uv sync --extra rethlas
+ uv run osverifier-rethlas --problem problem.md --run-dir runs/my-problem \
+   --generation-branches 4 --max-rounds 10
+
+ uv run osverifier-gui                          # local GUI
+ uv run osverifier export --run-dir runs/problem-001 --format latex \
+   --output report.tex
+
+
+7.4   Pharos via its operator agent
+Pharos is designed to be interactive and to be managed through a coding-agent CLI.
+
+7.4.1. Requirements. Pharos runs on Linux with Python 3.10+, Git, tmux, Chromium (for
+reports), and pdflatex or tectonic (for papers). It can easily be adapted to macOS.
+
+7.4.2. Start the operator agent.
+
+ git clone https://github.com/frenzymath/Pharos.git && cd Pharos
+ codex --yolo                         # from the repository root
+
+
+You are now talking to the operator agent. Ask it to set up Pharos and confirm that it works on
+your machine. Then describe your problem and state your requirements in natural language; the
+operator agent creates and launches the project for you. You will be asked to review the problem
+statement and the initial guidance before research begins. Afterwards, you can send guidance
+either directly to the project’s main agent or through the operator agent.
+    To customize Pharos, describe what you want to the operator agent and let it implement the
+changes.
+
+7.5   Good practice
+7.5.1. State the problem precisely. Avoid abuse of notation. If the statement may be false, say
+“prove or disprove”.
+
+7.5.2. Supply references. You may need to download copyrighted books yourself. Where possible,
+provide LaTeX or Markdown files rather than PDFs.
+
+7.5.3. Choose the right tool. See Section 7.1.
+
+                                                 34
+7.5.4. Be transparent. Disclose the use of AI systems in your papers, say which parts were
+AI-generated, and take responsibility for correctness.
+
+7.6   How to contribute
+Harness design is a place where mathematical expertise contributes directly. Contributions are
+very welcome; please reach out to us.
+
+7.6.1. Find failure modes. Run a system on a problem you understand, find how and why it fails,
+and report it.
+
+7.6.2. Find new applications. Look for new ways for AI to contribute meaningfully to mathematics:
+solving problems in new areas, building theories, improving writing or understanding, and so on.
+For example, [Bos26] is the first instance of using Pharos to develop a framework connecting two
+problems.
+
+7.6.3. Build datasets and benchmarks. These are important both for evaluating agentic systems
+and for training models.
+
+7.6.4. Distill workflows into skills and orchestration. Human experience provides intuition for
+harness design. Improve the harness based on your own research experience.
+
+
+8     Future directions and applications in other domains
+8.1   Open directions
+8.1.1. Simplifying and improving the harness as models improve. As models get stronger, compo-
+nents that compensate for their weaknesses become unnecessary (Section 4). Which components
+should be removed, and what more ambitious harnesses do stronger models make possible?
+
+8.1.2. From verification to understanding and writing. How can AI help humans understand
+papers, and help produce clearer ones? This is the subject of our ongoing work.
+
+8.1.3. Human–AI collaboration. We need more effective ways for experts to steer long runs (as in
+Danus and Pharos), and better writing and communication skills for agents.
+
+8.1.4. Creativity and theory building. Current systems work largely within the “convex hull of
+known techniques” (not a well-defined notion!). How can we make them more creative, and even
+able to build new theories?
+
+8.1.5. Evaluation. How should research-level agentic systems be benchmarked rigorously? The
+evaluation of agentic systems is still largely empirical.
+
+8.1.6. Self-improvement. Can a harness recursively improve itself?
+
+
+
+
+                                               35
+A       Glossary
+Blueprint
+    Rethlas’s proof document: a sequence of lemmas with statements and proofs, ending with
+    the main theorem.
+
+Compaction
+   Replacing old context by a summary when the context window fills up.
+
+Context window
+    The text the model can attend to at once.
+
+Fact, fact graph
+     A verifier-accepted statement with proof; the DAG of facts and their dependencies (Danus,
+     Pharos).
+
+FNR, TNR
+   False-negative rate (valid solutions rejected) and true-negative rate (invalid solutions
+   rejected), with valid solutions as the positive class.
+
+Harness
+    Everything in an agent other than the model weights.
+
+MCP
+   Model Context Protocol, a standard way of exposing tools to an agent.
+
+Reasoning effort
+    A setting (high, xhigh, max, . . . ) controlling how long the model thinks per step.
+
+Route board
+    Pharos’s record of approaches, their status, evidence, and obstructions.
+
+Skill
+        A Markdown instruction file for a recurring task, loaded by the agent when relevant.
+
+Subagent
+    An agent launched by another agent, with its own context.
+
+Test-time compute
+     Computation spent when solving a task, as opposed to training.
+
+
+
+
+                                                36
+References
+[SG26]       A collective of symplectic geometry researchers. Recommendations on the use of
+             AI for PhD students and supervisors. Proofs and Prompts. Oct. 19, 2026. url:
+             https://proofsandprompts.com/2026/10/19/recommendations-on-the-use-
+             of-ai-for-phd-students-and-supervisors/.
+[Abo+26]     M. Abouzaid, A. J. Blumberg, M. Hairer, J. Kileel, T. G. Kolda, P. D. Nelson,
+             D. Spielman, N. Srivastava, R. Ward, S. Weinberger, and L. Williams. First Proof.
+             2026. arXiv: 2602.05192. url: https://1stproof.org/.
+[Ach+25]     T. Achim, A. Best, A. Bietti, K. Der, M. Fédérico, S. Gukov, D. Halpern-Leistner,
+             K. Henningsgard, Y. Kudryashov, A. Meiburg, M. Michelsen, R. Patterson, E.
+             Rodriguez, L. Scharff, V. Shanker, V. Sicca, H. Sowrirajan, A. Swope, M. Tamas,
+             V. Tenev, J. Thomm, H. Williams, and L. Wu. Aristotle: IMO-level automated
+             theorem proving. 2025. arXiv: 2510.01346.
+[Alo+26]     N. Alon, T. F. Bloom, W. T. Gowers, D. Litt, W. Sawin, A. Shankar, J. Tsimerman,
+             V. Wang, and M. M. Wood. Remarks on the disproof of the unit distance conjecture.
+             2026. arXiv: 2605.20695.
+[Alp26]      L. Alpöge. Untitled note announcing a proof of the Riemann hypothesis. Nov. 20,
+             2026. url: https://alpo.ge/remark.pdf.
+[AVR26]      L. Alpöge, P. Voinov, and S. Reynolds-Haertle. Hadamard matrices of orders below
+             2000. Announcement on X. Aug. 12, 2026. url: https://x.com/__alpoge__/
+             status/2087504785952182273.
+[Ame26]      American Mathematical Society. Mathematics and artificial intelligence. 2026.
+             url: https://www.ams.org/ai/ai.
+[AH77]       K. Appel and W. Haken. “Every planar map is four colorable. Part I: Discharging”.
+             In: Illinois Journal of Mathematics 21.3 (1977), pp. 429–490.
+[Ass26]      Association for Human Mathematics. The Association for Human Mathematics
+             (AHM). 2026. url: https://www.ahmath.org/.
+[BBWAM26] S. Barkallah, L. Bailey, K. Wen, M. Abouzaid, and T. Ma. Pseudo-formalization
+          for automatic proof verification. 2026. arXiv: 2605.20531.
+[BCH26]      A. Bastounis, F. Circelli, and A. C. Hansen. Navier–Stokes lost in translation:
+             why Lean verification of AI autoformalisation does not guarantee correct natural
+             language proofs. 2026. arXiv: 2610.08144.
+[Bos26]      H. Bosch. A partial ε-regularity theorem for integral stationary geodesic networks
+             in Rn . 2026. arXiv: 2607.23872.
+[BMW26]      A. Brandenberger, H. Mularczyk, and D. Woodruff. Early career researcher re-
+             sponses to AI in math. 2026. arXiv: 2610.40584 [math.HO].
+[BA26]       T. Buckmaster and L. Alpöge. Finite-time blow-up for the Navier–Stokes equations.
+             Nov. 20, 2026. url: https://github.com/tristanbuckmaster/navier-stokes.
+[CFFG14]     P.-J. Cahen, M. Fontana, S. Frisch, and S. Glaz. “Open problems in commutative
+             ring theory”. In: Commutative Algebra: Recent Advances in Commutative Rings,
+             Integer-Valued Polynomials, and Polynomial Functions. Springer, 2014, pp. 353–
+             375.
+
+                                             37
+[CEWW24]    F. Charton, J. S. Ellenberg, A. Z. Wagner, and G. Williamson. PatternBoost:
+            constructions in mathematics with a little help from AI. 2024. arXiv: 2411.00566.
+[Che+25]    J. Chen, W. Chen, J. Du, J. Hu, Z. Jiang, A. Jie, X. Jin, X. Jin, C. Li, W. Shi,
+            Z. Wang, M. Wang, C. Wei, S. Wei, H. Xin, F. Yang, W. Gao, Z. Yuan, T. Zhan,
+            Z. Zheng, T. Zhou, and T. H. Zhu. Seed-Prover 1.5: mastering undergraduate-level
+            theorem proving via learning from experience. 2025. arXiv: 2512.17260.
+[Che26]     R. Cheng. Tangent classes for matroid building sets. 2026. arXiv: 2606.22650
+            [math.AG]. url: https://arxiv.org/abs/2606.22650.
+[CL26]      R. Cheng and S. Liu. Kazhdan–Lusztig polynomials of matroids need not be
+            unimodal. 2026. arXiv: 2607.24186.
+[CLG26]     R. Cheng, S. Liu, and G. Gao. Tangent classes of matroids and wonderful com-
+            pactifications. 2026. arXiv: 2607.05835.
+[CLN26]     Z. Chi, S. Liu, and P. Nie. On the Manin constant. 2026. arXiv: 2610.25672.
+[CJOTV26]   J. Commelin, M. Jamnik, R. Ochigame, L. Taelman, and A. Venkatesh. “Shaping
+            the future of mathematics in the age of AI”. In: Notices Amer. Math. Soc. 73.6
+            (2026), pp. 480–483. doi: 10.1090/noti3347. arXiv: 2603.24914 [math.HO].
+[CGP15]     B. Conrad, O. Gabber, and G. Prasad. Pseudo-reductive Groups. 2nd ed. Cambridge
+            University Press, 2015.
+[CP17]      B. Conrad and G. Prasad. “Structure and classification of pseudo-reductive groups”.
+            In: Algebraic Groups: Structure and Actions. Vol. 94. Proc. Sympos. Pure Math.
+            American Mathematical Society, 2017, pp. 127–276.
+[DAR25]     DARPA. expMath: Exponentiating Mathematics. https : / / www . darpa . mil /
+            research/programs/expmath-exponential-mathematics. Program description.
+            2025.
+[Dav+21]    A. Davies, P. Veličković, L. Buesing, S. Blackwell, D. Zheng, N. Tomašev, R.
+            Tanburn, P. Battaglia, C. Blundell, A. Juhász, M. Lackenby, G. Williamson, D.
+            Hassabis, and P. Kohli. “Advancing mathematics by guiding human intuition with
+            AI”. In: Nature 600.7887 (2021), pp. 70–74. doi: 10.1038/s41586-021-04086-x.
+[Don+26]    B. Dong, G. Gao, B. Guo, Z. Sun, B. Wu, and S.-Y. Xie. Constructing rational
+            curves via jets on projective varieties with non-nef canonical bundle. 2026. arXiv:
+            2609 . 28465. Appendix B describes Pharos; code at https : / / github . com /
+            frenzymath/Pharos.
+[DJ26]      X. Dou and Z. Jin. Degenerate constants in degree inequalities for Sobolev circle
+            maps: on some problems posed by Brezis. 2026. arXiv: 2605.24626.
+[DLTTM24]   Y. Du, S. Li, A. Torralba, J. B. Tenenbaum, and I. Mordatch. “Improving factuality
+            and reasoning in language models through multiagent debate”. In: Proceedings of
+            the 41st International Conference on Machine Learning (ICML 2024). Vol. 235.
+            Proceedings of Machine Learning Research. 2024, pp. 11733–11763.
+[EKLÓ26]    R. Egan, I. Kotsireas, S. London, and P. Ó Catháin. Recent progress in the
+            construction of Hadamard matrices. 2026. arXiv: 2610.27175.
+[Eng26]     P. Engel. Complex structures on S 6 . 2026. arXiv: 2609.38442.
+
+
+
+                                            38
+[Eti26]     P. Etingof. Use of AI in mathematical research: a guide for young mathematicians.
+            Updated September 2026. May 2026. url: https://math.mit.edu/~etingof/
+            aiuse.pdf.
+[Fen26]     T. Feng. Eigenweights for arithmetic Hirzebruch Proportionality. 2026. arXiv:
+            2601.23245 [math.RT]. url: https://arxiv.org/abs/2601.23245.
+[Fen+26a]   T. Feng, J. Jung, S.-h. Kim, C. Pagano, S. Gukov, C.-C. Tsai, D. Woodruff,
+            A. Javanmard, A. Mokhtari, D. Hwang, Y. Chervonyi, J. N. Lee, G. Bingham,
+            T. H. Trinh, V. Mirrokni, Q. V. Le, and T. Luong. Aletheia tackles FirstProof
+            autonomously. 2026. arXiv: 2602.21201.
+[Fen+26b]   T. Feng, T. H. Trinh, G. Bingham, D. Hwang, Y. Chervonyi, J. Jung, J. Lee,
+            C. Pagano, S.-h. Kim, F. Pasqualotto, S. Gukov, J. N. Lee, J. Kim, K. Hou, G.
+            Ghiasi, Y. Tay, Y. Li, C. Kuang, Y. Liu, H. Lin, E. Z. Liu, N. Nayakanti, X. Yang,
+            H.-T. Cheng, D. Hassabis, K. Kavukcuoglu, Q. V. Le, and T. Luong. Towards
+            autonomous mathematics research. 2026. arXiv: 2602.10177.
+[Gao26]     G. Gao. Does the harness still matter? Talk slides, Stanford University. Nov. 2026.
+[GJJQD24]   G. Gao, H. Ju, J. Jiang, Z. Qin, and B. Dong. “A semantic search engine for
+            Mathlib4”. In: Findings of the Association for Computational Linguistics: EMNLP
+            2024. 2024, pp. 8001–8013.
+[Gao+26]    G. Gao, Z. Sun, B. Wu, S. Liu, J. Jiang, and B. Dong. Pharos: a long-horizon
+            research agent. In preparation. G. Gao, Z. Sun, B. Wu and S. Liu contributed
+            equally. 2026.
+[Gao+24]    G. Gao, Y. Wang, J. Jiang, Q. Gao, Z. Qin, T. Xu, and B. Dong. Herald: a natural
+            language annotated Lean 4 dataset. 2024. arXiv: 2410.10878.
+[Gut26]     L. Guth. What math means to me. 2026. arXiv: 2609.32028 [math.HO]. url:
+            https://arxiv.org/abs/2609.32028.
+[Hub+25]    T. Hubert, R. Mehta, L. Sartran, M. Z. Horváth, G. Žužić, E. Wieser, A. Huang, J.
+            Schrittwieser, Y. Schroecker, H. Masoom, O. Bertolli, T. Zahavy, A. Mandhane, J.
+            Yung, I. Beloshapka, B. Ibarz, V. Veeriah, L. Yu, O. Nash, P. Lezeau, S. Mercuri,
+            C. Sönne, B. Mehta, A. Davies, D. Zheng, F. Pedregosa, Y. Li, I. von Glehn,
+            M. Rowland, S. Albanie, A. Velingker, S. Schmitt, E. Lockhart, E. Hughes, H.
+            Michalewski, N. Sonnerat, D. Hassabis, P. Kohli, and D. Silver. “Olympiad-level
+            formal mathematical reasoning with reinforcement learning”. In: Nature 651.8106
+            (2025), pp. 607–613. doi: 10.1038/s41586-025-09833-y.
+[Irv+16]    G. Irving, C. Szegedy, A. A. Alemi, N. Eén, F. Chollet, and J. Urban. “DeepMath—
+            deep sequence models for premise selection”. In: Advances in Neural Information
+            Processing Systems (NeurIPS 2016). 2016.
+[Jia+26]    J. Jiang, Y. Li, Z. Sun, Y. Wang, L. Xiao, and J. Yu. On some open problems in
+            commutative algebra resolved by Rethlas. 2026. arXiv: 2605.25259.
+[Ju+26]     H. Ju, G. Gao, J. Jiang, B. Wu, Z. Sun, S. Liu, L. Chen, Y. Wang, Y. Wang, Z.
+            Wang, W. He, P. Wu, L. Xiao, R. Liu, B. Dai, and B. Dong. Automated conjecture
+            resolution with formal verification. 2026. arXiv: 2604.03789.
+[Liu14]     C. Liu. The Three-Body Problem. Translated by Ken Liu. New York: Tor Books,
+            2014.
+
+                                            39
+[Liu15]     C. Liu. The Dark Forest. Translated by Joel Martinsen. New York: Tor Books,
+            2015.
+[Liu+26]    J. Liu, G. Gao, Z. Sun, B. Wu, S. Liu, J. Jiang, H. Ju, L. Chen, R. Cheng,
+            X. Zhang, and B. Dong. Danus: orchestrating mathematical reasoning agents
+            with fact-graph memory. 2026. arXiv: 2607 . 06447. Technical report: https :
+            //frenzymath.com/blog/danus/.
+[Liu26a]    S. Liu. Automorphic commutator relations in relative geometric Langlands. 2026.
+            arXiv: 2610.05781.
+[Liu26b]    S. Liu. On properties of Plancherel algebras. Hexagon preprint hexagon:2609.00128v1.
+            2026. url: https://hexagonmath.org/2609.00128v1.
+[Mat26]     MathOverflow. Examples for the use of AI and especially LLMs in major mathemat-
+            ical developments. 2026. url: https://mathoverflow.net/questions/502120/.
+[McC97]     W. McCune. “Solution of the Robbins problem”. In: Journal of Automated Rea-
+            soning 19.3 (1997), pp. 263–276.
+[MKADR15]   L. de Moura, S. Kong, J. Avigad, F. van Doorn, and J. von Raumer. “The Lean
+            theorem prover”. In: Automated Deduction – CADE-25. Vol. 9195. Lecture Notes
+            in Computer Science. 2015, pp. 378–388.
+[Nie+26]    F. Nie, H. Ye, S. Liu, Z. Wang, S. Ermon, and J. Zou. One-sided verification under
+            limited expert review. 2026. arXiv: 2610.18089.
+[Nov+25]    A. Novikov, N. Vũ, M. Eisenberger, E. Dupont, P.-S. Huang, A. Z. Wagner,
+            S. Shirobokov, B. Kozlovskii, F. J. R. Ruiz, A. Mehrabian, M. P. Kumar, A.
+            See, S. Chaudhuri, G. Holland, A. Davies, S. Nowozin, P. Kohli, and M. Balog.
+            AlphaEvolve: a coding agent for scientific and algorithmic discovery. 2025. arXiv:
+            2506.13131.
+[Ope26a]    OpenAI. Finite-time blowup for the forced Navier–Stokes equations. Sept. 8, 2026.
+            url: https://openai.com/index/navier-stokes-solution/. Lean certificate
+            at https://github.com/openai/NavierStokesAndEuler.
+[Ope26b]    OpenAI. First Proof? Technical report. OpenAI, Feb. 20, 2026. url: https :
+            / / cdn . openai . com / pdf / 26177a73 - 3b75 - 4828 - 8c91 - e8f1cf27aaa0 / oai _
+            first_proof.pdf.
+[Ope26c]    OpenAI. Model disproves discrete geometry conjecture. May 2026. url: https:
+            //openai.com/index/model-disproves-discrete-geometry-conjecture/.
+[Ope26d]    OpenAI. Sharing AI progress in mathematics. Oct. 6, 2026. url: https : / /
+            openai.com/index/sharing-ai-progress-in-mathematics/. Manuscripts at
+            https://github.com/openai/math.
+[Ope26e]    OpenAI. Ten advances in mathematics and theoretical computer science. Aug. 1,
+            2026. url: https://openai.com/index/ten-advances-in-mathematics/.
+[PY26]      X. Pan and J. Yu. Lift-independence problem in the p-adic Simpson correspondence
+            for curves. 2026. arXiv: 2605.29947.
+[Pan+26]    S. Pandit, A. Xu, X.-P. Nguyen, Y. Ming, C. Xiong, and S. Joty. “Hard2Verify: a
+            step-level verification benchmark for open-ended frontier math”. In: Proceedings of
+            the Annual Meeting of the Association for Computational Linguistics (ACL 2026).
+            2026, pp. 22502–22517. arXiv: 2510.13744.
+
+                                            40
+[PS20]      S. Polu and I. Sutskever. Generative language modeling for automated theorem
+            proving. 2020. arXiv: 2009.03393.
+[26]        Proofs and Prompts: notes from the common room. 2026. url: https://proofsa
+            ndprompts.com/.
+[RHQ26]     T. M. F. Ramos, R. Hulak, and R. J. G. B. de Queiroz. Formal verification of
+            an explicit counterexample to the Jacobian conjecture. Archive of Formal Proofs.
+            July 20, 2026. url: https://isa-afp.org/entries/Jacobian_Counterexample.
+            html.
+[Ras25]     S. Raschka. Implementing A Byte Pair Encoding (BPE) Tokenizer From Scratch.
+            Accessed: 2026-11-17. Jan. 2025. url: https://sebastianraschka.com/blog/
+            2025/bpe-from-scratch.html.
+[Ret26]     Retraction Watch. OpenAI withdraws preprints from its release of 722 manuscripts
+            on unsolved math problems. Oct. 8, 2026. url: https://retractionwatch.com/
+            2026 / 10 / 08 / openai - withdraws - preprints - 722 - manuscripts - unsolved -
+            math-problems/.
+[Sch22]     P. Scholze. “Liquid tensor experiment”. In: Experimental Mathematics 31.2 (2022),
+            pp. 349–354.
+[Sci26]     Scientific American. Anthropic mathematician claims to prove the Riemann hy-
+            pothesis. Nov. 20, 2026. url: https://www.scientificamerican.com/article/
+            anthropic - mathematician - claims - to - prove - riemann - hypothesis - most -
+            famous-problem-in-all-of-math/.
+[Sev26]     Several contributors. Hiring this year: advice and changes from committees. Proofs
+            and Prompts. Nov. 14, 2026. url: https://proofsandprompts.com/2026/11/
+            14/hiring-this-year-advice-and-changes-from-committees/.
+[SB26]      A. Shelley and H. Bosch. Collision systems, with applications to geodesic networks
+            and point billiards. Hexagon preprint hexagon:2610.00601v1. Oct. 29, 2026. url:
+            https://hexagonmath.org/2610.00601v1.
+[Tan26]     Q. Tang. Equality of the Mirković–Vilonen and theta bases. Hexagon preprint
+            hexagon:2611.00006v1. 2026. url: https://hexagonmath.org/2611.00006v1.
+[Tao26]     T. Tao. A digestion of the Jacobian conjecture counterexample. What’s new (blog).
+            July 21, 2026. url: https : / / terrytao . wordpress . com / 2026 / 07 / 21 / a -
+            digestion-of-the-jacobian-conjecture-counterexample/.
+[Tao+26]    T. Tao et al. AI contributions to Erdős problems. GitHub wiki, teorth/erdosprob-
+            lems. 2026. url: https : / / github . com / teorth / erdosproblems / wiki / AI -
+            contributions-to-Erd%C5%91s-problems.
+[The20]     The mathlib Community. “The Lean mathematical library”. In: Proceedings of the
+            9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+            (CPP 2020). 2020, pp. 367–381.
+[Thu94]     W. P. Thurston. On proof and progress in mathematics. 1994. arXiv: math/9404236
+            [math.HO]. url: https://arxiv.org/abs/math/9404236.
+[TWLHL24]   T. H. Trinh, Y. Wu, Q. V. Le, H. He, and T. Luong. “Solving olympiad geometry
+            without human demonstrations”. In: Nature 625 (2024), pp. 476–482.
+
+
+                                            41
+[Tri26]       V. Trivedy. The anatomy of an agent harness. LangChain blog. Mar. 10, 2026.
+              url: https://langchain.com/blog/the-anatomy-of-an-agent-harness.
+[TMCCM24] G. Tyen, H. Mansoor, V. Cărbune, P. Chen, and T. Mak. “LLMs cannot find
+          reasoning errors, but can correct them given the error location”. In: Findings of
+          the Association for Computational Linguistics: ACL 2024. 2024, pp. 13894–13908.
+          doi: 10.18653/v1/2024.findings-acl.826.
+[Wag21]       A. Z. Wagner. Constructions in combinatorics via neural networks. 2021. arXiv:
+              2104.14516.
+[Wan+25]      H. Wang, R. Xie, Y. Wang, G. Gao, X. Yu, and B. Dong. Aria: an agent for retrieval
+              and iterative auto-formalization via dependency graph. 2025. arXiv: 2510.04520.
+[Wei25]       A. Wei. OpenAI’s experimental reasoning model achieves gold-medal-level per-
+              formance at IMO 2025. Post on X; summarized by S. Willison. July 19, 2025.
+              url: https://simonwillison.net/2025/Jul/19/openai-gold-medal-math-
+              olympiad/.
+[Wei26]       M. Weinreich. The crisis of AI-generated mathematics. To appear in Notices of
+              the AMS. 2026. arXiv: 2608.02859.
+[Won24]       M. Wong. We’re Entering Uncharted Territory for Math. The Atlantic. Interview
+              with Terence Tao. Oct. 2024.
+[Yan+23]      K. Yang, A. M. Swope, A. Gu, R. Chalamala, P. Song, S. Yu, S. Godil, R. Prenger,
+              and A. Anandkumar. “LeanDojo: theorem proving with retrieval-augmented lan-
+              guage models”. In: Advances in Neural Information Processing Systems (NeurIPS
+              2023). 2023. arXiv: 2306.15626.
+[Zhu13]       Zhuangzi. The Complete Works of Zhuangzi. Translated by Burton Watson; see
+              Chapter 1, “Free and Easy Wandering”. New York: Columbia University Press,
+              2013.
+
+
+
+
+                                              42
+

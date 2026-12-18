@@ -1,0 +1,1469 @@
+                                                Principally Box-integer Polyhedra and Equimodular Matrices
+                                                       Patrick Chervet ∗            Roland Grappe †             Louis-Hadrien Robert ‡
+
+                                                                                         April 25, 2018
+arXiv:1804.08977v1 [cs.DM] 24 Apr 2018
+
+
+
+
+                                                                                            Abstract
+                                                    A polyhedron is box-integer if its intersection with any integer box {ℓ ≤ x ≤ u} is integer.
+                                                We define principally box-integer polyhedra to be the polyhedra P such that kP is box-integer
+                                                whenever kP is integer. We characterize them in several ways, involving equimodular matrices
+                                                and box-total dual integral (box-TDI) systems. A rational r × n matrix is equimodular if it has
+                                                full row rank and its nonzero r×r determinants all have the same absolute value. A face-defining
+                                                matrix is a full row rank matrix describing the affine hull of a face of the polyhedron. Box-TDI
+                                                systems are systems which yield strong min-max relations, and the underlying polyhedron is
+                                                called a box-TDI polyhedron. Our main result is that the following statements are equivalent.
+                                                   • The polyhedron P is principally box-integer.
+                                                   • The polyhedron P is box-TDI.
+                                                   • Every face-defining matrix of P is equimodular.
+                                                   • Every face of P has an equimodular face-defining matrix.
+                                                   • Every face of P has a totally unimodular face-defining matrix.
+                                                   • For every face F of P , lin(F ) has a totally unimodular basis.
+                                                Along our proof, we show that a cone {x : Ax ≤ 0} is box-TDI if and only if it is box-integer,
+                                                and that these properties are passed on to its polar.
+                                                   We illustrate their use by reviewing well known results about box-TDI polyhedra. We also
+                                                provide several applications. The first one is a new perspective on the equivalence between two
+                                                results about binary clutters. Secondly, we refute a conjecture of Ding, Zang, and Zhao about
+                                                box-perfect graphs. Thirdly, we discuss connections with an abstract class of polyhedra having
+                                                the Integer Carathéodory Property. Finally, we characterize the box-TDIness of the cone of
+                                                conservative functions of a graph and provide a corresponding box-TDI system.
+
+
+                                         Contents
+                                         1 Introduction                                                                                                   2
+
+                                         2 Definitions                                                                                                    5
+
+                                         3 Generalities on Principally Box-Integer Polyhedra                                                              6
+                                           3.1 Box-Integer Polyhedra . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                6
+                                           3.2 Dilations of Box-Integer Polyhedra . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 8
+                                           3.3 Translations of Principally Box-Integer Polyhedra . . . . . . . . . . . . . . . . . . . .                  9
+                                            ∗
+                                              Lycée Olympe de Gouges, rue de Montreuil à Claye, 93130, Noisy le Sec, France.                       E-mail:
+                                         patrick.chervet@ac-creteil.com
+                                            †
+                                              Université Paris 13, Sorbonne Paris Cité, LIPN, CNRS UMR 7030, F-93430, Villetaneuse, France. E-mail:
+                                         roland.grappe@lipn.univ-paris13.fr
+                                            ‡
+                                              Université de Genève, rue du Lièvre 2–4, 1227, Genève, Switzerland. E-mail: louis-hadrien.robert@unige.ch
+
+
+                                                                                                 1
+4 Principally Box-Integer Polyhedra and Equimodular Matrices                                         10
+  4.1 Characterizations of Equimodular Matrices . . . . . . . . . . . . . . . . . . . . . . .        10
+  4.2 Affine Spaces and Face-Defining Matrices . . . . . . . . . . . . . . . . . . . . . . . .       12
+  4.3 Characterizations of Principally Box-Integer Polyhedra . . . . . . . . . . . . . . . . .       13
+
+5 Box-Totally Dual Integral Polyhedra                                                                14
+  5.1 New Characterizations of Box-TDI Polyhedra . . . . . . . . . . . . . . . . . . . . . .         14
+  5.2 Connections with Existing Results . . . . . . . . . . . . . . . . . . . . . . . . . . . .      16
+      5.2.1 Consequences . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     16
+      5.2.2 Cook’s Characterization [13], [37, Theorem 22.9] . . . . . . . . . . . . . . . .         17
+      5.2.3 Schrijver’s Sufficient Condition [38, Theorem 5.35] . . . . . . . . . . . . . . .        18
+
+6 Illustrations                                                                                      19
+  6.1 Box-Mengerian Clutters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     19
+  6.2 On Box-Perfect Graphs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      21
+  6.3 Integer Decomposition Property . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     23
+  6.4 Box-TDIness for Conservative Functions . . . . . . . . . . . . . . . . . . . . . . . . .       24
+
+
+1    Introduction
+In this paper, we introduce an abstract class of polyhedra which have strong integrality proper-
+ties, and we call them principally box-integer—see Definition 1.1 below. As we shall see, this
+class contains important and well studied polyhedra in combinatorial optimization and integer pro-
+gramming, such as those described by a totally unimodular matrix [30], polymatroids [20], and
+box-totally dual integral polyhedra [13].
+    We provide several characterizations of principally box-integer polyhedra. In this regard, some
+matrices play an important role. They generalize unimodular matrices and we call them equimodu-
+lar matrices—see Definition 1.2 below. These matrices are studied under the name of matrices with
+the Dantzig property in [28] or as unimodular sets of vectors in [27]. We show that the notion of
+principal box-integrality is strongly intertwined with that of equimodularity: equimodular matrices
+are characterized using principal box-integrality and, in turn, principally box-integer polyhedra are
+characterized by the equimodularity of a family of matrices.
+    These notions shed new lights on fundamental results in combinatorial optimization and inte-
+ger programming. For instance, the classical characterization of unimodular matrices by Veinott
+and Dantzig [44] and that of totally unimodular matrices due to Hoffman and Kruskal [30] can
+be reformulated and extended using principally box-integer polyhedra. More importantly, these
+notions bring a geometric and matricial perspective about the so-called box-totally dual integral
+systems. These systems are useful to prove strong min-max combinatorial theorems and are known
+to be difficult to handle. We prove that a polyhedron is principally box-integer if and only if it can
+be described by a box-totally dual integral system. This provides several new characterizations of
+the latter. We believe that these characterizations fill “the lack of a proper tool for establishing
+box-total dual integrality”—to quote Ding, Tan, and Zang [16]—and we illustrate their use.
+    Before going deeper into the details of our contributions, let us give the main definitions relevant
+to this paper and review related results from the literature.
+    A polyhedron P = {x : Ax ≤ b} of Rn is integer if each of its faces contains an integer point
+and box-integer if P ∩ {ℓ ≤ x ≤ u} is integer for all ℓ, u ∈ Zn . For k ∈ Z>0 , the kth dilation of P is
+kP = {kx : x ∈ P } = {x : Ax ≤ kb}.
+
+
+                                                   2
+Definition 1.1. A polyhedron P is principally box-integer if kP is box-integer for all k ∈ Z>0 such
+that kP is integer.
+
+   A full row rank r × n matrix is unimodular if it is integer and its nonzero r × r determinants
+have value 1 or −1 [37, Page 267]. There is a strong connection between principally box-integer
+polyhedra and the following generalization of unimodular matrices.
+
+Definition 1.2. A rational r × n matrix is equimodular if it has full row rank and its nonzero r × r
+determinants all have the same absolute value.
+
+Unimodular matrices. The notion of unimodularity dates back to Smith [42] and ensures that
+a linear system has an integral solution for each integer right-hand side. Hoffman and Kruskal [30]
+proved that integral solutions still exist under the weaker condition that (*) the gcd of the r × r
+determinants equals 1. Condition (*) and equimodularity are complementary generalizations of
+unimodularity, in the sense that if an integer matrix is equimodular and satisfies (*), then it
+is unimodular. Hoffman and Oppenheim [29] introduced variants of unimodularity, which were
+afterward studied by Truemper [43]. In [6, 27], it is proved that equimodular matrices ensure that
+all basic solutions are integer, as soon as one of them is—see also Barnett [4, Chap. 7].
+    The stronger notion of total unimodularity plays a central role in combinatorial optimization. A
+matrix is totally unimodular when all its subdeterminants have value in {0, ±1}. Examples of such
+matrices are network matrices and incidence matrices of bipartite graphs. Hoffman and Kruskal [30]
+characterized totally unimodular matrices to be the matrices for which the associated polyhedra
+are all box-integer. Several other characterizations were obtained since then—see e.g. [9] and [24].
+Totally unimodular matrices are now well understood thanks to the decomposition theorem of
+Seymour [39]. For a survey of related results, we refer to [37, Chap. 4 and 19]. More recently,
+Appa [2] and Appa and Kotnyek [3] generalized total unimodularity to rational matrices, their goal
+being to ensure the integrality of the associated family of polyhedra for a specified set of right-hand
+sides, such as those with only even coordinates. In another direction, Lee [32] generalized totally
+unimodular matrices by considering the associated linear spaces. The connections between his
+results and the previous ones are discussed in Kotnyek’s thesis [31, Chap. 11].
+    We will see how principal box-integrality fits within the characterization of unimodular ma-
+trices by Veinott and Dantzig [44] and that of totally unimodular matrices due to Hoffman and
+Kruskal [30]. Then, these results are naturally extended to characterize equimodular matrices.
+Also, a new generalization of totally unimodular matrices appears in Section 4.1, the notion of
+totally equimodular matrices, which still have nice polyhedral properties.
+
+Box-integrality. In combinatorial optimization and integer programming, a desirable property
+for polyhedra is to be integer, as then the vertices can be seen as combinatorial objects. Henceforth,
+many results in those fields are devoted to the study of properties and descriptions of integer
+polyhedra. The stronger property of being box-integer is far less studied. Nevertheless, some
+important classes of polyhedra are known to be box-integer, such as polymatroids [20], and more
+generally box-totally dual integer polyhedra [37]. Box-integrality plays some role for polyhedra to
+have the Integer Carathéodory Property in [26]. Binary clutters being k1 -box-integer for all k ∈ Z>0
+are characterized in [23].
+    Actually, all these examples of box-integer polyhedra are principally box-integer. Our charac-
+terizations then yield new insights towards their properties.
+
+
+
+
+                                                  3
+Box-total dual integrality. Box-total dual integral (box-TDI) systems and polyhedra received
+a lot of attention from the combinatorial optimization community around the 80s. These systems
+yield strong combinatorial min-max relations with a geometric interpretation. A renewed interest
+appeared in the last decade and since then many deep results appeared involving such systems.
+The famous MaxFlow-MinCut theorem of Ford and Fulkerson [22] is a typical example of min-max
+relation implied by the box-TDIness of a system. Other examples of fundamental box-TDI systems
+appear for polymatroids and for systems with a totally unimodular matrix of constraints.
+    A linear system Ax ≤ b is totally dual integral (TDI ) if the maximum in the linear programming
+duality equation max{w⊤ x : Ax ≤ b} = min{b⊤ y : A⊤ y = w, y ≥ 0} has an integer optimal solution
+for all integer vectors w for which the optimum is finite. Every polyhedron can be described by a
+TDI system [37, Theorem 22.6]. Moreover, the right hand side of such a TDI system can be chosen
+integer if and only if the polyhedron is integer [21]. A linear system Ax ≤ b is a box-TDI system
+if Ax ≤ b, ℓ ≤ x ≤ u is TDI for each pair of rational vectors ℓ and u. In other words, Ax ≤ b is
+box-TDI if
+                      min{b⊤ y + u⊤ r − ℓ⊤ s : A⊤ y + r − s = w, y ≥ 0, r, s ≥ 0}               (1)
+has an integer solution for all integer vectors w and all rational vectors ℓ, u for which the optimum
+is finite. It is well-known that box-TDI systems are TDI [37, Theorem 22.7]. General properties
+of such systems can be found in [13], [38, Chap. 5.20] and [37, Chap. 22.4]. Though not every
+polyhedron can be described by a box-TDI system, the result of Cook [13] below proves that being
+box-TDI is a property of the polyhedron. Consequently, a polyhedron that can be described by a
+box-TDI system is called a box-TDI polyhedron.
+Theorem 1.3 (Cook [13, Corollary 2.5]). If a system is box-TDI, then any TDI system describing
+the same polyhedron is also box-TDI.
+
+    Originally, box-TDI systems were closely related to totally unimodular matrices. Indeed, any
+system with a totally unimodular matrix of constraint is box-TDI. Actually, until recently, the
+vast majority of known box-TDI systems were defined by a totally unimodular matrix, see [38] for
+examples. When the constraint matrix is not totally unimodular, proving that a given system is
+box-TDI can be quite a challenge: one has to prove its TDIness, and then to deal with the addition
+of box-contraints that perturb the combinatorial interpretation of the underlying min-max relation.
+Ding, Feng, and Zang prove in [15] that it is NP-hard to recognize box-TDI systems.
+    Based on an idea of Ding and Zang [17], Chen, Chen, and Zang provide in [10] a sufficient condi-
+tion for some systems to be box-TDI, namely the ESP property. Thanks to its purely combinatorial
+nature, the ESP property is successfully used to characterize: box-Mengerian matroid ports in [10],
+the box-TDIness of the matching polytope in [16], subclasses of box-perfect graphs in [18]. Prior to
+the development of the ESP property, the main tool to prove box-TDIness was [37, Theorem 22.9]
+of Cook. Its pratical application turns out to be quite technical as one has to combine polyhedral
+and combinatorial considerations, such as in [12] where the box-TDIness of a system describing the
+2-edge-connected spanning subgraph polytope on series-parallel graphs is proved. In [14], Cornaz,
+Grappe, and Lacroix prove that a number of standard systems are box-TDI if and only if the graph
+is series-parallel.
+
+Contributions. Our results provide a framework within which the notions of equimodularity,
+principal box-integrality, and box-TDIness are all connected. The point of view obtained from
+principally box-integer polyhedra unveils new properties and simplifies the approach.
+    We now state our main result. A face-defining matrix for a polyhedron is a full row rank matrix
+describing the affine hull of a face of the polyhedron—see Section 4.2 for more details.
+
+                                                 4
+Theorem 1.4. For a polyhedron P , the following statements are equivalent.
+    1. The polyhedron P is principally box-integer.
+
+    2. The polyhedron P is box-TDI.
+
+    3. Every face-defining matrix of P is equimodular.
+
+    4. Every face of P has an equimodular face-defining matrix.
+
+    5. Every face of P has a totally unimodular face-defining matrix.
+   Along our proof, we show that a cone {x : Ax ≤ 0} is box-TDI if and only if it is box-integer,
+and that these properties are passed on to its polar. We use this to derive a polar version of
+Theorem 1.4—see Corollary 5.4.
+    These new results allow to prove the box-TDIness of systems by making full use of Theorem 1.3:
+find a TDI system describing the polyhedron on the one hand, and, on the other hand, apply
+one of the characterizations of principally box-integer polyhedra to prove the box-TDIness of the
+polyhedron. In particular, when a TDI system that describes the polyhedron is already known, our
+characterizations allow to pick whichever system—TDI or not—describing the polyhedron, and to
+use algebraic tools to prove the “box” part. The drawback of our characterization is that it does not
+provide a box-TDI system describing the polyhedron. Nevertheless, one of our characterizations
+gives an easy way to disprove box-TDIness: it is enough to exhibit a face-defining matrix having
+two maximal nonzero determinants of different absolute values. In particular, this provides a simple
+co-NP certificate for the box-TDIness of a polyhedron.
+    We show how known results on box-TDI polyhedra are simple consequences of our characterizations—
+see Section 5.2. We also explain how our results are connected with Schrijver’s sufficient condi-
+tion [38, Theorem 5.35] and Cook’s characterization [13], [37, Theorem 22.9].
+   We illustrate the use of our characterizations on several examples—see Section 6. First, we
+explain the equivalence between the main result of Gerards and Laurent [23] and that of Chen,
+Ding, and Zang [11] about binary clutters. As a second application, we disprove a conjecture of
+Ding, Zang, and Zhao [18] about box-perfect graphs. Then, we discuss Gijswijt and Regts [26]’s
+abstract class of polyhedra having the Integer Carathéodory Property and possible connections
+between full box-integrality and the integer decomposition property. Finally, we prove that the
+cone of conservative functions of a graph is box-TDI if and only if the graph is series-parallel and
+we provide a box-TDI system describing it.
+
+Outline. Section 2 contains standard definitions. In Section 3, we study general properties of prin-
+cipally box-integer polyhedra. Section 4 shows how equimodularity and principal box-integrality
+are intertwined: each notion is characterized using the other one. In Section 5, we first prove that a
+polyhedron is box-TDI if and only if it is principally box-integer, and then discuss the connections
+between our characterizations and existing results about box-TDI polyhedra. In Section 6, we
+illustrate the use of our characterizations on several examples.
+
+
+2     Definitions
+Matrices. Throughout the paper, all entriesPwill be rational. The ith unit vector of Rn will be
+denoted by χi . For I ⊆ {1, . . . , n}, let χI = i∈I χi . An element A of Rm×n will be thought of
+as a matrix with m rows and n columns, and an element b of Rm as a column vector. When all
+
+                                                  5
+their entries belong to Z, we will call them integer. The row vectors of A will be denoted by a⊤ i ,
+                              i
+the column vectors of A by A . When rank(A) = m, we say that A has full row rank. A matrix is
+totally unimodular, or TU, if the determinants of its square submatrices are equal to −1, 0 or 1.
+
+Lattices. The lattice generated by a set V of vectors
+                                                   P    of Rn is the set of integer combinations
+of these vectors, and is denoted by lattice(V ) = { v∈V λv v : λv ∈ Z for all v ∈ V }. The lattice
+generated by the column vectors of a matrix A is denoted by lattice(A).
+
+Polyhedra. Given A ∈ Qm×n and b ∈ Qm , the set P = {x ∈ Rn : Ax ≤ b} = {x ∈ Rn : a⊤              i x ≤
+bi , i = 1, . . . , m} is a polyhedron. We will often simply write P = {x : Ax ≤ b}. The matrix A is
+the constraint matrix of P . The translate of P by w ∈ Rn is P + w = {x + w : x ∈ P }.
+      A face of P is a nonempty set obtained by imposing equality on some inequalities in the
+description of P , that is, a nonempty set of the form F = {x : a⊤        i x = bi , i ∈ I} ∩ P where
+I ⊆ {1, . . . , m}. A row a⊤     i or an inequality a ⊤ x ≤ b with F ⊆ {x : a⊤ x = b } is tight for F ,
+                                                      i      i                i        i
+and AF x ≤ bF will denote the inequalities from Ax ≤ b that are tight for F . The set of points
+contained in F and in no face F ′ ⊂ F forms the relative interior of F . Let lin(F ) = {x : AF x = 0}
+and aff(F ) = {x : AF x = bF }. The dimension dim(F ) of a face F is the dimension of its affine
+hull aff(F ). A facet is a face that is inclusionwise maximal among all faces distinct from P . A face
+is minimal if it contains no other face of P . Minimal faces are affine spaces. A minimal face of
+dimension 0 is called a vertex. Note that a polyhedron is integer if and if each of its minimal faces
+contains an integer point.
+
+Cones. A cone is a polyhedron of the form t + {x : Ax ≤ 0} for some t ∈ Rn and some
+A ∈ Rm×n . When t = 0, the cone C = {x : Ax ≤ 0} can also be described as the set of nonnegative
+combinations of a set of vectors R ⊆ Rn , and we say that C = cone(R) is generated by R.
+   The polar cone of a cone C = {x : Ax ≤ 0} is the cone C ∗ = {x : z ⊤ x ≤ 0 for all z ∈ C}.
+Equivalently, C ∗ is the cone generated by the columns of A⊤ . Note that C ∗∗ = C.
+   Given a face F of a polyhedron P = {x : Ax ≤ b}, the tangent cone associated to F is the cone
+CF = {x : AF x ≤ bF }. When F is a minimal face of P , its associated cone is a minimal tangent
+cone of P . The cone of Rn generated by the columns of A⊤  F is the normal cone associated to F .
+Note that the normal cone associated to F is the polar of {x : AF x ≤ 0}.
+    For more details, we refer the reader to Schrijver’s book [37].
+
+
+3     Generalities on Principally Box-Integer Polyhedra
+This section is devoted to the basic properties of box-integer and principally box-integer polyhedra.
+In particular, we study the behavior of these notions with respect to dilation and translation.
+
+3.1   Box-Integer Polyhedra
+Recall that a polyhedron P is box-integer if P ∩ {ℓ ≤ x ≤ u} is integer for all ℓ, u ∈ Zn . In proofs,
+the following characterization will often be more practical than the definition.
+
+Lemma 3.1. A polyhedron P is box-integer if and only if for each face F of P , I ⊆ {1, . . . , n},
+and p ∈ ZI such that aff(F ) ∩ {xi = pi , i ∈ I} is a singleton v, if v belongs to F then v is integer.
+
+Proof. Let P = {x ∈ Rn : Ax ≤ b}. By definition, P is box-integer if and only if every vertex of
+P ∩ {ℓ ≤ x ≤ u} is integer, for all ℓ, u ∈ Zn . A point v ∈ Rn is a vertex of P ∩ {ℓ ≤ x ≤ u} if
+
+                                                  6
+and only if v belongs to P ∩ {ℓ ≤ x ≤ u} and v is the unique solution of a non singular system
+aj x = bj , j ∈ J, xi = pi , i ∈ I where pi ∈ {ℓi , ui }. Note that F = {x : aj x = bj , j ∈ J} ∩ P is a face
+of P and that aff(F ) ∩ {xi = pi , i ∈ I} is nothing but the set of solutions of the latter system. 
+
+   Note that, if I is such that the set aff(F ) ∩ {xi = pi , i ∈ I} is a singleton for some p ∈ RI ,
+then this set is either empty or a singleton for all p ∈ RI . If I is moreover assumed inclusionwise
+minimal, then aff(F ) ∩ {xi = pi , i ∈ I} is a singleton for all p ∈ RI .
+   The following two results seem to be known in the literature, we provide a proof for the sake of
+completeness.
+
+Corollary 3.2. If a polyhedron P is box-integer, then P is integer.
+
+Proof. Let F be a minimal face of P . There exists an inclusionwise minimal set I as above, hence
+setting {xi = pi , i ∈ I} for some p ∈ ZI yields a singleton in aff(F ). Since aff(F ) = F , this singleton
+is integer by Lemma 3.1, and thus F contains an integer point.                                            
+
+Corollary 3.3. Let P be a polyhedron of Rn . The following statements are equivalent.
+
+   1. P is box-integer.
+
+   2. P ∩ {x ≥ ℓ} is integer for all ℓ ∈ Zn .
+
+   3. P ∩ {ℓ ≤ x ≤ u} is integer for all ℓ, u ∈ Z ∪ {−∞, +∞}n .
+
+Proof. Point 3 immediately implies point 2. Point 2 implies point 1 by Lemma 3.1, as if aff(F ) ∩
+{xi = pi , i ∈ I} is a singleton v ∈ F , then v is a vertex of P ∩ {x ≥ ⌊v⌋}. Point 1 implies point 3
+because if P is box-integer, then for all ℓ, u ∈ Z ∪ {−∞, +∞}n , P ∩ {ℓ ≤ x ≤ u} is box-integer—and
+hence integer by Corollary 3.2.                                                                    
+
+   The following lemma shows two operations which preserve box-integrality. The second one will
+be used in Section 5.
+
+Lemma 3.4. Let P = {x ∈ Rn : Ax ≤ b} be a polyhedron.
+
+   1. P is box-integer if and only if Pe = {y, z ∈ Rn : A(y + z) ≤ b} is box-integer.
+
+   2. P is box-integer if and only if P± = {y, z ∈ Rn : A(y − z) ≤ b, y, z ≥ 0} is box-integer.
+
+Proof. For the first direction of point 1, if Pe is box-integer, then so is P = Pe ∩{z = 0}. For the other
+direction, we use Lemma 3.1. Let F be a face of Pe, of affine space aff(F ) = {y, z ∈ Rn : aj (y + z) =
+bj , j ∈ J} and p, q be integer vectors such that S = aff(F ) ∩ {yi = pi , i ∈ Iy , zi = qi , i ∈ Iz } is a
+singleton (ȳ, z̄) which belongs to F . Let us show that (ȳ, z̄) is integer. By Lemma 3.1, this implies
+that Pe is box-integer.
+      We denote by G the face of P of affine space {x ∈ Rn : aj x = bj , j ∈ J}. Then aff(G) ∩ {xi =
+pi + qi , i ∈ Iy ∩ Iz } is the singleton x̄ = ȳ + z̄. Indeed, if it contained an other point x̄′ , we could
+set ȳi′ = pi , i ∈ Iy , z̄i′ = qi , i ∈ Iz and then build (ȳ ′ , z̄ ′ ) in S such that ȳ ′ + z̄ ′ = x̄′ 6= ȳ + z̄, a
+contradiction. P is box-integer and ȳ + z̄ belongs to P , thus ȳ + z̄ is integer by Lemma 3.1. Since
+S is a singleton, no (ȳ + χi , z̄ − χi ) belongs to S, and for all i, we have either yi = pi or zi = qi . By
+p, q, and ȳ + z̄ being integer, (ȳ, z̄) is integer.
+      For the first direction of point 2, if P is box-integer, then so is P± by point 1 and because P±
+is obtained from Pe ∩ {y ≥ 0, z ≤ 0} by replacing z by −z. Suppose now that P± is box-integer.
+For t ∈ Rn , define t+ = max{0, t} and t− = max{0, −t}. For ℓ, u ∈ Zn , we have u = u+ − u− ,
+
+
+                                                           7
+ℓ = ℓ+ − ℓ−, and u+ , u− , ℓ+ , ℓ− ≥ 0, hence P ∩ {ℓ ≤ x ≤ u} is the projection onto x = y − z of
+P± ∩ {ℓ+ ≤ y ≤ u+ , −ℓ− ≤ −z ≤ −u− }. The latter being integer, this implies the integrality of
+P ∩ {ℓ ≤ x ≤ u}.
+                                                                                               
+
+3.2    Dilations of Box-Integer Polyhedra
+In this section we investigate how the box-integrality of a polyhedron behaves with respect to
+dilation. As a preliminary, the following observation describes the behaviour of integrality with
+respect to dilation.
+
+Proposition 3.5. Let P be a polyhedron. There exists d ∈ Z>0 such that {k ∈ Z>0 : kP is integer} =
+dZ>0 .
+
+Proof. When P has vertices, it is enough to choose d as the smallest positive integer d such dv is
+integer for every vertex v of P . To treat the general case, we prove that if kP and k′ P are integer
+polyhedra, then gcd(k, k′ )P is an integer polyhedron too. Then, the smallest positive integer k
+such that kP is integer divides all the others, and as any dilation of an integer polyhedron is an
+integer polyhedron too, this proves the observation.
+    Let P = {x : Ax ≤ b}, i = gcd(k, k′ ), k = k/i, k′ = k′ /i, and F be a minimal face of iP .
+Since F is a minimal face, F is the affine space F = {x : AF x = ibF }. Note that kF and k′ F are
+minimal faces, respectively of kP and k′ P , thus contain an integer point, respectively xk and xk′ .
+By Bézout’s lemma, there exist λ and µ in Z such that λk + µk ′ = i. Then AF (λxk + µxk′ ) = ibF ,
+hence F contains an integer point. Therefore, gcd(k, k′ )P is an integer polyhedron.               
+
+    One of the arguments in the previous proof is the fact that the dilations of an integer polyhedron
+are also integer polyhedra. This does not hold for box-integrality, intuitively because any 0/1
+polytope is box-integer, though its dilations have no reasons to be. Actually, an example of box-
+integer polyhedron having non box-integer dilations will be provided at the end of this section. For
+now we prove the following lemma in order to determine, given a polyhedron P , the structure of
+the set of positive integers k such that kP is box-integer.
+
+Lemma 3.6. Let P be a polyhedron and k ∈ Z>0 such that kP is integer but not box-integer. Then,
+no dilation k′ P with k′ ≥ k is box-integer.
+
+Proof. Let k′ ≥ k. Assume k′ P integer, as otherwise k′ P would not be box-integer. By Lemma 3.1,
+there exist a face F of kP and an integer vector p such that aff(F ) ∩ {xi = pi , i ∈ I} is a noninteger
+singleton v ∈ F . By Proposition 3.5, kP and k′ P are both dilations of an integer polyhedron dP .
+                                                                             ′
+In particular, there exists an integer point z in F such that z ′ = kk z is an integer point contained
+                    ′
+in the face F ′ = kk F of k′ P . Since k′ ≥ k, we have F − z ⊆ F ′ − z ′ , thus v ′ = (z ′ − z) + v is in F ′ .
+Moreover, aff(F ′ ) ∩ {xi = (zi′ − zi ) + pi , i ∈ I} is the singleton v ′ of F ′ , which is not integer, hence
+k′ P is not box-integer by Lemma 3.1.                                                                        
+
+    A polyhedron P is fully box-integer if kP is box-integer for all k ∈ Z>0 . In other words, P is
+fully box-integer if and only if P is principally box-integer and integer.
+
+Proposition 3.7. For a polyhedron P , the following statements are equivalent.
+
+   1. P is principally box-integer.
+
+   2. There exists d ∈ Z>0 such that {k ∈ Z>0 : kP is box-integer} = dZ>0 .
+
+
+                                                      8
+   3. P has a fully box-integer dilation.
+
+Proof. The definition of principal box-integrality and Proposition 3.5 give (1)⇒(2). To get (2)⇒(3),
+just note that dP is a fully box-integer polyhedron. To prove (3)⇒(1), suppose that P is not
+principally box-integer, that is, there exists a positive integer k such that kP is integer but not
+box-integer. By Lemma 3.6, this is not compatible with the existence of a fully box-integer dilation
+of P .                                                                                             
+
+   We mention that relaxing k ∈ Z>0 to k ∈ Z in Definition 1.1 yields an equivalent definition.
+Then, the set arising in point 2 of Proposition 3.7 is dZ, which is a principal ideal of Z. This
+explains why we called these polyhedra principally box-integer. The next proposition shows what
+can happen when a polyhedron is not principally box-integer.
+
+Proposition 3.8. For a polyhedron P , exactly one of the following situations holds.
+
+  i. P is principally box-integer.
+
+ ii. No dilation of P is a box-integer polyhedron.
+
+iii. There exist d, q ∈ Z>0 such that kP is box-integer if and only if k ∈ {d, 2d, . . . , qd}.
+
+Proof. If P has a box-integer dilation but is not principally box-integer, then there is a smallest q
+in Z>0 such that (q + 1)P is a polyhedron which is integer but not box-integer. By Lemma 3.6, no
+kP with k > q is box-integer. Now, if d is chosen as in Proposition 3.5, the minimality of q gives
+{k ∈ Z>0 : kP is box-integer} = {d, 2d, . . . , qd}.                                               
+
+   Note that the following property, which holds for integrality, also holds for box-integrality: if
+kP and k′ P are box-integer polyhedra, then so is gcd(k, k ′ )P .
+
+Remark 3.9. Though we only considered dilations with positive integer coefficients, all these results
+can readily be adapted to dilations with rational coefficients.
+
+     We conclude this section with an example of polyhedron whose box-integrality is not preserved
+by dilation. As P = conv (0, (1, 1, 0, 0, 0), (1, 0, 1, 0, 0), (1, 0, 0, 1, 0), (1, 1, 1, 1, 1)) is a 0/1 polytope,
+it is box-integer. However, it can be checked that (2, 1, 1, 1, 1/2) is a fractional vertex of 2P ∩ {x2 =
+x3 = x4 = 1}. In particular, P illustrates point iii of Proposition 3.8.
+
+3.3    Translations of Principally Box-Integer Polyhedra
+Box-integrality is clearly preserved by integer translation. So are principal and full box-integrality.
+
+Observation 3.10. Box-integrality, principal box-integrality and full box-integrality are all pre-
+served by integer translation.
+
+Proof. The translate Q = t + P of a box-integer polyhedron P by t in Zn is also box-integer because
+Q ∩ {ℓ ≤ x ≤ u} = t + (P ∩ {ℓ − t ≤ x ≤ u − t}) for all ℓ, u ∈ Zn . Moreover, since kQ = kt + kP
+and kt ∈ Zn for all k ∈ Z>0 , principal box-integrality and full box-integrality are also preserved by
+integer translation.                                                                                 
+
+   Cones will play an important role in the next sections. One of the reasons is that, up to
+translation, every dilation of a cone is the cone itself. Since box-integrality is preserved by integer
+translation, this has the following consequences.
+
+
+                                                        9
+Observation 3.11. Let C = {x : Ax ≤ 0} be a cone of Rn and D = t + C for some t ∈ Qn .
+    1. For C, the three properties of being box-integer, fully box-integer, or principally box-integer
+       are equivalent.
+
+    2. D is fully box-integer if and only if it is box-integer.
+
+    3. D is principally box-integer if and only if C is box-integer.
+Proof. The fact that kC = C for all k ∈ Z>0 proves point 1. When D is box-integer, its minimal
+face contains an integer point, hence t can be chosen integer. Since kD = (k − 1)t + D for all
+k ∈ Z>0 , and since integer translation preserves box-integrality, point 2 follows. When t ∈ Qn , take
+k large enough such that kt is integer. Now, kD = kt + C is a fully box-integer dilation of D if and
+only if C is box-integer, which proves point 3.                                                     
+
+
+4     Principally Box-Integer Polyhedra and Equimodular Matrices
+In this section, we show how equimodularity and principal box-integrality are intertwined. First,
+we characterize equimodular matrices using principal box-integrality. Then, principally box-integer
+polyhedra are characterized by the equimodularity of a family of matrices.
+
+4.1    Characterizations of Equimodular Matrices
+In this section, we extend to equimodular matrices two classical results about unimodular matrices.
+We first state the results of Heller [27] about unimodular sets in terms of equimodular matrices—see
+also [37, Theorem 19.5].
+Theorem 4.1 (Heller [27]). For a full row rank r × n matrix A, the following statements are
+equivalent.
+    1. A is equimodular.
+
+    2. For each nonsingular r × r submatrix D of A, lattice(D) = lattice(A).
+
+    3. For each nonsingular r × r submatrix D of A, D −1 A is integer.
+
+    4. For each nonsingular r × r submatrix D of A, D −1 A is in {0, ±1}r×n .
+
+    5. For each nonsingular r × r submatrix D of A, D −1 A is totally unimodular.
+
+    6. There exists a nonsingular r × r submatrix D of A such that D −1 A is totally unimodular.
+    Veinott and Dantzig [44] proved that an integer r × n matrix A of full row rank is unimodular
+if and only if the polyhedron {x : Ax = b, x ≥ 0} is integer for all b ∈ Zr . Observe that point 2 of
+Corollary 3.3 allows to reformulate their result as follows, since {x : Ax = kb} ∩ {x ≥ ℓ} = ℓ + {x :
+Ax = b′ , x ≥ 0}, where b′ = kb + kAℓ ∈ Zr .
+Theorem 4.2 (Veinott and Dantzig [44]). Let A be a full row rank matrix of Zr×n . Then, A is
+unimodular if and only if {x : Ax = b} is fully box-integer for all b ∈ Zr .
+    It turns out that this result can be extended to characterize equimodular matrices.
+Theorem 4.3. Let A be a full row rank matrix of Qr×n . Then, A is equimodular if and only if
+{x : Ax = b} is principally box-integer for all b ∈ Qr .
+
+                                                    10
+Proof. Suppose that A is equimodular and let b ∈ Qr , k ∈ Z>0 be such that H = {x : Ax = kb}
+is integer. Then b′ = kb belongs to lattice(A). Let D be a nonsingular r × r submatrix D of A.
+By point 2 of Theorem 4.1, we have lattice(D) = lattice(A), hence D −1 b′ is in Zr . Since A has
+full row rank, by point 5 of Theorem 4.1, D −1 A is unimodular. By Theorem 4.2, we get that
+{x : D −1 Ax = D −1 b′ } is fully box-integer. In particular, H is box-integer.
+    Conversely, suppose that A is not equimodular. Then, possibly reordering the columns, we may
+assume that the first r columns of A are linearly independent, and, by point 3 of Theorem 4.1, that
+the r + 1th column Ar+1 of A is a noninteger combination of those. Let H = {x : Ax = Ar+1 }.
+Then, {x : Ax = Ar+1 } ∩ {xj = 0, j ≥ r + 1} has no integer solution, hence H is not box-integer.
+However, H is integer as it contains χr+1 as an integer point. Therefore, H is not principally
+box-integer.                                                                                     
+
+    Veinott and Dantzig [44] devised Theorem 4.2 in order to get a simpler proof of a characterization
+of totally unimodular matrices due to Hoffman and Kruskal [30]. This characterization states that
+an integer matrix A is totally unimodular if and only if {x : Ax ≤ b} is box-integer for all b ∈ Zm .
+In our context, this can be reformulated as follows.
+
+Theorem 4.4 (Hoffman and Kruskal [30]). A matrix A of Zm×n is totally unimodular if and only
+if {x : Ax ≤ b} is fully box-integer for all b ∈ Zm .
+
+    An equivalent definition of total unimodularity is to ask for every set of linearly independent
+rows to be unimodular. In this light, it is natural to define totally equimodular matrices as those for
+which all sets of linearly independent rows form an equimodular matrix. Theorem 4.4 then extends
+to totally equimodular matrices as follows.
+
+Theorem 4.5. A matrix A of Qm×n is totally equimodular if and only if {x : Ax ≤ b} is principally
+box-integer for all b ∈ Qm .
+
+Proof. Suppose A totally equimodular and b ∈ Qm , and let us prove that P = {x : Ax ≤ b} is
+principally box-integer. Let k ∈ Z>0 be such that kP is an integer polyhedron, and let us prove that
+kP is box-integer. Let F be a face of kP and p be an integer vector such that aff(F )∩{xi = pi , i ∈ I}
+is a singleton x̄ in F . By Lemma 3.1, it remains to show that x̄ is integer. There exists a full row
+rank subset L of rows of A such that aff(F ) = {x : AL x = kbL }. By A being totally equimodular,
+AL is equimodular. By Theorem 4.3, aff(F ) is principally box-integer. Now, kP being integer, so
+is aff(F ). Hence, aff(F ) is box-integer and x̄ is integer.
+    Suppose now that A is not equimodular, that is, there exists a full row rank submatrix AL
+of size r × n of A which is not equimodular. Then, we may assume that the first r columns of
+AL are linearly independent, and that the r + 1th column of AL is a noninteger combination of
+those. Let x̄ be the unique solution of AL x = 0, xr+1 = −1, xj = 0, j > r + 1. Then, x̄ ∈       / Zn .
+Define bL = 0 and bj = 1 if j ∈     / L, and let us show that P = {x : Ax ≤ b} is not principally
+box-integer. There exists k ∈ Z>0 large enough such that x̄ ∈ kP , and such that kP is integer.
+Then, kP ∩ {xr+1 = −1, xj = 0, j > r + 1} contains x̄ as a vertex because x̄ satisfies to equality n
+linearly independent inequalities. Therefore, kP is not box-integer.                                 
+
+    Since deciding whether a given matrix is totally unimodular can be done in polynomial time,
+see e.g. [37, Chapter 20], point 5 of Theorem 4.1 implies that deciding whether a given matrix is
+equimodular can be done in polynomial time. For totally equimodular matrices, the situation is
+less clear. Nevertheless, each row of such a matrix is equimodular, and thus nonzero coefficients of
+a given row all have the same absolute value. As scaling each row preserves equimodularity, each
+equimodular matrix has a 0, ±1 representant, hence might have some combinatorial interpretation.
+
+                                                  11
+Since totally equimodular matrices generalize totally unimodular matrices and since the associated
+polyhedra have nice properties (see also Corolary 5.13), they are interesting by themselves and
+their structural properties deserve to be studied. We put forward the following problem as a first
+step in this direction.
+
+Open Problem 4.6. Can totally equimodular matrices be recognized in polynomial time?
+
+Remark 4.7. The full row rank hypothesis made throughout this section is convenient, but not
+really necessary, provided the notions of unimodularity and equimodularity are correctly extended.
+Hoffman and Kruskal [30] extend the notion of unimodularity to not necessarily full row rank
+matrices, and Theorem 4.2 still holds for those matrices [37, Page 301]. The correct extension
+of equimodularity to general matrices is to require, for a matrix A of rank r, that each set of
+r linearly independent rows of A forms an equimodular matrix. Properties of such matrices are
+studied in [27]. We mention that none of the definitions and results of this paper are affected if
+these extended definitions are adopted and the full row rank hypothesis removed.
+
+4.2   Affine Spaces and Face-Defining Matrices
+Affine spaces being special cases of cones, by point 3 Observation 3.11, {x : Ax = b} is principally
+box-integer for all b if and only if {x : Ax = 0} is fully box-integer. In particular, one can drop the
+quantification over all b ∈ Qn from Theorem 4.3 as follows.
+
+Corollary 4.8. Let A be a full row rank matrix of Qr×n and b ∈ Qn . Then, A is equimodular if
+and only if the affine space {x : Ax = b} is principally box-integer.
+
+    An affine space {x : Ax = b} being integer if and only if b belongs to lattice(A), the previous
+result has the following immediate consequence.
+
+Corollary 4.9. Let A be a full row rank matrix of Qr×n and b ∈ Qn . The affine space {x : Ax = b}
+is fully box-integer if and only if A is equimodular and b ∈ lattice(A).
+
+    Corollary 4.8 yields a correspondence between equimodular matrices and principally box-integer
+affine spaces. We shall see in the next section that this correspondence, when applied to the faces
+of a polyhedron, provides a characterization of principally box-integer polyhedra. This motivates
+the following definition.
+
+Face-defining matrices. Let P = {x : Ax ≤ b} be a polyhedron of Rn and F be a face of P . A
+full row rank matrix M such that aff(F ) can be written {x : M x = d} for some d is face-defining
+for F . Such matrices are called face-defining matrices of P . Note that face-defining matrices need
+not correspond to valid inequalities for the polyhedron. A face-defining matrix for a facet of P is
+called facet-defining.
+    Affine spaces are polyhedra whose only face is themselves. The following observation charac-
+terizes their principal box-integrality in terms of face-defining matrices.
+
+Observation 4.10. For an affine space H, the following statements are equivalent.
+
+  1. H is principally box-integer.
+
+  2. H has an equimodular face-defining matrix.
+
+  3. Every face-defining matrix of H is equimodular.
+
+                                                  12
+  4. H has a totally unimodular face-defining matrix.
+
+Proof. The equivalence between points 1, 2, and 3 follows from Corollary 4.8. The equivalence
+between points 2 and 4 follows from point 5 of Theorem 4.1, because if A ∈ Qr×n is face-defining
+for H, then so is D −1 A for each nonsingular r × r submatrix D of A.                         
+
+    Note that, when P is full-dimensional, facet-defining matrices are composed of a single row
+and are uniquely determined, up to multiplying by a scalar. In general, the number of rows of a
+face-defining matrix for a face F is n−dim(F ). More precisely, the following immediate observation
+characterizes face-defining matrices.
+
+Observation 4.11. A full row rank matrix M ∈ Qk×n is face-defining for a face F of a polyhedron
+P ⊆ Rn if and only if there exist a vector d ∈ Qk and a family H ⊆ F ∩ {x : M x = d} of dim(F ) + 1
+affinely independent points such that |H| + k = n + 1.
+
+4.3   Characterizations of Principally Box-Integer Polyhedra
+In this section, we provide several characterizations of principally box-integer polyhedra, the start-
+ing point being the following lemma.
+
+Lemma 4.12. A polyhedron P is principally box-integer if and only if aff(F ) is principally box-
+integer for each face F of P .
+
+Proof. Let P be a polyhedron such that the affine spaces generated by its faces are all principally
+box-integer. Then, when k ∈ Z>0 is such that kP is integer, all the affine spaces generated by the
+faces of kP are box-integer. Therefore, by Lemma 3.1, if F is a face of such a kP and p is an integer
+vector such that aff(F ) ∩ {xi = pi , i ∈ I} is a singleton in F , then this singleton is integer. Then,
+by the other direction of Lemma 3.1, kP is box-integer, thus P is principally box-integer.
+    Conversely, let P be a principally box-integer polyhedron and F be a face of P . If F is a
+singleton, then aff(F ) = F is a singleton, thus obviously principally box-integer. Otherwise, let
+t be a rational point in the relative interior of F , let G = F − t and Q = P − t. By point 3 of
+Observation 3.11, it suffices to show that aff(G) is box-integer. Let p be an integer vector such
+that aff(G) ∩ {xi = pi , i ∈ I} is a singleton x̄ in aff(G). By the hypothesis made on t, there exists
+k ∈ Z>0 such that x̄ ∈ kQ. Moreover, such a k can be chosen so that kt is integer and kP is an
+integer polyhedron. Since P is principally box-integer, kP is box-integer and so is kQ = kP − kt by
+Observation 3.10. Applying Lemma 3.1 to the face kG of kQ yields x̄ integer. By applying the other
+direction of Lemma 3.1 to the unique face aff(G) of aff(G), we obtain that aff(G) is box-integer. 
+
+Theorem 4.13. For a polyhedron P , the following statements are equivalent.
+
+  1. The polyhedron P is principally box-integer.
+
+  2. Every minimal tangent cone of P is principally box-integer.
+
+  3. Every face of P has an equimodular face-defining matrix.
+
+Proof. Each face of P is contained in a face of some minimal tangent cone of P having the same
+affine hull. Conversely, each face of a minimal tangent cone of P contains some face of P having
+the same affine hull. Therefore, Lemma 4.12 gives the equivalence between point 1 and point 2.
+The equivalence between point 1 and point 3 is immediate by Corollary 4.8 and Lemma 4.12. 
+
+
+
+                                                  13
+   The minimal faces of a polyhedron being affine spaces, Lemma 4.12 has a fully box-integer
+counterpart. Moreover, by point 2 of Observation 3.11, so does the equivalence between point 1
+and point 3 of Theorem 4.13. This gives the following corollary.
+Corollary 4.14. For a polyhedron P , the following statements are equivalent.
+    1. The polyhedron P is fully box-integer.
+
+    2. Every minimal tangent cone of P is box-integer.
+
+    3. For each face F of P , aff(F ) is fully box-integer.
+
+
+5     Box-Totally Dual Integral Polyhedra
+5.1    New Characterizations of Box-TDI Polyhedra
+The main result of this section is that the notions of principal box-integrality and box-TDIness
+coincide—see Theorem 5.1 below. Combined with Theorem 4.13, this provides several new charac-
+terizations of box-TDI polyhedra.
+Theorem 5.1. A polyhedron is box-TDI if and only if it is principally box-integer.
+Proof. The proof relies on Lemmas 5.2 and 5.3, which are proven below.
+    Lemma 5.2 states that a polyhedron is box-TDI if and only if all its minimal tangent cones ares
+box-TDI. By Theorem 4.13, a polyhedron is principally box-integer if and only if all its minimal
+tangent cones are principally box-integer. Hence it is enough to prove Theorem 5.1 for cones.
+    Lemma 5.3 states that a cone of the form {x : Ax ≤ 0} is box-TDI if and only if it is box-
+integer. Then, by point 3 of Observation 3.11, and since box-TDIness is preserved under rational
+translation, a cone is box-TDI if and only if it is principally box-integer.                     
+
+    The following lemma seems somewhat implicitely known in the literature, but is not stated
+explicitely to the best of our knowledge. For the sake of completeness, we provide a proof which
+relies only on the definitions. It can also be shown using known characterizations of box-TDI
+polyhedra, such as the one by Cook [37, Theorem 22.9].
+Lemma 5.2. A polyhedron is box-TDI if and only if all its minimal tangent cones are.
+Proof. Let P = {x : Ax ≤ b} be a polyhedron of Rn and w ∈ Zn . We will denote (Pℓ,u ) = max{wx :
+Ax ≤ b, ℓ ≤ x ≤ u} and (Pℓ,u  F ) = max{wx : A x ≤ b , ℓ ≤ x ≤ u} for a minimal face F of P where
+                                                      I      I
+I is the index set of the tight rows for F .
+    To prove the first direction, suppose that the system Ax ≤ b is box-TDI. Let F be a minimal
+face of P , v ∈ F and let x⋆ be an optimal solution of (Pℓ,u    F ). Since a v < b for all i ∈
+                                                                            i     i          / I, there exists
+λ > 0 such that y = v + λ(x − v) belongs to P and ai y ⋆ < bi for all i ∈
+                   ⋆             ⋆                                                / I. Let ℓ′ = v + λ(ℓ − v)
+and u′ = v + λ(u − v). Then, y ⋆ is an optimal solution of (Pℓ′ ,u′ ), as otherwise x⋆ would not be an
+                        F ). Let (z ⋆ , r ⋆ , s⋆ ) be an integer optimal solution of the dual of (P ′ ′ ). By
+optimal solution of (Pℓ,u                                                                           ℓ ,u
+complementary slackness, denoting by zI⋆ the vector obtained from z ⋆ by deleting the coordinates
+not in I, without loss of generality we have z ⋆ = (zI⋆ , 0). Now, since w⊤ y ⋆ = b⊤ z ⋆ +u′⊤ r ⋆ −ℓ′⊤ s⋆ , one
+can check that w⊤ x⋆ = b⊤     ⋆    ⊤ ⋆        ⊤ ⋆                                  ⋆   ′      ′ ⊤ ⋆
+                           I zI + u r − ℓ s , by applying the definition of y , u and ℓ , b z = bI zI ,
+                                                                                                           ⊤ ⋆
+        ⊤  ⋆    ⋆    ⋆     ⊤  ⋆     ⊤    ⋆                                    ⋆ ⋆    ⋆
+w = A z + r − s , A z = AI zI , and AI v = bI . Therefore, (zI , r , s ) is an integer optimal
+solution of the dual min{b⊤         ⊤          ⊤      ⊤                                    F
+                             I z + u r − ℓ s : AI zI + r − s = w, zI , r, s ≥ 0} of (Pℓ,u ).
+    For the other direction, let H be the face of P composed of all the optimal solutions of (Pℓ,u ) =
+max{wx : Ax ≤ b, ℓ ≤ x ≤ u} and let F be a minimal face of P contained in H whose tight rows
+
+                                                      14
+are indexed by I. Let (zI⋆ , r ⋆ , s⋆ ) be an integer optimal solution of the dual of (Pℓ,u
+                                                                                        F ). Then, one can
+
+check that extending zI⋆ to a vector z ⋆ = (zI⋆ , 0) of Rm yields an integer optimal solution (z ⋆ , r ⋆ , s⋆ )
+of the dual of (Pℓ,u ).                                                                                     
+
+   The following result reveals that cones behave nicely with respect to box-TDIness. It is al-
+ready known that a box-TDI cone of the form {x : Ax ≤ 0} is box-integer [38, Equation (5.82)].
+Suprisingly, the converse holds and these properties are passed on to the polar.
+
+Lemma 5.3. For a cone C = {x : Ax ≤ 0} of Rn , the following statements are equivalent.
+   1. C is box-TDI,         2. C is box-integer,     3. C ∗ is box-TDI,        4. C ∗ is box-integer.
+
+Proof. By [37, Theorem 22.6(i)], we can assume that Ax ≤ 0 is a TDI system.
+    Suppose that C is box-TDI. By Theorem 1.3, the system Ax ≤ 0 is box-TDI. Hence, for all
+ℓ, u ∈ Zn , the system Ax ≤ 0, ℓ ≤ x ≤ u is TDI. As ℓ and u are integer, this system defines an
+integer polyhedron by [37, Corollary 22.1c]. Therefore, C is box-integer, and we get (1)⇒(2). This
+also gives (3)⇒(4).
+    All that remains to prove is (4)⇒(1). Indeed, applying this implication to the cone C ∗ and
+using that C ∗∗ = C yields (2)⇒(3).
+    Suppose that C ∗ is box-integer and let us prove that the dual (D) of the linear program (P )
+below has an integer solution for all w ∈ Zn and ℓ, u ∈ Qn such that the optimum is finite.
+
+              max w⊤ x                                       min             u⊤ r − ℓ⊤ s
+                  Ax ≤ 0                                           A⊤ z    +  r   − s = w
+      (P )                                           (D)
+                   x   ≤ u                                           z     ,  r   ,  s ≥ 0
+                  −x ≤ −ℓ
+
+    The projection of the set of (z, r, s) satisfying the constraints of (D) onto the variables r and s
+is the polyhedron Q = {r, s ≥ 0 : v ⊤ (s − r + w) ≤ 0, for all v ∈ K}, where K is the projection cone
+K = {v ∈ Rn : v ⊤ A⊤ ≤ 0}. That is K = C and therefore Q = (C ∗ −w)± . Since integer translations
+of box-integer polyhedra are box-integer, C ∗ − w is box-integer. Thus, by point 2 of Lemma 3.4, Q
+is box-integer. Hence Q is integer and there exists an integer solution (r̄, s̄) maximizing u⊤ r − ℓ⊤ s
+over Q. Let w̄ = w − r̄ + s̄. Since (r̄, s̄) belongs to Q, there exists a feasible solution z̄ of the dual of
+max{w̄⊤ x : Ax ≤ 0}. Now, by Ax ≤ 0 being TDI and by w̄ being integer, such a z̄ can be chosen
+integer. Then, (z̄, r̄, s̄) is an integer optimal solution of (D).                                         
+
+    We are now ready to prove our main result, Theorem 1.4.
+
+Proof of Theorem 1.4. Points 1 and 2 are equivalent by Theorem 5.1. Points 1 and 4 are equivalent
+by the equivalence between points 1 and 3 of Theorem 4.13. Finally, the equivalence between
+points 3, 4, and 5 comes from Observation 4.10.                                                
+
+    We now apply polarity to derive additional characterizations of box-TDI polyhedra.
+
+Corollary 5.4. For a polyhedron P , the following statements are equivalent.
+
+   1. The polyhedron P is box-TDI.
+
+   2. For every face F of P , every basis of lin(F ) is the transpose of an equimodular matrix.
+
+   3. For every face F of P , some basis of lin(F ) is the transpose of an equimodular matrix.
+
+   4. For every face F of P , some basis of lin(F ) is a totally unimodular matrix.
+
+                                                      15
+Proof. Let F be a face of P . By Corollary 4.8, F has an equimodular face-defining matrix if and
+only if aff(F ) is principally box-integer. Equivalently, by Observation 3.11, lin(F ) is box-integer.
+By Lemma 5.3, lin(F ) is box-integer if and only lin(F )∗ is. By Corollary 4.8, lin(F )∗ is box-integer
+if and only if lin(F )∗ has an equimodular face-defining matrix M . Note that the columns of M ⊤
+form a basis of lin(F ), therefore F has an equimodular face-defining matrix if and only if some
+basis of lin(F ) is the transpose of an equimodular matrix.
+    Since, by Theorem 1.4, the polyhedron P is box-TDI if and only if each of its faces F has
+an equimodular face-defining matrix, this proves the equivalence between points 1 and 3. The
+equivalence with the two others points follows from Observation 4.10.                                
+
+    Recall that a cone C = {x : Ax ≤ 0} can also be defined as C = cone(R) for some set R
+of generators. Moreover, by Lemma 5.3, such a cone is box-TDI if and only if it is box-integer.
+Corollary 5.4 then allows to check whether such cones are box-integer by looking at their generators.
+Corollary 5.5. A cone C = cone(R) is box-integer if and only if S ⊤ is equimodular for each
+linearly independent subset S of R generating a face of C.
+    Consequently, the recognition of box-integer cones might have a different complexity status than
+the following related problems, which are all co-NP-complete: deciding whether a given polytope
+is integer [36], deciding whether a given system is TDI or box-TDI [15], deciding whether a given
+conic system is TDI [35].
+Open Problem 5.6. What is the complexity of deciding whether a given cone is box-integer?
+    We mention that polarity preserves box-integrality only for cones of the form {x : Ax ≤ 0},
+and does not extend to polyhedra. For instance, the polyhedron conv ((2, −1), (−2, −1), (0, 1)) is
+fully box-integer, and its polar conv ((1, 1), (−1, 1), (0, −1)) is integer but not box-integer.
+
+5.2     Connections with Existing Results
+In this section, we investigate the connections of our results with those from the literature about box-
+TDI polyhedra. We first derive known results about box-TDI polyhedra from our characterizations.
+Then, we show how Cook’s characterization [37, Theorem 22.9] is connected to ours. Finally, we
+discuss Schrijver’s sufficient condition [38, Theorem 5.35].
+
+5.2.1    Consequences
+Here, we review several known results about box-TDI polyhedra which can be derived from our
+results. The dominant of a polyhedron P of Rn is dom(P ) = P + Rn+ .
+Consequence 5.7 ([13, Theorem 3.6] or [37, Theorem 22.11]). The dominant of a box-TDI poly-
+hedron is box-TDI.
+Proof. The minimal tangent cones of the dominant of a polyhedron P being the dominants of the
+minimal tangent cones of P , by Lemma 5.2 it is enough to prove the result for a cone C. Moreover,
+as box-TDIness is preserved by rational translation, it suffices to prove it when C = cone(r1 , . . . , rk ).
+Then, dom(C) = cone(r1 , . . . , rk , χ1 , . . . , χn ), hence its polar cone dom(C)∗ is C ∗ ∩ {x ≤ 0}. If C
+is box-TDI, then so is C ∗ by Lemma 5.2, hence so is C ∗ ∩ {x ≤ 0} = dom(C)∗ , and, by Lemma 5.2
+again, so is dom(C).                                                                                       
+
+Consequence 5.8 ([37, Remark 2.21]). If P is a box-TDI polyhedron, then aff(P ) = {x : Cx = d}
+for some totally unimodular matrix C.
+
+                                                     16
+Proof. If P is a box-TDI polyhedron, then by point 5 of Theorem 1.4, since P is a face of P , its
+affine hull can be described using a totally unimodular matrix.                                
+
+Consequence 5.9 ([37, Remark 2.22]). Each edge and each extremal ray of a pointed box-TDI
+polyhedron is in the direction of a {0, ±1}-vector.
+Proof. This is point 4 of Corollary 5.4 applied to the faces of dimension one of the polyhedron. 
+
+    By polarity, the above proof shows that every full-dimensional box-TDI polyhedron can be
+described using a {0, ±1}-matrix. Edmonds and Giles prove in [21] that it is still true without the
+full-dimensional hypothesis.
+Consequence 5.10 ([21, Theorem 2.16]). If P is a box-TDI polyhedron, then P = {x : Ax ≤ b}
+for some {0, ±1}-matrix A and some vector b.
+Proof. Let P be a box-TDI polyhedron. By Consequence 5.8, we have aff(P ) = {x : Cx = d} for
+some full row rank totally unimodular matrix C. By point 5 of Theorem 1.4, for each facet F of P ,
+there exists a totally unimodular matrix DF such that aff(F ) = {x : DF x = dF }. Then, one of the
+rows aF x = bF of DF x = dF does not contain aff(P ). Possibly multiplying by −1, we may assume
+that aF x ≤ bF is valid for P because F is a facet of P . Then, the matrix A whose rows are those
+of C and every aF yields a description of P as desired.                                         
+
+5.2.2   Cook’s Characterization [13], [37, Theorem 22.9]
+In order to get a geometric characterization of box-TDI polyhedra, Cook [13] introduced the so-
+called box property. Schrijver [37, Theorem 22.9] states Cook’s characterization with the following
+equivalent form of the box property: a cone C of Rn has the box property if for all c ∈ C there exists
+c ∈ C ∩ Zn such that ⌊c⌋ ≤ e
+e                            c ≤ ⌈c⌉. To hightlight the connections with our results, we reformulate
+Schrijver’s version as follows.
+
+   • A polyhedron is box-TDI if and only if the normal cones of its faces all have the box property
+     (Cook [37, Theorem 22.9]).
+
+The parallel with our work is clear with the following reformulation of one of our characterizations.
+
+   • A polyhedron P is box-TDI if and only if every minimal tangent cone of P is box-integer, up
+     to translation (Observation 3.11 and Theorems 4.13 and 5.1).
+
+The first difference between these two results is that the first one involves the normal cones, whereas
+the second one involves the tangent cones. Recall that the tangent cones are the polars of the normal
+cones, up to translation. This polarity connection between the two statements is not surprising
+in light of the polarity result of Lemma 5.3. The second difference is that the first result involves
+the box property, whereas the second involves the notion of box-integrality. It is easy to see that
+box-integer cones have the box property. The converse does not hold. In fact, the lemma below
+shows that the box property is a local property when the box-integrality is a global one. The third
+difference is a consequence of this local/global aspect: the first result involves all the normal cones,
+whereas the second involves only the minimal tangent cones.
+    To sum up, the first result is a polar local characterization of box-TDI polyhedra, and the
+second is a primal global characterization.
+Proposition 5.11. A cone C = {x : Ax ≤ 0} is box-integer if and only if all its faces have the box
+property.
+
+                                                  17
+    The following lemma proves the proposition, since a cone C is box-integer if and only if aff(F )
+is box-integer for all faces F of C.
+
+Lemma 5.12. Let C = {x : Ax ≤ 0} and let F = {x : AF x ≤ 0} be a face of C.
+
+   • If C is box-integer, then F has the box property.
+
+   • If F has the box property, then aff(F ) is box-integer.
+
+Proof. Suppose that C is box-integer and let c ∈ F . Since c belongs to P = F ∩ {⌊c⌋ ≤ x ≤ ⌈c⌉},
+the latter is nonempty. Since C is box-integer, so is F , hence P has only integer vertices, and any
+of them forms a suitable e   c which shows that F has the box property.
+    Suppose now that F has the box property. Let p ∈ ZI be such that aff(F ) ∩ {xi = pi , i ∈ I}
+is a singleton c in aff(F ). There exists t ∈ Zn be such that c′ = c + t ∈ F . By the box property
+of F , there exists e c ∈ F ∩ Zn such that t + ⌊c⌋ = ⌊c′ ⌋ ≤ e
+                                                             c ≤ ⌈c′ ⌉ = ⌈c⌉ + t. Now, ec − t belongs to
+                                       c − t is integer. By Lemma 3.1, aff(F ) is box-integer.
+aff(F ) ∩ {xi = pi , i ∈ I}, hence c = e                                                              
+
+   In a way, the above lemma shows that the box property of a cone is sandwiched between the
+box-integrality of the cone and that of its underlying affine space—an even more local property.
+This, up to polarity again, further compares Cook’s characterization and ours, as the latter property
+appears in Lemma 4.12.
+   The following picture illustrates some differences between the three properties.
+
+
+
+
+Figure 1: The cone C = cone{(2, 1), (1, 0)} has the box property but is not box-integer. The cone
+C ′ = cone{(2, 1), (3, 1)} does not have the box property, yet aff(C ′ ) = R2 is box-integer. The cone
+C ′′ = cone{(2, 1)} does not have the box property, yet its polar does.
+
+    The notion of box-integrality of cones and affine spaces sheds a better light on box-TDI poly-
+hedra by providing insights of how their local, global, and polar properties are connected. Both
+are preserved by polarity, the global notion yields a global geometric characterization of box-TDI
+polyhedra, and the most local one allows to derive matricial counterparts.
+
+5.2.3   Schrijver’s Sufficient Condition [38, Theorem 5.35]
+In this section, we compare our results on box-TDI polyhedra with known results on box-TDI
+systems. It appears that our results in some sense allow to split the “box-” from the “-TDI”: to
+prove that a given system is box-TDI, prove that it is TDI on the one hand, and prove that the
+polyhedron is principally box-integer on the other hand.
+    As noticed by Schrijver [37, Page 318], Hoffman and Kruskal’s result [30] implies that a matrix
+A is totally unimodular if and only if the system Ax ≤ b is box-TDI for each vector b. Then, by
+Theorem 4.5 and Theorem 5.1, the parallel with totally equimodular matrices can be thought as
+relaxing the box-TDIness of those systems to that of the associated polyhedra.
+
+
+                                                  18
+Corollary 5.13. A matrix A of Qm×n is totally equimodular if and only if the polyhedron {x :
+Ax ≤ b} is box-TDI for all b ∈ Zm .
+
+   Totally unimodular matrices being totally equimodular, the following well-known result is a
+special case of the above corollary.
+
+Consequence 5.14. A polyhedron whose constraint matrix is totally unimodular is box-TDI.
+
+   We mention that there exist box-TDI systems which are not defined by a totally unimodular
+matrix. By Corollary 5.13 and Theorem 1.3, any TDI system defined with a totally equimodular
+matrix is box-TDI. Therefore, to find a box-TDI system for a polyhedron described by a totally
+equimodular matrix, there only remains to find a TDI system describing this polyhedron.
+    Another interesting parallel can be observed with Schrijver’s Sufficient Condition. Schrijver
+proves in [38, Theorem 5.35] that the following weakening of A being totally unimodular already
+suffices to obtain the box-TDIness of the system Ax ≤ b.
+
+Theorem 5.15 ([38, Theorem 5.35]). Let Ax ≤ b be a system of linear inequalities, with A an
+m × n matrix. Suppose that (⋆) for each c ∈ Rn , max{c⊤ x : Ax ≤ b} has (if finite) an optimum
+dual solution y ∈ Rm+ such that the rows of A corresponding to positive components of y form a
+totally unimodular submatrix of A. Then Ax ≤ b is box-TDI.
+
+    Note that the property (⋆) is equivalent to the condition that for every face F of {x : Ax ≤ b},
+the system Ax ≤ b contains a totally unimodular face-defining matrix for F . Theorem 1.4 contains a
+polyhedral version: a polyhedron is box-TDI if and only if each of its faces has a totally unimodular
+face-defining matrix. This latter condition is weaker than (⋆), hence does not ensure the box-
+TDIness of the system. Nevertheless, when satisfied, all that remains to do is to find a TDI system
+describing the same polyhedron.
+    In light of our characterizations, one could wonder whether Theorem 5.15 can be turned into
+an equivalence, that is: can every box-TDI polyhedron be described by a box-TDI system satisfy-
+ing (⋆)? Unfortunately, the answer to this question is negative. Indeed, systems satisfying (⋆) can
+be assumed {0, ±1}, and there exist box-TDI polyhedra for which no TDI description is {0, ±1},
+see [37, Page 325].
+
+
+6     Illustrations
+In this section, we provide illustrations of our results. The first one is a new perspective on the
+equivalence between two results about binary clutters. Secondly, we refute a conjecture of Ding,
+Zang, and Zhao [18] about box-perfect graphs. Thirdly, we discuss connections with an abstract
+class of polyhedra introduced in [26]. Finally, we characterize the box-TDIness of the cone of
+conservative functions of a graph.
+
+6.1   Box-Mengerian Clutters
+We briefly introduce the definitions we need about clutters. A collection C of subsets of a set E
+is a clutter if none of its sets contains another one. We denote by AC the C × E incidence matrix
+of C and by PC = {x ∈ RE : AC x ≥ 1, x ≥ 0} the associated covering polyhedron. A clutter C is
+binary if the symetric difference of any three elements of C contains an element of C. A clutter C
+is box- 1d -integral if for all ℓ, u ∈ d1 ZE , each vertex of PC ∩ {ℓ ≤ x ≤ u} belongs to d1 ZE . A matrix
+A ∈ {0, 1}m×n is called (box-)Mengerian if the system Ax ≥ 1, x ≥ 0 is (box-)TDI. A clutter C
+
+
+                                                   19
+is (box-)Mengerian if AC is (box-)Mengerian. Deleting an element e ∈ E means replacing C by
+C \ e = {X ∈ C : e ∈  / X} and contracting an element e ∈ E means replacing C by C/e which is
+composed of the inclusionwise minimal members of {X \ {e} : X ∈ C}. The minors of a clutter
+are the clutters obtained by repeatedly deleting and contracting elements of E. The clutter Q6 is
+defined on the set E4 of the edges of the complete graph K4 , and its elements are the triangles of
+K4 —see Figure 2. The clutter Q7 is defined on E4 ∪ e where e ∈/ E4 , and its elements are X ∪ {e}
+for each triangle or perfect matching X of K4 .
+    In 1995, Gerards and Laurent [23] characterized the binary clutters that are box- d1 -integral for
+all d ∈ Z>0 by forbidding minors.
+
+Theorem 6.1 ([23, Theorem 1.2]). A binary clutter is box- d1 -integral for all d ∈ Z>0 if and only if
+neither Q6 nor Q7 is its minor.
+
+    In 2008, Chen, Ding, and Zang [11] characterized box-Mengerian binary clutters by forbidding
+minors. In [10], Chen, Chen, and Zang provide a simpler proof of this characterization, based on the
+so called ESP property. We mention that none of the proofs of Theorem 6.2 rely on Theorem 6.1.
+
+Theorem 6.2 ([11, Corollary 1.2]). A binary clutter is box-Mengerian if and only if neither Q6
+nor Q7 is its minor.
+
+    The combination of Theorems 6.1 and 6.2 implies that a binary clutter is box-Mengerian if and
+only if it is box- 1d -integral for all d ∈ Z>0 . We show in the following how this equivalence is actually
+a special case of Theorem 5.1.
+    By definition, a clutter C is box- 1d -integral if and only if dPC is box-integer, which implies the
+following reformulation of the class of polyhedra characterized in Theorem 6.1.
+
+         A clutter C is box- d1 -integral for all d ∈ Z>0 if and only if PC is fully box-integer.
+
+    Recall that a system is box-TDI if and only if it is TDI and defines a box-TDI polyhedron. Then,
+by Theorem 5.1, a clutter is box-Mengerian if and only if it is Mengerian and PC is principally box-
+integer. Since C being Mengerian implies the integrality of PC , we get the following reformulation
+for the systems involved in Theorem 6.2.
+
+      A clutter C is box-Mengerian if and only if it is Mengerian and PC is fully box-integer.
+
+   Therefore, to prove the announced equivalence it is enough to show the following statement.
+
+                   If C is binary and PC is fully box-integer, then C is Mengerian.
+
+    We apply Seymour’s characterization [40]: a binary clutter is Mengerian if and only if it has no
+Q6 minor. The property of PC being fully box-integer is closed under taking minors since PC/e and
+PC\e are respectively obtained from PC ∩ {xe = 0} and PC ∩ {xe = 1} by deleting e’s coordinate.
+Furthermore, PQ6 is not fully box-integer by point 3 of Theorem 4.13. Indeed, the first three rows of
+the matrix AQ6 of Figure 2 form a nonequimodular matrix M , as the determinant of the three first
+columns equals 2 and that of the three last columns equals 1. Moreover, M is face-defining for PQ6 ,
+by Observation 4.11 and because χ1 +χ6 , χ2 +χ5 , χ3 +χ4 , and χ4 +χ5 +χ6 are affinely independent,
+belong to PQ6 , and satisfy M x = 1. Therefore, if C is binary and PC is fully box-integer, then C
+has no Q6 minor.
+
+
+
+                                                    20
+                                                                   
+                                           1     1    0   1   0   0
+                                          1     0    1   0   1   0 
+                                   AQ6 = 
+                                          0
+                                                                    
+                                                 1    1   0   0   1 
+                                           0     0    0   1   1   1
+
+                      Figure 2: The matrix representation of the clutter Q6 .
+
+
+
+6.2   On Box-Perfect Graphs
+In this section, we provide a construction which preserves non box-perfection, and use it to refute
+a conjecture of Ding, Zang, and Zhao [18].
+    In a graph, a clique is a set of pairwise adjacent vertices, and a stable set is the complement of
+a clique. The stable set polytope of a graph is the convex hull of the incidence vectors of its stable
+sets. Perfect graphs are known to be those whose stable set polytope is described by the system
+composed of the clique inequalities and the nonnegativity constraints:
+
+                                   x(C) ≤ 1      for all cliques C,
+                                   x ≥ 0.
+
+A box-perfect graph is a graph for which this system is box-TDI. Since this system is known to be
+TDI if and only if the graph is perfect [33], a graph is box-perfect if and only if it is perfect and
+its stable set polytope is box-TDI. The characterization of box-perfect graphs is a long standing
+open question raised by Cameron and Edmonds in 1982 [7]. Recent progress has been made on this
+topic by Ding, Zang, and Zhao [18]. They exhibit several new subclasses of perfect graphs, and in
+particular prove the conjecture of Cameron and Edmonds [7] that parity graphs are box-perfect.
+They also propose a conjecture for the characterization of box-perfect graphs.
+    To state their conjecture, they introduce the class of graphs R, built as follows. Let G =
+(U, V, E) be a bipartite graph whose biadjacency matrix is minimally non-TU. Add a set of edges
+F between vertices of V such that the neighborhood NG′ (u) of u in G′ = (U ∪ V, E ∪ F ) is a clique
+for all u ∈ U . If there exists u ∈ U such that NG′ (u) = V , then G′ \ {u} is in R, otherwise G′ is
+in R.
+
+Conjecture 6.3 (Ding, Zang, and Zhao [18]). A perfect graph is box-perfect if and only if it
+contains no graph from R as an induced subgraph.
+
+   We introduce the operation of unfolding a vertex v ∈ V in G = (V, E). Take a vertex v ∈ V
+and two sets of vertices X and Y such that X ∪ Y = NG (v) and no edge connects X \ Y and Y \ X.
+Delete v and add two new vertices x and y such that the neighborhoods of x and y are respectively
+X and Y . Finally, add another vertex z adjacent only to x and y.
+   We mention that unfolding a vertex might not preserved perfection. Nevertheless, if the starting
+graph is perfect but not box-perfect, then the graph obtained by unfolding is not box-perfect.
+
+Lemma 6.4. Unfolding any vertex in a perfect but not box-perfect graph yields a non box-perfect
+graph.
+
+Proof. We show that if the stable set polytope of a graph has a nonequimodular face-defining
+matrix, then so does any graph obtained by unfolding. By Theorem 1.4, this proves the Lemma.
+   Let G = (V, E) be a graph which is perfect but not box-perfect, let v be a vertex of G, let H
+be obtained from G by unfolding v, and x, y, z be the new vertices. Let n = |V |. Since G is not
+
+                                                 21
+box-prefect, its stable set polytope has a nonequimodular face-defining matrix M ∈ Qk×n for a
+face F . Since G is perfect, we may assume that the rows of M are the incidence vectors of a set K
+of cliques of G. Indeed, it can be checked that removing the rows corresponding to nonnegativity
+constraints yields a smaller nonequimodular face-defining matrix. By Observation 4.11, there exists
+a family S of affinely independent stable sets of F with |S| = n − dim(F ) + 1. Build a family T
+of stable sets of H from S as follows: if S ∈ S contains v, then S \ {v} ∪ {x, y} ∈ T , otherwise
+S ∪ {z} ∈ T . All these sets are stable sets and are affinely independent. Build a family L of k + 2
+cliques of H as follows. For each K ∈ K,
+
+   • If v ∈
+          / K, then K ∈ L.
+
+   • If v ∈ K, the fact that X ∪ Y = NG (v) and no edge connects X \ Y and Y \ X ensures that
+     at least one of K \ {v} ∪ {x} and K \ {v} ∪ {y} is a clique of H. If both are cliques, then add
+     one of them to L, otherwise add the clique.
+
+   • Add {x, z} and {y, z} to L.
+
+Let N denote the (k + 2) × (n + 2) matrix whose rows are the incidence vectors of the cliques of L.
+The matrix N has full row rank and each stable set T of T satisfies |T ∩ L| = 1 for all L ∈ L, hence
+N is face-defining for the stable set polytope of H by Observation 4.11. There only remains to
+show that N is not equimodular. To prove this, we show that each k × k submatrix of M gives rise
+to a (k + 2) × (k + 2) submatrix of N having the same determinant. Since M is not equimodular,
+neither is N .
+    Let A be a k × k submatrix of M . If A does not contains v’s column M v , then add two rows
+of zeros and then the two columns N y and N z . Note that the determinant has not changed: first
+develop with respect to {x, z}’s row, and then with respect to {y, z}’s row, to obtain the starting
+matrix. If A contains v’s column M v , then delete it, add two rows of zeros and finally add the
+three columns N x , N y , and N z . Let A′ denote this new matrix. We obtain det(A′ ) = det(A) as
+follows: first replace the column Ax by Ax + Ay − Az , then develop with respect to {x, z}’s row,
+and finally with respect to {y, z}’s row. The resulting matrix is precisely A.                    
+
+   Unfolding a vertex in S3 as shown in Figure 3 yields a graph which is perfect but not box-perfect,
+and contains no induced subgraphs from R. This disproves Conjecture 6.3—see Proposition 6.5.
+
+
+                                       e               e       x    z
+
+
+                                 c         v               c        y
+
+
+                                a      b    d          a        b   d
+                                     G = S3                    Gv
+
+Figure 3: A non box-perfect graph obtained by unfolding the vertex v in S3 , with X = {b, c, e} and
+Y = {b, c, d}.
+
+
+
+   It is well known that the graph S3 in Figure 3 is not box-perfect [8]. It can also be seen because
+the nonequimodular matrix M below is face-defining for the stable set polytope of S3 .
+
+                                                 22
+                                                      
+                                           1 1 0 1 0 0
+                                      M = 1 0 1 0 1 0 
+                                           0 1 1 0 0 1
+Indeed, up to reordering the vertices, the rows of M correspond to the three external triangles, and
+the four affinely independent stable sets {a, v}, {b, e}, {c, d}, {a, d, e} belong to the corresponding
+face. By Observation 4.11 and Theorem 1.4, S3 is not box-perfect.
+
+Proposition 6.5. The graph G of Figure 3 is perfect but not box-perfect and none of its induced
+subgraphs belongs to R.
+
+Proof. Note that the graphs G and Gv are perfect. By Lemma 6.4, Gv is not box-perfect. The
+graph Gv \ {z} is box-perfect, as one can check that the constraint matrix of its stable set polytope
+is totally unimodular. Hence, if Gv contains an induced subgraph H ∈ R, then z ∈ V (H). As no
+graph in R has a vertex of degree one, this contradicts the claim below.
+        If H ∈ R has a vertex z with only two neighbors x and y, then xy is an edge of H.
+Suppose that H is built from a bipartite graph K = (U, V, E) and a set of edges F . Note that,
+since the biadjacency matrix of K is minimally non-TU, the graph K is connected. Suppose that
+xy is not an edge of H. Then, NH (z) = {x, y} is not a clique. Thus z ∈ V , and x and y belong
+to U . Then, since K is connected and |V | ≥ |U |, either x or y has another neighbor w in V . But
+then w should be adjacent to z, a contradiction.                                                
+
+   Note that chosing X = {c, e} and Y = {b, c, d} when unfolding v in Figure 3 yields another
+perfect but not box-perfect graph with no graph from R as an induced subgraph.
+
+6.3    Integer Decomposition Property
+In this section, we discuss possible connections between full box-integrality and the integer decom-
+position property. This property arises in various fields such as integer programming, algebraic
+geometry, combinatorial commutative algebra. Several classes of polyhedra are known to have
+the integer decomposition property, as for instance: projections of polyhedra defined by totally
+unimodular matrices [39], polyhedra defined by nearly totally unimodular matrices [25], certain
+polyhedra defined by k-balanced matrices [45], the stable set polytope of claw-free t-perfect graphs
+and h-perfect line-graphs [5].
+    A polyhedron P has the integer decomposition property, if for any natural number k and any
+integer vector x ∈ kP , there exist k integer vectors x1 , . . . , xk ∈ P with x1 + · · · + xk = x. A
+stronger property is when the polyhedron P has the Integer Carathéodory Property, that is, if for
+every positive integer k and every integer vector x ∈ kP , there exist n  P1 , . . . , nt ∈ Z≥0 and affinely
+                                   n
+independent x1 , . . . , xt ∈ P ∩ Z such that n1 + · · · + nt = k and x = i ni xi .
+    In [26], Gijswijt and Regts introduce a class P of polyhedra and show that they have the Integer
+Carathéodory Property. They define P to be the set of polyhedra P such that for any k ∈ Z≥0 ,
+r ∈ {0, . . . , k}, and w ∈ Zn the intersection rP ∩ (w − (k − r)P ) is box-integer. They also show [26,
+Proposition 4] that every P ∈ P is box-integer. Given the definition of P, note that if a polyhedron
+is in P, then so are all its dilations. Therefore, every P in P is fully box-integer. By Theorem 5.1,
+this has the following consequence.
+
+Corollary 6.6. Every P ∈ P is box-TDI.
+
+
+                                                    23
+    The converse of Corollary 6.6 does not hold. We show below that polyhedra in P satisfy the
+stronger property that not only the affine hulls of their faces are principally box-integer, but also
+the intersection of the affine hulls of any two faces. In terms of matrices, this is phrased as follows.
+
+Proposition 6.7. If P ∈ P, then aff(F ) ∩ aff(G) has an equimodular face-defining matrix for all
+faces F and G of P .
+
+Proof. Let F and G be faces of P , and let xF and xG be rational points in their respective relative
+interior. There exists k ∈ Z>0 such that both kxF and kxG are integer. Let w = k(xF + xG ),
+and Q = kP ∩ (w − kP ) = k(P ∩ (xF + xG − P )). Since P ∈ P, note that rQ is box-integer
+for all r ∈ Z>0 , that is, Q is fully box-integer. By the choice of xF and xG , the minimal face
+H of Q containing kxF satisfies aff(H) = k (aff(F ) ∩ −(xF + xG + aff(G))). Thus, the latter is a
+translation of aff(F )∩−aff(G). Since Q is fully box-integer, aff(H) has an equimodular face-defining
+matrix by Theorem 4.13, hence so has aff(F ) ∩ −aff(G) by translation. Since aff(F ) ∩ aff(G) can be
+described using the matrix of constraints of aff(F ) ∩ aff(G) and multiplying by −1 the right-hand
+sides corresponding to aff(G), we get an equimodular face-defining matrix for aff(F ) ∩ aff(G). 
+
+    Fully box-integer polyhedra do not inherit the Integer Carathéodory Property. Actually, they
+do not even inherit the integer decomposition property, as the classical example of polytope without
+the integer decomposition property P = conv ((0, 0, 0), (1, 1, 0), (1, 0, 1), (0, 1, 1)) is fully box-integer.
+To see that P is fully box-integer, note that in the minimal linear description of P given below,
+the matrix of constraints is totally equimodular. Since P is also integer, this implies that P is
+fully box-integer by Theorem 4.5. The point (1, 1, 1) is in 2P and can not be writen as an integer
+combination of the integer points of P , hence P does not have the integer decomposition property.
+                                                                   
+                                  
+                                              1 −1 −1                 0  
+                                                                       
+                                          3  −1    1    −1          0
+                             P = x∈R :                         x ≤
+                                  
+                                             −1 −1 1               0
+                                                                           
+                                                                          
+                                               1    1     1            2
+Nevertheless, given the strong integrality properties of fully box-integer polyhedra and as the above
+large subclass P has the Integer Carathéodory Property, it might be that many of them have the
+integer decomposition property. In this area, a long standing open question is known as Oda’s
+question [34]: is it true that every smooth polytope has the integer decomposition property? A
+full-dimensional polytope of Rn is simple if every vertex has n neighbors. A simple integer polytope
+is smooth if for every vertex v the generators of the associated minimal tangent cone form a basis
+of the lattice Zn .
+    The polyhedron of the example above is not smooth, and the following special case of Oda’s
+question is a reasonable first step to determine which fully box-integer polyhedra have the integer
+decomposition property.
+
+Open Problem 6.8. Do smooth fully box-integer polyhedra have the integer decomposition prop-
+erty?
+
+6.4    Box-TDIness for Conservative Functions
+In [14], the authors prove that the standard system describing the circuit cone is box-TDI if and
+only if the graph is series-parallel. We illustrate that polarity preserves the box-TDIness of cones
+by providing a box-TDI system for the cone of conservative function—polar of the circuit cone.
+
+
+
+                                                     24
+    Let G = (V, E) be an undirected graph. The set of edges connecting a given set of vertices
+and its complement is called a cut. A cut containing no other nonempty cut is called a bond. A
+set of edges is called a circuit if it induces a connected subgraph where every vertex has degree
+two. The minors of a graph are the graphs obtained by repeatedly contracting edges and deleting
+edges and isolated vertices. Given e ∈ E, the graphs obtained from G by respectively deleting and
+contracting e are denoted by G \ e and G/e. A graph is series-parallel if and only if contains no
+K4 minor [19].
+    The circuit cone Ccircuit(G) = cone{χC for all circuits C of G} is the cone generated by the
+incidence vectors of the circuits of G. Seymour [41] proved that Ccircuit (G) = {x ∈ RE : x ≥
+0, x(D \ e) ≥ xe for all cuts D of G and e ∈ D}. A function f : E → R is conservative if f (C) ≥ 0
+for each circuit C of G. These functions form the cone of conservative functions Ccons (G) = {x ∈
+RE : x(C) ≥ 0 for all circuits C of G}. By polarity [38, Corollary 29.2h], we have Ccons (G) =
+−Ccircuit(G)⋆ = cone{χe for all e ∈ E, χD\e − χe for all cuts D of G and e ∈ D}.
+    We show that box-TDI systems describing Ccons (G) only exist when G is series-parallel. In this
+case, we provide such a system in the following proposition.
+
+Proposition 6.9. The system 12 x(C) ≥ 0 for all circuits C of G is box-TDI if and only if the graph
+G is series-parallel.
+
+Proof. We first prove that if the graph G is not series-parallel, then its cone of conservative functions
+is not box-TDI. In this case, no system describing Ccons (G) is box-TDI. For a graph G = (V, E)
+and e ∈ E, one can see that Ccons (G \ e) and Ccons (G/e) are respectively obtained by deleting e’s
+coordinate in Ccons (G) ∩ {xe = +∞} and Ccons (G) ∩ {xe = 0}. Hence, taking minors preserves
+the box-TDIness of the cone of conservative functions. It remains to prove that Ccons (K4 ) is not
+box-TDI. Let us apply Theorem 1.4.
+    The nonequimodular matrix M of Figure 4 is the constraint matrix obtained by considering
+the inequalities associated with the three circuits formed by the three internal triangles of K4 . By
+Observation 4.11, M is face-defining for Ccons (K4 ) because 0 and the three conservative functions
+χ4 + χ5 − χ1 , χ4 + χ6 − χ2 and χ5 + χ6 − χ3 are affinely independent, belong to Ccons (K4 ) and
+satisfy M x = 0. Therefore, by point 3 of Theorem 1.4, the cone Ccons (K4 ) is not box-TDI.
+
+
+
+                                                                  
+                               1                       1 1 0 1 0 0
+                       4                   5      M = 1 0 1 0 1 0 
+                           2           3               0 1 1 0 0 1
+
+                                   6
+
+               Figure 4: The graph K4 and a face-defining matrix M of Ccons (K4 ).
+
+    Now, suppose that G is series-parallel. Then, [14, Theorem 1] asserts that the system x ≥ 0,
+x(D \ e) ≥ x(e) for all cuts D of G and e ∈ C is box-TDI. Hence the circuit cone of G is a box-
+TDI cone. By Lemma 5.3, Ccons (G) = −Ccircuit(G)⋆ is box-TDI. By Theorem 1.3, it remains to
+show that the system 12 x(C) ≥ 0 for all circuits C of G is TDI. [37, Corollary 22.5a] states that a
+system Ax ≤ 0 is TDI if and only if the rows of A form a Hilbert basis. In other words, it remains
+to show that any integer vector z in the circuit cone of G is a nonnegative integer combination
+of vectors of H = { 21 χC : C is a circuit of G}. [1, Theorem 1] asserts that, in graphs with no
+
+                                                   25
+Petersen minors, if p is an integer vector of the circuit cone such that p(C) is even for all cuts C
+of G, then p is a sum of circuits. Since the PetersenP  graph contains a K4 minor, [1, Theorem 1]
+applies to G. Since  2z satisfies the conditions, 2z =         C
+               P                                          C∈C χ for some family C of circuits of G.
+                      1 C
+Therefore, z = C∈C 2 χ .                                                                           
+
+   Note that the coefficients of the system in Proposition 6.9 are half-integral. We leave open the
+question of finding a box-TDI system with integer coefficients, which exists by [37, Theorem 22.6(i)]
+and Theorem 1.3.
+    By planar duality, there is a correspondance between the circuits of a planar graph and the
+bonds of its planar dual. This is used in [14] to obtain the box-TDIness of the standard system
+describing the cut cone of a series-parallel graph. Applying planar duality to Proposition 6.9
+provides the following: if the graph is series-parallel, then 12 x(B) ≥ 0 for all bonds B is a box-TDI
+system describing the polar of the cut cone. This is in fact an equivalence as one can check that
+the box-TDIness of the corresponding cone is preserved under taking minors and that the matrix
+of Figure 4 is face-defining when G = K4 .
+
+
+Acknowledgment
+We are grateful to András Sebő for his invaluable comments and suggestions.
+
+
+References
+ [1] B. Alspach, M. Goddyn, and C.-Q. Zhang. Graphs with the circuit cover property. Transactions
+     of the American Mathematical Society, 344:131–154, 1994.
+
+ [2] G. Appa. k-integrality, an extension of total unimodularity. Operations Research Letters,
+     13:159–163, 1993.
+
+ [3] G. Appa and B. Kotnyek. Rational and integral k-regular matrices. Discrete Mathematics,
+     275(1):1–15, 2004.
+
+ [4] S. Barnett. Matrices in control theory. R.E. Krieger, 1984.
+
+ [5] Y. Benchetrit. Integer round-up property for the chromatic number of some h-perfect graphs.
+     Mathematical Programming, 164(1):245–262, Jul 2017.
+
+ [6] J. H. Bevis and F. J. Hall. Some classes of integral matrices. Linear Algebra and its Applica-
+     tions, 48:473–483, 1982.
+
+ [7] K. Cameron. Polyhedral and algorithmic ramifications of antichains. Ph.D. Thesis, University
+     of Waterloo. (Supervisor: J. Edmonds), 1982.
+
+ [8] K. Cameron. A min-max relation for the partial q- colourings of a graph. part ii: Box perfection.
+     Discrete Mathematics, 74(1):15–27, 1989. Special Double Issue.
+
+ [9] P. Camion. Characterization of totally unimodular matrices. Proceedings of the American
+     Mathematical Society, 16(5):1068–1073, 1965.
+
+[10] X. Chen, Z. Chen, and W. Zang. A unified approach to box-mengerian hypergraphs. Mathe-
+     matics of Operations Research, 35(3):655–668, 2010.
+
+
+                                                 26
+[11] X. Chen, G. Ding, and W. Zang. A characterization of box-mengerian matroid ports. Mathe-
+     matics of Operations Research, 33(2):497–512, 2008.
+
+[12] X. Chen, G. Ding, and W. Zang. The box-tdi system associated with 2-edge connected spanning
+     subgraphs. Discrete Applied Mathematics, 157(1):118–125, 2009.
+
+[13] W. Cook. On box totally dual integral polyhedra. Mathematical Programming, 34(1):48–61,
+     1986.
+
+[14] D. Cornaz, R. Grappe, and M. Lacroix. Trader multiflow and box-tdi polyhedra. Submitted,
+     2016.
+
+[15] G. Ding, L. Feng, and W. Zang. The complexity of recognizing linear systems with certain
+     integrality properties. Mathematical Programming, 114(2):321–334, 2008.
+
+[16] G. Ding, L. Tan, and W. Zang. When is the matching polytope box-totally dual integral?
+     Mathematics of Operations Research, 43(1):64–99, 2018.
+
+[17] G. Ding and W. Zang. Packing cycles in graphs. Journal of Combinatorial Theory, Series B,
+     86(2):381–407, 2002.
+
+[18] G. Ding, W. Zang, and Q. Zhao. On box-perfect graphs. Journal of Combinatorial Theory,
+     Series B, 128:17–46, 2018.
+
+[19] R. Duffin. Topology of series-parallel networks. Journal of Mathematical Analysis and Appli-
+     cations, 10(2):303–318, 1965.
+
+[20] J. Edmonds. Submodular Functions, Matroids, and Certain Polyhedra, pages 11–26. Springer
+     Berlin Heidelberg, Berlin, Heidelberg, 2003.
+
+[21] J. Edmonds and R. Giles. Total dual integrality of linear inequality systems. Progress in
+     combinatorial optimization (Jubilee Conference, University of Waterloo,Waterloo, Ontario,
+     1982, W. R. Pulleyblank, ed.), pages 117–129, 1984.
+
+[22] L. R. Ford and D. R. Fulkerson. Maximal flow through a network. Canadian Journal of
+     Mathematics, 8:399–404, 1956.
+
+[23] A. Gerards and M. Laurent. A characterization of box 1d-integral binary clutters. Journal of
+     Combinatorial Theory, Series B, 65(2):186–207, 1995.
+
+[24] A. Ghouila-Houri. Caracterisation des matrices totalement unimodulaires. Comptes Rendus
+     Hebdomadaires des Seances de I’Academic des Sciences (Paris), 254:1192–1194, 1962.
+
+[25] D. Gijswijt. Integer decomposition for polyhedra defined by nearly totally unimodular matrices.
+     SIAM Journal on Discrete Mathematics, 19(3):798–806, 2005.
+
+[26] D. Gijswijt and G. Regts. Polyhedra with the integer carathéodory property. Journal of
+     Combinatorial Theory, Series B, 102(1):62–70, 2012.
+
+[27] I. Heller. On linear systems with integral valued solutions. Pacific Journal of Mathematics,
+     7(3):1351–1364, 1957.
+
+[28] I. Heller and C. B. Tompkins. An extension of a theorem of dantzig’s. In Linear Inequalities
+     and Related Systems. (AM-38), pages 247–254. Princeton University Press, 1956.
+
+                                                27
+[29] A. Hoffman and R. Oppenheim. Local unimodularity in the matching polytope. In B. Alspach,
+     P. Hell, and D. Miller, editors, Algorithmic Aspects of Combinatorics, volume 2 of Annals of
+     Discrete Mathematics, pages 201–209. Elsevier, 1978.
+
+[30] A. J. Hoffman and J. B. Kruskal. Integral boundary points of convex polyhedra. In Linear
+     Inequalities and Related Systems. (AM-38), pages 223–246. Princeton University Press, 1956.
+
+[31] B. Kotnyek. A generalization of totally unimodular and network matrices. Ph.D. Thesis,
+     London School of Economics, 2002.
+
+[32] J. Lee. Subspaces with well-scaled frames. Linear Algebra and its Applications, 114:21–56,
+     1989. Special Issue Dedicated to Alan J. Hoffman.
+
+[33] L. Lovász. Normal hypergraphs and the perfect graph conjecture. Discrete Mathematics,
+     306(10-11):867–875, 2006.
+
+[34] T. Oda. Problems on minkowski sums of convex lattice polytopes. arXiv:0812.1418, 2008.
+
+[35] J. Pap. Recognizing conic TDI systems is hard. Mathematical Programming, 128(1-2):43–48,
+     2011.
+
+[36] C. H. Papadimitriou and M. Yannakakis. On recognizing integer polyhedra. Combinatorica,
+     10(1):107–109, Mar 1990.
+
+[37] A. Schrijver. Theory of linear and integer programming. Wiley-Interscience series in discrete
+     mathematics and optimization. Wiley, 1999.
+
+[38] A. Schrijver. Combinatorial optimization: polyhedra and efficiency. Algorithms and combina-
+     torics. Springer-Verlag, Berlin, Heidelberg, New York, N.Y., et al., 2003.
+
+[39] A. Sebő. Path partitions, cycle covers and integer decomposition. In M. Lipshteyn, V. E.
+     Levit, and R. M. McConnell, editors, Graph Theory, Computational Intelligence and Thought:
+     Essays Dedicated to Martin Charles Golumbic on the Occasion of His 60th Birthday, pages
+     183–199. Springer Berlin Heidelberg, Berlin, Heidelberg, 2009.
+
+[40] P. Seymour. The matroids with the max-flow min-cut property. Journal of Combinatorial
+     Theory, Series B, 23(2):189–222, 1977.
+
+[41] P. Seymour. Sums of circuits. Graph theory and related topics (Proceedings Conference, Wa-
+     terloo, Ontario, 1977; J.A. Bondy, U.S.R. Murty,, 1:341–355, 1979.
+
+[42] H. J. S. Smith. On systems of linear indeterminate equations and congruences. Philosophical
+     Transactions of the Royal Society of London, 151:293–326, 1861.
+
+[43] K. Truemper and R. Chandrasekaran. Local unimodularity of matrix-vector pairs. Linear
+     Algebra and its Applications, 22:65–78, 1978.
+
+[44] A. F. J. Veinott and G. B. Dantzig. Integral extreme points. SIAM Review, 10(3):371–372,
+     1968.
+
+[45] G. Zambelli. Colorings of k-balanced matrices and integer decomposition property of related
+     polyhedra. Operations Research Letters, 35(3):353–356, 2007.
+
+
+
+                                               28
+

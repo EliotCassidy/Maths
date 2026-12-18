@@ -1,0 +1,2025 @@
+                                                                    GPT, THE COUNTEREXAMPLE MACHINE
+
+                                                                                         COUNT EX MACHINA*
+
+
+                                                   Abstract. This document reports over 15 counterexamples found using GPT Pro over the course of
+                                                   12 months, for problems in combinatorics, number theory, convexity, analysis, and other areas. The
+                                                   counterexamples concern both (reasonably) well-known problems as well as lesser known instances.
+                                                   The counterexamples are accompanied by the repo https://github.com/suvrit/count-ex-machina, and we
+arXiv:2608.29595v1 [math.CO] 30 Aug 2026
+
+
+
+
+                                                   warmly welcome new contributions toward helping building a rich “open-source countex library.”
+
+
+
+
+                                                                                         1. I NTRODUCTION
+                                           AI assisted mathematics has literally exploded; as of writing this document, the website [AIMath]
+                                           lists 438 as of Aug. 9, 2026 (and 506 as of Aug. 25, 2026!) proofs and disproofs of a variety
+                                           of mathematical questions. Our focus in this manuscript is on counterexamples that refute a
+                                           conjecture or provide a disproof of some problem, providing both a human friendly proof and a
+                                           machine-verifiable certificate.
+                                           Why counterxamples? The typical asymmetry between proving a claim (universal quantification)
+                                           versus disproving (existence of one counterexample) makes it particularly attractive to prioritize
+                                           AI-assisted search. And available AI assistants have been strikingly successful in 2026 at constructing
+                                           counterexample. Ten noteworthy conjectured claimed to be disproved by AI in 2026 include:
+                                               (i) the Jacobian conjecture in 3 dimensions by an explicit Keller map (Alpöge, 2026);
+                                              (ii) the Erdős unit-distance conjecture, disproved at OpenAI (2026b); with an explicit exponent by Sawin
+                                                   (2026), and a human-verified digest by Alon et al. (2026);
+                                             (iii) the Gaussian completely monotone conjecture (Gu and Sellke, 2026);
+                                             (iv) conjectured log-convexity of Fisher information along heat flow (Zou et al., 2026);
+                                              (v) Litvak’s Gaussian-minima conjecture (Kunisky, 2026);
+                                             (vi) the pairwise-independent correlation gap (Ramachandra and Natarajan, 2026);
+                                            (vii) near-quadratic Elekes–Rónyai expansion (Liu, 2026);
+                                           (viii) the Gaussian moments conjecture (Long, 2026a);
+                                             (ix) the xz- and Mathieu conjectures for SU (2) (Long, 2026b); and
+                                              (x) conjectured Schur positivity of claw-free chromatic symmetric functions (Matherne and Morales, 2026).
+                                             But refutation is not the only aspect the models have been exemplary at: the document (OpenAI,
+                                           2026a) includes 10 results obtained by OpenAI’s internal Astra model, with several results accom-
+                                           panied by machine-checkable Lean certificates.1 And the noted collection [AIMath] lists several
+                                           successful proofs. Though a more mixed set of results from problems designed to challenge AI
+                                           approaches is in the “First Proof” (Abouzaid et al., 2026) project, where it seems so that AI has
+                                           not yet managed to make breakthroughs. Continuing the topic of conjectures and their mechanical
+                                           verification, this new project seems like a wonderful resource (Firsching et al., 2026).
+                                              Date: Draft of August 9, 2026 (see https://github.com/suvrit/count-ex-machina for the whole timeline).
+                                              2020 Mathematics Subject Classification. Primary 68T01, 00A30; Secondary 05E05, 15A42, 26D10, 60E15, 68W40.
+                                              Key words and phrases. AI-assisted mathematics, counterexamples, real stable polynomials, Schur positivity, matrix
+                                           inequalities, determinantal point processes, reproducible mathematics.
+                                              * Project name used to future proof against possible multiple contributors. The first version is authored by Suvrit
+                                           Sra (s.sra@tum.de; TU Munich, Dept. of Math, School of CIT.).
+                                              1Allegedly, as of this writing, the claimed disproof of the Connes rigidity conjecture is invalid, because the AI
+
+                                           system silently used a group with an infinite center, which violates the conjecture’s framing.
+                                                                                                     1
+   2                                                COUNT EX MACHINA
+
+
+   Our Philosophy. First, a short word on our raison d’être. This work started with the author’s
+   effort in collecting some of the AI-assisted disproofs we found over the past 12 months. Importantly,
+   we wanted our exposition of the collected results to be human-readable and human-verifiable, while
+   honestly crediting AI for the heavy-lifting;2. In some cases, we share refinements that further
+   enrich the discussion. We supplement the exposition with source code that can be used to machine-
+   verify counterexamples. Though ultimately, it is for the joy of understanding mathematics, of
+   proving and disproving claims, and of sharing progress with others that underscores our motivation;
+   the machine-checkable component is there to support this ideal, beyond mere pedantic necessity.
+
+
+                       2. S UMMARY OF THE COUNTEREXAMPLES AND RESOLUTIONS
+     Some simple criteria for including counterexamples emerged when preparing this manuscript. We
+   hope to use these criteria as a rough yardstick for gauging new contributions to the collection. In
+   particular, we propose the following simple criteria:
+   Definition 2.1 (Admission criteria). (1) The refuted statement appeared publicly before the
+       counterexample was sought (e.g., in a paper or preprint, a problem list, a talk, or in a public
+       post, etc.). The public appearance condition excludes statements invented in order to be refuted.
+   (2) The original hypotheses and quantifiers are fully preserved. Counterexample to a strengthening
+       or any modification of the original problem are not admitted as refutations.3
+   (3) The refutation is independently verifiable, through exact arithmetic, an interval certificate, an
+       analytic calculation, proof assistant, etc.
+   Note about problems. Most of the statements studied in the current manuscript involve problems
+   that are likely well-known to specialists but not well-known more broadly. Our collection is open
+   to everybody for contributions, as long as the contributions meet the minimalistic criteria listed
+   above. Moreover, we neither enforce nor advocate any particular verifier, but we do expect every
+   contributor to ensure verification. This manuscript is accompanied by a supporting git repo:
+   https://github.com/suvrit/count-ex-machina, which is a living repo and will be the definitive resource
+   on any bugfixes, improvements, additions or otherwise, and we welcome contributions.
+                     Table 1: Summary of counterexamples. [EC] denotes Exact
+                     Certificate; [IC] denotes Interval Certificate.
+
+   Problem statement                                          Certificate(s)
+   Borcea–Brändén Problem 35: existence of Explicit polynomial (deg-5) with immanantal ob-
+1. Johnson polynomial representation for stable struction. [EC]; human proof Thm. 3.4.
+   polynomials (Borcea et al., 2009)
+   Borcea–Brändén Problem 38: Stable polyno- Exact Schur-basis expansion; four violating parti-
+2. mial Permanent-On-Top (Borcea et al., 2009) tions. [EC]; human proof Thm. 3.3.
+   Borcea–Brändén Problem 36: Schur positivity Determinantal polynomial in Schur-basis with
+3. of symmetric stable polynomials (2009)       [s(15 ) ]q = −2972. [EC]; human proof Thm. 3.7.
+   Borcea–Brändén Problem 37: stable Schur Schur-positive member of the same family with
+4. inequality (lower endpoint) (2009)                        5
+                                                a(15 ) < f (1 ) a(5) . [EC]; human proof Thm. 3.10.
+
+
+      2For instance, it is quite unclear from numerous new (clearly AI-assisted) works appearing on the arXiv whether
+
+   humans are fairly acknowledging AI’s role; our repository is dedicated to collecting results that can be largely attributed
+   to AI, though without trying to be either philosophic or pedantic about “who did what?”
+      3It may well be that a modified statement is the more “natural” one, but given the automation involved, to be
+
+   pedantically correct, we cannot admit any changes, unless the modified version itself satisfies condition 1.
+                                        GPT, THE COUNTEREXAMPLE MACHINE                                            3
+
+
+    Problem statement                                     Certificate(s)
+    McSwiggen and Sahi (2026, Theorem 2.1): Failure of Schur (and thus also log-) convexity
+ 5. Claimed log- and Schur-convexity of a ratio of (rank 2). [EC]; human proof Thm. 4.2.
+    Macdonald polynomials
+    (Coffey and Csordas, 2013, Conj. 2.5) Turán           Rigorous interval evaluation for n = 9. [IC]; (re-
+ 6. inequalities for Jacobi-Theta derivatives Φ(n)        duction in Thm. 5.2).
+                                                                                               √
+    Variance-sensitive Matrix Spencer (Bandeira,          Diagonal family with discrepancy Θ( log n). [EC];
+ 7. 2016, Prob. 4.25)                                     human proof Thm. 6.2.
+    Mixed-norm ∥AT B∥2p,q ≤ ∥AT A∥p,p ∥B T B∥q,q          Explicit analytic disproof; [EC]; human proof
+ 8. for 1 ≤ p ≤ q (Sah et al., 2020)                      Thm. 7.3.
+    The same question at B = A: ∥Z∥2s,q ≤                 Explicit disproof via a rank-2 21 × 21 PSD matrix;
+ 9. ∥Z∥ ∥Z∥ for completely positive Z                     [IC]; no closed-form disproof; 7.5).
+         s,s   q,q
+    “Quantum”                    coupon-collector:        Disproof via rational 3 × 3 matrices with n = 6;
+10. P          |S|−1  −1 ?                                [EC]; human proof Thm. 8.4.
+      ∅̸=S (−1)      XS ≻ 0 (Sra, 2017a).
+                                    ?
+    O’Donnell (2015) ∥A − D∥21 ≤ C∥λ(A) − D∥1 , Givens-rotation family with a rational lower-
+11. where A is PSD and D = diag(A).             bound; [EC]; human proof Thm. 9.2.
+
+                         Additional Examples (relegated to the Appendix)
+
+
+    Courtade (2017): V (K+L+B)1/d V (B)1/d +              Disproof in R4 : zonotope plus two segments; [EC];
+12. V (K)1/d V (L)1/d ≤ V (K+B)1/d V (L+B)1/d .           human proof Thm. A.2.
+    Mariet and Sra (2015)’s feasible-step for a           Exact 2 × 2 feasible update violating likelihood
+13. Picard iteration for DPP likelihood ascent.           ascent. [EC]; human proof Thm. A.10.
+                         V [(X+Y )/2]
+    The divergence log √               is a squared       Cubic realizable as a volume polynomial; violates
+14.                        V (X)V (Y )
+    distance for convex bodies (Sra, 2013).√              triangle inequality. [EC]; human proof Thm. A.6.
+    Lorentzian Jensen–Bregman metrics: JG a               Disproof via same cubic viewed as a Lorentzian
+15. semimetric for all homogeneous Lorentzian G.          polynomial. [EC]; human proof Cor. A.7.
+    An SDD matrix has a marginal Nyström error            Disproof via an integer 4 × 4 matrix. [EC]; human
+16. reduction(Amsel et al., 2026, Prob. 4.6(b)).          proof Thm. A.12.
+
+
+
+
+                                    3. B ORCEA –B RÄNDÉN AIM PROBLEMS
+    3.1. Problems 35 and 38: mixed-determinant representation and Permanent-On-Top.
+    Posed by Borcea and Brändén (2009); counterexample found by GPT-5 (Pro) (2026-01-10); formalized by
+    S. Sra; audited by S. Sra.
+
+      A polynomial f ∈ R[z1 , . . . , zn ] is real stable if f (z1 , . . . , zn ) ̸= 0 whenever every zi has strictly
+    positive imaginary part. A homogeneous          symmetric polynomial of degree d expands uniquely in
+    the basis of Schur polynomials as p = λ⊢d aλ sλ ; we say p is Schur-positive if every aλ ≥ 0. For
+                                                P
+
+    a partition λ ⊢ d we write f λ for the number of standard Young tableaux of shape λ, λ′ for the
+    conjugate partition, and, for a d × d matrix A = (aij ),
+                                                         X              d
+                                                                        Y
+                                         Immλ (A) :=           χλ (σ)         aiσ(i) ,
+                                                        σ∈Sd            i=1
+4                                                 COUNT EX MACHINA
+
+
+for the immanant induced by the irreducible character χλ of Sd . The two extreme cases are
+Imm(1d ) = det and Imm(d) = per. Next, for n × n matrices A1 , . . . , Am the mixed-determinant is
+                                                       X
+                        η(A1 , . . . , Am ) :=                    det(A1 [S1 ]) · · · det(Am [Sm ]),
+                                                  (S1 ,...,Sm )
+
+where the sum runs over all ordered partitions of {1, . . . , n} into disjoint sets S1 , . . . , Sm , and A[S]
+denotes the principal submatrix of A with rows and columns in S. When A ⪰ 0 the polynomial
+η(z1 A, . . . , zn A) is symmetric, homogeneous, real stable, and has the (Schur-positive) representation
+                                                          X
+                             η(z1 A, . . . , zn A) =              Immλ′ (A)sλ (z1 , . . . , zn ).
+                                                          λ⊢n
+The two problems below ask how far those properties go the other way.
+
+    Problem 3.1 (As posed: Borcea–Brändén, AIM problem list (2009), Problem 35). Characterize
+    all symmetric, real stable and homogeneous polynomial of degree d in n variables. Is it in fact
+    so that if p is such a polynomial, then there is a d × d positive semidefinite d × d matrix A
+    such that
+                                   p(z1 , . . . , zn ) = η(z1 A, . . . , zn A)?
+    This is not obvious even for n = 2.
+
+
+    Problem 3.2 (As posed: Borcea–Brändén, AIM problem list (2009), Problem 38). Lieb’s
+    Permanent-On-Top (POT) Conjecture for the symmetric group on d elements [J,L] asserts
+    that if A is a d × d positive semi-definite matrix then Immλ (A) ≤ f λ per(A) for all λ ⊢ d. An
+    affirmative answer to the following problem would in particular imply the validity of the POT
+    Conjecture.
+    Problem 38. Let p be as in Problem 36. Is aλ ≤ f λ a(1d ) for all λ ⊢ d?
+
+    We answers to the above problems are negative. Let S = x1 + · · · + x5 and define the polynomial
+                                                 5 
+                                                 Y                X                5
+                                                                                    Y
+(3.1)                    p(x1 , . . . , x5 ) =         xi + 5                xj =         (5S − 4xi ).
+                                                                      j̸=i
+                                                 i=1                                i=1
+Every factor has strictly positive coefficients, hence has positive imaginary part whenever all variables
+do; therefore p is real stable. Moreover, p is symmetric, homogeneous of degree five in five variables,
+and has strictly positive monomial coefficients.
+Theorem 3.3 ([Disproof]: Stable Permanent-On-Top, AIM Problem 38). The polynomial (3.1)
+satisfies all hypotheses of Problem 3.2 but violates aλ ≤ f λ a(15 ) .
+Proof. A short explicit calculation shows that p has the Schur expansion
+     p = 625s(5) + 4500s(4,1) + 7125s(3,2) + 8150s(3,1,1) + 7525s(2,2,1) + 6580s(2,1,1,1) + 1281s(15 ) .
+For λ = (3, 2), the hook-length formula gives f (3,2) = 5, whereas
+                                             7125 > 5 · 1281 = 6405.
+The same upper endpoint fails for (3, 1, 1), (2, 2, 1), and (2, 1, 1, 1). The accompanying source
+package reconstructs the monomial expansion and inverts the Kostka matrix over Z.              □
+  The polynomial also has a diagonal positive-definite mixed-determinant representation. For
+j = 1, . . . , 5, let Dj denote 5I except for the j-th entry being just 1. Then the multivariate Johnson
+polynomial satisfies
+                                     η(x1 D1 , . . . , x5 D5 ) = p(x1 , . . . , x5 ).
+                                  GPT, THE COUNTEREXAMPLE MACHINE                                                           5
+
+
+Theorem 3.4 ([Disproof]: common-matrix representation, AIM Problem 35). There is no 5 × 5
+Hermitian positive semidefinite matrix A such that p(x1 , . . . , x5 ) = η(x1 A, . . . , x5 A).
+
+Proof. Since η(x1 A, . . . , x5 A) is Schur positive with immanants as coefficients, the representation
+p(x) = η(x) would identify the Schur coefficients (up to normalization). Since Lieb’s permanental
+dominance inequality is known to hold in size five (indeed in size ≤ 13 (Wanless, 2022) it is known),
+it would force aλ ≤ f λ a(15 ) for every λ ⊢ 5. But this contradictions Theorem 3.3, hence there cannot
+be any PSD A for which p(x) = η(x1 A, . . . , x5 A).                                                  □
+
+Remark 3.5 (Scope). The example is Schur-positive, and its lower endpoint inequalities hold,
+so it refutes neither Problem 3.6 nor Problem 3.9; those require the positive-definite pencils
+of Theorems 3.7 and 3.10 below. The full independent audit is included as counterexamples/
+aim-problems/artifacts/.
+
+3.2. Problem 36: stable Schur positivity. Theorem 3.7: Posed by Borcea and Brändén (2009);
+counterexample found by GPT-5.6 (Pro) (2026-07-30); formalized by S. Sra; audited by S. Sra.
+
+  We keep the notation of the previous section. Problem 3.6 asks whether stability forces a
+Schur-positive representation.
+
+  Problem 3.6 (As posed: Borcea–Brändén, AIM problem list (2009), Problem 36). Let p be
+  a symmetric, real stable and homogeneous polynomial of degree d in n variables with d ≤ n
+  and suppose that p has at least one positive (and then all non-negative) coefficients in the
+  monomial basis. Is p Schur-positive? That is, when p(z1 , . . . , zn ) is expanded in the Schur-basis
+                                                            X
+                                    p(z1 , . . . , zn ) =         aλ sλ (z1 , . . . , zn ),
+                                                            λ⊢d
+  is aλ ≥ 0 for all λ ⊢ d?
+
+  The answer to Problem 3.6 is no already at d = n = 5. Let
+                                                                                                                 
+              38   19   19    2   36            38         19   19     17    21               38     34   19   17   36
+             19   38   2    19   36          19         38   17     19    21            34      38   17   19   36
+        J1 = 19    2   38   19   36 ,   J2 = 19         17   38     34    36 ,     J3 = 19      17   38   19   21 ,
+                                                                                                                 
+               2   19   19   38   36            17         19   34     38    36               17     19   19   38   21
+              36   36   36   36   72            21         21   36     36    42               36     36   21   21   42
+
+
+                                                                                                 
+                               38     4   19    2    21                  8       4    4        2   6
+                              4      8   2     4    6                 4      38    2       19   21
+                         J4 = 19     2   38    4    21 ,         J5 = 4       2    8        4   6 ,
+                                                                                                  
+                                2     4   4     8    6                   2      19    4       38   21
+                               21     6   21    6    42                  6      21    6       21   42
+
+and define the determinantal polynomial
+
+                                                             1     X5        
+(3.2)                              q(x1 , . . . , x5 ) =        det      xi Ji .
+                                                            648      i=1
+
+Theorem 3.7 ([Disproof]: stable Schur positivity, AIM Problem 36). The polynomial (3.2) is
+symmetric, homogeneous of degree five in five variables, real stable, and all 126 of its ordinary
+monomial coefficients are strictly positive, yet it is not Schur positive, since
+
+                                               [s(15 ) ] q = −2972 < 0.
+6                                             COUNT EX MACHINA
+
+
+Proof. The leading principal minors of Ji are
+                                      ∆1  ∆2    ∆3     ∆4      ∆5
+                                 J1   38 1083 28728 202176 1119744
+                                 J2   38 1083 28728 202176 1119744
+                                 J3   38 288 8208 202176 1119744
+                                 J4   38 288 8208 46656 1119744
+                                 J5    8 288 1728 46656 1119744,
+all positive, so Sylvester’s criterion gives Ji ≻ 0; hence q is real stable, and homogeneity of degree 5
+is immediate. Exact expansion of the determinant in the monomial basis gives
+                      q = 1728m(5) + 19440m(4,1) + 66555m(3,2) + 140910m(3,1,1)
+                           + 250440m(2,2,1) + 547405m(2,1,1,1) + 1182860m(15 ) .
+Inverting the Kostka matrix over Z in the partition order (5), (4, 1), (3, 2), (3, 1, 1), (2, 2, 1), (2, 1, 1, 1), (15 )
+translates q into the Schur basis, yielding
+q = 1728s(5) + 17712s(4,1) + 47115s(3,2) + 56643s(3,1,1) + 62415s(2,2,1) + 56437s(2,1,1,1) − 2972s(15 ) .
+The last coefficient alone also follows from the single integer identity
+    [s(15 ) ]q = 1728 − 2(19440) − 2(66555) + 3(140910) + 3(250440) − 4(547405) + 1182860 = −2972.
+The accompanying source package recomputes the Schur expansion in a second, independent way,
+and every step uses rational arithmetic only.                                             □
+Remark 3.8 (Origin of the pencil). The matrices are not a numerical accident. Let V = ker B ∼  = S (3,2) ,
+where B maps the permutation module on 2-subsets of [5] to R5 by eab 7→ ea + eb , let Pi be the
+rank-three projection attached to the point stabilizer of i, and let G be the GramPmatrix of the chosen
+basis of V . Then Ji = 2G(I + 5Pi ), and the whole one-parameter family det( i xi (I + tPi )) has a
+closed Schur expansion whose s(15 ) coefficient turns negative for t large; t = 5 clears denominators.
+Appendix C develops this construction in full.
+3.3. Problem 37: Schur-style inequality for stable polynomials. Theorem 3.10: Posed by
+Borcea and Brändén (2009); counterexample found by GPT-5.6 (Pro) (2026-07-30) and bugfixed by Opus 5
+(2026-08-10); formalized by S. Sra; audited by S. Sra.
+     Next, we close off the lower endpoint analog of Problem 3.2 (which concerned aλ ≤ f λ a(1d ) ).
+
+
+     Problem 3.9 (As posed: Borcea–Brändén, AIM problem list (2009), Problem 37). If A is
+     a d × d matrix then det(A) = Imm(1d ) (A) and per(A) = Imm(d) (A), where (1d ) = (1, . . . , 1)
+     and (d) = (1d )′ = (d, 0, . . . , 0). Schur’s inequality [J,L] asserts that if A is a d × d positive
+     semi-definite matrix then Immλ (A) ≥ f λ det(A) for all λ ⊢ d, where f λ is the number of
+     standard Young tableaux of shape λ. A natural real stable extension of this result would be as
+     follows.
+     Problem 37. Let p be as in Problem 36. Is aλ ≥ f λ a(d) for all λ ⊢ d?
+
+   The lower endpoint needs a different member of the same family, because it needs a witness that
+is Schur positive. Let G be the Gram matrix of the basis of V that produced the Ji ,
+                                                4      2   2   1   3
+                                                                   
+                                              2       4   1   2   3
+                                                                   
+                                              2
+                                            G=        1   4   2   3
+                                                                    ,
+                                              1       2   2   4   3
+                                                3      3   3   3   6
+                                  GPT, THE COUNTEREXAMPLE MACHINE                                              7
+
+
+put Jei := (4Ji + 2G)/5, again a symmetric positive-definite integer matrix, and define
+                                                             1      X5         
+(3.3)                             qe(x1 , . . . , x5 ) =        det       xi Jei ,
+                                                           5184       i=1
+
+which is p4 in the notation of Appendix C.
+Theorem 3.10 ([Disproof]: lower endpoint, AIM Problem 37). The polynomial (3.3) satisfies
+every hypothesis of Problem 3.9, yet it violates the lower endpoint inequality aλ ≥ f λ a(d) : at λ = (15 ),
+          5
+where f (1 ) = 1,
+                                        a(15 ) = 69 < 125 = a(5) .
+
+Proof. The leading principal minors of the Jei are
+                                       ∆1     ∆2    ∆3     ∆4     ∆5
+                                 Je1   32     768 17280 118800 648000
+                                 Je2   32     768 17280 118800 648000
+                                 Je3   32     240 5760 118800 648000
+                                 Je4   32     240 5760 32400 648000
+                                 Je5    8     240 1440 32400 648000,
+all positive, so Jei ≻ 0 and qe is real stable, symmetric and homogeneous of degree five by the
+argument used for (3.2). It can be verified that qe has the Schur positive representation
+(3.4)   qe = 125s(5) + 1100s(4,1) + 2545s(3,2) + 3110s(3,1,1) + 3321s(2,2,1) + 2972s(2,1,1,1) + 69s(15 ) ,
+which can be obtained by starting with the direct monomial basis expansion
+qe = 125m(5) + 1225m(4,1) + 3770m(3,2) + 7980m(3,1,1) + 13846m(2,2,1) + 30004m(2,1,1,1) + 64472m(15 ) ,
+                                                                                                         5
+from which upon inverting the Kostka matrix in the same partition order yields (3.4). Now f (1 ) = 1,
+so the lower endpoint at λ = (15 ) would require 69 ≥ 125. It is the only partition at which the
+inequality fails: the remaining six hold, the tightest being λ = (4, 1) with 1100 ≥ 4 · 125.      □
+
+
+
+               4. S CHUR - CONVEXITY OF A RATIO OF M ACDONALD POLYNOMIALS
+Posed by McSwiggen and Sahi (2026); counterexample found by GPT-5.6 (Pro) (2026-05-14); formalized by
+S. Sra; audited by S. Sra.
+  Let Pλ (x; q, t) denote the Macdonald polynomial in the monic normalization of Macdonald (1998),
+with parameters q, t ∈ (0, 1) over a partition λ with at most n parts. At q = t it specializes to the
+Schur polynomial sλ (x). The statement concerns two convexity properties of the map λ 7→ Ωλ (x; q, t)
+on partitions studied by McSwiggen and Sahi (2026): log-convexity, and Schur-convexity (i.e., λ ⪰ µ
+implies Ωλ ≥ Ωµ ). The normalization Ωλ is defined inside the quoted statement.
+
+  Problem 4.1 (As posed: C. McSwiggen and S. Sahi (2026), Theorem 2.1). For all q, t ∈ (0, 1),
+  a > 0, and x ∈ Lq,t,a
+                    n , the function λ 7→ Ωλ (x; q, t) is log-convex and Schur-convex.
+  Here, by §2.1 of the same paper, Ωλ (x; q, t) = Pλ (x; q, t)/Pλ (tδ ; q, t) is the Macdonald polynomial
+  normalized to 1 at the principal specialization tδ = (tn−1 , tn−2 , . . . , 1), and the scaled, t-shifted,
+  dominant q-lattice is
+                          n                                                                 o
+          Ln = Lq,t,a
+                n     = (aq −µ1 tn−1 , aq −µ2 tn−2 , . . . , aq −µn ) : (µ1 ≥ . . . ≥ µn ) ∈ Zn ⊂ Rn .
+8                                         COUNT EX MACHINA
+
+
+Theorem 4.2 ([Disproof]: Theorem 2.1 of McSwiggen and Sahi (2026)). The stated Schur-convexity
+fails already in rank two.
+Proof. Set q = t = r ∈ (0, 1), a = 1, and choose lattice index ν = (1, 0). The resulting lattice point
+is x = (1, 1). Let λ = (2, 0) and µ = (1, 1); then λ ⪰ µ. At q = t, Macdonald polynomials specialize
+to Schur polynomials, and direct evaluation gives
+                                                3                              1
+                        Ω(2,0) (1, 1; r, r) =       2
+                                                      ,   Ω(1,1) (1, 1; r, r) = .
+                                              1+r+r                            r
+              2               2
+But 1 + r + r − 3r = (1 − r) > 0, so Ω(2,0) < Ω(1,1) for every 0 < r < 1, opposite to Schur-convexity.
+At r = 1/2, the values are 12/7 < 2.                                                                □
+Remark 4.3 (Scope). The specialization q = t is a convenience.       Appendix D carries the reversal for
+all q, t ∈ (0, 1), with gap (1 − t)2 (1 − qt)/ t(1 + t)(1 − qt2 ) , and shows it is admissible whenever
+                                                                 
+
+t = q k for a positive integer k — the case above being k = 1. It also locates the failure, in a
+determinant shift that the principal-specialization normalization does not commute with, and shows
+that the 1n -normalized ratio
+                                           Wλ = Pλ (x)/Pλ (1n )
+satisfies in this case exactly the inequality Ωλ violates.
+
+
+            5. L OG - CONCAVITY OF ALL D ERIVATIVES OF THE J ACOBI - THETA KERNEL
+Posed by Coffey and Csordas (2014); counterexample found by GPT-5.5 (Pro) (2026-02-22); formalized by
+S. Sra; audited by S. Sra.
+  The kernel Φ below is the Jacobi theta kernel whose cosine transform is the Riemann ξ-function.
+A positive function g is strictly log-concave when (g ′ )2 − gg ′′ > 0, so the assertion Jn (t) > 0 says
+that the (n − 1)st derivative Φ(n−1) is strictly log-concave.
+
+    Problem 5.1 (As posed: G. Csordas (2014), Open Problem 4.13, restating Coffey–Csordas
+    Conjecture 2.5). ([5, Conjecture 2.5]) Show that the derivatives of the Jacobi theta function,
+    Φ(t), are (strictly) log-concave on R; that is, for each n ∈ N,
+                       Jn (t) := (Φ(n) (t))2 − Φ(n−1) (t)Φ(n+1) (t) > 0     for t ∈ R.
+    Here, byP(4.2) of the same paper, the Jacobi theta function (without the usual factor 4) is
+    Φ(t) := n≥1 πn2 2πn2 e4t − 3 exp 5t − πn2 e4t .
+                                                 
+
+
+
+Theorem 5.2 ([Disproof]; computer-assisted proof). At n = 9 and t = 1/50, one has J9 (t) < 0.
+Proof. Put u = πm2 e4t and define integer polynomials
+                      P0 (u) = 2u − 3,      Pk+1 (u) = 4uPk′ (u) + (5 − 4u)Pk (u).
+Termwise differentiation gives
+                                                  X
+                                     Φ(k) (t) =         πm2 e5t−u Pk (u).
+                                                  m≥1
+Outward-rounded interval summation, with an explicit geometrically bounded tail, yields
+                               Φ(8) (1/50) ≈ 2.95940368409056694 · 108 ,
+                               Φ(9) (1/50) ≈ 5.80442287530267756 · 109 ,
+                              Φ(10) (1/50) ≈ 2.02040519425950258 · 1011 ,
+                                  GPT, THE COUNTEREXAMPLE MACHINE                                             9
+
+
+and an interval for J9 (1/50) contained strictly in the negative half-line, centered at
+                                       −2.61006208371358922 · 1019 .
+The source package contains a high-precision evaluator and a Sage RealIntervalField certificate.
+The negative margin is many orders of magnitude larger than the certified truncation error.  □
+Remark 5.3. GPT-5.5 managed to prove the Turán inequalities for Φ(n) for n = 2 and n = 3; while
+we were attempting an inductive proof to generalize those proofs to all n is when the counterexample
+popped up. However, we have not yet verified whether the Turán inequalities hold for all n ≤ 8.
+
+
+                             6. VARIANCE - SENSITIVE M ATRIX S PENCER
+Posed by A. S. Bandeira (2016); counterexample found by GPT-5.5 (Pro) (2026-05-24); formalized by
+E. Akbaş and S. Sra (2026); audited by S. Sra; contributed by S. Sra.
+                                                                                     Pn
+   For symmetric matrices A1 , . . . , An the discrepancy is disc(A1 , . . . , An ) = minx∈{±1}n ∥ i=1 xi Ai ∥op .
+                                   √
+Spencer’s theorem gives an O( n) bound in the scalar case (and thus             √ also for the commuting
+matrix case); the Matrix Spencer conjecture asks for the same O( n) bound for n symmetric             √
+contractions of size n × n. The variance-sensitive strengthening replaces the ambient scale n by
+                                                 1/2                            √
+the intrinsic variance parameter ∥ ni=1 A2i ∥op , which never exceeds n and is often far smaller; it
+                                       P
+
+is the parameter that controls the norm of a random signing in matrix concentration, and Kyng
+et al. (2020) establish the strengthened bound in the rank-one case.
+
+  Problem 6.1 (As posed: Remark 4.25 of A. S. Bandeira’s problem collection (2016).). There
+  exists a universal constant C, such that for any choice of n symmetric matrices A1 , . . . , An ∈
+  Rn×n satisfying ∥Ai ∥op ≤ 1 there exists a coloring x ∈ {±1}n , such that
+                                        n                        n           1/2
+                                        X                        X
+                                              x i Ai        ≤C         A2i         .
+                                        i=1            op        i=1         op
+
+
+   The disproof recorded here is not a new contribution of the present manuscript: the family
+reported below is taken from Theorem A.1 of Akbaş and Sra (2026), the first refutation of the
+conjecture; but we couldn’t resist including it here as an illustration.
+   Fix an integer m ≥ 2 and set n = 2m , so that the matrices below are n × n and there are n of
+them: the dimension is not inflated relative to the number of summands. Index coordinates by
+s = (s1 , . . . , sm ) ∈ S := {±1}m , so |S| = n. Write p = (1, . . . , 1) and q = (−1, . . . , −1), choose any
+U ⊆ S \ {p, q} with |U | = m, put F = S \ U , and fix a bijection π : {m + 1, . . . , n} → F ; note that
+p, q ∈ F . Define diagonal matrices
+                                si                           1
+(6.1)               (Ai )s,s = √    (1 ≤ i ≤ m),      Ak = √ Eπ(k),π(k) (m < k ≤ n),
+                                 m                            m
+                                                                                                √
+where Er,r is the diagonal matrix with a single 1 in coordinate r. Each ∥Ai ∥op = 1/ m ≤ 1, so the
+family is admissible.
+Theorem 6.2 ([Disproof]: variance-sensitive Matrix Spencer). For the family (6.1),
+                                                          n                   1/2
+                                               m−1       X            q
+                       disc(A1 , . . . , An ) = √ ,          A2i    = 1+ m   1
+                                                                               ,
+                                                 m       i=1     op
+                                                 √            √
+so the ratio of the two sides equals (m − 1)/ m + 1 = Θ( log n). No universal constant C can
+therefore satisfy the variance-sensitive bound, already for n matrices of size n × n.
+10                                            COUNT EX MACHINA
+
+                                                       P    2
+Proof. Since the matrices are diagonal, so is            i Ai , and its sth entry is
+                           m 2           n
+                           X s  i
+                                         X    1                  1
+                                    +           1{s = π(k)} = 1 + 1{s ∈ F },
+                           i=1
+                               m        k=m+1
+                                              m                  m
+                          1
+whence ∥ i A2i ∥op = 1 + m
+            P
+                            .
+  For the discrepancy, let x ∈ {±1}n be an arbitrary signing and X = ni=1 xi Ai , so that
+                                                                    P
+
+                                          m
+                                      1 X             1
+                              Xs,s = √       xi si + √ 1{s ∈ F }xπ−1 (s) .
+                                       m i=1          m
+Evaluating at the coordinate s = (x1 , . . . , xm ) ∈ S makes the first sum equal to m, so
+                                                      m     1      m−1
+                             ∥X∥op ≥ |Xs,s | ≥ √ − √ = √ .
+                                                      m     m         m
+This bound is attained. Take x1 = · · · = xm = 1 and xkp = −1, xkq = 1, where kp = π −1 (p) and
+                                                        √
+kq = π −1 (q), with the remaining signs arbitrary. Then mXs,s = m     j=1 sj + 1{s ∈ F }xπ −1 (s) , which
+                                                                    P
+
+equals m − 1 at   s =  p and −(m  −  1) at s =
+                                             √ q. For every other s the vector is neither√all-plus nor
+all-minus, so | j sj | ≤ m − 2 and hence | mXs,s | ≤ m − 1. Thus ∥X∥op = (m − 1)/ m, and the
+                P
+
+infimum over signings is exactly that.                      √
+   Dividing the two displayed quantities gives (m − 1)/ m + 1, which grows without bound as
+m = log2 n → ∞.                                                                                        □
+
+
+ 7. A MIXED - NORM C AUCHY–S CHWARZ QUESTION OF S AH , S AWHNEY, S TONER AND Z HAO
+Posed by A. Sah et al (2020), and put to S. Sra by Y. Zhao in private communication, May 2018; counterex-
+ample found by GPT-5.6 Sol (Pro) (2026-07-13); formalized by S. Sra; audited by S. Sra.
+Theorem 7.3: Posed by A. Sah et al (2020), and put to S. Sra by Y. Zhao in private communication, May
+2018; counterexample found by Opus 5 (2026-08); formalized by S. Sra; audited by S. Sra.
+Theorem 7.5: Posed by A. Sah et al (2020), and put to S. Sra by Y. Zhao in private communication, May
+2018; counterexample found by GPT-5.6 Sol (Pro) (2026-07-13); formalized by S. Sra; audited by S. Sra.
+     For a matrix X ∈ Cm×n the ℓp,q mixed norm is defined as:
+                                              X
+                                                   n      Xm               q/p 1/q
+                                                                        p
+                                ∥X∥p,q =                           |xij |               .
+                                                   j=1       i=1
+
+A matrix is completely positive if it has the factorization Y Y T for some entrywise nonnegative Y .
+
+     Problem 7.1 (As posed: A. Sah, M. Sawhney, D. Stoner and Y. Zhao, the open question
+     stated immediately after inequality (3.1) in §3). We do not know if the inequality can be
+     extended to ∥AT B∥2p,q ≤ ∥AT A∥q,q ∥B T B∥p,p for all reals 1 ≤ p ≤ q (this is true for positive
+     integer p by a tensor-power argument).
+
+
+     Problem 7.2 (As posed, paraphrased: A. Sah, M. Sawhney, D. Stoner and Y. Zhao, the same
+     open question at B = A; shared with S. Sra by Y. Zhao in private communication, May 2018).
+     Taking B = A in the question above and writing Z = AAT for the resulting completely positive
+     matrix: for all reals 1 ≤ s ≤ q and every completely positive Z,
+                                             ∥Z∥2s,q ≤ ∥Z∥s,s ∥Z∥q,q .
+                                    GPT, THE COUNTEREXAMPLE MACHINE                                         11
+
+
+  Both Problems 7.1 and 7.2 fail by witnesses of quite different character. Problem 7.1 fails at
+every non-integer exponent as a consequence of the Hadamard-power theory of FitzGerald and
+Horn (1977) and Horn and Mathias (1990, Theorem 4.3); that argument is recorded as Remark 7.4
+below (and it is my own observation, not a connection due to an AI assistant). Theorem 7.3 adds a
+minimal explicit witness though. The second witness is larger and interval-certified; it refutes the
+harder B = A specialization of Problem 7.2. We note that for p = 1 (and hence every integer valued
+p by tensoring) the alleged inequalities do hold—see Appendix B for details and additional results.
+
+Theorem 7.3 ([Disproof]: explicit disproof, A ̸= B). Let p = q = 3/2 and put
+                                                                               
+                                       2 4                          0 5
+                                   A = 5 0 ,
+                                                               B = 4 2 ∈ Z3×2
+                                                                   
+                                                                            ≥0 .
+                                       1 0                          1 0
+
+Then ∥AT B∥2p,q > ∥AT A∥q,q ∥B T B∥p,p .
+
+Proof. Both matrices are entrywise nonnegative, so they satisfy the hypothesis of the question as
+posed, not merely the weaker variant in which only the three products are required to be nonnegative.
+Those products are
+                                                                                                  
+                              30 8                                17 8                            21 20
+                  AT A =           ,                 BTB =             ,              AT B =            .
+                              8 16                                8 29                            0 20
+                                       3/2                             3/2 , and the deficit
+At p = q = 3/2 we calculate ∥M ∥3/2,3/2 =                  ij |mij |
+                                                         P
+
+                                               3/2                     3/2                  3/2
+                           ∆ := ∥AT A∥3/2,3/2 + ∥B T B∥3/2,3/2 − 2∥AT B∥3/2,3/2
+
+is an integer combination of square roots of integers:
+                               √      √          √     √    √        √
+                  ∆ = 64 + 64 2 + 30 30 + 17 17 + 29 29 − 42 21 − 160 5.
+Deciding the sign of ∆ is exact algebra over a real field, with no rounding anywhere:
+              ∆ = −5.150045302282868288532184137690370433502833719528 . . . < 0.
+                3/2                  3/2                        3/2
+Hence 2∥AT B∥3/2,3/2 > ∥AT A∥3/2,3/2 + ∥B T B∥3/2,3/2 , and the AM-GM inequality bounds the right
+                                                         3/4
+side below by 2 ∥AT A∥3/2,3/2 ∥B T B∥3/2,3/2                    . Canceling and raising to the power 2/3,
+
+                             ∥AT B∥3/2,3/2
+                             1/2                 1/2
+                                                             = 1.00629360763001504125 . . . > 1.            □
+                      ∥AT A∥3/2,3/2 ∥B T B∥3/2,3/2
+
+Remark 7.4 (Why non-integer exponents fail). Let s ∈  / N with s < n − 2. By the sharpness half of
+the FitzGerald–Horn theorem (FitzGerald and Horn, 1977) there is a positive semidefinite Z ∈ Rn×n
+                                                                                                ≥0
+whose Hadamard power Z ⊙s is not positive semidefinite, so σ T Z ⊙s σ < 0 for some σ. Rescaling
+if necessary, we can take σ to be in {±1}n ; then, splitting the index set along the sign of σ write
+Z as the block Gram matrix of two nonnegative blocks A, B, and the displayed quadratic form is
+exactly −∆. This is the mechanism of Horn and Mathias (1990, Theorem 4.3), and it produces a
+counterexample for every non-integer s.
+
+Theorem 7.5 ([Disproof]; computer-assisted disproof A = B case). There is an explicit 21 × 21
+completely positive matrix Z of rank two with
+                                 ∥Z∥2s,q > ∥Z∥s,s ∥Z∥q,q ,                   (s, q) = (6/5, 6).
+12                                                  COUNT EX MACHINA
+
+
+Proof. Let X have 21 rows, grouped as follows. For each group use the indicated multiplicity mg ,
+weight wg , and direction yg :
+                                      g       1         2         3      4
+                                      mg      1        18         1      1
+                                      wg     46        17        42      1
+                                      yg    (1, 0) (1, 1/50) (1, 3/50) (0, 1).
+                                5/6
+Every row in group g is wg yg , and set Z = XX T . Thus Z ⪰ 0, Z is entrywise nonnegative, and
+rank Z = 2; being a Gram matrix of nonnegative vectors, Z is completely positive. Put
+                                                              ∥Z∥6/5,6
+                                                RZ = q                          .
+                                                          ∥Z∥6/5,6/5 ∥Z∥6,6
+Direct interval evaluation gives
+                            RZ ≥ 1.00000061733911154365777590600087863798,
+                            RZ ≤ 1.00000061733911154365777590600087863800.
+The entire interval lies above one. The source package regenerates Z from the four groups and
+evaluates the ratio independently at 100 digits; a Sage interval script supplies outward rounding. □
+
+
+
+             8. Q UANTUM COUPON COLLECTION : AN ALTERNATING SUM OF INVERSES
+Posed by S. Sra (2017a); counterexample found by GPT Pro (2026-02-16); formalized by GPT-5.6 Pro, which
+re-derived the exact witnesses in 2026-08; audited by GPT-5.6 Pro; contributed by S. Sra.
+  In the classical coupon collector’s problem with sampling probabilities x1 , . . . , xn > 0, the expected
+waiting time is the alternating sum
+                                                   n
+                                                   X                    X                1
+                         Tn (x1 , . . . , xn ) =       (−1)k+1                                      ,
+                                                   k=1           1≤i <···<i ≤n
+                                                                               x i 1 + · · · + xi k
+                                                                    1       k
+
+whose positivity can be seen through a clever trick using the fact that t 7→ 1/t is completely
+monotone on (0, ∞) (Flajolet et al., 1992). The statement quoted below asks whether the same
+holds with the positive numbers replaced by positive definite matrices.
+
+     Problem 8.1 (As posed: S. Sra, MathOverflow question 263833 (2017a)). Here we take
+     symmetric positive definite matrices X1 , . . . , Xn ∈ Sd++ , and consider the sum
+                                                n
+                                                                                (Xi1 + · · · + Xik )−1 .
+                                                X                   X
+                     Qn (X1 , . . . , Xn ) :=       (−1)k+1
+                                                k=1           1≤i1 <···<ik ≤n
+
+     Conjecture. For n ≥ 1, and X1 , . . . , Xn ∈ Sd++ , we have Qn (X1 , . . . , Xn ) ≻ 0.
+     Note. The cases n = 1, 2, 3 are trivially true. I’ve tried n = 4 numerically, and it seems to hold.
+     (Also, by CCP, positivity immediately holds for simultaneously diagonalizable matrices.)
+
+   The conjecture holds for a tuple of simultaneously diagonalizable matrices, where it is the classical
+identity coordinate by coordinate, and the source records that n ≤ 3 is trivial and that n = 4 was
+checked numerically. Lemma 8.2 and Theorem 8.3 below upgrade that record: the conjecture is a
+theorem for every d and every n ≤ 5. It fails at n = 6. Let us first present proofs of when it holds
+before a disproof of the general case.
+                               GPT, THE COUNTEREXAMPLE MACHINE                                            13
+
+                                                                                           Pm
+Lemma 8.2 (Facet averaging). Let A1 , . . . , Am ∈ Sd++ , where m ≥ 2, and put A =            j=1 Aj . Then
+                                                  m
+                                             m−1 X
+                                   A−1 ⪯            (A − Aj )−1 .
+                                              m2 j=1
+
+Proof. Set Bj = A − Aj , which is positive definite because it is a sum of the remaining Ai . Since
+1 Pm          m−1                                                    d
+m   j=1 Bj = m A and the inversion map is operator convex on S++ ,
+                                           m     −1      m
+                              m        1 X            1 X
+                                 A−1 =        Bj     ⪯      B −1 .
+                             m−1        m j=1          m j=1 j
+Rearranging gives the claim.                                                                              □
+  For a nonempty S ⊆ [n] we abbreviate XS :=
+                                                     P
+                                                        i∈S Xi ; then, for fixed n, introduce the layer sums
+
+                                                     XS−1 ,
+                                          X
+                               Ek :=                           1 ≤ k ≤ n,
+                                       S⊆[n],|S|=k
+
+each of which is positive definite. Applying Lemma 8.2 inside each (k + 1)-subset T , with the Aj
+taken to be the Xi for i ∈ T , gives XT−1 ⪯ (k+1)
+                                               k           −1
+                                                    P
+                                                  2   i∈T XT \{i} . Summing over all T of size k + 1,
+and noting that each fixed k-subset arises as a facet of exactly n − k of them, yields
+                                        k(n − k)
+(8.1)                           Ek+1 ⪯           Ek ,     1 ≤ k < n.
+                                        (k + 1)2
+Theorem 8.3 ([Proof]: positivity through five variables). For every d ≥ 1, every 1 ≤ n ≤ 5, and
+every X1 , . . . , Xn ∈ Sd++ , one has Qn (X1 , . . . , Xn ) ≻ 0.
+Proof. n = 1 is immediate. Write Qn = E1 − E2 + E3 − · · · + (−1)n−1 En and apply (8.1) to obtain:
+                      n=2:              E2 ⪯ 41 E1 ,            Q2 ⪰ 43 E1 ,
+                      n=3:              E2 ⪯ 12 E1 ,            Q3 ⪰ 21 E1 + E3 ,
+                      n = 4 : E2 ⪯ 43 E1 ,          3
+                                               E4 ⪯ 16 E3 , Q4 ⪰ 14 E1 + 13
+                                                                         16 E3 ,
+                      n=5:       E2 ⪯ E1 ,    E4 ⪯ 38 E3 ,      Q5 ⪰ 58 E3 + E5 .
+Each displayed lower bound is clearly positive definite.                                                  □
+Theorem 8.4 ([Disproof]: quantum coupon collection). The conjecture is false: there are d = 3,
+n = 6 and X1 , . . . , X6 ∈ S3++ with Q6 (X1 , . . . , X6 ) ̸⪰ 0, so in particular Q6 ≻ 0 fails.
+Proof. Take d = 3, n = 6, ε = 1/100, and
+                                         Xi = wi ui uT
+                                                     i + εI3 ,
+where
+                                           i      uTi        wi
+                                           1 (−1, 2, 1)      10
+                                           2 (0, −3, 1)      10
+                                           3 (−3, −2, 0) 100
+                                           4 (2, −2, −2) 100
+                                           5 (−1, 0, 2) 100
+                                           6 (−1, 3, 0) 100
+Each Xi is strictly positive definite because Xi ⪰ εI3 ≻ 0, so the hypotheses are met exactly as
+posed. The example is genuinely noncommutative — the (1, 2) entry of [X1 , X2 ] equals −1500 —
+and therefore lies outside the simultaneously diagonalizable regime in which the classical identity
+applies. For v = (4, 1, 3)T , exact rational evaluation of the sixty-three nonempty-subset terms gives
+                                 −96 < v T Q6 (X1 , . . . , X6 )v < −95.
+14                                         COUNT EX MACHINA
+
+
+The accompanying verifier performs this computation using only rational arithmetic. Thus, Q6 has
+a negative quadratic form and is not positive semidefinite, let alone positive definite.      □
+
+   The failure is not confined to the matrix ordering: the weaker scalar consequence tr Qn > 0 fails
+as well; see Appendix E for more details and commentary.
+
+
+                            9. RYAN O’D ONNELL’ S MATRIX CONJECTURE
+Posed by R. O’Donnell and J. Wright (2015); counterexample found by GPT-5.6 Pro (2026-08); formalized
+by GPT-5.6 Pro; audited by GPT-5.6 Pro; contributed by S. Sra.
+
+   For a Hermitian matrix X write ∥X∥1 = tr |X| for its trace norm. For R ∈ Cn×n , let D =
+Diag(R) = diag(d1 , . . . , dn ) be its diagonal part, and let Λ(R) be the diagonal matrix carrying the
+eigenvalues λ1 ≥ · · · ≥ λn in sorted order, so that
+                                                             X
+                                    ϵ := ∥D − Λ(R)∥1 =    |λi − dii |.
+                                                                 i
+                                                                     √
+The source states its conclusion asymptotically, as ∥R − D∥1 = O( ϵ); an absolute constant in that
+O(·) is exactly an absolute c with ∥R − D∥21 ≤ c ϵ, which is the form refuted below.
+
+     Problem 9.1 (As posed, paraphrased: R. O’Donnell, answering a question of Nengkun Yu
+     on MathOverflow (O’Donnell, 2015), reports that he and J. Wright had been considering the
+     problem in connection with quantum tomography, and closes by conjecturing the unit-trace
+     case. The same conjecture was put to S. Sra by O’Donnell in personal communication.). The
+     question answered was whether a positive semidefinite M with ∥D(M ) − Λ(M )∥1 ≤ ϵ must lie
+     within 2ϵ of conjectures the normalized case:
+            “If you restrict M to have trace√1, then we felt the desired result was true but
+            with a weaker conclusion of O( ϵ) rather than 2ϵ.”
+     Written out, and with the implied constant absolute: for every unit-trace positive semidefinite
+     R with eigenvalues λi and diagonal entries dii ,
+                                                             X
+                                    ∥R − Diag(R)∥21 ≤ c              |λi − dii |
+                                                                 i
+     for some absolute constant c independent of n.
+
+Theorem 9.2 ([Disproof]: O’Donnell’s matrix conjecture). For every C > 0 there exist an integer
+n and a PSD matrix R ∈ Rn×n with tr R = 1 such that, writing D = Diag(R) = diag(d1 , . . . , dn )
+and listing the eigenvalues λ1 ≥ · · · ≥ λn ,
+                                             ∥R − D∥21
+                                           Pn               > C.
+                                             i=1 |λi − di |
+
+Moreover, both (λi ) and (di ) are strictly decreasing.
+Proof. Fix an integer m ≥ 2 and put n = 2m , q = n, and H = Hn−1 = n−1                    1
+                                                                                      P
+                                                                                    i=1 i . Then, set
+                    1            1
+B = 1 + q 2 H, δ = 2B , and η = 2n , and define positive spectral gaps g1 = δ(1 + q 2 ), gi = δq 2 /i2 for
+(2 ≤ i ≤ n − 1). Then set the eigenvalues as
+                                                     n−1
+                                                     X
+                             λn = η,      λi = η +          gk   (1 ≤ i ≤ n − 1).
+                                                      k=i
+                                    Pn               Pn−1                          Pn−1 1 
+                                                                1
+Clearly, λ1 > · · · > λn > 0, and    i=1 λi = nη +
+                                                                          2
+                                                      i=1 igi = 2 +δ 1 + q + q
+                                                                               2
+                                                                                      i=2 i    = 12 +δB = 1.
+                                 GPT, THE COUNTEREXAMPLE MACHINE                                          15
+
+
+  Now for 1 ≤ i ≤ n − 1, put
+                                q                 q                         i
+                            ri = ,        ci = p 2     ,            si = p 2     .
+                                i               q + i2                    q + i2
+Hence c2i + s2i = 1 and ci /si = ri . Let Gi be the identity except for the following orthogonal block
+in coordinates i, i + 1:
+                                                ci −si
+                                                       
+                                                          .
+                                                si ci
+Starting from R(0) = Λ, define successively
+                                 R(i) = Gi R(i−1) GT
+                                                   i ,           1 ≤ i ≤ n − 1,
+and let R = R(n−1) . This is an exact algebraic matrix. Since it is orthogonally similar to Λ, it is
+real symmetric, positive semidefinite, has trace one, and has eigenvalues (λi ).
+  We next compute its diagonal exactly. Before the first rotation, the active diagonal gap is
+                                        λ1 − λ2 = g1 = δ(1 + r12 ).
+Before rotation Gi for i ≥ 2, coordinate i has diagonal entry λi + δ, coordinate i + 1 has diagonal
+entry λi+1 , and coordinate i + 1 has not previously been touched. Thus the active 2 × 2 principal
+block is diagonal and its diagonal gap is
+                                  (λi + δ) − λi+1 = gi + δ = δ(1 + ri2 ).
+In both cases, s2i δ(1 + ri2 ) = δ. Consequently, Gi transfers exactly δ from diagonal position i to
+position i + 1. Induction gives
+                      d1 = λ1 − δ,      di = λi      (2 ≤ i ≤ n − 1),           dn = λn + δ.
+These entries are strictly decreasing: at the first edge the remaining gap is g1 − δ = δq 2 > 0, at
+every interior edge it is gi > 0, and at the last edge it is
+                                                                       !
+                                                          q2
+                                     gn−1 − δ = δ               −1         >0
+                                                       (n − 1)2
+because q = n. Therefore ni=1 |λi − di | = 2δ. The same rotation calculation gives useful off-diagonal
+                            P
+
+entries. At step i, the newly created (i, i + 1) entry has magnitude ci si δ(1 + ri2 ) = δri . For i ≤ n − 2,
+the next rotation multiplies this entry by ci+1 ; all later rotations leave it unchanged. Hence
+                                                (
+                                                  δri ci+1 ,    1 ≤ i ≤ n − 2,
+                                  |Ri,i+1 | =
+                                                  δrn−1 ,       i = n − 1.
+Let A = R − D. Pinch A to the disjoint coordinate blocks (1, 2), (3, 4), . . . , (n − 1, n). Trace norm is
+contractive under pinching, and each retained zero-diagonal 2 × 2 block has trace norm twice the
+magnitude of its off-diagonal entry. If
+                                                X 1
+                                         O=             ,
+                                             1≤i≤n−1
+                                                      i
+                                                        i odd
+                            q2
+                                                                                    √
+then q = n implies c2j = q2 +j 2 > 12   (1 ≤ j ≤ n − 1). Using the multiplier 1 > 1/ 2 for the final
+edge as well, we obtain                     X                √
+                                  ∥A∥1 ≥ 2        |Ri,i+1 | > 2 δqO.
+                                                1≤i≤n−1
+                                                  i odd
+It follows that
+                  ∥R − D∥21       2δ 2 q 2 O2                q2 O2                     O2
+                                >             = δq 2 O2 =                       >            .
+                   i |λi − di |                           2(1 + q 2 H)
+                  P
+                                      2δ                                            2(H + 1)
+16                                      COUNT EX MACHINA
+
+
+  It remains only to estimate the two harmonic sums. In each dyadic block [2k , 2k+1 ), for 1 ≤ k ≤
+m − 1, there are 2k−1 odd integers, each contributing more than 2−(k+1) . Therefore, O > 1 + m−1
+                                                                                               4 =
+m+3
+ 4 , and also Hn−1 < 1 + log(n − 1) < m + 1. Consequently,
+                                  ∥R − D∥21       (m + 3)2   m
+                                               >            > .
+                                    |λ −     |
+                                 P
+                                   i i   d i     32(m +  2)  32
+Given any real C > 0, choose an integer m > 32C. The resulting exact matrix has ratio greater
+than C, proving that no dimension-independent constant can exist.                          □
+
+
+
+                                        10. C ONCLUSION
+The archive behind this manuscript currently holds eighteen refuted statements across fourteen
+cases; sixteen of them reduce to exact rational arithmetic and two to rigorous interval enclosures,
+and every one recomputes from source in the accompanying repository (several of the refutations
+are in additional supported by an analytic proof too, not just numerical).
+What we find most interesting, though, is that the better counterexamples say more than “false.”
+They locate a boundary. The quantum coupon-collector sum is positive definite through five
+variables in every dimension and fails at six; the mixed-norm inequality holds at every positive
+integer exponent and fails at every non-integer one; and in the same rank-two instance where Schur
+convexity of the tδ -normalized Macdonald ratio fails, the 1n -normalized ratio satisfies the very
+inequality violated. A refutation of that kind does not close a subject so much as move it, and the
+corrected question it leaves behind is usually the one worth asking next.
+
+
+
+Acknowledgments. The author acknowledges generous support from the Alexander von Humboldt
+(AvH) foundation via an AvH Professorship in AI. I’d like to also thank Apoorva Khare (IISC) for
+suggesting that I write up all the progress in one document, which was instrumental in helping me
+overcome the “writer’s block” from not wanting to write 10+ separate preprints!
+Statement on AI Usage. I used Claude Code (Opus 5) to architect the document and the repo.
+Initial drafts were assembled by Claude using some of my GPT Pro transcripts as well as from
+my own existing LATEX code. However, I rewrote the bulk of the main document (excluding the
+appendix) myself to improve clarity and precision, hoping to also retain “my own voice.” The bulk of
+the credit for the counterexamples reported herein goes to GPT. Moreover, to avoid meta-discourse
+I’m refraining from dwelling too much on the session prompts—some counterexamples were found
+in a response to a single-shot prompt, others after an elaborate chat session. That said, I’ve taken
+the opportunity to piggyback onto this document some related results that are interesting enough
+to share and were actually found “by hand”—I was too lazy to write up as separate preprints, so
+now they are reported in the appendix; their descriptive text notes their human origin.
+
+
+                                          R EFERENCES
+M. Abouzaid, A. J. Blumberg, M. Hairer, J. Kileel, T. G. Kolda, P. D. Nelson, D. Spielman,
+  N. Srivastava, R. Ward, S. Weinberger, and L. Williams. First Proof. arXiv:2602.05192, 2026.
+  URL https://arxiv.org/abs/2602.05192.
+E. Akbaş and S. Sra. An algebraic matrix Spencer theorem. arXiv:2606.16005, 2026.
+N. Alon, T. F. Bloom, W. T. Gowers, D. Litt, W. Sawin, A. Shankar, J. Tsimerman, V. Wang, and
+  M. M. Wood. Remarks on the disproof of the unit distance conjecture. arXiv:2605.20695, 2026.
+                              GPT, THE COUNTEREXAMPLE MACHINE                                  17
+
+
+L. Alpöge. Announcement of a counterexample to the Jacobian conjecture in dimension
+   three. Announced on X, 19 July 2026, 2026. URL https://x.com/__alpoge__/status/
+   2079028340955197566.
+N. Amsel, Y. Baumann, P. Beckman, P. Bürgisser, C. C. no, T. Chen, E. Chow, A. Damle,
+   M. Derezinski, M. Embree, E. N. Epperly, R. Falgout, M. Fornace, A. Greenbaum, C. Greif,
+   D. Halikias, Z. Huang, E. Jarlebring, Y. Koutis, D. Kressner, R. Kyng, J. Liesen, J. Lok, R. A.
+   Meyer, Y. Nakatsukasa, K. Pearce, R. Peng, D. Persson, E. Rebrova, R. Schneider, R. Shah,
+   E. Solomonik, N. Srivastava, A. Townsend, R. J. Webber, and J. Williams. Linear systems and
+   eigenvalue problems: Open questions from a Simons workshop, 2026. Version 2.
+S. Artstein-Avidan, D. Florentin, and Y. Ostrover. Remarks about mixed discriminants and volumes.
+  Communications in Contemporary Mathematics, 16(2):1350031, 2014.
+A. S. Bandeira.        Ten lectures and forty-two open problems in the mathematics of
+   data science. Lecture notes, 2016. URL https://people.math.ethz.ch/~abandeira/
+   TenLecturesFortyTwoProblems.pdf.
+J. Borcea, P. Brändén, et al. Pólya–Schur–Lax problems: Hyperbolicity and stability pre-
+   servers. AIM workshop problem list, 2009. URL https://www.aimath.org/pastworkshops/
+   polyaschurlaxrep.pdf.
+P. Brändén and J. Huh. Lorentzian polynomials. Annals of Mathematics (2), 192:821–891, 2020.
+M. Coffey and G. Csordas. On the log-concavity of a Jacobi theta function. Mathematics of
+  Computation, 82(284):2265–2272, 2013.
+M. J. Colbrook. Nyström error beyond M -matrices: A minimal diagonally dominant obstruction.
+  arXiv:2607.19282, 2026. URL https://arxiv.org/abs/2607.19282.
+T. A. Courtade. Concavity of entropy power: Equivalent formulations and generalizations. In IEEE
+  International Symposium on Information Theory (ISIT), pages 56–60, 2017.
+G. Csordas. Fourier transforms of positive definite kernels and the Riemann ξ-function.
+  arXiv:1309.0055v2, 2014.
+A. Dembo, T. M. Cover, and J. A. Thomas. Information theoretic inequalities. IEEE Transactions
+  on Information Theory, 37(6):1501–1518, 1991.
+M. Fiedler. Bounds for the determinant of the sum of Hermitian matrices. Proceedings of the
+  American Mathematical Society, 30:27–31, 1971.
+M. Firsching, P. Lezeau, S. Mercuri, M. Z. Horváth, Y. Dillies, C. Sönne, E. Wieser, F. Zhang,
+  T. Hubert, B. Agüera y Arcas, and P. Kohli. Formal Conjectures: An Open and Evolving
+   Benchmark for Verified Discovery in Mathematics. https://arxiv.org/abs/2605.13171v1, 2026.
+   https://github.com/google-deepmind/formal-conjectures.
+C. H. FitzGerald and R. A. Horn. On fractional Hadamard powers of positive definite matrices.
+  Journal of Mathematical Analysis and Applications, 61(3):633–642, 1977.
+P. Flajolet, D. Gardy, and L. Thimonier. Birthday paradox, coupon collectors, caching algorithms
+   and self-organizing search. Discrete Applied Mathematics, 39(3):207–229, 1992. doi: 10.1016/
+   0166-218X(92)90177-C.
+M. Fradelizi, M. Madiman, M. Meyer, and A. Zvavitch. On the volume of the Minkowski sum of
+   zonoids. Journal of Functional Analysis, 286(3), 2024a.
+M. Fradelizi, M. Madiman, and A. Zvavitch. Sumset estimates in convex geometry. International
+  Mathematics Research Notices, 2024(15):11426–11454, 2024b.
+T. C. Fraser. Minkowski-like determinant inequality for elementary symmetric polynomials. Personal
+   communication, 2025.
+L. Gårding. An inequality for hyperbolic polynomials. Journal of Mathematics and Mechanics, 8:
+   957–965, 1959.
+Y. Gu and M. Sellke. A counterexample to the Gaussian completely monotone conjecture.
+  arXiv:2605.11656, 2026.
+18                                     COUNT EX MACHINA
+
+
+J. W. Helton and V. Vinnikov. Linear matrix inequality representation of sets. Communications on
+   Pure and Applied Mathematics, 60:654–674, 2007.
+R. A. Horn and R. Mathias. An analog of the Cauchy–Schwarz inequality for Hadamard products
+   and unitarily invariant norms. SIAM Journal on Matrix Analysis and Applications, 11(4):481–498,
+   1990.
+D. Kunisky. A revision of Litvak’s conjecture on Gaussian minima and a volumetric zone conjecture.
+   arXiv:2605.02023, 2026.
+R. Kyng, K. Luh, and Z. Song. Four deviations suffice for rank 1 matrices. Advances in Mathematics,
+   375:107366, 2020.
+A. S. Lewis, P. A. Parrilo, and M. V. Ramana. The Lax conjecture is true. Proceedings of the
+   American Mathematical Society, 133:2495–2499, 2005.
+C. Li, S. Jegelka, and S. Sra. Fast DPP sampling for Nyström with application to kernel methods.
+   In Proceedings of the 33rd International Conference on Machine Learning, volume 48 of PMLR,
+   pages 2061–2070, 2016.
+J. Liu. A counterexample to the near-quadratic Elekes–Rónyai expander conjecture over R.
+   arXiv:2606.16738, 2026.
+C. D. Long. Small counterexamples to the Gaussian moments conjecture. arXiv:2607.18186, 2026a.
+C. D. Long. Counterexamples to the xz-conjecture and the Mathieu conjecture for SU (2).
+   arXiv:2607.19012, 2026b.
+I. G. Macdonald. Symmetric functions and Hall polynomials. Oxford university press, 1998.
+Z. Mariet and S. Sra. Fixed-point algorithms for learning determinantal point processes. In
+   Proceedings of the 32nd International Conference on Machine Learning, volume 37 of PMLR,
+   pages 2389–2397, 2015.
+Z. Mariet and S. Sra. Elementary symmetric polynomials for optimal experimental design. In
+   Advances in Neural Information Processing Systems 30, 2017.
+J. P. Matherne and A. H. Morales. Chromatic symmetric functions of claw-free graphs are not
+   Schur positive. arXiv:2607.21508, 2026.
+C. McSwiggen and S. Sahi. Majorization inequalities from logarithmic convexity. arXiv:2605.12680v2,
+   2026.
+R. O’Donnell. Answer to “almost diagonal Positive semidefinite Matrix”. MathOverflow answer
+   212759, Aug. 2015. URL https://mathoverflow.net/a/212759. Answering question 212711 of
+   Nengkun Yu; the conjecture is attributed there to J. Wright and the author, who record having
+   also put it to S. Sra privately.
+OpenAI. Ten advances in mathematics and theoretical computer science. Technical report; Lean
+   certificates at https://github.com/openai/ten-proofs, 2026a. URL https://cdn.openai.com/
+   pdf/ten-proofs-oai.pdf.
+OpenAI. Planar points sets with many unit distances. Blog post, 2026b. URL https://openai.
+   com/news/.
+A. Ramachandra and K. Natarajan. Counterexample to a conjecture on the pairwise independent
+   correlation gap using AI. arXiv:2606.19663, 2026.
+A. Sah, M. Sawhney, D. Stoner, and Y. Zhao. A reverse Sidorenko inequality. Inventiones
+   mathematicae, 221(2):665–711, 2020. URL https://arxiv.org/abs/1809.09462.
+W. Sawin. An explicit lower bound for the unit distance problem. arXiv:2605.20579, 2026.
+G. C. Shephard. Inequalities between mixed volumes of convex sets. Mathematika, 7:125–138, 1960.
+G. C. Shephard. Combinatorial properties of associated zonotopes. Canadian Journal of Mathematics,
+   26:302–321, 1974.
+R. Skorupinski. Zonoid volumes are not log-submodular. arXiv:2608.07702, 2026.
+S. Sra. Unpublished notes, 2013. Formulated as a generalization of the S-divergence.
+S. Sra. On inequalities for normalized Schur functions. European Journal of Combinatorics, 51:
+   492–494, 2016a.
+                                              GPT, THE COUNTEREXAMPLE MACHINE                                                                          19
+
+
+S. Sra. Positive definite matrices and the S-divergence. Proceedings of the American Mathematical
+   Society, 144:2787–2797, 2016b.
+S. Sra. Quantum coupon collection: positivity of an alternating sum of matrices. MathOver-
+   flow question 263833, Mar. 2017a. URL https://mathoverflow.net/questions/263833/
+   quantum-coupon-collection-positivity-of-an-alternating-sum-of-matrices. Posed 5
+   March 2017; unanswered as of 2 August 2026.
+S. Sra.       A determinant inequality.         MathOverflow, Jan 2017b.          URL https://
+   mathoverflow.net/q/258595. URL:https://mathoverflow.net/q/258595 (version: 2017-04-24);
+   User:(https://mathoverflow.net/users/8430/suvrit).
+S. Sra. Metrics induced by Jensen–Shannon and related divergences on positive definite matrices.
+   Linear Algebra and its Applications, 616:125–138, 2021.
+I. M. Wanless. Lieb’s permanental dominance conjecture. arXiv:2202.01867, 2022.
+J. Zou, L. Fan, J. Gao, and J. Wang. A hexagonal counterexample to log-convexity of Fisher
+   information along the heat flow. arXiv:2605.18081, 2026.
+
+
+                                                                  Appendices
+ A. Additional counterexamples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+ B. Positive results for the mixed-norm Cauchy–Schwarz inequality . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+ C. Specht modules and Borcea–Brändén’s Problems 36, 37 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+ D. Additional results for McSwiggen–Sahi Theorem 2.1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+ E. Some refinements of the quantum coupon collection conjecture . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+ F. Two new three-point results for hyperbolic polynomials . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+
+
+
+                                   A PPENDIX A. A DDITIONAL COUNTEREXAMPLES
+  We list some additional counterexamples below. They are not in the main body, either because
+by the time we wrote them down others had also found their own counterexamples, or the statement
+under study did not meet all our admission criteria (e.g., public availability of the conjecture).
+
+A.1. Courtade’s volume conjecture for Minkowski sums is false. Posed by Thomas A. Courtade
+(2017); counterexample found by Suvrit Sra, by hand (2022-05); formalized by Claude Fable 5; audited by
+Claude Fable 5; contributed by Suvrit Sra.
+
+   For two sets K, L ⊂ Rd the Minkowski sum is the set K + L := {x + y : x ∈ K, y ∈ L}. The
+statement below is the closing question of Courtade (2017); the “Theorem 1” refers to Courtade’s
+similarly structured entropy-power inequality, of which he conjectured a volume analogue. Drop-
+ping V (K)1/d V (L)1/d weakens his question to the log-submodularity of volume under Minkowski
+summation, V (B)V (K + L + B) ≤ V (K + B)V (L + B), a property with its own literature; see the
+remarks after the proof. Following Courtade, we’ll locally also use the notation |K| ≡ V (K).
+
+  Problem A.1 (As posed: Closing remarks (Section IV) of Courtade (2017), posed as a question
+  for future work; no problem number is assigned there.). In particular, for K, L, B bounded
+  convex sets in Rd , does it hold that:
+                            |K + L + B|1/d |B|1/d + |K|1/d |L|1/d ≤ |K + B|1/d |L + B|1/d ,
+  where | · | denotes d-dimensional volume?
+20                                         COUNT EX MACHINA
+
+
+   Problem A.1 asks for the geometric analogue of the entropy-power inequality that Courtade (2017)
+proves for Gaussian perturbations: volumes of Minkowski sums should play the role of entropy
+powers of independent sums. For d = 1 the two sides agree identically, and for d = 2 the inequality
+is true (Fradelizi et al., 2024a). It fails from dimension three onwards. We give a fully explicit
+witness in the zonotope calculus, where every volume in sight is an integer.
+Theorem A.2 ([Disproof]: Courtade’s volume conjecture). For every d ≥ 4 there are bounded
+convex sets K, L, B ⊂ Rd with
+
+                   |K + L + B|1/d |B|1/d + |K|1/d |L|1/d > |K + B|1/d |L + B|1/d .
+One may take B a zonotope and K, L segments; in R4 , B has seven integer generators and all three
+sets may moreover be taken full-dimensional.
+Proof. A zonotope Z(v1 , . . . , vm ) = i≤m [0, vi ] ⊂ Rd has volume S | det(vS )|, the sum running
+                                      P                                P
+
+over all d-element subsets S of the generators (Shephard, 1974), and Minkowski summation simply
+concatenates generator lists. In R4 let B be the zonotope with the seven columns of
+                                       1     0   0   0 0   1 0
+                                                                  
+                                     0      1   0   0 1   0 0
+                                   G=                        
+                                     0      0   1   0 −1 −1 1
+                                       0     0   0   1 1   1 1
+as generators, and let K = [0, b] and L = [0, c] be the segments with b = (1, −1, 1, 1) and
+c = (0, 0, −1, 1). Summing | det | over the 74 = 35 generator quadruples of B (eleven are singular,
+twenty have | det | = 1, four have | det | = 2) gives |B| = 28, and likewise over the 84 = 70 quadruples
+                                                                                        
+
+of B + K and of B + L and the 94 = 126 of B + K + L:
+                                      
+
+              |B| = 28,      |K + B| = 68,       |L + B| = 44,      |K + L + B| = 108.
+
+Since |K| = |L| = 0, the conjectured inequality asserts (28 · 108)1/4 ≤ (68 · 44)1/4 . Raising to the
+fourth power, which is monotone on nonnegative reals, this is 3024 ≤ 2992 — false.
+                                                                                      1
+   For full-dimensional sets in R4 , thicken each segment to a box: with ε = 100        replace K by
+                    4                              4
+Kε = [0, b] + [0, ε] and L by Lε = [0, c] + [0, ε] , both zonotopes with five generators and positive
+volume (|Kε | = 401
+                  108
+                      , |Lε | = 201
+                                108
+                                    ). The same generator sums give the exact rationals
+
+         |Kε + B| = 6926731601
+                        108
+                               ,      |Lε + B| = 4484551401
+                                                     108
+                                                            ,     |Kε + Lε + B| = 696978401
+                                                                                   6250000 ,
+
+whence |B| |Kε +Lε +B|−|Kε +B| |Lε +B| = 161348459184476999
+                                                        1016
+                                                                   > 0. In fourth powers the conjectured
+inequality fails a fortiori, its left side now carrying the additional positive term |Kε |1/4 |Lε |1/4 .
+   For d > 4 pad only the common summand: replace B by B × [0, 1]d−4 and embed K, L as the
+segments [0, (b, 0)], [0, (c, 0)]. The three sums then acquire the same cube factor, so all four volumes
+above are unchanged, and |K| = |L| = 0 still; the same four integers refute the inequality in Rd .
+Every quantity displayed in this proof is an integer or an exact rational, recomputed by verify.py
+in integer respectively rational arithmetic, and cross-checked in SageMath, which rebuilds each
+Minkowski sum as a vertex polytope over Q and computes its volume by triangulation instead. □
+
+The author’s own (non AI) proof. Unlike most of this archive, this refutation was first derived
+by hand, in May 2022 (independently of, and essentially contemporaneously with, the arXiv posting
+of Fradelizi et al. (2024b) in June 2022; no priority is claimed) by a three-step reduction that shows
+failure for every d ≥ 3 without exhibiting a witness. It is the shortest disproof of Problem A.1 we
+know of, so we record it in full. Throughout, a, b, c, h are convex bodies in Rd , V (a) = |a|, and
+V (a[d−k], h[k]) is the mixed volume with a repeated d − k times.
+                                 GPT, THE COUNTEREXAMPLE MACHINE                                          21
+
+
+   Step 1: drop a term. Applied to (K, L, B) = (b, c, a) and stripped of the nonnegative term
+|b|1/d |c|1/d , the conjecture asserts V (a) V (a + b + c) ≤ V (a + b) V (a + c), which rearranges to
+                                                                          V (a)
+                         fb (a + c) ≥ fb (a)      for     fb : a 7−→              :
+                                                                        V (a + b)
+for every fixed b, the functional fb must be non-decreasing along         Minkowski addition.
+   Step 2: linearize. The expansion V (a + th) = k≤d kd tk V (a[d−k], h[k]) is a polynomial in
+                                                          P        
+            d
+t ≥ 0 with dt V (a + th) t=0 = d V (a[d−1], h), so t 7→ log fb (a + th) is differentiable; by Step 1 (applied
+at each base point a + th, with increment a multiple of h) it is non-decreasing, so its derivative at
+t = 0 is nonnegative:
+                     V (a[d−1], h)   V ((a+b)[d−1], h)
+                                   ≥                             for all bodies a, b, h.
+                         V (a)            V (a + b)
+   Step 3: take h a ball. Since d V (a[d−1], B2d ) = |∂a| is surface area, the display at h = B2d is
+exactly the monotonicity I(a + b) ≥ I(a) of the information functional I(·) = | · |/|∂ · | of Dembo
+et al. (1991). Artstein-Avidan et al. (2014, Section 4.1) exhibit, for every d ≥ 3, an interval b
+and a truncated box a with I(a + b) < I(a) — and prove that monotonicity does hold for d = 2,
+consistent with the planar case of the conjecture being true. Undoing Step 2, the strictly negative
+derivative gives a t > 0 with V (a + b) V (a + tB2d ) < V (a) V (a + b + tB2d ), and the conjecture fails at
+(K, L, B) = (b, tB2d , a).
+   The explicit zonotope witness above was constructed for this archive in August 2026, so that the
+case is self-contained and exactly recomputable; it lands in d = 4 of necessity, since log-submodularity
+of volume holds for zonoids in d ≤ 3 (Fradelizi et al., 2024a).
+What holds instead: hyperbolic polynomials Replace Vol1/d on convex bodies by p1/m on the
+closed hyperbolicity cone of a hyperbolic polynomial p of degree m. Then, the four-point inequality
+becomes a theorem, since Theorem F.4 in Appendix F proves
+                p1/m (a + b) p1/m (a + c) ≥ p1/m (a) p1/m (a + b + c) + p1/m (b) p1/m (c),
+extra term included. The weaker inequality without the p1/m (b) p1/m (c) was first observed by the
+author (S. Sra) here (Sra, 2017b).
+Scope, and others’ counterexamples. The conjecture has by now been refuted several times
+over. The sharp Plünnecke–Ruzsa constants of Fradelizi et al. (2024b) already imply that log-
+submodularity — hence the stronger inequality here — fails for general convex bodies in every
+dimension d ≥ 3. In August 2026, Skorupinski (2026) independently gave a zonotope counterexample
+to log-submodularity in R4 , with volume vector (|B|, |K+B|, |L+B|, |K+L+B|) = (14, 30, 26, 56).
+The witness above came from an independent random search over integer generators, which turned up
+dozens of violating configurations — among them, rediscovered up to a unimodular transformation,
+Skorupinski’s own witness with its volume vector (14, 30, 26, 56) — so such violations are not isolated.
+The configuration kept here is a different one: its volume vector (28, 68, 44, 108) is not proportional
+to his, so the two are not affinely equivalent, and its relative margin is about twice as large. What
+none of these witnesses touch is the variant of the question in which the common summand B is a
+Euclidean ball — the case closest to W Gaussian in the entropy-power inequality it mirrors, and
+one where the linearization above is provably monotone (Dembo et al., 1991).
+A.2. Log-volume midpoint gap and its Lorentzian generalization. Posed by S. Sra; counterex-
+ample found by GPT-5.6 Pro (July 31, 2026); formalized by S. Sra; audited by S. Sra.
+Note: I could not locate the chat but I believe GPT-5.5 Pro already broke this earlier in 2026.
+  For convex bodies, K + L = {k + ℓ : k ∈ K, ℓ ∈ L} is the Minkowski sum and Vol is Lebesgue
+volume. Recall that d is a semimetric when it is symmetric, nonnegative, vanishes only on equal
+22                                                     COUNT EX MACHINA
+
+
+arguments, and satisfies the triangle inequality; the triangle inequality is the property that fails
+below. A homogeneous polynomial with nonnegative coefficients is Lorentzian in the sense of
+Brändén and Huh (2020) if all its second-order directional derivatives, taken at positive arguments,
+are quadratic forms of Lorentzian signature (+, −, . . . , −); in two variables, a form k ak xk y d−k is
+                                                                                       P
+
+strictly Lorentzian exactly when the normalized coefficients ak / kd are strictly log-concave, which
+                                                                      
+
+is the criterion used below. Lorentzian polynomials are log-concave on the positive orthant, so
+F = − log G is convex there and every midpoint Jensen gap JG is nonnegative. On the cone of
+positive definite matrices the corresponding statement is a theorem: there Jdet is the squared
+S-divergence, whose square root is a metric (Sra, 2016b), and the same holds for a parameterized
+family of symmetric divergences on that cone (Sra, 2021).
+
+     Problem A.3 (As posed, paraphrased: S. Sra, standalone problem posed in 2012; formulation
+     as recorded in the audit of Appendix F). The log-volume midpoint gap is the square of a
+     distance on convex bodies: that is,
+                                                                                                                1/2
+                                                         K +L
+                                                                      
+                    dVol (K, L) := log Vol                                  − 12 log Vol(K) − 12 log Vol(L)
+                                                           2
+     is a semimetric on convex bodies.
+
+
+     Problem A.4 (As posed, paraphrased: S. Sra, standalone problem posed in 2019 as a
+     Lorentzian generalization of the log-volume statement; formulation as recorded in the audit of
+     Appendix F). Let C ⊂ Rm be an open convex cone, let G : C → (0, ∞), and put F = − log G
+     and
+                                             F (x) + F (y)      x+y
+                                                                    
+                                JG (x, y) :=               −F          .
+                                                   2             2
+                                                        √
+     If G is homogeneous and Lorentzian, then dG := JG is a semimetric.
+
+   Both statements fall to a single witness: a strictly Lorentzian bivariate cubic, carried to convex
+bodies by Shephard’s realization theorem. Throughout, JG (x, y) = log G( x+y             1
+                                                                                  2 ) − 2 log G(x) −
+1
+                                                                  √
+2 log G(y) is the midpoint Jensen gap of F = − log G, and dG =      JG . The witness is isolated first,
+so that each of the two statements below is a reading of the same three numbers.
+Lemma A.5 (The witness). Let
+(A.1)                       G(x, y) = y 3 + 11  2  3 2     1 3
+                                            5 xy + 2 x y + 10 x ,                            (x, y) ∈ R2>0 ,
+and take the rational points
+                                                                                                     
+                                                                        11 23                     1
+(A.2)                           p = (35, 2),               q=           2 , 2       ,   r=       500 , 15   .
+Then G is strictly Lorentzian, and
+                                                           7156704176613847159228106087505875849130467
+(A.3)      dG (p, r) − dG (p, q) − dG (q, r) >                                                         > 0.
+                                                                               1045
+Proof. Writing G = 3k=0 ak xk y 3−k gives (a0 , a1 , a2 , a3 ) = (1, 11  3 1
+                          P
+                                                                     5 , 2 , 10 ). By the bivariate criterion
+(Brändén and Huh, 2020, Example 2.3), strict Lorentzianity is strict log-concavity of ak / k3 , and
+                                                                                                     
+
+                                                                 2                        2
+                          1, 11   1 1
+                             15 , 2 , 10       satisfies       11
+                                                               15        = 121   1
+                                                                           225 > 2 ,
+                                                                                                 1
+                                                                                                 2    = 14 > 150
+                                                                                                             11
+                                                                                                                 .
+So G is strictly Lorentzian; in particular F = − log G is convex, and every Jensen gap below is
+nonnegative. With Rab := G((a + b)/2)2 /(G(a)G(b)) and JG (a, b) = 12 log Rab , exact evaluation at
+                                 GPT, THE COUNTEREXAMPLE MACHINE                                            23
+
+
+(A.2) gives
+       609584616081          1254036986210090216149539001               6141969899088096806341860001
+Rpq =               , Rqr =                                  , Rpr =                                 .
+       344696430080          1235460453386242764000000000               2794813396007162280000000000
+Outward-rounded rational enclosures for the three logarithms and their square roots—no floating
+point—then certify (A.3).                                                                     □
+Theorem A.6 ([Disproof]: log-volume distance on convex bodies). There are full-dimensional
+convex bodies K, L ⊂ R3 and Minkowski combinations A, B, C of them with
+                                 dVol (A, C) > dVol (A, B) + dVol (B, C).
+Hence the proposed log-volume midpoint gap is not the square of a semimetric.
+                                                                                        P3    3           3−i y i .
+Proof. For convex bodies in R3 the relative Steiner polynomial is Vol(xK+yL) =            i=0 i Wi (K, L)x
+Put                                                                   
+                                                         1 1 11
+                                 (W0 , W1 , W2 , W3 ) = 10 , 2 , 15 , 1 ,
+which satisfies the full set of Shephard inequalities in dimension three:
+      W12 = 14 > 150
+                 11
+                     = W0 W2 ,          W1 W2 = 11   1
+                                                30 > 10 = W0 W3 ,           W22 = 225
+                                                                                  121
+                                                                                      > 12 = W1 W3 .
+By Shephard’s realization theorem (1960, Theorem 4) these are the mixed volumes of some pair
+K, L ⊂ R3 , whose Steiner polynomial is then exactly the cubic (A.1); the positive endpoint coefficients
+force Vol(K), Vol(L) > 0, so both bodies are full-dimensional. Setting A = p1 K+p2 L, B = q1 K+q2 L,
+C = r1 K + r2 L for the points (A.2), Minkowski linearity gives (A + B)/2 = p1 +q    1
+                                                                                   2 K +
+                                                                                           p2 +q2
+                                                                                              2 L and
+likewise for the other pairs, so
+           dVol (A, B)2 = JG (p, q),      dVol (B, C)2 = JG (q, r),       dVol (A, C)2 = JG (p, r),
+and the gap (A.3) of Lemma A.5 transfers verbatim.                                                          □
+Corollary A.7 ([Disproof]: Lorentzian Jensen–Bregman √ metricity). The cubic (A.1) is a homo-
+geneous√strictly Lorentzian polynomial for which dG = JG violates the triangle inequality on R2>0 .
+Hence JG is not a semimetric for every homogeneous Lorentzian G.
+Proof. Immediate from Lemma A.5: the cubic (A.1) is homogeneous of degree three and strictly
+Lorentzian, while (A.3) is exactly the failure of the triangle inequality for dG at the three points
+(A.2).                                                                                            □
+Remark A.8 (What the audit leaves standing). The midpoint integral identity and the homogeneous
+primitive decomposition of the earlier positive argument are correct. What fails is a claimed
+Gram-determinant identity for the derivative of a Hessian Rayleigh quotient, whose two sides have
+incompatible homogeneity in the line direction; the omitted calculation therefore conceals a false
+identity rather than a technical gap. Appendix F carries the full audit, including the exact enclosure
+procedure behind (A.3).
+A.3. Feasible Picard steps for DPP likelihood. Posed by Mariet and Sra (2015); counterexample
+found by GPT-5.6 (Aug 2026); formalized by S. Sra; audited by S. Sra.
+   A determinantal point process with positive definite kernel L on a ground set Y assigns a subset
+Y ⊆ Y probability proportional to det(LY ), the principal minor on Y . Given observed subsets
+Y1 , . . . , Yn , learning the kernel L means maximizing the log-likelihood
+                                        n
+                                        X
+                              ϕ(L) =          log det(LYi ) − n log det(I + L),
+                                        i=1
+whose stationarity ∇ϕ(L) = 0 can be written as ∆ + L−1 = L−1 for the residual
+                                          n
+                                       1X
+                                ∆=           Ui (Ui∗ LUi )−1 Ui∗ − (I + L)−1 ,
+                                       n i=1
+24                                            COUNT EX MACHINA
+
+
+where Ui is the indicator matrix selecting the coordinates in Yi . The stationarity suggests the
+Picard iteration Lk+1 = Lk + aLk ∆k Lk of the quoted passage; a step size a is feasible when
+it keeps the iterate positive definite, which the source guarantees for a ≤ 1/(1 − γ) with γ =
+max{λmin (LZ), 1/λmax (I + L)} ∈ [0, 1]. Ascent is proved for a = 1; the conjecture asks for every
+feasible a ≥ 1.
+
+     Problem A.9 (As posed: Z. Mariet and S. Sra (2015), §2 (unnumbered)). Above we showed
+     that for a = 1 ascent is guaranteed. Empirically, a > 1 often works well; Prop. A.1 presents an
+     easily computable upper bound on feasible a. We conjecture that for all feasible values a ≥ 1,
+     iteration (2.5) is guaranteed to increase the log-likelihood.
+     The iteration carrying the step size is Lk+1 = Lk + aLk ∆k Lk , displayed as (2.7) in the source;
+     feasibility is the bound a ≤ 1/(1 − γ) of Prop. A.1.
+
+Theorem A.10 ([Disproof]: feasible-step ascent conjecture). A feasible step with a = 5 can
+strictly decrease the DPP log-likelihood.
+                                                            
+Proof. Use ground set {1, 2} and observations T = {1}, {2}, {1, 2} . Let
+                                                                            
+                                            3.37200647 2.62325460
+                                   L0 =                           ,
+                                            2.62325460 6.07953037
+with the displayed decimals interpreted as exact rationals of denominator 108 . For this data,
+                                   "            !                !       #
+                               1       L−1 0   0  0
+                        ∆(L) =          11   +       + L−1 − (I + L)−1 .
+                               3        0  0   0 L−1
+                                                  22
+
+At a = 5, exact rational arithmetic gives
+                                                                                         
+                                        3.1679125391632645 3.1681701017272776
+               L1 = L0 + 5L0 ∆(L0 )L0 ≈                                       .
+                                        3.1681701017272776 3.4400758121589554
+Both matrices are positive definite; numerically, det L0 ≈ 13.6187510458 and det L1 ≈ 0.8605575075.
+The normalized objective is ϕ(L) = 13 log L11 + log L22 + log det L − log det(I + L). The inequality
+                                                                   
+
+ϕ(L1 ) < ϕ(L0 ) is equivalent, after exponentiating and cubing, to the exact rational comparison
+                                                                                 3
+                                 (L1 )11 (L1 )22 det L1         det(I + L1 )
+                                                            
+                                                        <                             .
+                                 (L0 )11 (L0 )22 det L0         det(I + L0 )
+Numerically, the left and right sides are respectively
+                          0.03359118941299074       and         0.04354945027745948.
+Their exact rational difference is positive. Hence the step is feasible but descending.                  □
+
+A.4. Strict diagonal dominance does not ensure diminishing Nyström error reductions.
+Posed by Mark Fornace (2026); counterexample found by OpenAI Codex (2026-08); formalized by OpenAI
+Codex; audited by OpenAI Codex; contributed by Suvrit Sra.
+   For a symmetric positive-definite matrix L and γ > 0, put K = (L + γI)−1 . For a nonempty
+selected index set I, the nuclear Nyström error is
+                                                         −1
+                                       F (I) = K − K:,I KI,I KI,:            .
+                                                                         ∗
+The residual is positive semidefinite, so its nuclear norm equals its trace. The intended diminishing-
+error-reduction property is that, for S ⊆ T and i ∈  / T,
+                                F (S) − F (S ∪ {i}) ≥ F (T ) − F (T ∪ {i}).
+                              GPT, THE COUNTEREXAMPLE MACHINE                                    25
+
+
+This formulation avoids the convention-dependent choice between the words “submodular” and
+“supermodular” for a decreasing error function. The property is what would license selecting I
+greedily; without it, landmark sets are chosen by other means, for instance by determinantal
+sampling (Li et al., 2016) or through elementary-symmetric-polynomial design objectives (Mariet
+and Sra, 2017). Colbrook had already resolved Problem A.11 in July 2026, proving the SDDM case
+and giving exact SDD obstructions (Colbrook, 2026). The matrix below was found independently
+in August 2026; no priority over Colbrook is claimed.
+
+  Problem A.11 (As posed: Problem 4.6 of Amsel et al. (Amsel et al., 2026), posed there
+  by Mark Fornace. Colbrook (Colbrook, 2026) subsequently completed the answer before this
+  independent witness was found.). Prove or disprove the submodularity of the nuclear Nyström
+  error (14) when L is assumed, in contrast to the above, to be (a) SDDM and positive-definite
+  or (b) SDD and positive-definite.
+
+   Problem A.11 asks whether the nuclear Nyström error retains diminishing reductions for positive-
+definite SDDM or SDD matrices (Amsel et al., 2026). Part (a) is true, while part (b) is false
+(Colbrook, 2026). Here is an independently found exact witness for part (b) with a nonempty base
+set.
+Theorem A.12 ([Disproof]: SDD Nyström diminishing returns). The nuclear Nyström error
+need not have diminishing error reductions when L is symmetric diagonally dominant and positive
+definite, even when L is strictly diagonally dominant and the comparison uses a nonempty base set.
+Proof. Let
+                         11 3 −4 3
+                                            
+                        3  12 4 −1                   1                1
+                    M =
+                       −4 4
+                                    ,               γ= ,        L = M − I,
+                               14 −2                  2                2
+                         3 −1 −2 11
+and set K = (L + γI)−1 = M −1 . The diagonal entries of L minus the sums of the absolute values
+of the corresponding off-diagonal entries are
+                                          1   7   7    9
+                                            ,   ,   ,    .
+                                          2   2   2    2
+Thus L is symmetric strictly diagonally dominant with positive diagonal; Gershgorin’s theorem
+gives L ≻ 0.
+   For a selected set I with complement J, the block inverse identity gives
+                                             −1
+                                KJ,J − KJ,I KI,I KI,J = (MJ,J )−1 .
+All other blocks of the Nyström residual vanish. Consequently
+                                      F (I) = Tr (MJ,J )−1 .
+                                                           
+
+   Use one-based indices, take the nonempty base S = {2}, and compare adding i = 3 before and
+after j = 4. Direct exact inversion of the four relevant principal submatrices gives
+                     100                   11                     25                       1
+          F ({2}) =      ,    F ({2, 3}) = ,        F ({2, 4}) =     ,      F ({2, 3, 4}) = .
+                     349                   56                    138                       11
+For example, the complement of {2} is indexed by {1, 3, 4}; its 3 × 3 principal submatrix has
+determinant 1396 and the sum of its three diagonal cofactors is 400, yielding 400/1396 = 100/349.
+   The two marginal error reductions are therefore
+                                         1761                                      137
+                 F ({2}) − F ({2, 3}) =        ,    F ({2, 4}) − F ({2, 3, 4}) =        .
+                                         19544                                    1518
+26                                            COUNT EX MACHINA
+
+
+Their difference in the forbidden direction is
+                                   137     1761     2165
+                                        −       =            > 0.
+                                  1518 19544      14833896
+Hence selecting index 3 reduces the error more, not less, after index 4 has already been selected.
+This exactly violates diminishing error reductions. Every displayed quantity is an integer or an
+exact rational.                                                                                 □
+
+A.5. Statements recorded without a dossier. These fell to the same standard of evidence as
+every case above — each carries a certificate in the repository that recomputes in exact arithmetic
+— but the statements are slight enough that the archive records them here rather than spending a
+section and a ledger row on each.
+• A one-dimensional√ oblivious subspace injection with injectivity 1 can make sketch-and-solve incur
+  the fixed factor 2 with probability 1/50. Three exact rationally weighted 2 × 2 sketch atoms,
+  with exact isotropy, an exact 99/100 injection guarantee, and exact squared residual ratios. Source:
+  Problem 5.1. Certificate: counterexamples/osi-sketch-and-solve/.
+• The proposed NEPv matrix does not reproduce the product-state Rayleigh quotient when
+  the Hamiltonian sum includes a same-site term with i = j. The certificate consists of exact
+  2 × 2 integer matrices and the integer vector (1, 2)T , for which the two assertedly equal values
+  are 0 and −4/25. Source: the identity after eq. (20) in §6.2. Certificate: counterexamples/
+  hamiltonian-nepv-identity/.
+• For an exact rational rank-three projector√on eight coordinates, QRCP has strict pivots I = (1, 2, 3)
+  but the resulting inverse norm exceeds 18. An exact rational 8 × 3 Grassmann-chart matrix,
+  three positive rational pivot gaps, and the Rayleigh gap 192051/250000. Source: Problem 4.3.
+  Certificate: counterexamples/qrcp-orthonormal-greedy/.
+
+
+
+        A PPENDIX B. P OSITIVE RESULTS FOR S AH ET AL’ S MIXED - NORM CS INEQUALITY
+  This appendix collects the positive results that bound where the mixed-norm counterexamples of
+Theorems 7.3 and 7.5 can live. Throughout we use the convention of Sah et al. (2020),
+                                                     X X                 q/p 1/q
+                                    ∥X∥p,q :=                    |xij |p               ,
+                                                         i   j
+
+which is the transpose of the convention used in the reported counterexamples; on the symmetric
+matrices AT A, B T B and at p = q the two agree, which covers every statement below. Write p′ for
+the conjugate exponent, 1/p + 1/p′ = 1. The question is whether
+(B.1)                                ∥AT B∥2p,q ≤ ∥AT A∥q,q ∥B T B∥p,p
+holds for all real 1 ≤ p ≤ q and all entrywise nonnegative A, B.
+Lemma B.1. Let M be Hermitian and q ≥ 1. Then, sup∥w∥q′ ≤1 w∗ M w ≤ ∥M ∥q,q .
+
+Proof. Since ∥w∥q′ ≤ 1 iff ∥w∥2q′ ≤ 1, and ∥w∥2q′ = ∥ww∗ ∥q′ ,q′ ,
+                 sup w∗ M w =           sup          tr(M ww∗ ) ≤          sup      tr(M W ) = ∥M ∥q,q ,
+               ∥w∥q′ ≤1            ∥ww∗ ∥q′ ,q′ ≤1                  ∥W ∥q′ ,q′ ≤1
+
+the last step being duality of ∥ · ∥q,q and ∥ · ∥q′ ,q′ .                                                  □
+Proposition B.2. Let A, B be entrywise nonnegative and q ≥ 1. Then (B.1) holds at p = 1.
+                                         GPT, THE COUNTEREXAMPLE MACHINE                                                             27
+
+
+Proof. As AT B ≥ 0 entrywise, ∥AT Bei ∥1 = 1T AT Bei , so by duality
+                                         X
+            ∥AT B∥1,q = sup                  ui 1T AT Bei = sup ⟨A1, Bu⟩ ≤ sup ∥A1∥2 ∥Bu∥2 ,
+                           ∥u∥q′ ≤1 i                              ∥u∥q′ ≤1                           ∥u∥q′ ≤1
+
+                                                                                      1/2
+by Cauchy–Schwarz. Now ∥A1∥2 = (1T AT A1)1/2 = ∥AT A∥L1,1 , while
+
+                                 sup ∥Bu∥2 = sup (uT B T Bu)1/2 ≤ ∥B T B∥1/2
+                                                                         q,q
+                            ∥u∥q′ ≤1                    ∥u∥q′ ≤1
+
+by Lemma B.1.                                                                                                                       □
+  This result appears as Lemma 3.1 in Sah et al. (2020); the duality proof recorded there was
+supplied by S. Sra, and the paper’s acknowledgment records as much.
+Proposition B.3 (every positive integer p). If p ∈ N and q ≥ p, then (B.1) holds for all entrywise
+nonnegative A, B.
+                             h                i
+Proof. The block matrix          AT A A T B       = [A B]T [A B] is positive semidefinite, so by the Schur product
+                                 BTA BTB                                                  h               i
+theorem its p-th Hadamard power is too, and is therefore                                      CTC CTD         for some C, D with C T D,
+                                                                                              DT C DT D
+C T C, DT D entrywise nonnegative. Writing r = q/p ≥ 1,
+                         XX                        q/p 1/q                                                           1/p
+                                                                                    1/p                   1/2
+           ∥AT B∥p,q =                   (AT B)pij                 = ∥C T D∥1,r ≤ ∥C T C∥1,1 ∥DT D∥1/2
+                                                                                                   r,r                          ,
+                            i       j
+                                                                          1/2                   1/2
+by Proposition B.2, and the right-hand side is ∥AT A∥p,p ∥B T B∥q,q .                                                               □
+Proposition B.4 (q = ∞). For 1 ≤ p and any complex A, B of compatible size, ∥A∗ B∥2p,∞ ≤
+∥A∗ A∥p,p ∥B ∗ B∥∞,∞ . Here entrywise nonnegativity is not needed.
+Proof. By duality and Cauchy–Schwarz,
+                ∥A∗ B∥2p,∞ = max max |zi∗ A∗ Bei |2 ≤ max max (zi∗ A∗ Azi ) (B ∗ B)ii ,
+                                     i     ∥zi ∥p′ ≤1                         i     ∥zi ∥p′ ≤1
+
+and Lemma B.1 bounds the first factor by ∥A∗ A∥p,p and the second by ∥B ∗ B∥∞,∞ .                                                   □
+  The next two statements concern the specialization B = A, i.e. the inequality ∥Z∥2p,q ≤
+∥Z∥p,p ∥Z∥q,q for completely positive Z.
+Proposition B.5 (infinite divisibility). Let Z ∈ Rn×n
+                                                  ≥0 be positive semidefinite and suppose the
+                 ⊙p     p
+Hadamard power Z = [zij ] is positive semidefinite for some p ≥ 1. Then ∥Z∥2p,q ≤ ∥Z∥p,p ∥Z∥q,q
+for every q ≥ p.
+                                                                              1/p
+Proof. Write Z ⊙p = X T X. Then ∥Z∥p,q = ∥X T X∥1,q/p , and Proposition B.2 bounds this by
+                             1/2p                1/2      1/2
+ ∥X T X∥1,1 ∥X T X∥q/p,q/p               = ∥Z∥p,p ∥Z∥q,q .                                                                          □
+Corollary B.6 (order at most three). Let Z ∈ Rn×n be positive semidefinite with n ≤ 3, with no
+assumption that its entries are nonnegative. Then ∥Z∥2p,q ≤ ∥Z∥p,p ∥Z∥q,q for all 1 ≤ p ≤ q.
+
+Proof. For n ≤ 3 a PSD Z has |Z| := [|zij |] PSD as well.4 Since p ≥ 1 ≥ n − 2, the FitzGerald–Horn
+theorem (FitzGerald and Horn, 1977) makes |Z|⊙p positive semidefinite, so Proposition B.5 applies
+to |Z|. The mixed norms depend only on |zij |, so the bound transfers to Z.                      □
+
+  4This is a classical fact about small Hermitian matrices; the source manuscript for this case attributes it to Marcus
+and Watkins (1969), a reference the present text has not independently checked.
+28                                        COUNT EX MACHINA
+
+
+   Together, Propositions B.2, B.3, B.4 and Corollary B.6 confine any counterexample to non-integer
+p, finite q, and order at least four. Theorem 7.3 lives at p = q = 3/2 and order four (as a Gram
+matrix of two 3 × 2 blocks), and Theorem 7.5 at (6/5, 6) and order 21 — in each case the smallest
+region the positive results leave open.
+
+
+
+        A PPENDIX C. S PECHT MODULES AND B ORCEA –B RÄNDÉN ’ S P ROBLEMS 36, 37
+   The integer matrices of Theorems 3.7 and 3.10 are not a numerical accident, and this appendix
+says where they come from. They are the t = 5 and t = 4 members of one family of pencils built
+equivariantly on the Specht module S (3,2) , whose s(15 ) coefficient is a fixed quintic in t that turns
+negative once t is large enough. Both problems are refuted by that single coefficient, but at different
+values of t, and the appendix ends by locating the two thresholds.
+
+The module and its projections. Let M be the real permutation module with orthonormal
+basis {eab : 1 ≤ a < b ≤ 5} indexed by the 2-subsets of [5], and let
+
+                                 B : M −→ R5 ,          B(eab ) = ea + eb
+be the S5 -equivariant map that forgets which pair produced which points. Row i of B has a 1 in
+the four columns ab with i ∈ {a, b}, and two rows share exactly one such column, so
+
+                                          BB T = 3I5 + 11T ,
+which is nonsingular. Hence B is surjective and V := ker B has dimension 10 − 5 = 5. Young’s rule
+for the permutation module on 2-subsets gives M ∼
+                                                = S (5) ⊕S (4,1) ⊕S (3,2) , while the point-permutation
+          5    (5)
+module R is S ⊕ S     (4,1) , so
+                                            V ∼
+                                              = S (3,2) .
+Write ρ for the representation of S5 on V , orthogonal for the inner product V inherits from M . For
+i ∈ [5] set
+                                               1 X
+(C.1)                                  Pi :=             ρ((ab)),
+                                               2 1≤a<b≤5
+                                                   a,b̸=i
+
+half the sum of the transpositions fixing i.
+
+Lemma C.1. Each Pi is an orthogonal projection of rank three, ρ(σ)Pi ρ(σ)−1 = Pσ(i) for every
+σ ∈ S5 , and 5i=1 Pi = 3IV .
+            P
+
+Proof. The transpositions in (C.1) are exactly those of the point stabilizer Hi ∼
+                                                                                = S4 , and their sum
+is the class sum of transpositions, which is central in R[S4 ] and therefore acts on an irreducible
+Specht module S µ by the sum of the contents of µ. By branching,
+
+                                      S (3,2) ↓S4 ∼
+                                                  = S (3,1) ⊕ S (2,2) ,
+and the content sums are 0 + 1 + 2 − 1 = 2 for (3, 1) and 0 + 1 − 1 + 0 = 0 for (2, 2). So the operator
+in (C.1) is the identity on the three-dimensional S (3,1) summand and zero on the two-dimensional
+S (2,2) summand: an orthogonal projection of rank three. Covariance follows by conjugating the
+class
+P
+       sum, since conjugation by ρ(σ) carries the transpositions fixing i to those fixing σ(i). Finally
+   i i commutes with ρ(S5 ), so Schur’s lemma makes it a scalar on the irreducible V ; its trace is
+    P
+5 · 3 = 15, hence it is 3IV .                                                                        □
+                                    GPT, THE COUNTEREXAMPLE MACHINE                                         29
+
+
+The one-parameter family. For t ≥ 0 put
+                                                                          X5               
+                          Ai (t) := IV + tPi ,           pt (x) := det              xi Ai (t) ,
+                                                                              i=1
+
+the determinant taken on V . By Lemma C.1 each Ai (t) is symmetric positive definite with eigenvalues
+1 + t of multiplicity three and 1 of multiplicity two.
+Proposition C.2. For every t ≥ 0 the polynomial pt is symmetric, homogeneous of degree five, real
+stable, and has nonnegative coefficients in the monomial basis. Its Schur coefficients are
+                            [s(5) ]pt = (t + 1)3 ,
+                           [s(4,1) ]pt = 21 (t + 1)2 (3t2 + 8t + 8),
+                                          1
+                           [s(3,2) ]pt = 16 (t + 1)(9t4 + 48t3 + 128t2 + 160t + 80),
+                                         1
+                         [s(3,1,1) ]pt = 16 (t + 1)(9t4 + 64t3 + 168t2 + 192t + 96),
+                         [s(2,2,1) ]pt = 18 (6t5 + 41t4 + 108t3 + 156t2 + 120t + 40),
+                       [s(2,1,1,1) ]pt = 18 (6t5 + 35t4 + 96t3 + 132t2 + 96t + 32),
+                                           1
+                           [s(15 ) ]pt = − 16 (9t5 − 21t4 − 56t3 − 72t2 − 48t − 16).
+In particular [s(15 ) ]p5 = −743/2 < 0.
+Proof. Symmetry is the covariance of Lemma C.1: relabeling the variables by σ conjugates the
+pencil by ρ(σ), which leavesP
+                            its determinant
+                                               alone. For real stability, suppose z1 , . . . , z5 lie in the
+open upper half-plane and     i zi Ai (t) v = 0 for some v ̸= 0. Then
+                                D    X               E      X
+                        0 = Im v,            zi Ai (t) v =            Im(zi ) ⟨v, Ai (t)v⟩ > 0,
+                                         i                        i
+
+because each Ai (t) is positive definite — a contradiction. Homogeneity of degree five is immediate.
+The coefficient of xα1 1 · · · xα5 5 is a positive multiple of the mixed discriminant of the multiset holding
+αi copies of Ai (t), and mixed discriminants of positive semidefinite matrices are nonnegative, so the
+monomial coefficients are nonnegative — here in fact strictly positive.                   P
+   For the coefficients themselves, expanding the determinant exactly gives pt = µ⊢5 cµ (t)mµ with
+                        c(5) (t) = (t + 1)3 ,
+                       c(4,1) (t) = 12 (t + 1)2 (3t2 + 10t + 10),
+                                    1
+                       c(3,2) (t) = 16 (t + 1)(9t4 + 72t3 + 232t2 + 320t + 160),
+                     c(3,1,1) (t) = 18 (t + 1)(t + 2)(9t3 + 62t2 + 120t + 80),
+                                    1
+                     c(2,2,1) (t) = 16 (39t5 + 317t4 + 1040t3 + 1728t2 + 1440t + 480),
+                   c(2,1,1,1) (t) = 18 (45t5 + 348t4 + 1100t3 + 1764t2 + 1440t + 480),
+                       c(15 ) (t) = 18 (99t5 + 765t4 + 2320t3 + 3600t2 + 2880t + 960),
+every numerator having positive coefficients, which is the promised positivity again.          In the partition
+order (5), (4, 1), (3, 2), (3, 1, 1), (2, 2, 1), (2, 1, 1, 1), (15 ) the Kostka matrix of sλ = µ Kλµ mµ is
+                                                                                              P
+                                                                            
+                                           1         1    1   1   1     1   1
+                                          0         1    1   2   2     3   4
+                                                                             
+                                          0         0    1   1   2     3   5
+                                                                             
+                                      K = 0         0    0   1   1     3   6 ,
+                                                                             
+                                          0         0    0   0   1     2   5
+                                                                             
+                                                                             
+                                          0         0    0   0   0     1   4
+                                           0         0    0   0   0     0   1
+30                                             COUNT EX MACHINA
+
+
+and if c and a are the row vectors of monomial-symmetric and Schur coefficients then c = aK.
+Applying K −1 to the cµ (t) gives the table above. The last line needs only the final column of K −1 ,
+(1, −2, −2, 3, 3, −4, 1)T :
+               [s(15 ) ]pt = c(5) − 2c(4,1) − 2c(3,2) + 3c(3,1,1) + 3c(2,2,1) − 4c(2,1,1,1) + c(15 )
+                            1
+                        = − 16 (9t5 − 21t4 − 56t3 − 72t2 − 48t − 16).
+At t = 5 this is −(28125 − 13125 − 7000 − 1800 − 240 − 16)/16 = −5944/16 = −743/2.                     □
+Remark C.3 (Two thresholds). The family crosses the two problems at different places, and the gap
+between them is where Theorem 3.10 lives. Schur positivity survives exactly as long as [s(15 ) ]pt ≥ 0,
+that is until the single positive real zero t2 ≈ 4.2907656153 of 9t5 − 21t4 − 56t3 − 72t2 − 48t − 16; past
+                                                                                                    5
+t2 the family refutes Problem 3.6. The lower endpoint of Problem 3.9 goes earlier. Since f (1 ) = 1
+and [s(5) ]pt = (t + 1)3 , its margin at λ = (15 ) is
+                                                  t2 9t3 − 21t2 − 40t − 24
+                                                                                   
+                                     3
+                          (t + 1) − [s(15 ) ]pt =                          ,
+                                                             16
+so the endpoint fails exactly past the cubic’s single positive zero t1 ≈ 3.7205453558. On (t1 , t2 )
+the family is therefore still Schur positive and already short of the endpoint — the substantive
+refutation of Problem 3.9 — and t = 4 is the only integer there, which is why Theorem 3.10 is
+stated at it. Beyond t2 the two failures merge and stop being distinguishable, which is the reason q
+at t = 5 cannot serve as a witness for the endpoint. Both decimals are stated for orientation only:
+no step of the proof, and no assertion in the certificate, uses a floating-point value.
+Back to the integer pencil. What remains is bookkeeping. Choose a rational basis of V = ker B,
+assemble it as the columns of a matrix U , and let G = U T U be its Gram matrix. In that basis Pi is
+no longer symmetric but G-self-adjoint, PiT G = GPi , so with
+                                                                     
+                                              Ji (t) := 2G I + tPi
+we get Ji (t)T = 2(I + tPi )T G = 2G(I + tPi ) = Ji (t): an ordinary symmetric matrix, positive definite
+because Ai (t) is, and at t = 4 and t = 5 an integer one in the basis the certificate picks. Since
+det(G) = 162 there,
+                                X              
+                            det          xi Ji (t) = 25 det(G) pt (x) = 5184 pt (x).
+                                     i
+At t = 5, writing Ji := Ji (5) and dividing by 648 leaves
+                                            1       X          
+                                  q(x) =       det        xi Ji = 8 p5 (x),
+                                          648           i
+
+which is the normalization in (3.2), and [s(15 ) ]q = 8·(−743/2) = −2972, the coefficient of Theorem 3.7.
+The factor 8 is what clears the denominators of Proposition C.2 and leaves that whole Schur expansion
+integral. At t = 4 no such factor is needed — p4 is already integral — so Jei := Ji (4) and
+                                             1       X           
+                                  qe(x) =         det       xi Jei = p4 (x),
+                                          5184            i
+
+the witness of Theorem 3.10, with [s(15 ) ]qe = 69 against [s(5) ]qe = (4 + 1)3 = 125. The two pencils are
+related by Jei = (4Ji + 2G)/5, which is how (3.3) can be written down from the Ji and G alone.
+   The certificate counterexamples/aim-problems/verify_pencil.py recomputes all of this in
+exact rational arithmetic:
+                 P
+                             it builds V and the Pi and checks idempotence, G-self-adjointness, rank,
+covariance and i Pi = 3I; forms both pencils and certifies positive definiteness by exact leading
+principal minors; expands each determinant into all 126 monomials; derives K by enumerating
+semistandard Young tableaux rather than quoting it, and reads f λ off its last column rather
+than quoting that either; inverts to get the Schur expansions and re-extracts every coefficient
+independently by the bialternant formula; verifies the closed formulas of Proposition C.2 as identities
+                                    GPT, THE COUNTEREXAMPLE MACHINE                                              31
+
+
+in t; and checks that qe is Schur positive, that its lower endpoint fails at (15 ) and nowhere else, and
+that t = 4 lies strictly between the two thresholds above.
+
+
+            A PPENDIX D. A DDITIONAL RESULTS FOR M C S WIGGEN –S AHI T HEOREM 2.1
+   Theorem 4.2 refutes Schur-convexity at q = t, where Macdonald polynomials are Schur polynomials
+and the arithmetic is smallest. Nothing about the failure needs that specialization. This appendix
+records the reversal for all q, t ∈ (0, 1), identifies the lattice points at which it is admissible, locates
+the step at which the claim goes wrong, and says what survives.
+   Throughout, n = 2, λ = (2, 0) and µ = (1, 1), so that λ ⪰ µ, and the evaluation point is x = (1, 1).
+Write tδ = (t, 1).
+The rank-two ratio. Only two Macdonald polynomials are involved, and neither is quoted: in
+degree two the triangularity Pλ = mλ + (lower terms) leaves a single unknown, and orthogonality
+in the (q, t) Hall inner product fixes it.
+Lemma D.1. For n = 2, P(1,1) (x1 , x2 ; q, t) = x1 x2 and
+                                                                                 (1 + q)(1 − t)
+                     P(2,0) (x1 , x2 ; q, t) = x21 + x22 + A x1 x2 ,       A=                   .
+                                                                                     1 − qt
+At q = t this is A = 1, so P(2,0) = s(2) .
+Proof. P(1,1) = e2 = m(1,1) is forced, being the lowest partition of 2. Write P(2,0) = m(2) + A m(1,1) ,
+and use coordinates in the power sums: m(2) = p2 and m(1,1) = e2 = (p21 − p2 )/2. With ⟨pλ , pµ ⟩q,t =
+                                                                                                           2
+δλµ zλ i (1 − q λi )/(1 − tλi ) we have ⟨p2 , p2 ⟩ = 2(1 − q 2 )/(1 − t2 ), ⟨p21 , p21 ⟩ = 2 (1 − q)/(1 − t)
+        Q
+                                                                                                                and
+⟨p2 , p21 ⟩ = 0, so ⟨P(2,0) , P(1,1) ⟩ = 0 reads
+        (1 − q)2            1 − q2                                                          
+   A            2
+                  = (2 − A)        ,       i.e.          A (1 − q)(1 + t) + (1 + q)(1 − t) = 2(1 + q)(1 − t).
+        (1 − t)             1 − t2
+The bracket is 2(1 − qt), which gives A.                                                                         □
+Proposition D.2. For all q, t ∈ (0, 1),
+                                                     2+A                                    1
+                         Ω(2,0) (1, 1; q, t) =                ,        Ω(1,1) (1, 1; q, t) = ,
+                                                  1 + t2 + At                               t
+and
+                                                                      (1 − t)2 (1 − qt)
+(D.1)                  Ω(1,1) (1, 1; q, t) − Ω(2,0) (1, 1; q, t) =                        > 0.
+                                                                     t (1 + t) (1 − qt2 )
+Proof. By Lemma D.1, P(2,0) (1, 1) = 2 + A and P(2,0) (t, 1) = 1 + t2 + At, while P(1,1) (1, 1) = 1 and
+P(1,1) (t, 1) = t, which gives the two values. Subtracting,
+                       1      2+A       1 + t2 + At − t(2 + A)      (1 − t)2
+                         −      2
+                                      =            2
+                                                               =                ,
+                       t   1 + t + At       t(1 + t + At)        t(1 + t2 + At)
+the term At canceling — so the gap does not depend on A except through the denominator.
+Substituting A and clearing,
+                                               (1 + t)(1 − qt2 )
+                                 1 + t2 + At =                   ,
+                                                    1 − qt
+which turns the previous display into (D.1). On q, t ∈ (0, 1) each of (1 − t)2 , 1 − qt, t, 1 + t and
+1 − qt2 is strictly positive.                                                                       □
+                                        (1−r)        2
+  At q = t = r this is 1r − 1+r+r
+                              3
+                                  2 = r(1+r+r 2 ) , the computation carried in Theorem 4.2.
+32                                                 COUNT EX MACHINA
+
+
+Where the point is admissible. The reversal above is an identity in q and t, but it refutes the
+claim only where x = (1, 1) is a legal evaluation point, i.e. lies on Ln .
+                                                                                        k
+Lemma D.3. Let t = q k with k a positive integer and a = 1. Then 1n ∈ Lnq,q ,1 .
+Proof. Take µi = k(n − i), which is a partition: µi − µi+1 = k > 0. The i-th coordinate of the
+corresponding lattice point is q −µi tn−i = q −k(n−i) q k(n−i) = 1.                         □
+   So for every positive integer k the pair λ = (2, 0) ⪰ µ = (1, 1) at x = (1, 1) refutes Schur-convexity
+for the parameters (q, q k ), and Theorem 4.2 is the case k = 1. For an instance away from the Schur
+locus take k = 2, q = 1/2, t = 1/4: then A = 9/7 and
+                                                        368
+                              Ω(2,0) (1, 1; 12 , 14 ) =     < 4 = Ω(1,1) (1, 1; 21 , 14 ),
+                                                        155
+a gap of 252/155.
+Where the claim goes wrong. The failure is not an accident of small rank: it is the principal-
+specialization normalization, which does not commute with the determinant shift.
+Lemma D.4 (Determinant shift for Ω). Let λ = (λ1 , . . . , λN ) and c = λN . Then
+                                        y1 · · · yN c (N )
+                                                  
+                      (N )
+                     Ωλ (y; q, t) = N (N −1)/2 Ωλ−c(1N ) (y; q, t).
+                                       t
+Proof. From Pλ (y) = (y1 · · · yN )c Pλ−c(1N ) (y), evaluation at tδ contributes
+                                                                                   QN    N −i c = tcN (N −1)/2 ,
+                                                                                             
+                                                                                    i=1 t
+since N i=1 (N − i) = N (N − 1)/2. Divide the two relations.
+     P
+                                                                                                             □
+   The factor t−cN (N −1)/2 is exactly what the argument for Schur-convexity drops. Its effect is
+not a perturbation. At N = 2 and λ = (1, 1), where c = 1 and λ − c(12 ) = (0, 0), the lemma
+gives Ω(1,1) (y) = y1 y2 /t, whereas the shift without the t-power would give y1 y2 ; the two agree only
+at t = 1. Evaluated at y = 12 this is the 1/t of Proposition D.2, which diverges as t ↓ 0 while
+Ω(2,0) (1, 1; q, t) → 3 + q stays bounded. The reversal is therefore not delicate: past a point the two
+sides are not even the same order of magnitude.
+What is not refuted. Normalizing at 1n instead of at tδ removes the phenomenon entirely. Write
+Wλ (x; q, t) = Pλ (x; q, t)/Pλ (1n ; q, t). Since Pλ (1N ) = Pλ−c(1N ) (1N ), the determinant shift for W
+carries no extra factor at all, and Wλ (1n ; q, t) = 1 for every λ — so the witness above says nothing
+whatever about W , both sides being 1 at the evaluation point. More than that, in the same rank-two
+case the W -inequality holds where the Ω-inequality fails:
+                                                x21 + x22 + Ax1 x2 − (2 + A)x1 x2   (x1 − x2 )2
+     W(2,0) (x1 , x2 ; q, t) − W(1,1) (x1 , x2 ; q, t) =                          =             ≥ 0.
+                                                              2+A                     2+A
+This is the rank-two shadow of a general fact on the Schur locus q = t, where Wλ is the normalized
+Schur function sλ (x)/sλ (1n ): for every x with nonnegative entries, λ ⪰ µ implies sλ (x)/sλ (1n ) ≥
+sµ (x)/sµ (1n ), which is the conjecture of Cuttler, Greene and Skandera, proved by Sra (2016a). So on
+that locus the 1n -normalized ratio is Schur-convex in exactly the sense that Ωλ is not. Theorem 4.2
+is thus a statement about the normalization, not about Macdonald polynomials on the lattice: what
+it refutes is Schur-convexity of λ 7→ Ωλ , and any corresponding claim for Wλ is untouched.
+   The certificate counterexamples/macdonald-schur-convexity/verify.py recomputes all of
+this exactly: it recovers A from the (q, t) Hall inner product rather than quoting Lemma D.1, verifies
+(D.1) as a rational-function identity in q and t together with the factorization of 1 + t2 + At that
+makes each sign visible, checks the lattice membership of Lemma D.3 symbolically in q, k and n,
+checks the shift exponent and the N = 2 instance where the naive shift fails, and confirms the W
+identity above.
+                                   GPT, THE COUNTEREXAMPLE MACHINE                                       33
+
+
+  A PPENDIX E. S OME REFINEMENTS OF THE QUANTUM COUPON COLLECTION CONJECTURE
+  Theorem 8.4 refutes the conjecture in the Loewner order, which is what was asked. The failure is
+not confined to that ordering. Write
+                                                                                   (−1)|S|−1 tr XS−1 ,
+                                                                          X
+                  ∆n (X1 , . . . , Xn ) := tr Qn (X1 , . . . , Xn ) =
+                                                                        ∅̸=S⊆[n]
+            P
+with XS := i∈S Xi as in the case. A positive definite matrix has positive trace, so the conjecture
+implies ∆n > 0, and Theorem 8.3 gives ∆n > 0 for every d and every n ≤ 5. This scalar consequence
+fails too, and for a reason one can see in closed form.
+   Let u1 , . . . , un ∈ R3 be such that every pair is linearly independent and every triple spans R3 ,
+and put
+                                      Xi (ε) := ui uT
+                                                    i + εI3 ,   ε > 0,
+                               T
+so that XS (ε) = i∈S ui ui + kεI3 for |S| = k. A singleton leaves two regularized null directions,
+                       P
+
+so tr XS (ε)−1 = 2/ε + O(1); a pair leaves one, so tr XS (ε)−1 = 1/(2ε) + O(1); and for k ≥ 3 the
+unregularized matrix is already positive definite, so the trace of the inverse is O(1). Only finitely
+many subsets occur, so the remainders sum uniformly and
+                                                               !
+                                            1         n           n(9 − n)
+                                               2n − 12
+                                          
+(E.1)           ∆n X1 (ε), . . . , Xn (ε) =                + O(1) =          + O(1).
+                                            ε          2               4ε
+The coefficient is negative exactly for n ≥ 10, which the next theorem realizes with an exact witness.
+Theorem E.1 ([Disproof]: the trace consequence). There are d = 3, n = 10 and X1 , . . . , X10 ∈
+S3++ with ∆10 (X1 , . . . , X10 ) < 0. A fortiori Q10 ≻ 0 fails.
+Proof. Take d = 3, n = 10, ε = 1/10000, and, for t = 0, 1, . . . , 9,
+                                  ut = (1, t, t2 )T ,      Xt+1 = ut uT
+                                                                      t + εI3 .
+Every Xi is strictly positive definite, and every three of the ut are independent because their
+determinant is a nonzero Vandermonde product; the matrices are noncommuting, the (1, 2) entry of
+[X1 , X2 ] being 1. Exact rational evaluation of all 210 − 1 = 1023 nonempty-subset terms gives
+                                  −13901 < ∆10 (X1 , . . . , X10 ) < −13900.
+The supplied verifier computes this with exact rational arithmetic and records the full numerator
+and denominator in artifacts/certificate.json.                                                 □
+Remark E.2 (Scope). The record for the trace form is coarser than for the conjecture itself: true
+for n ≤ 5 by Theorem 8.3, false at n = 10, and undecided for 6 ≤ n ≤ 9. Equation (E.1), whose
+coefficient vanishes at n = 9, says nothing there, since that construction is only one family; and a
+Qn that is not positive semidefinite, such as the one of Theorem 8.4, can still have positive trace.
+
+
+    A PPENDIX F. T WO NEW RESULTS FOR HYPERBOLIC POLYNOMIALS ( AUTHOR : S. S RA )
+These results are non-AI (by S. Sra); including here to share with interested folks.
+   Replacing “Lorentzian” by “hyperbolic” turns the refuted principle into a theorem. Let p : Rn → R
+be homogeneous of degree m ≥ 1 and hyperbolic with respect to e, normalized so that p(e) > 0, and
+let Λ++ be the open hyperbolicity cone containing e. By Gårding (1959), Λ++ is an open convex
+cone, p is hyperbolic with respect to each of its points, and F := p1/m is positive, homogeneous of
+degree one and concave on it. The other external input is the Helton–Vinnikov theorem (Helton
+and Vinnikov, 2007; Lewis et al., 2005), in the normalized form: a ternary form q of degree m,
+hyperbolic with respect to 1 = (1, 1, 1) with q(1) > 0, admits real symmetric A1 , A2 , A3 with
+34                                         COUNT EX MACHINA
+
+
+A1 + A2 + A3 = Im and q(r) = q(1) det(r1 A1 + r2 A2 + r3 A3 ). Three points at a time is exactly
+what a triangle inequality needs.
+Lemma F.1 (Ternary restriction). Fix x1 , x2 , x3 ∈ Λ++ , put T (r) := r1 x1 + r2 x2 + r3 x3 and
+q := p ◦ T . Then q is homogeneous of degree m and hyperbolic with respect to 1, and each coordinate
+vector εi ∈ R3 lies in the hyperbolicity cone of q containing 1.
+Proof. Homogeneity is immediate, and w := T (1) = x1 +x2 +x3 ∈ Λ++ because the cone is convex. So
+p is hyperbolic with respect to w, and for every r ∈ R3 the univariate λ 7→ q(r + λ1) = p(T (r) + λw)
+has only real zeros; that is hyperbolicity with        respect to 1. For the second claim, the path
+γi (t) = (1 − t)εi + t1 satisfies T (γi (t)) = xi + t j̸=i xj ∈ Λ++ , so q(γi (t)) > 0 on [0, 1]: it joins εi
+                                                     P
+
+to 1 inside the positive component.                                                                        □
+Lemma F.2 (Positive definite representatives). In that setting the matrices A1 , A2 , A3 supplied by
+Helton–Vinnikov are positive definite, and for all i, j,
+                                                 x + x               A + A 
+                                                    i   j                i    j
+                     p(xi ) = q(1) det Ai ,    p            = q(1) det          .
+                                                      2                    2
+                                                 P
+Proof. Along the path of Lemma F.1, Li (t) := k γi (t)k Ak satisfies q(γi (t)) = q(1) det Li (t) > 0, so
+Li (t) is nonsingular on [0, 1]; the eigenvalues of a continuous path of nonsingular real symmetric
+matrices cannot change sign, so the inertia is constant. At t = 1, Li (1) = A1 + A2 + A3 = Im ≻ 0,
+hence Ai = Li (0) ≻ 0. The two identities are the determinantal representation evaluated at εi and
+at (εi + εj )/2.                                                                                      □
+Theorem   F.3 ([Proof]: hyperbolic    Jensen–Stein pseudometric). Let p be hyperbolic as above.
+                                x+y 
+Then Jp , with Jp (x, y) = log p 2 − 12 log p(x) − 12 log p(y), is a pseudometric on Λ++ .
+    p
+
+                                                       F (x)+F (y)
+Proof. Concavity of F = p1/m gives F ( x+y
+                                                                      p
+                                                 2 )≥       2      ≥ F (x)F (y), which after raising to the
+mth power makes Jp ≥ 0; symmetry and vanishing on the diagonal are immediate. For the triangle
+inequality fix x1 , x2 , x3 ∈ Λ++ and take A1 , A2 , A3 ≻ 0 from Lemma F.2. The factor q(1) cancels,
+leaving                                                            
+                                                  det (Ai + Aj )/2
+                              Jp (xi , xj ) = log p                  = δS2 (Ai , Aj ),
+                                                     det Ai det Aj
+the squared Stein divergence, whose square root is a metric on the positive definite cone (Sra, 2016b).
+Applying that triangle inequality to A1 , A2 , A3 gives the claim, and the triple was arbitrary.         □
+Theorem F.4 below proves a conjecture once shared with the author (S. Sra) by Fraser (2025).
+Theorem F.4 ([Proof]). With F = p1/m , for all a, b, c in the closed hyperbolicity cone,
+                         F (a + b) F (a + c) ≥ F (a) F (a + b + c) + F (b) F (c).
+Proof. Write D(M ) = det(M )1/m . We first prove the matrix form D(A + B)D(A + C) ≥ D(A)D(A +
+B + C) + D(B)D(C) for A, B, C ⪰ 0. For A ≻ 0, put X = A−1/2 BA−1/2 and Y = A−1/2 CA−1/2 ;
+every term carries D(A)2 , so it suffices to show D(I + X)D(I + Y ) ≥ D(I + X + Y ) + D(X)D(Y ).
+Order the eigenvalues of X decreasingly and those of Y increasingly. Since a product does not depend
+                                                                        1/m
+on the ordering, D(I + X)D(I + Y ) =
+                                           Q
+                                             i [(1 + xi + yi ) + xi yi ]     , and Minkowski’s determinant
+inequality det(R + S)   1/m ≥ det R  1/m + det S   1/m — itself Jensen’s inequality for t 7→ log(1 + et )
+applied to the eigenvalues of R −1/2 SR −1/2  — applied to the diagonal matrices R = diag(1 + xi + yi )
+and S = diag(xi yi ) gives
+                                              Y                      1/m       Y            1/m
+                    D(I + X)D(I + Y ) ≥              (1 + xi + yi )          +        x i yi          .
+                                                 i                                i
+Fiedler’s upper bound (Fiedler,Q1971), which pairs one decreasing spectrum with the other increasing
+one, gives det(I + X + Y ) ≤ i (1 + xi + yi ), while the second term is D(X)D(Y ); a limit ε ↓ 0
+                                 GPT, THE COUNTEREXAMPLE MACHINE                                           35
+
+
+in A + εI covers singular A. For the cone statement, apply Lemmas F.1 and F.2 to a, b, c ∈ Λ++
+to get A, B, C ≻ 0 with p(ra + sb + tc) = q(1) det(rA + sB + tC); then F (ra + sb + tc) =
+q(1)1/m D(rA + sB + tC) for r, s, t ≥ 0, and the displayed inequality is the matrix one times q(1)2/m .
+Points of the closed cone are handled by u 7→ u + εe, which lies in Λ++ , and continuity.           □
+   Nothing here collides with Theorem A.6 and Corollary A.7, and it is worth saying why not.
+                                                                                  1 3
+The witness (A.1) is strictly Lorentzian but not hyperbolic: G(x, 1) = 10           x + 32 x2 + 11 5 x + 1 has
+discriminant
+                                                        1499                                      
+           18abcd − 4b3 d + b2 c2 − 4ac3 − 27a2 d2 = −       <0                       1 3 11
+                                                                         a, b, c, d = 10 , 2, 5 , 1 ,
+                                                        1250
+so it has one real and two complex conjugate roots. A binary form is hyperbolic with respect to some
+direction only if it splits into real linear factors — each factor ℓi contributes the root −ℓi (x)/ℓi (e),
+which is real for every real x only when ℓi is real up to scale — so G is hyperbolic with respect to no
+direction at all. In two variables hyperbolicity is therefore strictly stronger than strict Lorentzianity,
+and the witness lives in the gap. That gap is the content of both results together: what makes the
+midpoint Jensen gap a squared distance is the determinantal representation that hyperbolicity buys
+through Helton–Vinnikov, and not log-concavity of the coefficients.
+

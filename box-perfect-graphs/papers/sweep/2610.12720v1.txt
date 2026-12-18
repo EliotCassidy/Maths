@@ -1,0 +1,263 @@
+                                              The Stable Marriage Polytope is Box-Totally Dual Integral
+                                                                      Michele Barbato∗1 and Emiliano Lancini†2
+                                           1
+                                               Department of Computer Science, Università degli Studi di Milano, Milano, Via
+                                                                        Celoria 18, 20133, Italy
+arXiv:2610.12720v1 [math.CO] 8 Oct 2026
+
+
+
+
+                                               2
+                                                 LAMSADE, CNRS UMR 7243, Université Paris Dauphine–PSL, Paris, France
+
+
+
+                                                                                            Abstract
+                                                      A stable matching in a bipartite preference system is a matching that has no unmatched
+                                                  pair whose endpoints both prefer each other to their current assignments. Rothblum gave a
+                                                  linear description of the stable marriage polytope, the convex hull of the incidence vectors of
+                                                  stable matchings. We prove that this polytope is box-totally dual integral. The proof uses the
+                                                  affine representation of the stable marriage polytope as an order polytope together with the
+                                                  matricial characterization of box-TDI polyhedra. Since Király and Pap proved that Rothblum’s
+                                                  description is totally dual integral, our result further implies that Rothblum’s system is box-
+                                                  totally dual integral.
+
+
+                                          1       Introduction
+                                          Given a bipartite graph whose vertices have strict preferences over their edges, the stable marriage
+                                          problem asks for a matching that is stable: no edge outside the matching should have endpoints
+                                          that both prefer this edge to their current assignment, with being unmatched regarded as worse
+                                          than any acceptable partner. This problem was first introduced by Gale and Shapley [9]. Irving and
+                                          Leather [13] introduced the rotation-poset representation of stable matchings, which subsequently
+                                          led to efficient algorithms for optimization over stable matchings [14]. On the polyhedral side,
+                                          Vande Vate [21] gave a linear description of the stable marriage polytope for complete balanced
+                                          bipartite graphs. Rothblum [19], and later Roth, Rothblum, and Vande Vate [18], extended the
+                                          polyhedral theory to general bipartite preference systems. Further investigations concerned the
+                                          facial and linear-inequality structure of the stable marriage polytope [1, 17]. More recent work
+                                          studied its dimension and facets [7] and established its affine relation with the order polytope of the
+                                          rotation poset [2]. The polyhedral approach was also extended beyond the one-to-one setting: Baı̈ou
+                                          and Balinski [3] described the stable admissions polytope, while Fleiner [8] developed b-matching
+                                          generalizations.
+                                              This work focuses on box-total dual integrality of the stable marriage polytope. A linear system
+                                          Ax ≤ b is totally dual integral (TDI) if for any integer cost function for which the optimum is finite,
+                                          its dual admits an integer optimal solution. A system is box-totally dual integral (box-TDI) if it
+                                               ∗ michele.barbato@unimi.it
+                                               † emiliano.lancini@lamsade.dauphine.fr
+
+
+
+
+                                                                                                1
+remains TDI under the addition of any rational bound on the variables. A box-TDI polyhedron
+is a polyhedron that can be described by a box-TDI system. Chervet, Grappe, and Robert [4]
+characterized box-TDI polyhedra in terms of matrices describing the affine hulls of their faces. For
+a survey of classical results and recent developments, we refer to Lancini and Pisanu [16]. Matching
+polytopes are among the most extensively studied with respect to box-TDIness, as proven, for
+example, by the results of Ding, Tan, and Zang [6] and Grappe, Lacroix, and Pisanu [10].
+
+Contributions. Király and Pap [15] proved that Rothblum’s description of the stable marriage
+polytope is TDI. In this paper, we strengthen this result by proving that the stable marriage
+polytope is box-TDI for every finite bipartite preference system with strict preferences, and therefore
+that Rothblum’s system is box-TDI.
+    Our proof uses the affine representation of the stable marriage polytope as the order polytope
+of the rotation poset, established by Aprile, Cevallos, and Faenza [2]. We show that the direction
+space of every face has a totally unimodular basis, and deduce the box-TDIness of this polytope
+thanks to characterization of Chervet, Grappe, and Robert.
+
+
+2    Preliminaries and notation
+Stable matchings
+All graphs are finite, undirected, and simple. Let G = (U, V ; E) be a bipartite graph. For a vertex
+v, let δ(v) denote the set of its incident edges. A bipartite preference system (G, O) consists of G
+and a strict total order <v on δ(v) for each vertex v. We write e <v f when v prefers e to f , and
+e ≤v f when e <v f or e = f .
+    An edge e dominates an edge f if they share an endpoint v and e ≤v f . Let φ(f ) denote the
+set of edges that dominate f . A matching M is stable if every edge is dominated by an edge of M .
+This treats being unmatched as worse than any incident edge. Every bipartite preference system
+admits a stable matching [9], and all its stable matchings cover the same set of vertices [18].
+    The stable marriage polytope PGO is the convex hull of the incidence vectors of the stable
+matchings of (G, O). Rothblum [19] proved that it is described by
+                                    
+                                     x(δ(v)) ≤ 1 (v ∈ U ∪ V ),
+                                       x(φ(e)) ≥ 1 (e ∈ E),                                       (1)
+                                       xe ≥ 0       (e ∈ E).
+                                    
+
+
+Box-total dual integrality
+A rational system Ax ≤ b is totally dual integral (TDI) if, for every integer objective vector for
+which the primal optimum is finite, the dual admits an integer optimal solution. It is box-totally
+dual integral (box-TDI) if Ax ≤ b, ℓ ≤ x ≤ u is TDI for all rational lower and upper bounds, with
+absent bounds allowed. A polyhedron is box-TDI if it admits a box-TDI description. Cook [5]
+proved that every TDI system describing a box-TDI polyhedron is box-TDI.
+   A matrix is totally unimodular (TU) if every square subdeterminant belongs to {0, ±1}. For
+a nonempty face F , let lin(F ) denote the linear space parallel to aff(F ). Chervet, Grappe, and
+Robert [4] characterized box-TDI polyhedra in terms of matricial descriptions.
+
+
+
+                                                  2
+Theorem 2.1 (Chervet, Grappe, and Robert [4]). A rational polyhedron P is box-TDI if and only
+if, for every nonempty face F of P , there exists a totally unimodular matrix whose columns form a
+basis of lin(F ).
+    Projections onto coordinate subspaces preserve both TDIness and box-TDIness.
+Proposition 2.2 (Cook [5]). Every projection of a box-TDI polyhedron onto a coordinate subspace
+is box-TDI.
+    In the proof of Theorem 3.2 we will use a classical sufficient condition for total unimodularity.
+Proposition 2.3 (Heller–Tompkins [12]). A {0, ±1}-matrix with at most one +1 and at most one
+−1 in each row is totally unimodular.
+
+
+3     Box-TDIness of the stable marriage polytope
+We first prove box-TDIness for complete balanced preference systems using the rotation represen-
+tation of Aprile, Cevallos, and Faenza [2]. We then extend the result to general bipartite preference
+systems.
+
+3.1    The complete balanced case
+Let (G, O) be a bipartite preference system with G = (U, V ; E) complete and |U | = |V |.
+   We use the standard rotation poset (R, ⪯); see [2, 11]. Each rotation ρ has a set ρ− of discarded
+edges and a set ρ+ of adopted edges. Let B the matrix whose columns are the signed incidence
+                                         +    −
+vectors of the rotations, that is B = [χρ − χρ : ρ ∈ R ].
+   We will use the following standard rotation property [11]:
+
+       Each edge is adopted by at most one rotation and discarded by at most one rotation.          (2)
+
+    Write ρ ⋖ σ when σ covers ρ, that is, ρ ≺ σ and there is no τ with ρ ≺ τ ≺ σ. In the convention
+corresponding to ideals, the order polytope is [20] QR = {z ∈ [0, 1]R : zρ ≥ zσ whenever ρ ⋖ σ}.
+Let MU denote the U -optimal stable matching. Aprile, Cevallos, and Faenza [2] proved that B has
+linearly independent columns and that
+
+                               π : QR −→ PGO ,         π(z) = χMU + Bz
+
+is an affine isomorphism.
+    Let Q′ be a nonempty face of QR . Define an undirected graph H(Q′ ) on R ∪ {0, 1} by joining
+    • ρ to 0 if zρ = 0 for every z ∈ Q′ ;
+    • ρ to 1 if zρ = 1 for every z ∈ Q′ ;
+    • ρ to σ if ρ ⋖ σ and zρ = zσ for every z ∈ Q′ .
+The two additional vertices lie in distinct components, since Q′ is nonempty. Let C1 , . . . , Ct be the
+components containing neither of them. We call these the free rotation blocks of Q′ .
+Lemma 3.1. The vectors χC1 , . . . , χCt form a basis of lin(Q′ ).
+
+                                                   3
+Proof. A vector h ∈ RR belongs to lin(Q′ ) if and only if it satisfies the homogeneous equalities
+corresponding to the constraints tight in Q′ . These require h to vanish on components containing
+0 or 1 and to be constant on each free block. Hence
+
+                                   lin(Q′ ) = span{χC1 , . . . , χCt }.
+
+The vectors are linearly independent because their supports are nonempty and pairwise disjoint.
+Theorem 3.2. The stable marriage polytope of a complete balanced bipartite preference system is
+box-TDI.
+Proof. Let F be a nonempty face of PGO . Since π is an affine isomorphism, there exists a unique
+face Q′ of QR such that F = π(Q′ ), and we have that lin(F ) = B lin(Q′ ). Let C1 , . . . , Ct be the
+free rotation blocks of Q′ , and set ZF = B[ χC1 · · · χCt ].
+    By Lemma 3.1, the columns of ZF span lin(F ). They are linearly independent because B has
+linearly independent columns. By (2), each row of B has at most one +1 and at most one −1.
+Since the blocks C1 , . . . , Ct are disjoint, the same holds for each row of ZF . Thus ZF is totally
+unimodular by Proposition 2.3. The conclusion follows from Theorem 2.1.
+
+3.2    The general case
+Aprile, Cevallos, and Faenza’s results are given for complete balanced bipartite preference systems,
+but can immediately be extended to the general bipartite case, therefore Theorem 3.2 has full
+generality. In this section, we prefer to give an alternative route for the general case, that exploits
+the polyhedral properties of box-TDIness.
+Corollary 3.3. The stable marriage polytope of a bipartite preference system is box-TDI.
+Proof. Let (G, O) be a bipartite preference system with G = (U, V ; E). All its stable matchings
+cover the same set of vertices. For each vertex v unmatched in these matchings, add a vertex v̄
+in the opposite part. Complete the enlarged graph to a complete bipartite graph Ḡ. Preserve
+the original orders and rank every new edge below every original edge at its endpoints. At each
+originally unmatched v, rank vv̄ above the other new edges; at v̄, rank it first. Order the remaining
+new edges arbitrarily. By construction, (Ḡ, Ō) is complete and balanced.
+    Every original stable matching M extends to a stable matching M̄ by adding all the edges vv̄.
+Indeed, an original edge outside M is dominated by an edge of M , and every new edge outside M̄ is
+less preferred than the assigned edge at its endpoints. Conversely, restricting any stable matching
+of (Ḡ, Ō) to E gives an original stable matching.
+    These two statements imply that PGO is the projection of PḠŌ onto the edges of G. This latter
+polytope is box-TDI by Theorem 3.2, so Proposition 2.2 proves the claim.
+   Combining this result with that of Király and Pap [15] we obtain:
+
+Corollary 3.4. Rothblum’s description (1) of the stable marriage polytope is box-TDI.
+
+
+
+
+                                                    4
+4    Concluding remarks
+We proved that the stable marriage polytope is box-TDI. This does not fully characterize the class
+of graphs for which the stable matching polytope is box-TDI. For instance, the existence of at
+most one stable matching for C3 and C5 implies that, for any preference system on these graphs,
+the corresponding polytope is trivially box-TDI. On the other hand, direct computation on small
+instances like K6 yields both preference systems whose stable matching polytope is box-TDI and
+preference systems whose stable matching polytope is not box-TDI. This leaves open the question
+of characterizing which preference systems give a box-TDI stable matching polytope for a given
+graph.
+
+Acknowledgment of AI usage
+The mathematical results and proofs in this paper were obtained independently by the authors,
+without the use of AI tools. Generative AI tools were subsequently used to assist with the iden-
+tification of relevant prior literature, editorial feedback on the presentation of the results, and
+language editing. All mathematical claims, citations, and references were independently checked
+by the authors, who take full responsibility for the content of the paper.
+
+
+References
+ [1] Hernán G. Abeledo and Uriel G. Rothblum. Stable matchings and linear inequalities. Discrete
+     Applied Mathematics, 54(1):1–27, 1994.
+ [2] Manuel Aprile, Alfonso Cevallos, and Yuri Faenza. On 2-level polytopes arising in combinatorial
+     settings. SIAM Journal on Discrete Mathematics, 32(3):1857–1886, 2018.
+ [3] Mourad Baı̈ou and Michel Balinski. The stable admissions polytope. Mathematical Program-
+     ming, 87(3):427–439, 2000.
+ [4] Patrick Chervet, Roland Grappe, and Louis-Hadrien Robert. Box-total dual integrality, box-
+     integrality, and equimodular matrices. Mathematical Programming, 188(1):319–349, 2021.
+ [5] William Cook. On box totally dual integral polyhedra. Mathematical Programming, 34(1):48–
+     61, 1986.
+ [6] Guoli Ding, Lei Tan, and Wenan Zang. When is the matching polytope box-totally dual
+     integral? Mathematics of Operations Research, 43(1):64–99, 2018.
+ [7] Pavlos Eirinakis, Dimitrios Magos, Ioannis Mourtos, and Panayiotis Miliotis. Polyhedral as-
+     pects of stable marriage. Mathematics of Operations Research, 39(3):656–671, 2014.
+ [8] Tamás Fleiner. On the stable b-matching polytope. Mathematical Social Sciences, 46(2):149–
+     158, 2003.
+ [9] David Gale and Lloyd S. Shapley. College admissions and the stability of marriage. The
+     American Mathematical Monthly, 69(1):9–15, 1962.
+[10] Roland Grappe, Mathieu Lacroix, and Francesco Pisanu. On strong integrality properties of
+     the perfect matching polytope. Discrete Mathematics, 350(1):115412, 2027.
+
+
+                                                 5
+[11] Dan Gusfield and Robert W. Irving. The Stable Marriage Problem: Structure and Algorithms.
+     MIT Press, Cambridge, MA, 1989.
+[12] I. Heller and C. B. Tompkins. An extension of a theorem of Dantzig’s. In H. W. Kuhn
+     and A. W. Tucker, editors, Linear Inequalities and Related Systems, volume 38 of Annals of
+     Mathematics Studies, pages 247–254. Princeton University Press, Princeton, NJ, 1956.
+
+[13] Robert W. Irving and Paul Leather. The complexity of counting stable marriages. SIAM
+     Journal on Computing, 15(3):655–667, 1986.
+[14] Robert W. Irving, Paul Leather, and Dan Gusfield. An efficient algorithm for the “optimal”
+     stable marriage. Journal of the ACM, 34(3):532–543, 1987.
+
+[15] Tamás Király and Júlia Pap. Total dual integrality of rothblum’s description of the stable-
+     marriage polyhedron. Mathematics of Operations Research, 33(2):283–290, 2008.
+[16] Emiliano Lancini and Francesco Pisanu. A horizon tour of box-total dual integrality. Computer
+     Science Review, 61:100928, 2026.
+
+[17] Guillaume Ratier. On the stable marriage polytope. Discrete Mathematics, 148(1–3):141–159,
+     1996.
+[18] Alvin E. Roth, Uriel G. Rothblum, and John H. Vande Vate. Stable matchings, optimal
+     assignments, and linear programming. Mathematics of Operations Research, 18(4):803–828,
+     1993.
+
+[19] Uriel G. Rothblum. Characterization of stable matchings as extreme points of a polytope.
+     Mathematical Programming, 54:57–67, 1992.
+[20] Richard P. Stanley. Two poset polytopes. Discrete & Computational Geometry, 1(1):9–23,
+     1986.
+
+[21] John H. Vande Vate. Linear programming brings marital bliss. Operations Research Letters,
+     8(3):147–153, 1989.
+
+
+
+
+                                                6
+

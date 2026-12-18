@@ -1,0 +1,882 @@
+                                               Disproving the Petersen Coloring Conjecture: Theoretical
+                                                  Analysis and an Infinite Family of Counterexamples
+                                                              J. Goedgebeur1,2 , J. Jooken3,1 , E. Máčajová4 ,
+                                                              D. Mattiolo1 , G. Mazzuoccolo5 , N. Ulyanov6
+                                                                                1
+                                                                              Department of Computer Science,
+                                                                          KU Leuven Kulak, 8500 Kortrijk, Belgium.
+arXiv:2608.10028v4 [math.CO] 30 Sep 2026
+
+
+
+
+                                                             2
+                                                                 Department of Mathematics, Computer Science and Statistics,
+                                                                         Ghent University, 9000 Ghent, Belgium.
+                                                                          3
+                                                                            Mathematical Institute, Leiden University,
+                                                                       Einsteinweg 55, 2333 CC Leiden, The Netherlands.
+                                                 4
+                                                     Department of Computer Science, Faculty of Mathematics, Physics and Informatics,
+                                                                 Comenius University, 84248 Bratislava, Slovak Republic
+                                                                   5
+                                                                   Department of Physics, Informatics and Mathematics,
+                                                              University of Modena and Reggio Emilia, 41125 Modena, Italy.
+                                                                          6
+                                                                              Independent Researcher, Berlin, Germany.
+
+
+
+                                                                                            Abstract
+                                                In 1988, Jaeger conjectured that every bridgeless cubic graph G admits a Petersen coloring;
+                                                that is, a map E(G) → E(P ) mapping any two adjacent edges of G to two adjacent
+                                                edges of the Petersen graph P . A positive resolution of Jaeger’s conjecture would have
+                                                immediately resolved several other famous and long-standing problems in graph theory. In
+                                                July 2026, a 68-vertex counterexample was announced on X. Shortly afterwards, Putman
+                                                independently presented two non-isomorphic 112-vertex counterexamples, relying solely
+                                                on computer-assisted verification. In this paper, we present two counterexamples of order
+                                                52, currently the smallest known, and provide a purely theoretical proof. In the second
+                                                part, we construct an infinite family of cyclically 4-edge-connected cubic graphs without
+                                                a Petersen coloring for every even order at least 60. Additionally, through computational
+                                                verification, we show that any counterexample must have order at least 40. Moreover,
+                                                we show that our counterexamples provide a negative answer to other related problems.
+                                                Finally, we conclude the paper by discussing key open problems and highlighting avenues
+                                                for future work.
+
+                                           Mathematics Subject Classification (2020): 05C75 (05C15)
+                                           Keywords: Petersen coloring conjecture, Snark, Counterexample.
+
+
+                                           1   Introduction
+                                           A Petersen coloring (or P -coloring) of a cubic graph G is a map φ : E(G) → E(P ) mapping
+                                           any two adjacent edges of G to two adjacent edges of the Petersen graph P . In 1988, Jaeger
+                                           formulated the following celebrated conjecture.
+
+                                           Conjecture 1 (Petersen Coloring Conjecture [14]). Every bridgeless cubic graph admits a
+                                           P -coloring.
+
+                                                                                                1
+    For nearly four decades, the Petersen Coloring Conjecture has been a central benchmark
+in structural graph theory. It was intended to provide a unified explanation of the properties
+of cycle and matching structures in cubic graphs by tracing them back to the Petersen graph.
+    An analogous result for graph minors was recently settled in [12], ending a long-standing
+research effort spanning several decades. Building upon the landmark works of Robertson,
+Seymour, and Thomas [31, 32], along with Edwards et al. [8], this result completes the frame-
+work arising from Tutte’s 3-edge-coloring conjecture [34], which asserted that any bridgeless
+cubic graph lacking a Petersen minor is 3-edge-colorable.
+    For cubic graphs, admitting a P -coloring is equivalent to admitting a cycle-continuous
+map to the Petersen graph, that is, an edge-mapping under which the preimage of every cycle
+is a cycle (see [6]). Hence, under Conjecture 1, the cycle space of the Petersen graph was
+expected to be suﬀicient to describe the cycle space of every bridgeless cubic graph.
+    The Petersen coloring conjecture lies at the core of the theories of flows and colorings of
+graphs, which themselves share strong connections with matroid theory [14], mathematical
+physics (such as zero-temperature states of spin models, see [1, 15]), polyhedral optimiza-
+tion [7, 9, 33], and topology [11, 16].
+    A positive answer to the Petersen coloring conjecture would have immediately solved
+several other famous and long-standing problems in these areas. Most notably, it is well
+known [14] that it implies both the Berge–Fulkerson Conjecture [9] (which asserts that every
+bridgeless cubic graph contains six perfect matchings covering every edge exactly twice) and
+the 5-Cycle Double Cover Conjecture [4, 28] (stating that every bridgeless graph admits a
+cycle double cover consisting of at most five even subgraphs). As a result, the conjecture has
+served as a cornerstone for understanding the edge-structure and cycle spaces of snarks and
+regular graphs.
+    However, this paradigm turned out to be false, as the recent discovery of counterexamples
+demonstrates. The refutation of the conjecture opens up an entirely new landscape, revealing
+a rich variety of cubic graphs whose cycle structure exhibits a level of complexity exceeding
+that of the Petersen graph.
+    A counterexample on 68 vertices to Conjecture 1, credited to GPT-5.6 Sol Ultra, was
+posted on X in July 2026 by the account @NeuralReformist1 . Moreover, in August 2026,
+with the use of an AI model, Putman [29, 30] provided two non-isomorphic counterexamples
+on 112 vertices. However, these verifications remain strictly computational, and the mere
+exhibition of such counterexamples provides no structural insight into why these graphs fail
+to admit the required mapping.
+    By studying these examples, we identified why they fail to admit a Petersen coloring. This
+insight allowed us to construct counterexamples on just 52 vertices, for which we provide a
+complete, purely theoretical proof in Section 3.
+    Crucially, uncovering these underlying reasons allows us to gain a deeper understanding
+of the conjecture’s failure, opening directions for future research to investigate which of its
+famous consequences, such as the Berge-Fulkerson Conjecture or the 5-Cycle Double Cover
+Conjecture, might likewise be false or, conversely, remain valid.
+    The counterexamples presented above are cyclically 4-edge-connected. Recall that a cubic
+graph is cyclically k-edge-connected if no set of fewer than k edges disconnects it into two
+components, each containing a cycle. While applying the standard 3-sum operation to a
+3-edge-connected counterexample easily yields an infinite family of such graphs, a natural
+question is whether there exist infinitely many cyclically 4-edge-connected graphs without a
+Petersen coloring. In Section 4, we construct such a family for every even order of at least 60,
+leaving the existence of a cyclically 5-edge-connected counterexample as an open problem.
+    Finally, in Section 5, we show that our counterexamples answer related open problems
+  1
+      https://x.com/NeuralReformist/status/2080369979388805555
+
+
+
+                                                2
+in the negative. Furthermore, by extending previous exhaustive searches, which had verified
+Conjecture 1 up to 36 vertices, to all candidate graphs on 38 vertices, we establish that any
+counterexample must have order at least 40. This narrows the gap for the order of a minimum
+counterexample to between 40 and 52.
+
+
+2     Two relevant multipoles
+A multipole M is a structure consisting of a vertex set V (M ) and an edge set E(M ), where
+every edge has two ends, each of which is either incident to a vertex in V (M ) or left unattached.
+An end of an edge that is not incident to any vertex is called a free end. An edge with exactly
+one free end and one end incident to a vertex is referred to as a dangling edge. A multipole
+possessing exactly k free ends is called a k-pole. The set of dangling edges in a multipole, say
+d1 , d2 , . . . , dk , is endowed with a linear order which can be specified as M (d1 , d2 , . . . , dk ). If
+the order of the dangling edges is not important, we simply write M . A k-pole is said to be
+cubic if every vertex in V (M ) has degree exactly 3 (counting both edges and dangling edges
+incident to it).
+     A P -coloring of a cubic multipole M is a map φ : E(M ) → E(P ) such that for every vertex
+v of M , there is a vertex wv of P satisfying φ(∂M (v)) = ∂P (wv ), where ∂G (u) denotes the set
+of edges and dangling edges incident to the vertex u in G. In the following, we construct cubic
+graphs by combining specific multipoles while controlling the restrictions that any Petersen
+coloring induces on their dangling edges.
+     For a k-pole M (d1 , . . . , dk ), we define its P -coloring set as
+
+            P -Col(M ) = {(φ(d1 ), φ(d2 ), . . . , φ(dk )) : φ is a Petersen coloring of M }.
+
+    To combine multipoles, we use the following standard operation: given two dangling edges
+d1 and d2 belonging to disjoint multipoles and incident to vertices u and v respectively, to
+join d1 and d2 means to remove both dangling edges and replace them with a single edge uv.
+
+2.1    The 4-pole W
+Let P denote the Petersen graph. Throughout the paper, we consider the labeling of the
+edges of P as in Figure 1. We define the 4-pole W (i1 , i2 , o1 , o2 ) (commonly referred to as the
+Petersen 4-pole) as the multipole obtained from P by removing two adjacent vertices, say
+u and v, along with the edge uv connecting them. The resulting structure W consists of 8
+vertices and 4 dangling edges, which correspond to the edges of P that were incident to u and
+v (excluding uv), see Figure 1. Since every vertex in W retains degree 3, W is a cubic 4-pole.
+We denote the two dangling edges originally incident to u by i1 and o1 , and the two dangling
+edges originally incident to v by i2 and o2 .
+    Let C be a cubic 5-pole consisting of a 5-cycle v1 v2 v3 v4 v5 with five dangling edges e1 , . . . , e5 .
+For each i, ei is the dangling edge incident to vi .
+
+Lemma 2. Let f be a P -coloring of C. Then, up to automorphisms of P and C,
+
+                   (f (e1 ), . . . , f (e5 )) ∈ {(a, a, a, b, c), (h, a, l, b, b), (m, g, n, b, l)}.
+
+Proof. The P -coloring f induces a natural vertex-map fV : V (C) → V (P ) as follows: fV (v) =
+w if w is the vertex of P such that f (∂C (v)) = ∂P (w).
+    We first prove the following property of fV . Indices are taken modulo 5.
+
+        For every i ∈ {1, . . . , 5}, if fV (vi ) = fV (vi+2 ) = x ∈ V (P ), then fV (vi+1 ) = x.        (1)
+
+
+
+                                                          3
+                          i1           i2
+                                                            q                g                p
+                                                            n                     r           m
+
+                                                                        j             f
+                                                        c                   d i                   h
+                                                                b                         l
+                          o2           o1                                    a
+
+
+Figure 1: Labeling of the edges of W and P as used in the proof of Lemma 3 and Lemma 5.
+
+                                            y                       s
+                                                    x
+                                            z                   t
+
+
+
+                x         x        x            y           s                    y                s   y
+
+
+
+
+                x         x        y            x           y                    s                z   t
+
+
+       Figure 2: The four possibilities for a Petersen coloring of dangling edges of W .
+
+
+Assume, for a contradiction, that fV (vi+1 ) ̸= x. Then, it must be adjacent to both fV (vi )
+and fV (vi+2 ). Since f (vi vi+1 ) ̸= f (vi+1 vi+2 ) and P does not contain parallel edges we obtain
+a contradiction. We proceed considering Im(fV ).
+    If Im(fV ) consists of five vertices, then the only possibility is that the graph induced
+by Im(fV ) in P is a 5-cycle. Then, up to automorphisms of P and C, we deduce that
+(f (e1 ), . . . , f (e5 )) = (m, g, n, b, l). This case is depicted on the right-hand side of Figure 3.
+    Then |Im(fV )| < 5 and at least two vertices of C are mapped to the same vertex x ∈ V (P ).
+We distinguish two cases based on their distance in C. Suppose first that two non-consecutive
+vertices in C are mapped to x. By (1), their common neighbor in C must also be mapped
+to x. Let u and v be the remaining two vertices of C. If fV (u) ̸= fV (v), we reach a
+contradiction: indeed, if neither is mapped to x, the images x, fV (u), and fV (v) would induce
+a 3-cycle in P , which is impossible; if one of them is mapped to x, we would obtain a
+sequence of images x, y, x (with y ̸= x) along C, directly violating (1). Therefore, u and
+v must share the same image. If this image is x, all five vertices of C map to x, yielding
+the case (f (e1 ), . . . , f (e5 )) = (a, a, a, b, c). If this image is some y ̸= x, we obtain the case
+(f (e1 ), . . . , f (e5 )) = (h, a, l, b, b). Now we can assume that no two vertices at distance 2 in
+C share the same image. Because |Im(fV )| < 5, there must be two adjacent vertices in C
+mapped to the same vertex x ∈ V (P ). None of the remaining three vertices can be mapped to
+x, as that would force two vertices at distance 2 to share the image x. If these three remaining
+vertices map to three pairwise distinct vertices in P , their images, together with x, would form
+a 4-cycle in P , contradicting the fact that the Petersen graph has girth 5. If instead they
+
+
+                                                    4
+                    a                            a                             g
+
+                b       c                    h       l                     q       p
+       a                        a   l                        h    n                        m
+
+            c               b            a               a             c               h
+                    a                            c                             a
+            b               c            b               b            b                l
+
+
+Figure 3: The only three possible Petersen colorings of a 5-cycle C, up to symmetries of P
+and C.
+
+map to exactly two distinct vertices y, z ∈ V (P ), then one image, say y, is assigned to two
+vertices of C. To avoid sharing an image at distance 2, these two vertices must be adjacent
+in C. However, this forces the images x, y, and z to form a 3-cycle in P , which is once again
+a contradiction.
+
+
+   Now, we establish the following lemma about the P -coloring set of W .
+Lemma 3. For any Petersen coloring of W , there exists an edge x ∈ E(P ), with {y, z} and
+{s, t} denoting the pairs of edges incident to its respective endpoints, such that the sequence
+of colors assigned to (i1 , i2 , o1 , o2 ) is exactly one of the following:
+  • (x, x, x, x);
+  • (x, y, x, y);
+  • (s, y, s, y);
+  • (s, y, t, z).
+Proof. Fix one 5-cycle, denoted by C, in W . In any Petersen coloring of W , the restriction
+of the coloring to C and its five incident edges must constitute a valid Petersen coloring of
+a 5-pole formed by a 5-cycle. Up to automorphisms of the Petersen graph and the 5-cycle,
+there are exactly three different ways to color such a 5-pole by Lemma 2.
+    To find all possible colorings of W , we systematically apply these three colorings to the
+fixed 5-cycle C in all possible ways up to symmetries and test whether the partial coloring
+can be extended to the remaining edges and the four dangling edges of W .
+  • Case 1: Among all possible rotations of the left coloring in Figure 3 of C, those that
+    successfully extend to the remaining edges yield exactly the sequences (x, x, x, x) and
+    (x, y, x, y) for the dangling edges.
+  • Case 2: When testing the middle coloring on C, propagating the forced colors to the
+    remaining vertices of W leads to a conflict in two possible alignments. In these non-
+    extendable alignments, local constraints force two adjacent edges in the uncolored part
+    of W to receive the same color or receive colors that are not adjacent in P . However,
+    in exactly one case, the coloring successfully extends, uniquely producing the sequence
+    (s, y, s, y).
+  • Case 3: Finally, we consider the right coloring in Figure 3, which corresponds to an
+    injective mapping of the 5-cycle into P . The extension to the remaining vertices of W
+    is uniquely determined by the adjacencies in P . This configuration successfully extends
+    to W and produces the remaining sequence for the dangling edges: (s, y, t, z).
+
+                                                 5
+    Therefore, the sequence of colors assigned to (i1 , i2 , o1 , o2 ) is exactly one of the four con-
+figurations listed in the statement.
+
+   Before stating the next result, we formally recall the concept of distance between edges.
+For any two edges e, f ∈ E(P ), the distance distP (e, f ) is defined as the shortest path distance
+between their corresponding vertices in the line graph of P .
+
+Corollary 4. Let e and f be two dangling edges of W and let φ be a Petersen coloring of W .
+Then the distance in the Petersen graph P between the colors assigned to e and f satisfies
+distP (φ(e), φ(f )) ≤ 2.
+
+2.2    The 5-pole F
+Starting from the 4-pole W introduced in the previous section, we construct the 5-pole F
+which will play a crucial role in the construction of a counterexample to Conjecture 1.
+
+                          t           x        z            y
+                     r2           s
+                                      t
+                                          y         z               b2
+                          Wtop x                    s
+                                      z        x
+
+                                                    t
+                                              eRT                   ϕ
+                              eL y
+                                              eRB x
+                                                                         z                t
+                                                                             y2       s
+                                      x        z                                  x
+                                  z
+                          Wbot            y
+                                               x
+                                                    y
+
+
+                     r1           y
+                                      z
+                                                    z
+                                                                y
+                                                                    b1
+                          x                    x
+
+                                                        s
+
+                                                            e
+
+
+Figure 4: The 5-pole F and an example of a Petersen coloring and the corresponding config-
+uration in the Petersen graph.
+
+    We construct F by joining two copies of W , denoted Wtop and Wbot . We refer to i1 , i2
+as the top dangling edges of W and o1 , o2 as its bottom dangling edges; for Wtop and Wbot ,
+we denote these by i1t , i2t , o1t , o2t and i1b , i2b , o1b , o2b , respectively. We connect o2t to i1b to
+form an edge eL , and join o1t to i2b , subdividing this second connection with a new vertex to
+attach a new dangling edge e (yielding the edges eRT and eRB ). Two dangling edges of Wtop
+and two dangling edges of Wbot that remain unjoined are identified as dangling edges of F .
+Together with e, they form the five dangling edges of F and are renamed according to their
+position and color as follows (see also Figure 4):
+
+   • The dangling edges i1t and o2b become dangling edges of F called r1 and r2 , respectively,
+     and we set R = {r1 , r2 }; these two edges will be called red;
+
+   • The dangling edges i2t and o1b become dangling edges of F called b1 and b2 , respectively,
+     and we set B = {b1 , b2 }; these two edges will be called blue;
+
+
+                                                            6
+   • The newly attached dangling edge e will be called green.
+
+    Let φ be a Petersen coloring of the 5-pole F . We define the configuration of φ as the
+ordered partition of the multiset of edges {φ(r1 ), φ(r2 ), φ(b1 ), φ(b2 ), φ(e)} into the tuple of
+multisets (φ(R), φ(B), {φ(e)}). The edges in these three multisets are called red, blue, and
+green, respectively.
+    It is worth highlighting the formal distinction between the configuration of a coloring φ
+and the P -coloring set P -Col(F ). While P -Col(F ) is defined as a set of strictly ordered tuples
+(φ(r1 ), φ(r2 ), φ(b1 ), φ(b2 ), φ(e)), a configuration abstracts away certain structural symmetries
+by grouping these entries into multisets. Specifically, the set of all configurations can be
+formally understood as a quotient of P -Col(F ) under an equivalence relation, where two
+tuples yield the same configuration if they are the same up to switching the first two entries
+(permuting the red edges r1 and r2 ) or switching the third and fourth entries (permuting the
+blue edges b1 and b2 ).
+    Consider the Petersen coloring φ of F in Figure 4. Following the notation of the figure,
+we have that the configuration of φ is the tuple of multisets ({x, t}, {y, y}, {s}).
+    We say that two configurations are equivalent if there exists an automorphism of the
+Petersen graph that maps one to the other.
+    In what follows, the nine configurations C1 , C2 , . . . , C9 depicted in Figure 5 will play an
+important role.
+    For example, the configuration ({x, t}, {y, y}, {s}) in Figure 4 is equivalent to Configura-
+tion 2 in the list in Figure 5.
+
+                              C1                C2                C3
+
+
+
+                               2                 2                 2
+
+
+                              C4                C5                C6
+
+
+
+                               2                 2
+
+
+                             C7                C8                C9
+
+                               2
+
+
+
+
+      Figure 5: The nine possible configurations of a Petersen coloring of the 5-pole F .
+
+
+Lemma 5. Up to equivalence, the only possible configurations that can occur in the coloring
+of F are C1 , C2 , . . . , C9 .
+Proof. Let φ be a Petersen coloring of the 5-pole F . The 5-pole F is constructed by joining
+two copies of the 4-pole W , as explained at the beginning of Section 2.2.
+   Without loss of generality, due to the edge-transitivity of the Petersen graph P , we may
+assume the edge eL is colored φ(eL ) = a ∈ E(P ). By Corollary 4, any valid pair of dangling
+edges on one side of W must be at a distance of 0, 1, or 2 in P . Since we fix φ(eL ) = a, this
+
+                                                 7
+requires distP (φ(eRT ), a) ∈ {0, 1, 2} and distP (φ(eRB ), a) ∈ {0, 1, 2}. Moreover, since eRT
+and eRB are adjacent in F , their images in P must also be adjacent.
+   Up to the automorphisms of P that fix the edge a and by the horizontal symmetry of F ,
+there are exactly five equivalence classes for the ordered pair of adjacent edges (φ(eRT ), φ(eRB ))
+bounded by distance 2 from a: (a, b), (b, c), (d, j), (b, d), and (j, f ). From these cases, using
+Lemma 3, we will deduce all possible configurations of φ.
+
+    • Case 1: (φ(eRT ), φ(eRB )) = (a, b)
+      It follows φ(e) = c. Moreover, since the two bottom dangling edges of Wtop have colors
+      (a, a), this uniquely forces its top dangling edges to (a, a). The top dangling edges of
+      Wbot have (a, b), forcing its bottom dangling edges to (b, a). This yields exactly one
+      configuration, denoted C1 .
+
+    • Case 2: (φ(eRT ), φ(eRB )) = (b, c)
+      It follows φ(e) = a. Moreover, the bottom dangling edges of Wtop have (a, b), uniquely
+      forcing the top dangling edges to (b, a). The top dangling edges of Wbot have (a, c),
+      uniquely forcing the bottom dangling edges to (c, a). This yields exactly one configura-
+      tion, C3 .
+
+    • Case 3: (φ(eRT ), φ(eRB )) = (d, j)
+      It follows φ(e) = b. Moreover, the bottom dangling edges of Wtop have (a, d), which
+      branches into two valid assignments for the top dangling edges: (d, a) and (j, c). The
+      top dangling edges of Wbot have (a, j), branching into (j, a) and (d, c) for the bottom
+      dangling edges. Pairing these branches gives 4 possibilities. Under the automorphism
+      group of P , these collapse into two distinct configurations, each appearing twice. We
+      denote these C5 and C7 .
+
+    • Case 4: (φ(eRT ), φ(eRB )) = (b, d)
+      It follows φ(e) = j. Moreover, the bottom dangling edges of Wtop have (a, b) forcing the
+      top edges to (b, a). The top dangling edges of Wbot have (a, d), branching into (d, a) and
+      (j, c). This gives 2 possibilities, mapping to distinct configurations C2 and C6 .
+
+    • Case 5: (φ(eRT ), φ(eRB )) = (j, f )
+      It follows φ(e) = g. Moreover, the bottom dangling edges of Wtop have (a, j), branching
+      into (j, a) and (d, c). The top dangling edges of Wbot have (a, f ), branching into (f, a)
+      and (i, h). This generates 4 possibilities. Under automorphisms of P , these fall into
+      three distinct configurations: C8 (appearing twice), C4 , and C9 .
+
+
+3    Two counterexamples of order 52
+We consider the cubic graph G of order 52 depicted in Figure 6. The graph G is constructed
+from three copies of the 5-pole F , say F1 , F2 , F3 , connected cyclically and with a single central
+vertex v, as shown in the schematic representation in Figure 7.
+    The connections in G are defined cyclically modulo 3, where the edges Bi of Fi are joined
+to the edges Ri+1 of Fi+1 , and the three middle edges e1 , e2 , e3 meet at the central vertex v.
+
+Theorem 6. The cubic graph G of order 52 does not admit a Petersen coloring.
+
+Proof. Suppose, for the sake of contradiction, that G admits a Petersen coloring φ : E(G) →
+E(P ). Up to automorphisms of P , the restriction of φ to any of the three 5-poles Fi produces
+exactly one of the configurations C1 , C2 , . . . , C9 .
+   The Petersen coloring φ satisfies the following conditions for all i ∈ {1, 2, 3} (indices
+modulo 3):
+
+                                                 8
+                                                                e1
+                                      e3
+
+
+
+
+                                                      e2
+
+
+
+
+            Figure 6: A smallest known cubic graph with no Petersen coloring.
+
+T1) φ(Bi ) = φ(Ri+1 );
+
+T2) {φ(e1 ), φ(e2 ), φ(e3 )} is a set of three distinct edges in P sharing a common vertex.
+
+
+
+                                                     F1
+
+                                                      e1
+                                                      v
+                                                e3         e2
+
+                                           F3                   F2
+
+
+
+Figure 7: Schematic representation of the cubic graph G composed of three 17-vertex 5-poles
+F1 , F2 , F3 joined cyclically around a central vertex v via middle edges e1 , e2 , e3 .
+
+   We now analyze the possible transitions of configurations between consecutive 5-poles Fi
+and Fi+1 under these two constraints.
+
+  • Elimination of C8 : First, we prove that if Fi has configuration C8 , then there is no
+    possible configuration for Fi+1 . Indeed, in configuration C8 , the multiset φ(Bi ) consists
+    of two distinct edges in P that share a common vertex x. The green edge φ(ei ) has
+    both ends at distance 2 from x. According to T1, the red edges of Fi+1 must satisfy
+    φ(Ri+1 ) = φ(Bi ), which means that φ(Ri+1 ) must consist of two distinct edges incident
+    to x. In all configurations with this property, i.e. C1 , . . . , C6 , the green edge φ(ei+1 ) is
+    also incident to x. Hence φ(ei ) and φ(ei+1 ) are not adjacent, which contradicts T2.
+
+  • Elimination of C9 : In the configuration C9 , the multiset φ(Bi ) consists of two non-
+    adjacent edges in P . By T1, the multiset φ(Ri+1 ) must also consist of two non-adjacent
+    edges, which restricts the candidate configurations for Fi+1 exclusively to C8 , which is
+    already excluded, and C9 . Now, we show that a configuration C9 cannot be followed by
+    another configuration C9 . Indeed, C9 consists of five distinct edges that form a perfect
+    matching of P . By T1, the perfect matching corresponding to the configuration of Fi
+    should share two edges with the perfect matching corresponding to the configuration
+    of Fi+1 , since every two distinct perfect matchings of P share exactly one edge, they
+
+                                                     9
+       are the same set of edges. Consequently, both green edges φ(ei ) and φ(ei+1 ) belong
+       to the same perfect matching, then they are either the same edge or not adjacent, a
+       contradiction to T2. Consequently, configuration C9 is also ruled out.
+
+    • Elimination of C7 : First, we prove that if Fi has configuration C7 , then Fi+1 must
+      have configuration C6 . Indeed, in configuration C7 , the multiset φ(Bi ) consists of two
+      distinct edges in P that share a common vertex x, to which the green edge φ(ei ) is also
+      incident. According to T1, the red edges of Fi+1 must satisfy φ(Ri+1 ) = φ(Bi ), which
+      means that φ(Ri+1 ) must consist of two distinct edges incident to x. This requirement
+      restricts the candidate configurations for Fi+1 to C1 , C2 , C3 , C4 , C5 , and C6 . Furthermore,
+      in all remaining cases, except C6 , the position of the green edge forces φ(ei ) = φ(ei+1 ),
+      which is a contradiction to T2.
+       Assume now that Fi has configuration C7 , which forces Fi+1 to have configuration C6 .
+       We show that no valid configuration remains for the third pole Fi+2 .
+       Since the configuration C7 on Fi requires φ(Ri ) to be a double edge, the multiset
+       φ(Bi−1 ) = φ(Bi+2 ) = φ(Ri ) must have a double edge. Moreover, the configuration
+       C6 of Fi+1 has φ(Bi+1 ) consisting of two distinct adjacent edges; then the edges in
+       φ(Ri+2 ) must also be distinct and adjacent. Finally, the relative position of the edges
+       in C7 and C6 forces one of the two edges in φ(Ri+2 ) to be at distance 3 from the double
+       edge in φ(Bi+2 ). Since no configuration has such a property, the choice of C7 cannot be
+       completed by any configuration on Fi+2 , and C7 cannot appear as a configuration of φ.
+
+    • Elimination of C1 , C2 , C3 , C4 , C5 : Configurations C1 , C2 , C3 , C4 and C5 all require φ(Bi )
+      to be a double edge. A double edge in φ(Bi ) must induce a double edge in φ(Ri+1 ) in
+      Fi+1 . Since C7 is the only configuration that generates such a double red edge, by the
+      previous point all such configurations are also impossible.
+
+    • Elimination of C6 : We prove that configuration C6 for Fi cannot be followed by
+      another configuration C6 for Fi+1 . Suppose that Fi has configuration C6 , the multiset
+      φ(Bi ) consists of two distinct edges in P sharing a vertex x. The green edge φ(ei ) is
+      not adjacent to either of them. By T1, φ(Bi ) = φ(Ri+1 ) , which forces φ(ei+1 ) to be
+      one of the two edges in φ(Bi ) and thus not adjacent to φ(ei ), contradicting T2.
+
+    Since no sequence of configurations is admissible for F1 , F2 , F3 , G does not admit a Petersen
+coloring.
+
+    By switching two suitable edges of the graph considered so far (see Figure 8), we obtain
+a new example of a cyclically 4-edge-connected cubic graph of order 52 without a Petersen
+coloring. The switch only changes the pairing of the two edges joining B2 to R3 ; therefore
+the multiset identity φ(Bi ) = φ(Ri+1 ) remains valid. Hence, T1 and T2, and consequently
+the entire proof, are unchanged.
+
+
+4     An infinite family of cyclically 4-edge-connected cubic graphs
+      without a P-coloring
+Let M (e1 , . . . , e4 ) and X(a1 , . . . , a4 ) be two 4-poles. Moreover, assume that X is a submulti-
+pole of a cubic graph G: i.e. V (X) ⊆ V (G) and ∂G (V (X)) = {a1 , . . . , a4 } is a 4-edge-cut in
+G. Then, the graph induced by V (G) \ V (X) plus the dangling edges a1 , . . . , a4 constitutes
+a 4-pole Y . Consider the graph H obtained from the multipoles Y and M by gluing their
+dangling edge ai with ei for every i ∈ {1, 2, 3, 4}. We say that H is obtained by replacing X
+with M .
+
+                                                   10
+                                                             F1
+
+                                                              e1
+                                                              v
+                                                        e3         e2
+
+                                                  F3                    F2
+
+
+
+Figure 8: Schematic representation of another cubic graph of order 52 and without a Petersen
+coloring.
+
+    Let M1 (a1 , a2 , a3 , a4 ), M2 (b1 , b2 , b3 , b4 ), M3 (c1 , c2 , c3 , c4 ), M4 (d1 , d2 , d3 , d4 ) be the 4-poles as
+in Figure 9. The following lemma was obtained with the help of a computer.
+Lemma 7. P -Col(Mi ) = P -Col(W ) for every i ∈ {1, 2, 3, 4}.
+Theorem 8. For each even n ≥ 60 there exists a cyclically 4-edge-connected cubic graph of
+girth 5 on n vertices which does not admit a P -coloring.
+Proof. We prove by induction that for each even n ≥ 60 there exists a cyclically 4-edge-
+connected cubic graph of girth 5 and order n which contains the 4-pole W as a subgraph.
+For the basis we construct graphs on 60, 62, 64, and 66 vertices with the required properties.
+We start from one of the two graphs on 52 vertices constructed in Section 3. The graph
+contains a copy of W , we replace it with one of the 4-poles M1 , M2 , M3 , M4 . Lemma 7 implies
+that the constructed graphs G60 , G62 , G64 and G66 also do not have a Petersen coloring. It
+can be easily seen that their girth is 5 and cyclic edge-connectivity is 4. Moreover, each of
+M1 , M2 , M3 , M4 contains a copy of W , so do the graphs G60 , G62 , G64 , and G66 .
+    For the induction step, assume that n ≥ 68. The graph Gn−8 contains a copy of W by the
+induction hypothesis. We replace this copy with M1 constructing a graph Gn on n vertices.
+Again, by Lemma 7, the constructed graph Gn is a required counterexample which, moreover,
+contains a copy of W since M1 contains a copy of W .
+
+
+5     Further results and open problems
+In this section, we present further results and pose several open problems.
+
+5.1     Smallest possible counterexample
+The first very natural open problem is the following.
+Problem 9. What is the smallest bridgeless cubic graph that does not admit a P -coloring?
+   Following the terminology introduced by Brinkmann et al. [2], we define a weak snark
+as a cyclically 4-edge-connected cubic graph that is not 3-edge-colorable, while a snark is
+a weak snark of girth at least 5. It is well-known that a smallest counterexample to the
+Petersen Coloring Conjecture must be a weak snark. It was checked in [2] that every weak
+snark on at most 34 vertices and every snark on at most 36 vertices admits a P -coloring.
+The first and third authors subsequently completed the order-36 case in a joint paper with
+Škoviera [10] by also generating and testing the weak snarks of girth 4 on 36 vertices, and
+showed that Conjecture 1 has no counterexamples on at most 36 vertices. Consequently,
+every counterexample to Conjecture 1 has at least 38 vertices. Recently, Brinkmann and
+
+                                                             11
+                    i2            o1        a2                             a3
+
+                                 W                                             M1
+
+                                 o2         a1                             a4
+                    i1
+                                       b2        b3        b4
+
+
+
+                                                                 M2
+
+                         b1                           c3
+                         c2
+
+
+                                                                      M3
+
+                         c1                           c4
+                                                                          d3
+                         d2
+
+                                                                     M4
+
+
+                         d4                                     d1
+
+           Figure 9: Four 4-poles each having the same set of P -colorings as W .
+
+
+Van Overberghe [3] developed a new generation algorithm for snarks, which allowed them
+to generate all weak snarks up to 38 vertices. Using their list of weak snarks on 38 vertices
+(there are 7 142 217 899 such graphs), we verified that none of them is a counterexample to
+Conjecture 1. This computation required approximately 12 CPU years. Together with our
+counterexamples on 52 vertices, this leads to the following observation.
+
+Observation 10. The smallest counterexample to Conjecture 1 has at least 40 and at most
+52 vertices.
+
+   Note that our counterexamples on 52 vertices2 (cf. Figures 6 and 8), as well as the other
+counterexamples on 68 and 112 vertices, can also be obtained from the House of Graphs [5]
+by searching for the keywords “Petersen Coloring”.
+
+5.2   Cyclically 5-edge-connected counterexamples
+In Section 4, we construct an infinite family of cyclically 4-edge-connected cubic graphs that
+do not admit a Petersen coloring. This raises the following natural open problem.
+
+Problem 11. Do there exist cyclically 5-edge-connected cubic graphs that do not admit a
+P -coloring?
+  2
+   The two counterexamples can be accessed directly at https://houseofgraphs.org/graphs/57244 and
+https://houseofgraphs.org/graphs/57278.
+
+
+
+                                                 12
+    All counterexamples known so far contain multiple copies of the 4-pole W , and our proof
+relies heavily on the constraints induced by its coloring properties. This suggests that a
+cyclically 5-edge-connected counterexample, if one exists, would likely require a fundamentally
+different structural approach.
+
+5.3      Normal colorings
+Recall that a normal k-edge-coloring of a cubic graph G is a proper edge-coloring c : E(G) →
+{1, . . . , k} such that for every edge uv ∈ E(G), we have |{c(e) : e ∈ ∂G (u) ∪ ∂G (v)}| ∈ {3, 5}.
+Jaeger [13] proved that a cubic graph G admits a P -coloring if and only if G has a normal
+5-edge-coloring. The normal chromatic index of a graph G, denoted by χ′N (G), is defined as
+the minimum integer k such that G admits a normal k-edge-coloring. Consequently, any coun-
+terexample G to the Petersen Coloring Conjecture satisfies χ′N (G) > 5. We computationally
+verified that both of our counterexamples of order 52 admit a strong normal 6-edge-coloring
+(i.e., a normal 6-edge-coloring where |{c(e) : e ∈ ∂G (u) ∪ ∂G (v)}| = 5 for every uv ∈ E(G))
+and the same holds for the 68-vertex and the two 112-vertex counterexamples. This implies
+that the normal chromatic index of all of these graphs is exactly 6.
+     Furthermore, it was proved by Mazzuoccolo and Mkrtchyan [24] that every simple cubic
+graph admits a normal 7-edge-coloring.3 but no examples of bridgeless cubic graphs requiring
+7 colors are currently known.
+     The following conjecture remains open; it is attributed to Šámal and was also explicitly
+stated in [23].
+Conjecture 12. Let G be a bridgeless cubic graph. Then, χ′N (G) ≤ 6.
+    Conjecture 12 serves as a natural relaxation of Conjecture 1 in the context of normal
+edge-colorings.
+    Let G be a graph and c an edge-coloring of G. An edge uv of G is called abnormal if
+|{c(e) : e ∈ ∂G (u) ∪ ∂G (v)}| ∈
+                               / {3, 5}. Let NG (c) be the set of abnormal edges of G with
+respect to c.
+    In [21] the following question was asked.
+Question 13 ([21, Question 3.1]). Assume that a bridgeless cubic graph G admits a proper 5-
+edge-coloring c, such that |NG (c)| ≤ 2. Can we prove that G admits a normal 5-edge-coloring?
+   We computationally verified that the two 52-vertex, one 68-vertex, and two 112-vertex
+counterexamples to the Petersen Coloring Conjecture all admit a proper 5-edge-coloring with
+exactly two abnormal edges, so they provide a negative answer to the above question.
+
+5.4      Family of graphs coloring every bridgeless cubic graph
+If G and H are graphs, a well-known and natural generalization of P -coloring of G is the
+concept of an H-coloring of G, that is a proper edge-coloring φ : E(G) → E(H) such that for
+every vertex v ∈ V (G) there is wv ∈ V (H) with φ(∂G (v)) = ∂H (wv ). In such a case we say
+that H colors G.
+    Let H be an inclusion-wise minimal set of connected cubic graphs such that every con-
+nected bridgeless cubic graph G is colored by some H ∈ H. At this point, one might ask what
+such a set H looks like.
+    Let S4 be the graph obtained as follows: start with a 3-cycle xyz, add a second parallel
+edge between y and z, and add a new vertex w connected to x. By combining results of [17],
+[25] and [26], a graph H colors every connected bridgeless cubic graph if and only if H contains
+S4 as a subgraph, which we call an S4 -graph. Note that S4 contains a bridge.
+  3
+      For the subclass of bridgeless cubic graphs, this is simply a reformulation of Jaeger’s 8-flow theorem,
+
+
+                                                        13
+     As a consequence, a set H containing an S4 -graph H is inclusion-wise minimal if and only
+if it contains H only. By a result of [17], the Petersen graph can only be colored by itself
+or by an S4 -graph. Then, H has cardinality 1 if and only if it contains an S4 -graph. We
+believe that the following could be an interesting question: are there inclusion-wise minimal
+sets H of finite cardinality greater than 1? Note that because such a set cannot contain an
+S4 -graph, it must necessarily contain the Petersen graph itself to ensure that the Petersen
+graph is colored.
+     On the other hand, if we restrict our scope to bridgeless graphs, let Hb be an inclusion-wise
+minimal set of connected bridgeless cubic graphs that colors every connected bridgeless cubic
+graph. By Theorem 1.1 of [19], Hb is infinite. Furthermore, Theorem 1.2 of [19] implies that
+Hb is unique, and its elements are precisely those bridgeless cubic graphs that are colorable
+only by themselves.
+     Hence, it would be interesting to investigate whether our counterexamples of order 52 are
+also colorable only by themselves. This question is of particular relevance, as it is naturally
+tied to the question of whether they are the smallest bridgeless cubic graphs without a Petersen
+coloring.
+
+5.5   Further results on related problems
+Recall that the perfect matching index π(G) of a graph G is the smallest number of perfect
+matchings needed to cover all the edges of G. The Berge-Fulkerson Conjecture is equivalent
+to the assertion that π(G) ≤ 5 for every bridgeless cubic graph G (see [22]).
+    We computationally checked that the Berge-Fulkerson Conjecture holds for the two coun-
+terexamples of order 52 and the 68-vertex and two 112-vertex counterexamples. The same
+conclusion follows from the proof of the main result in [20] by observing that all such examples
+contain many 4-edge-cuts.
+    In fact, they even have perfect matching index 4. In this regard, Hakobyan and Mkrtchyan
+[18] made the following conjecture.
+
+Conjecture 14 (Hakobyan and Mkrtchyan [18, Conjecture 3.2]). Any cubic graph G with
+π(G) ≤ 4 admits a P12 -coloring.
+
+    Here, P12 is the cubic graph obtained by replacing a vertex of the Petersen graph P by a
+triangle. We remark that our counterexamples provide a negative answer to this conjecture
+as well. Indeed, since P12 admits a P -coloring, our graphs do not admit a P12 -coloring either.
+    Given that such graphs exhibit such a highly specific behavior disproving the Petersen
+and P12 -coloring conjectures, while satisfying the Berge-Fulkerson conjecture, it is natural to
+investigate how they behave with respect to the Cycle Double Cover Conjecture. Recently,
+OpenAI posted a preprint [27] in which they proved that every bridgeless graph admits a
+cycle double cover with eight even subgraphs. It is then natural to ask whether the proposed
+counterexamples to the Petersen Coloring satisfy the more restrictive 5-Cycle Double Cover
+Conjecture. Indeed, we computationally checked that the above-mentioned two 52-vertex, one
+68-vertex, and two 112-vertex graphs do admit a cycle double cover with five even subgraphs.
+
+
+Acknowledgements
+We would like to thank Gunnar Brinkmann and Steven Van Overberghe for providing us with
+the complete list of all weak snarks on 38 vertices.
+    Jan Goedgebeur is supported by Internal Funds of KU Leuven and a grant of the Research
+Foundation Flanders (FWO) with grant number G0AGX24N. Several of the computations
+for this work were carried out using the supercomputer infrastructure provided by the VSC
+
+
+                                               14
+(Flemish Supercomputer Center), funded by the Research Foundation Flanders (FWO) and
+the Flemish Government.
+    The role of AI in this work was restricted to independently double-checking the accuracy
+of the properties of the multipoles under consideration.
+
+
+References
+ [1] L. Beaudin, J. Ellis-Monaghan, G. Pangborn, R. Shrock, A little statistical mechanics
+     for the graph theorist, Discrete Math. 310 (2010), 2037–2053.
+
+ [2] G. Brinkmann, J. Goedgebeur, J. Hägglund, K. Markström, Generation and properties
+     of snarks, J. Combin. Theory Ser. B 103(4) (2013), 468–488.
+
+ [3] G. Brinkmann, S. Van Overberghe, Algorithms for the Generation of Snarks, Ann. Com-
+     bin. (2026). https://doi.org/10.1007/s00026-026-00858-2
+
+ [4] U. Celmins, On cubic graphs that do not have an edge 3-colouring, Ph.D. Thesis, Univer-
+     sity of Waterloo, 1985.
+
+ [5] K. Coolsaet, S. D’hondt, J. Goedgebeur, House of Graphs 2.0: A database of in-
+     teresting graphs and more, Discrete Appl. Math. 325 (2023), 97–107. Available at
+     https://houseofgraphs.org
+
+ [6] M. DeVos, J. Nešetřil, A. Raspaud, On edge-maps whose inverse preserves flows or
+     tensions, in: Graph Theory in Paris: Proceedings of a Conference in Memory of Claude
+     Berge (J. A. Bondy, J. Fonlupt, J.-L. Fouquet, J.-C. Fournier, J. L. Ramirez Alfonsin,
+     Eds.), Trends in Mathematics, Birkhäuser, 2006.
+
+ [7] J. Edmonds, Matroids, submodular functions and certain polyhedra, Combinatorial Struc-
+     tures and Their Applications (1970), 69–87.
+
+ [8] K. Edwards, D. P. Sanders, P. D. Seymour, R. Thomas, Three-edge-colouring doublecross
+     cubic graphs, J. Combin. Theory Ser. B 119 (2016), 66–95.
+
+ [9] D. R. Fulkerson, Blocking and anti-blocking pairs of polyhedra, Math. Program. 1 (1971),
+     168–194.
+
+[10] J. Goedgebeur, E. Máčajová, M. Škoviera, Smallest snarks with oddness 4 and cyclic
+     connectivity 4 have order 44, Ars Math. Contemp. 16 (2019), 277–298.
+
+[11] P. Hell, J. Nešetřil, Graphs and Homomorphisms, Oxford Lecture Series in Mathematics
+     and Its Applications, Vol. 28, Oxford University Press, Oxford, 2004.
+
+[12] Y. Inoue, K. Kawarabayashi, R. Matsuo, A. Miyashita, B. Mohar, T. Sonobe, Three-
+     edge-coloring apex cubic graphs, arXiv preprint arXiv:2608.22870 (2026).
+
+[13] F. Jaeger, On five-edge-colorings of cubic graphs and nowhere-zero flow problems, Ars
+     Combin. 20-B (1985), 229–244.
+
+[14] F. Jaeger, Nowhere-zero flow problems, in: L. W. Beineke, R. J. Wilson (Eds.), Selected
+     Topics in Graph Theory 3, Academic Press, 1988, pp. 71–95.
+
+[15] F. Jaeger, Strongly regular graphs and spin models for the Kauffman polynomial, Geom.
+     Dedicata 44 (1992), 23–52.
+
+
+
+                                             15
+[16] L. H. Kauffman, Knots and Physics, Series on Knots and Everything, World Scientific,
+     Singapore, 1991.
+
+[17] F. Kardoš, E. Máčajová, J. P. Zerafa, Disjoint odd circuits in a bridgeless cubic graph
+     can be quelled by a single perfect matching, J. Combin. Theory Ser. B 160 (2023), 1–14.
+
+[18] A. Hakobyan, V. Mkrtchyan, S12 and P12 -colorings of cubic graphs, Ars Math. Contemp.
+     17 (2019), 431–445.
+
+[19] Y. Ma, D. Mattiolo, E. Steffen, I. H. Wolf, Sets of r-graphs that color all r-graphs,
+     Combinatorica 45 (2025), Article 16.
+
+[20] E. Máčajová, G. Mazzuoccolo, Reduction of the Berge-Fulkerson conjecture to cyclically
+     5-edge-connected snarks, Proc. Amer. Math. Soc. 148 (11) (2020), 4643–4652.
+
+[21] D. Mattiolo, G. Mazzuoccolo, V. Mkrtchyan, On sublinear approximations for the Pe-
+     tersen coloring conjecture, Bull. Inst. Combin. Appl. 92 (2021), 78–90.
+
+[22] G. Mazzuoccolo, The equivalence of two conjectures of Berge and Fulkerson, J. Graph
+     Theory 68(2) (2011), 125–128.
+
+[23] G. Mazzuoccolo, V. Mkrtchyan, Normal 6-edge-colorings of some bridgeless cubic graphs,
+     Discrete Appl. Math. 277 (2020), 252–262.
+
+[24] G. Mazzuoccolo, V. Mkrtchyan, Normal edge-colorings of cubic graphs, J. Graph Theory
+     94(1) (2020), 75–91.
+
+[25] G. Mazzuoccolo, G. Tabarelli, J. P. Zerafa, On the existence of graphs which can colour
+     every regular graph, Discrete Appl. Math. 337 (2023), 246–256.
+
+[26] V Mkrtchyan, A remark on the Petersen coloring conjecture of Jaeger, Australasian
+     Journal of Combinatorics 56 (2013), 145–151.
+
+[27] OpenAI, A proof of the cycle double cover conjecture, 2026. Available at https://cdn.
+     openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf
+
+[28] M. Preissmann, Snarks et graphes k-cycliquement arêtes-connexes, Ph.D. Thesis, Univer-
+     sité Scientifique et Médicale de Grenoble, 1982.
+
+[29] B. Putman, A 112-vertex counterexample to the Petersen Coloring Conjecture, Zenodo
+     preprint (2026). https://doi.org/10.5281/zenodo.21819153
+
+[30] B. Putman, A 112-vertex counterexample to the Petersen Coloring Conjecture, arXiv
+     preprint arXiv:2608.10012 [math.CO] (2026).
+
+[31] N. Robertson, P. D. Seymour, R. Thomas, Tutte’s edge-colouring conjecture, J. Combin.
+     Theory Ser. B 70 (1997), 166–183.
+
+[32] N. Robertson, P. D. Seymour, R. Thomas, Cyclically 5-connected cubic graphs, J. Combin.
+     Theory Ser. B 125 (2017), 132–167.
+
+[33] A. Schrijver, Combinatorial Optimization: Polyhedra and Eﬀiciency, Springer-Verlag,
+     Berlin Heidelberg, 2003.
+
+[34] W. Tutte, On the algebraic theory of graph colorings, J. Combin. Theory 1 (1966), 15–50.
+
+
+
+
+                                             16
+

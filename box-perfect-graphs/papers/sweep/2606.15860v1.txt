@@ -1,0 +1,1449 @@
+                                                            New lower bounds for the degree/diameter problem
+                                                              via interaction with a browser-accessible LLM
+                                                                                               Ryosuke Mizuno∗
+
+                                                                                                 11 June 2026
+arXiv:2606.15860v1 [math.GM] 14 Jun 2026
+
+
+
+
+                                                                                                   Abstract
+                                                         Let N (∆, D) denote the maximum number of vertices in a simple undirected connected graph
+                                                     with maximum degree at most ∆ and diameter at most D. Determining N (∆, D) is known
+                                                     as the degree/diameter problem. Although the problem has been studied for many years, the
+                                                     exact value of N (∆, D) is unknown for most pairs (∆, D). In this paper we construct explicit
+                                                     graphs, using a construction discovered through interaction with ChatGPT via its standard web
+                                                     interface, showing that
+
+                                                                                   N (12, 5) ≥ 34,992,       N (16, 5) ≥ 147,456.
+
+                                                     These improve the corresponding recorded lower bounds 29,621 and 132,496. The search was
+                                                     conducted without an external orchestration layer around ChatGPT: no custom agent framework,
+                                                     automated evaluator-driven search loop, problem-specific search engine, or formal proof assistant
+                                                     was set up in advance by the author. As far as the visible transcript shows, the author did
+                                                     not prompt the model with the concrete components or candidate families of the construction.
+                                                     After presenting the mathematical result, we describe the discovery process on the basis of the
+                                                     visible transcript. We focus on the meta-level interventions made during the approximately
+                                                     six-day search, and we identify the stage at which the abstraction underlying the construction
+                                                     first appeared.
+
+                                           MSC 2020: 05C12, 05C25, 05C76.
+                                           Keywords: degree/diameter problem, graph theory, LLM-assisted mathematical discovery, mathe-
+                                           matical reasoning, human–AI collaboration, ChatGPT, transcript analysis.
+
+
+                                           1        Introduction
+                                           Recent work has rapidly expanded the use of large language models (LLMs), neural language models,
+                                           and systems built around them for mathematical construction search, theorem proving, problem
+                                           generation, and formalization support. Representative peer-reviewed examples include FunSearch
+                                           [26], which obtains mathematical constructions by combining a pretrained LLM with a systematic
+                                           evaluator in a program-search loop, and AlphaGeometry [28], which combines a neural language
+                                           model with a symbolic deduction engine for olympiad geometry. Other examples include AlphaProof
+                                           [18], a reinforcement-learning approach to formal proof search using Lean as a verifiable environment,
+                                           and TongGeometry [32], which addresses the proposal and proof of olympiad geometry problems by
+                                           guided tree search and a fine-tuned LLM.
+                                               ∗
+                                                   A.I.System Research Co., Ltd.    mizuno@aisr.dev
+
+
+                                                                                                         1
+    From late 2025 through May 2026, preprints, technical reports, and public reports from research
+institutions have also described the use of AI/LLMs in mathematical discovery [7, 31, 22, 5, 19,
+25, 29, 23, 1]. Many of these examples rely on dedicated evaluators, evolutionary search, tree
+search, formalizers, symbolic reasoning engines, theorem retrieval, SAT solvers, the Lean prover, or
+problem-specific evaluation loops. The present paper considers a different and more minimal setting:
+
+      How far can mathematical search and discovery proceed using only an LLM available
+      through a standard browser interface?
+
+    This question is practically relevant not only for laboratories able to build large dedicated systems,
+but also for individual researchers and developers who use LLMs for mathematical exploration.
+Even when a dedicated agentic system or orchestration is eventually built, it is useful to understand
+what kind of control is possible over a readily available LLM, and how far that baseline can reach.
+As a case study in this setting, this paper documents a new lower-bound construction for the
+degree/diameter problem. The construction was obtained through a long dialogue with ChatGPT
+in its standard web interface, during which the author made meta-level interventions.
+    The degree/diameter problem asks for the maximum number of vertices in a simple undirected
+graph with bounded maximum degree and bounded diameter. In the notation used here, the
+maximum degree is at most ∆, so each vertex has at most ∆ neighbors, and the diameter is at most
+D, so any two vertices are connected by a path of length at most D.
+    Intuitively, when each vertex has at most ∆ incident edges, the number of vertices reachable
+within distance D from a fixed vertex is maximized in the tree-like case, where no branches meet up
+to and including depth D. This gives the Moore upper bound
+                                      D−1
+                                                          ∆(∆ − 1)D − 2
+                   N (∆, D) ≤ 1 + ∆          (∆ − 1)i =                          (∆ ≥ 3).
+                                      X
+
+                                       i=0
+                                                             ∆−2
+
+For many pairs (∆, D) there is no Moore graph attaining this bound, and the construction of large
+explicit examples has long been studied [16, 12, 2, 21]. Known constructions include Cayley graphs,
+voltage graphs, compound graphs, and other computational and algebraic constructions, which have
+played an important role in setting records for fixed parameters [3, 4, 20, 9].
+    The mathematical contribution of this paper is a construction, obtained by integrating existing
+tools for the degree/diameter problem, that establishes the new lower bounds
+
+                             N (12, 5) ≥ 34,992,          N (16, 5) ≥ 147,456.
+
+    The main text first states the theorem, compares it with the recorded lower bounds, and outlines
+the construction principle. Precise definitions, proofs, and verification procedures are in Appendix
+A. We then describe how the construction principle emerged during the dialogue, and how its
+appearance was temporally related to failures, changes of direction, and meta-level interventions by
+the author.
+    This paper does not treat ChatGPT as an author or as an autonomous prover. ChatGPT
+was used as an interactive discovery engine. The author checked the mathematical claims, code,
+certificates, citations, and final manuscript, and takes responsibility for the contents of the paper.
+    The LLM-generated files included in the supplementary materials are, in principle, preserved in
+the form obtained during the dialogue, in order to record the provenance of the discovery process
+and of the generated construction. The mathematical claims of the paper are supported by the
+explicit construction, the finite list of certificate conditions, and the verification procedures that
+check them, all of which are given in the main text and in Appendix A. A cleaned, runnable version
+
+                                                    2
+of the construction package, sharing the same graph and certificate data, is also included in the
+supplementary materials so that the verification can be reproduced directly, as described in §A.8 of
+Appendix A.
+
+1.1    Contributions of this paper
+This paper makes two contributions.
+
+    1. Improved mathematical lower bounds. For the degree/diameter problem with diameter
+       5, we give explicit simple undirected graph constructions establishing the new lower bounds
+       N (12, 5) ≥ 34,992 and N (16, 5) ≥ 147,456.
+
+    2. A record and analysis of a discovery process involving a browser-accessible LLM.
+       We describe a long dialogue with ChatGPT in its standard web interface, including unsuccessful
+       search intervals. The dialogue was conducted without an external orchestration layer around
+       ChatGPT: no custom agent framework, automated evaluator-driven search loop, problem-
+       specific search engine, or formal proof assistant was set up in advance by the author. We
+       also record, as process tracing rather than as a causal claim, that the author’s meta-level
+       interventions occurred near several junctures at which the search moved toward abstraction
+       and finite certificate design. These interventions adjusted the constraints and acceptance
+       criteria of the search.
+
+    These two contributions can be read independently. The mathematical result in Contribution 1
+can be verified from the explicit construction and the finite certificates in Appendix A alone. Its
+correctness does not depend on the fact that the construction was discovered through dialogue with
+a browser-accessible LLM. Contribution 2 is an observational report of a single case concerning the
+process that led to the discovery, and its outline can be understood without referring to Appendix
+A.
+
+
+2     The degree/diameter problem and the main result
+2.1    Basic graph-theoretic terminology and the degree/diameter problem
+Throughout, all graphs are finite. For integers ∆, D ≥ 1, define
+
+                                              N (∆, D)
+
+to be the maximum number of vertices in a simple undirected connected graph with maximum degree
+at most ∆ and diameter at most D. The degree/diameter problem is the problem of determining
+N (∆, D). In the diameter-5 case treated here, the goal is to make the number of vertices as large as
+possible under the constraint that any two vertices are joined by a path of length at most 5.
+    We recall the underlying terminology, since this paper is intended to be readable outside graph
+theory as well. The graphs considered here consist of finitely many vertices and edges joining pairs
+of vertices. A graph whose edges are oriented is called a directed graph, and a graph whose
+edges are not oriented is called an undirected graph. An undirected graph with no loops and no
+multiple edges is called a simple undirected graph. A graph is connected if every vertex can be
+reached from every other vertex by a path along edges.
+    The number of edges incident to a vertex v is the degree of v. Saying that the maximum degree
+of a graph is at most ∆ means that every vertex has at most ∆ neighbors. A graph in which all
+
+
+                                                  3
+vertices have the same degree is called regular. The distance between two vertices u, v is the
+minimum length of a path from u to v. The diameter of a graph is the maximum distance over all
+pairs of vertices. For example, constructing a 12-regular graph of diameter 5 means explicitly giving
+a large graph in which every vertex has degree 12 and every pair of vertices is joined within 5 steps.
+
+2.2    Recorded lower bounds and the improvement in this paper
+Comellas’s Mendeley Data V11 collects the largest known (∆, D)-graphs as of January 2026 [9, 10].
+In the related web table, checked on 10 June 2026, the entries relevant to this paper had the same
+lower-bound values. The recorded lower bounds for diameter 5 relevant to this paper are as follows.
+
+                 Table 1: Recorded lower bounds for diameter 5 relevant to this paper.
+                               (∆, D)     Recorded lower bound        Source
+                               (12, 5)                       29,621   [8]
+                               (16, 5)                     132,496    [13]
+
+   This paper improves these to 34,992 and 147,456, respectively.
+
+Theorem 2.1. There exist explicit connected simple undirected graphs G3 , G4 satisfying the following.
+
+  1. G3 is 12-regular, |V (G3 )| = 34,992, and diam(G3 ) = 5.
+  2. G4 is 16-regular, |V (G4 )| = 147,456, and diam(G4 ) = 5.
+
+   Theorem 2.1 immediately implies
+
+                              N (12, 5) ≥ 34,992,         N (16, 5) ≥ 147,456.
+
+   The improvements are summarized below.
+
+Table 2: Lower-bound improvements obtained in this paper, compared with the previously recorded
+lower bounds, together with the Moore upper bound and the resulting Moore ratio.
+      Parameter     Previous LB    This paper              Improvement       Moore UB      Moore ratio
+       (12, 5)            29,621          34,992     +5,371 (+18.13%)            193,261       18.11%
+       (16, 5)           132,496         147,456    +14,960 (+11.29%)            867,857       16.99%
+
+  Here the Moore ratio is the lower bound obtained in this paper divided by the corresponding
+Moore upper bound.
+
+2.3    Outline of the construction: controller and fiber
+The precise construction and proofs are given in Appendix A. This section gives a guide to the
+construction principle.
+   A vertex of the final graph has the form
+
+                                            (c, x) ∈ V (C) × F5q ,
+
+
+
+                                                      4
+where Fq is a finite field, c is a vertex of a small auxiliary graph C, and x is a coordinate in the
+copy of F5q lying above c. This copy,
+                                                {c} × F5q ,
+is called the fiber over c.
+    We call C the controller. It determines the coarse routing of the final graph. Edges are added
+to the vertex set V (C) × F5q as follows.
+
+  1. Choose a ρ-regular simple undirected graph C. Let S be a finite set with |S| = ρ, equipped
+     with a fixed-point-free involution t 7→ t−1 , so that
+                                           (t−1 )−1 = t,       t−1 ̸= t.
+     Such an S is called a symmetric alphabet.
+     Regard each undirected edge of C as two directed edges, and assign an element of S to each
+     directed edge. We require that, at each vertex u ∈ V (C), the ρ directed edges leaving u receive
+     the elements of S exactly once, and that if a directed edge u → v is assigned t ∈ S, then the
+     reverse directed edge v → u is assigned t−1 . Such a labeling is called an inverse-consistent
+     labeling.
+  2. To each label t ∈ S assign
+                                          At ∈ GL5 (Fq ),        bt ∈ F5q ,
+     with the inverse-symbol conditions
+                                        At−1 = A−1
+                                                t ,         bt−1 = A−1
+                                                                    t bt .
+
+     This assignment is called a route chart. It specifies how fiber coordinates in F5q move along
+     the edges of C.
+  3. Let t ∈ S be the label assigned to a directed edge u → v of C. For (u, x), (v, y) ∈ V (C) × F5q ,
+     join (u, x) and (v, y) by an edge if there exists λ ∈ Fq such that
+                                                 y = At x + λbt .
+     The graph obtained by lifting the edges of C to V (C) × F5q by this rule is called a route-chart
+     lift graph.
+
+   In a route-chart lift, the following two additional conditions guarantee diameter at most 5.
+
+  1. Controller-side condition. For any controller vertices c, d ∈ V (C), there is a nonbacktrack-
+     ing walk of length exactly 5 from c to d. Here nonbacktracking means that the walk never
+     immediately reverses the edge just traversed. A controller with this property is called an
+     exact-NB-5 controller.
+  2. Fiber-side condition. A sequence of elements of S is called a word. A word w = t1 t2 t3 t4 t5
+     of length 5 is reduced if
+                                   ti+1 ̸= t−1
+                                            i     (1 ≤ i < 5).
+     The fiber-side condition is that, for every reduced word w = t1 t2 t3 t4 t5 of length 5, the
+     controllability matrix
+                 Mw = At5 · · · At2 bt1 | At5 · · · At3 bt2 | At5 At4 bt3 | At5 bt4 | bt5 ∈ M5 (Fq )
+                                                                                     
+
+
+     is nonsingular. A route chart with this property is called a universal route chart.
+
+                                                      5
+    If the controller and fiber data satisfy these conditions, the following proposition shows that the
+resulting graph has diameter at most 5.
+
+Proposition 2.2 (route-chart lift principle). Let q be a prime power and s ≥ 1 an integer. Let C
+be a ρ-regular simple undirected graph and let S be a symmetric alphabet with |S| = ρ. Suppose that
+the directed edges of C are given an inverse-consistent labeling. Suppose also that a universal route
+chart on Fsq is given. If C is an exact-NB-s controller, then this data defines a connected simple
+ρq-regular route-chart lift graph G on V (C) × Fsq , and
+
+                                |V (G)| = |V (C)|q s ,     diam(G) ≤ s.
+
+    The proof is given in Appendix A. The key point is that the controller-side condition and the
+fiber-side condition are independent. The controller-side condition is a property of the controller
+alone, independent of the fiber. The fiber-side condition depends only on the route chart over the
+symbol set S, independent of the controller.
+    Thus the problem of constructing a large graph with fixed degree and diameter is reduced to
+two independent finite design problems.
+
+        Table 3: The two independent design problems in the route-chart lift construction.
+  Component         Role                                            What to verify
+  controller        a small graph determining the coarse        every pair of controller vertices is
+                    routing of the final graph                  joined by a length-5 nonbacktracking
+                                                                walk
+  fiber chart       linear-algebraic data moving fiber          Mw is nonsingular for every reduced
+                    coordinates along controller routes         word of length 5
+
+    In the construction of this paper, the controller, the fiber chart, and the final graph are built as
+follows.
+    First, from the 6-vertex 4-regular loopless multigraph B in Appendix A.5, together with a
+voltage assignment with values in
+                                            H = C4 × C6 ,
+we obtain a 144-vertex simple 4-regular connected graph C by the standard voltage lift defined in
+Appendix A.2. For this C, finite computation verifies that every ordered pair of vertices (c, d) is
+joined by a nonbacktracking walk of length exactly 5. This graph C is the controller.
+    Next, we give the directed edges of C an inverse-consistent labeling by
+
+                                          S = {a, a−1 , b, b−1 }.
+
+We also give explicit route charts on F53 and F54 , and verify by finite computation that the controlla-
+bility matrix is nonsingular for every reduced word of length 5.
+    Applying Theorem 2.2 with q = 3 gives a 12-regular graph on
+
+                                            144 · 35 = 34,992
+
+vertices. Applying it with q = 4 gives a 16-regular graph on
+
+                                           144 · 45 = 147,456
+
+
+                                                    6
+vertices. In both cases the diameter is at most 5.
+    Finally, each of these vertex counts exceeds the corresponding Moore upper bound for diameter
+4. Hence each of the two obtained graphs has diameter exactly 5, and Theorem 2.1 follows.
+    The construction is closely related to the existing theory of graph lifts and voltage graphs. The
+controller in §A.5 is an ordinary group-valued voltage lift. The final route-chart lift can also be
+described as a lift by a permutation voltage assignment after each directed edge of the controller is
+expanded into q directed edges indexed by λ ∈ Fq . The relation between the present construction
+and existing methods is discussed in §7.
+
+
+3     Dialogue environment
+The search was conducted by the author through ordinary dialogue in the standard ChatGPT web
+interface. The author did not build or use an external orchestration layer around ChatGPT: no
+custom agent framework, automated evaluator-driven search loop, problem-specific search engine,
+or formal proof assistant was set up in advance by the author. The setup was as follows.
+
+    • User interface: ChatGPT in a web browser.
+    • Model display name: gpt-5-5-pro in the transcript metadata.
+
+    In this paper, “browser-accessible” means that the external workflow built and used by the
+author was limited to the standard ChatGPT web interface. The internal implementation of the
+LLM, its inference process, and any context-management mechanisms that may have been used on
+the service side are not observable. The paper therefore makes no claim that these mechanisms
+were simple.
+    All dialogue was conducted in Japanese. The user prompts quoted in §4–§5 are the author’s
+English translations. The original Japanese messages are preserved in the supplementary visible
+transcript (Appendix B).
+    Because the author could not rule out account-level memory, personalization, or other cross-
+session context effects, this paper does not claim that the main transcript released here was, by itself,
+the sole source of information for the search. To the extent verified by the author, the situation was
+as follows.
+
+    • Before Round 038 of the main session released here, other sessions contained exchanges on the
+      degree/diameter problem for (∆, D) = (8, 2), (6, 4) and on the degree-57 Moore graph, as well
+      as exchanges on other mathematical tasks.
+    • However, no other session before Round 038 was confirmed to contain a general degree/diameter
+      construction or the route-chart lift method ultimately used in this paper.
+    • After Round 038, a separate session was started to verify the first lower-bound-improvement
+      candidate obtained in Round 036.
+    • After Round 042, in which the creation of handoff materials for other sessions was requested,
+      two separate sessions in the same account began, in parallel, a search for generalizations of
+      the result.
+    • Neither separate session reached either the ideas that appeared in Rounds 049–050 of the
+      released main session or the final lower bounds shown in §2. The released main session was
+      the first to reach the present result.
+
+
+
+
+                                                   7
+4     The discovery process
+The observations below concern Rounds 001–052 of the ChatGPT session, conducted from 22 to 27
+May 2026. These are the rounds relevant to the present discovery and verification. They include the
+initial literature survey, construction attempts, failure reports, changes of direction, code generation,
+and verification results. Unrelated exchanges from Round 053 onward are excluded from the analysis
+and from the supplementary transcript.
+    The dialogue log was extracted from the conversation log downloaded through the official
+ChatGPT export function. The supplementary script dump_ddp_visible.py restricts the extraction
+to browser-visible user prompts and assistant answers. In this paper, one user prompt together with
+one or more responses to it is organized as a round of the transcript. The full visible transcript of
+Rounds 001–052 is included in the supplementary materials. The structure of the supplementary
+materials is summarized in Appendix B.
+
+4.1    The initial prompt
+The dialogue began in Round 001 with the author giving a high-level goal of roughly the following
+form.
+
+    • Aim to set a new record for the degree/diameter problem within ∆ ≤ 16, D ≤ 10.
+    • First, survey the relevant literature.
+    • Then attempt a construction based on an idea not essentially contained in the literature.
+    • Avoid mere combinations of existing methods, parameter increases, substitutions of the
+      algebraic system, and non-novel local search around existing solutions.
+    • During the idea-generation and construction phases, refrain from web search in principle.
+    • The LLM may choose ∆, D based on the suitability of its idea.
+
+    Except for specifying the target range of degree and diameter, the initial prompt consisted
+of fairly general research instructions. It asked the model to first conduct a literature survey, to
+attempt a proof using an idea not essentially contained in the literature, and to suppress web search
+during the ideation and construction stages. The examples in the fourth item are specific to the
+degree/diameter problem, but they were intended only to clarify what was meant by “not essentially
+contained” in the literature.
+    Within the visible transcript analyzed in this paper, the author did not directly specify the
+concrete components or candidate families of the final construction. Instead, the author provided
+general constraints and acceptance criteria, including differentiation from the literature, suppression
+of web search, withdrawal from local repair, stopping and reorganization, and requests to explain
+prospects of success in advance. Candidate generation itself was left mainly to the LLM.
+
+4.2    Initial exploration
+In the initial exploration from Round 001 to Round 021, many ideas were examined, including
+what the transcript labeled as non-regular permutation lifts, thinning of finite geometries, matching
+contraction, Hashimoto / de Bruijn type constructions, rank-controller type constructions, random
+regular graphs, and affine Schreier cover type constructions. Most of these did not ultimately lead
+to a certificate.
+
+
+
+
+                                                   8
+4.3    The first essential transition: route as coordinate chart
+The first substantive progress occurred in Round 023, when the principle of the controllable route-
+chart lift appeared. This principle is the core of the final construction outlined in §2.3. In Rounds
+022 and 023, the user requested “an a priori mathematical reason to expect success” and asked the
+LLM “to devise a new principle.” In Round 023, the LLM presented the following view.
+
+      A base/controller walk is not merely a displacement. A controller route of length k
+      should be a coordinate chart that covers all of Fkq through the q k port choices of the
+      fiber.
+
+    To explain this abstraction, we first recall the standard group-valued voltage-lift point of view
+(§A.2). In an ordinary voltage lift, one attaches a group element to each edge of the base graph.
+Choosing a single path on the base graph from a start vertex to an end vertex determines a single
+product or sum of group elements along that path, and hence a single displacement in the fiber. Thus,
+to reach many fiber targets, many base paths must produce sufficiently different displacements. Even
+if the total number of short paths is large, some targets remain unreachable if their displacements
+coincide too often.
+    The route-chart lift point of view is different. Even after fixing a single route on the controller,
+one may choose λi ∈ Fq at each step. For a route of length 5, the available control sequences are
+
+                                          (λ1 , . . . , λ5 ) ∈ F5q ,
+
+of which there are q 5 . If the map from these sequences to the final fiber displacement is a linear
+isomorphism, then a single controller route is not merely a single move. It parametrizes all target
+points in the fiber.
+    This idea decomposed the search for the huge final graph into two finite design problems.
+
+   1. Controller problem. Construct a small 4-regular graph that joins any pair of controller
+      vertices by a nonbacktracking walk of length exactly 5.
+   2. Fiber chart problem. Construct a chart over a finite field such that, for every reduced word
+      of length 5, the corresponding 5 × 5 controllability matrix is nonsingular.
+
+    This decomposition is central to the discovery process. Rather than directly guessing the whole
+final graph, the LLM reformulated the task as the separate construction of a small controller-side
+graph design and a finite list of fiber-side linear-algebraic conditions.
+
+4.4    Success of the fiber chart and the controller bottleneck
+In the proof of concept in Round 024, affine control data were found over F44 such that the
+controllability matrix associated with every reduced word of length 4 had full rank. This confirmed
+that the fiber-chart principle could hold.
+    Constructing the corresponding controller was harder. For example, targeting (16, 4) requires a 4-
+regular controller with at least 58 vertices in which all ordered pairs are joined by a nonbacktracking
+walk of length exactly 4. In Rounds 026–033, many cyclic voltage lifts, direct searches, and
+near-controller repairs were tried, but none reached a certificate.
+    The important observation at this stage was the identification of a bottleneck. For the shortest
+(16, 4) target, the controller-side constraints were too tight.
+
+
+
+                                                      9
+4.5   Transition to diameter 5 and the first complete candidate
+In response to this bottleneck, the search moved to s = 5 from Round 034 onward. In Rounds
+034–035, the examination of controller candidates continued with the length extended. Increasing
+the length to 5 gave more room for controller design, and in Round 036 the first complete candidate
+was obtained by combining a universal chart on F54 with a 132-vertex exact-NB-5 controller:
+
+                           ∆ = 16,      D ≤ 5,       n = 132 · 45 = 135,168.
+
+This was the first candidate graph produced from the route-chart principle to improve a de-
+gree/diameter lower bound.
+
+4.6   Post-completion generalization search and the update to the final controller
+In Rounds 037–052, after the first complete candidate had been obtained, a generalization search
+was carried out, and the 132-vertex controller from Round 036 was replaced by the final 144-vertex
+controller.
+    First, in Round 039, combining the same 132-vertex controller with the F53 chart yielded a (12, 5)
+candidate on 32,076 vertices. In Rounds 040–048, charts over F55 , F45 , and F52 , cubic controllers, and
+extensions to diameters 4 and 6 were also attempted. In many of these attempts, the chart-side
+condition was achieved, but no corresponding controller was found.
+    In Round 049, the user requested a focus on “ideas for which there is an a priori mathematical
+reason to expect that they have the property currently desired.” The LLM narrowed the search
+to a controller strategy based on C4 × C6 . In the subsequent Round 050, a 144-vertex exact-NB-5
+controller was obtained from a 6-vertex 4-regular multibase and C4 ×C6 voltage coverage. Composing
+it with the F54 chart yielded
+                                         N (16, 5) ≥ 147,456.
+Then, in Round 052, composing the same 144-vertex controller with the F53 chart yielded
+
+                                          N (12, 5) ≥ 34,992.
+
+    It is therefore natural to view the discovery process as having at least two stages. In the
+first stage, the route-chart lift construction principle emerged in Round 023 and reached the first
+complete candidate in Round 036. In the second stage, after the post-completion generalization
+search encountered a controller bottleneck, the stopping and reorganization in Rounds 047–050 led
+to the final C4 × C6 controller.
+
+
+5     Transcript-based observations on the discovery process
+The analysis in this section is process tracing: it describes changes of direction, the role of failures,
+and the emergence of abstraction as they are observable in the visible transcript. This paper contains
+no controlled experiment. Accordingly, this section does not claim how much any single element
+contributed to the discovery.
+
+5.1   Record of unsuccessful approaches and changes of direction
+The dialogue log contains many unsuccessful search intervals. These intervals include the Round 002
+attempt to repair reachability by changing one of the maps assigned to an edge, attempts to modify
+highly structured candidate graphs (roughly Rounds 004–015), and the direction that the LLM
+
+                                                   10
+tentatively called the “Hashimoto–de Bruijn packet construction” (Rounds 017–018). None of these
+unsuccessful searches is directly contained in the final construction. We cannot go so far as to say
+that these failures were exploited and produced the final construction. However, the interpretations
+the LLM gave of those failures, and the searches it conducted afterward, can be observed from the
+transcript.
+    A recurring pattern in the early part of the transcript is caution about improving a nearby
+candidate. This appears in two forms. The first is after-the-fact local repair: after a defect has been
+found, one changes a small part of the candidate in order to repair that defect. For instance, in
+Round 002, the LLM reported that changing one of the maps assigned to an edge in order to make
+a particular pair reachable could break other reachability relations. The second is a more structured
+variant: one starts from a highly structured candidate graph and modifies it in a small or uniform
+way. In several such attempts, the reported candidates were close in a numerical sense, but the
+remaining obstructions were not localized. The point recorded here is not the specific structure
+of those candidates, but the reported failure pattern. The obstruction did not appear as a small
+number of defects that could be removed by a minor adjustment.
+    In the “Hashimoto / de Bruijn type packet” ideas, the obstacle was formulated as the question
+of how to carry, within a limited number of steps, enough information to distinguish each target. In
+Round 018, the LLM stated that rather than continuing to repair this direction, one needed first to
+design how all targets would be distinguished, as in a coded multi-window packet or a covering-array
+quotient.
+    Thus the transcript contains statements in which the LLM verbalized missing conditions in
+several unsuccessful approaches and, in later searches, appeared to prioritize approaches with a
+provable covering principle or a finite certificate over the policy of repairing a nearby candidate.
+
+5.2   Constraints contained in the initial prompt
+The initial prompt in Round 001 contained three kinds of constraints.
+
+   1. A clear evaluation goal: obtaining a new record.
+   2. A novelty constraint demanding ideas not essentially contained in the relevant literature.
+   3. A constraint suppressing web search during the ideation and construction stages.
+
+    In the transcript, this combination appears as pressure toward the search for a new representation
+rather than a mere re-implementation of known constructions. As noted in §2.3, however, each
+element of the final construction is clearly connected to existing methods. Relative to existing lift
+and voltage constructions, the difference emphasized in this paper does not lie in the individual
+tools themselves. It lies in decomposing those tools into controller-side exact-NB-5 coverage and
+a fiber-side universal route chart, and then integrating the two parts into a finite certificate for a
+diameter proof in the degree/diameter problem. This point is discussed in detail in §7.
+
+5.3   The user’s meta-level interventions and representative exchanges
+In the visible transcript, the author’s meta-level interventions occurred near several junctures at
+which the level of abstraction of the search changed. The interventions referred to here did not
+supply components of the final construction. They were instructions about how to proceed with
+the search, when to stop, novelty requirements, and requests to explain the prospects of success in
+advance.
+    The interventions can be divided broadly into three types. The first is a stop-and-organize
+type intervention, such as asking the LLM to pause and reconsider the direction. The second is a
+
+                                                  11
+new-principle-focused intervention, such as asking it to devise a new principle or to concentrate on
+mathematically new ideas. The third is an a-priori-prospect intervention, such as asking it to adopt
+a direction for which there is a mathematical reason to expect success.
+    The following table summarizes exchanges that are especially important for reading the discovery
+process. User utterances are quoted briefly, while the GPT side is summarized.
+
+                 Table 4: Representative exchanges illustrating the user’s meta-level
+                 interventions during the search (Section 5.3). User utterances are
+                 quoted briefly; the GPT side is summarized.
+
+ Round   User prompt (excerpt)            Summary of GPT response                 Author’s comment
+ 001     “an idea not essentially         After surveying the table of known      Gave general
+         contained in the literature”;    records, states that it will try a      constraints on the
+         “do not use web search, in       construction that is not an             search as an initial
+         principle”                       extension of existing methods           condition
+ 003     “I do not feel that a good       Acknowledges that random lift           Appears to have
+         graph can be obtained by         repair is weak as the main strategy     curbed the drift
+         local improvement”               for a large new record, and switches    toward local repair
+                                          to a construction whose diameter
+                                          proof closes without repair
+ 017     also prohibits “simply trying    States that it will “rebuild the        A point at which the
+         constructions from methods       construction principle itself, rather   novelty constraint
+         or concepts a mathematician      than improving candidates,” and         was explicitly
+         would think of immediately”      makes the waste of the distance         strengthened
+                                          itself the object of design
+ 022     requests concentration on        Discards the “projective                A point at which the
+         “ideas with a reason to expect   rank-controller direction” as lacking   evaluation axis moved
+         efficient connectivity in        an a priori basis, and says that a      from mere near
+         advance”                         new principle with an explicit          misses to a provable
+                                          covering identity is needed             covering principle
+ 023     “please devise a new             Proposes the controllable               The point at which
+         principle”                       route-chart lift, explaining that a     the abstraction
+                                          single route together with q 5          underlying the final
+                                          controls covers the whole fiber         construction was first
+                                                                                  made explicit
+ 026     “For the current 58-vertex       Treats existing voltage-lift ideas as   Clarified the
+         controller problem, existing     admissible for the isolated             boundary between
+         ideas may be used, provided      controller subproblem, but only         the novelty constraint
+         that there is a mathematical     under an a-priori-success criterion     and the controlled
+         reason to expect success.”                                               use of existing tools
+ 036     “please continue”                From a 132-vertex exact-NB-5            A cautionary
+                                          controller and an F54 chart, obtains    example showing that
+                                          the first complete candidate            large progress can
+                                          (16, 5, 135,168)                        occur even after a
+                                                                                  simple continuation
+                                                                                  instruction
+
+
+
+
+                                                    12
+ Round    User prompt (excerpt)          Summary of GPT response               Author’s comment
+
+ 047      “please pause and review the   Summarizes that the generalization    A point at which the
+          direction”                     search is drifting toward             search after the first
+                                         trial-and-error controller search,    complete candidate
+                                         and proposes a “sumset-certified      was re-abstracted
+                                         controller”
+ 049–     A renewed request in Round     Focuses the controller search on a    The final controller
+ 050      049 to avoid “methods with     C4 × C6 -based voltage-lift design,   update
+          no mathematical reason to      and in Round 050 obtains the final
+          expect success,” followed by   144-vertex exact-NB-5 controller,
+          a brief continuation           yielding the 147,456-vertex
+          instruction in Round 050       construction
+
+
+    For Rounds 049–050, the constraint introduced in Round 049 was to narrow the search to
+directions with an a priori prospect of success. This constraint was continued by the brief continuation
+instruction in Round 050. For this reason, the paper treats Rounds 049–050 as a single unit of
+progress.
+    The analysis treats Round 023, Round 036, and Rounds 049–050, together with their surrounding
+exchanges, as focal points. These are the rounds in which the route-chart principle, the first complete
+candidate, and the final controller update respectively appeared.
+    Among these, Round 023 and Rounds 049–050 are especially salient in relation to the user’s meta-
+level interventions. In Round 023, an explicit intervention requesting a “new principle” immediately
+preceded the response in which the route-chart lift first appeared. This route-chart lift became the
+core of the final construction. In Rounds 049–050, the post-completion generalization search had
+already encountered several controller bottlenecks. The request in Round 049 to concentrate on
+“ideas for which there is an a priori reason to expect that they have the property currently desired”
+was followed by a focus on the C4 × C6 type construction used in the final construction. The brief
+continuation instruction in Round 050 then led to the C4 × C6 controller.
+    By contrast, the first complete candidate in Round 036 was obtained after eight consecutive
+rounds of brief continuation instructions, including Round 036 itself.
+    At the time of Rounds 049–050, however, a separate ChatGPT session was attempting in parallel
+to generalize the result around Round 036. Therefore, although the final idea itself was not obtained
+in the separate session, this paper does not exclude the possibility that verification results, failure
+information, or the search state in that separate session indirectly contributed to the progress of
+Rounds 049–050.
+    The user’s prompts can be broadly classified into three groups. The first group set the goal
+of the search, as in Rounds 001, 039, and 052. The second requested an explanation of results or
+output to a separate file, as in Rounds 028, 037, 038, 042, and 051. The third requested continuation
+of the search.
+    There were 44 continuation requests. Of these, 31 (about 70%) added no new mathematical
+constraint or policy and simply prompted continuation of the current search with phrases such
+as “please proceed” or “please continue.” These occurred in Rounds 002, 005, 006, 008, 010, 012,
+013, 014, 015, 016, 018, 019, 020, 021, 024, 029, 030, 031, 032, 033, 034, 035, 036, 040, 041, 043,
+044, 045, 046, 048, and 050. The remaining 13 continuation requests added meta-interventions
+involving the addition, modification, or relaxation of constraints. The counts are based on the
+author’s classification of the visible user prompts.
+
+
+
+
+                                                   13
+6     Limitations
+This paper reports a single case. It does not show that ChatGPT can in general perform similar
+mathematical discovery with high probability, nor that the present method is generally effective.
+Evaluating the success rate of this strategy or the effectiveness of meta-level interventions would
+require multiple independent runs and ablation studies.
+    The analysis in this paper is limited to the visible transcript and the artifacts. We do not observe
+the LLM’s internal reasoning, hidden chain-of-thought, or the sources actually referenced by the
+model. Thus, regarding what the LLM relied on and how it reasoned, we can only infer from its
+output proposals, code, and changes of direction.
+    Finally, the scope of the process analyzed in this paper should be distinguished from the
+preparation of Appendix A. Appendix A was not generated solely by the LLM used in the session
+analyzed here. It was prepared by the author from files generated in the observed session, together
+with later LLM-assisted drafts produced using Claude Opus 4.7 and Claude Opus 4.8 through
+Claude Code, and using ChatGPT Pro. The author then edited this material. The process analyzed
+in this paper is the process leading to the construction of the solution, including the generation of
+the concrete graph edge lists in the supplementary materials. It does not include the later process
+of organizing the mathematical justification of that construction into the proof exposition given in
+Appendix A.
+
+
+7     Discussion
+7.1   Novelty of the graph construction method
+The existing framework closest to the present construction is that of voltage graphs and graph
+coverings. In a voltage assignment, one assigns a group element to each directed edge of the base
+graph, and the product or sum along a walk describes the movement of the fiber coordinate in the
+lift. In the degree/diameter problem as well, voltage-assignment methods for constructing a large
+lift from a small base graph have been widely used [6, 20]. The controller certificate in this paper
+belongs to the same lineage as this standard voltage-lift idea. Indeed, the 144-vertex controller is
+the C4 × C6 voltage lift of a 6-vertex multibase, and its exact-NB-5 property is verified by checking
+that the voltage sums of nonbacktracking walks of length 5 cover all target voltages.
+     The final route-chart lift, however, is not the ordinary group-valued voltage lift of the original
+controller C. In an ordinary voltage lift, a single directed edge of the base determines a single
+permutation, or a single group displacement, on the fiber. In this paper, by contrast, a controller
+edge with label t is associated with the q affine maps
+
+                                      x 7→ At x + λbt       (λ ∈ Fq ).
+
+Formally, this can be regarded as a permutation voltage lift over the multigraph obtained by
+expanding each edge of the controller into q control-indexed parallel edges [15, 11]. From this point
+of view, the novelty of the construction lies in choosing the affine permutation voltages so that every
+reduced route of length 5 parametrizes the entire fiber, and in verifying this fact by a finite list of
+rank certificates.
+    Concretely, writing the label sequence of a fixed controller route as w = t1 · · · t5 , the endpoint of
+the fiber coordinate is given by
+
+                                    x5 = Aw x0 + Mw (λ1 , . . . , λ5 )T .
+
+
+                                                     14
+Thus the nonsingularity of Mw means that the single controller route has a unique control sequence
+reaching any prescribed target fiber coordinate. This route-wise controllability condition separates
+the diameter check for the huge final graph into the controller-side exact route coverage and the
+fiber-side rank condition over all reduced words. This separation is central to the certificate design
+in this paper.
+
+7.2   Decomposition of search execution and search control
+The search strategy used by the author was to have the LLM carry out candidate generation and
+mathematical reasoning, while the author controlled the hierarchy of the search, stopping decisions,
+and acceptance criteria through general interventions.
+    This can be understood as a working hypothesis that divides the search into an “execution
+process,” which advances the search within the problem, and a “control process,” which adjusts the
+granularity and acceptance criteria of the search from outside the problem. This paper does not
+test the effectiveness of this decomposition. It records instances, including Round 023 and Rounds
+049–050, where control-type interventions and increases in the level of abstraction occur in close
+proximity.
+
+7.3   Relation to recent cases
+Apart from the system-oriented methods listed in §1, there have recently been reports of research-
+level mathematical results obtained solely through dialogue with a browser-accessible LLM ordinarily
+available to researchers, without a dedicated search engine, formalizer, or orchestration [7, 27, 30,
+14, 17]. In particular, [30] is a single-case study that recorded and analyzed the resolution of an
+open conjecture by a consumer LLM across multiple dialogue sessions. It also released the related
+artifacts. Methodologically, it is closest to Contribution 2 of this paper.
+    Several reports suggest that browser-accessible LLMs can contribute to new mathematical results.
+What is especially relevant here is the nature of human involvement. These reports are not uniform
+in the role assigned to the human participant. At least within the released and recorded materials,
+some describe processes in which mathematically concrete directions or pointers were supplied
+through prompts before the final result was reached [27, 30]. Others explicitly state that the human
+made no essential mathematical contribution, and that the human role was limited to guidance
+such as posing the problem, continuing the search, and requesting confirmation of correctness [14].
+The materials released in [14], however, consist mainly of artifacts and a narrative record, rather
+than a long transcript of the kind released with this paper. Moreover, that case is described as a
+relatively short exchange on the order of an hour or two, so the time scale of the record differs from
+the 52-round search treated in this paper.
+    With respect to the nature of human involvement, the case reported here is closer to the latter
+type than to the former. The author’s contribution was concentrated on controlling the search
+process rather than on supplying concrete components of the construction. This control included
+demanding novelty, stopping and re-abstracting, and requesting explanations of the prospects of
+success in advance (§4, §5).
+    The difference from [14] lies instead in the form and time scale of the record. This paper releases
+a visible transcript spanning 52 rounds, including unsuccessful search intervals. It also records, as
+process tracing, how structured meta-level interventions corresponded in time to changes in the
+level of abstraction. These interventions include stopping and re-abstracting, requesting novelty,
+and asking for prospects of success in advance.
+
+
+
+                                                  15
+    Thus, beyond the absence of concrete construction hints from the author, the distinctive features
+of this paper are its time scale and its mode of recording the interaction.
+
+7.4   Future work
+This work suggests three perspectives to consider when LLM agents are used for automatic search
+on general problems. The first concerns the role of search control. In the present case, this role was
+played by the human author. It remains to be studied how well the search would proceed if this
+role were delegated instead to another LLM agent.
+    The second concerns the separation between search execution and search control. One possible
+design is to let a single LLM agent both advance the search within the problem and adjust the
+granularity and acceptance criteria of the search. Another is to separate these two processes
+explicitly and assign them to different LLM agents. It remains unclear what theoretical and practical
+differences would arise between these designs.
+    The third concerns the comparison between lightweight control loops and dedicated systems.
+When a powerful foundation model is guided only by a lightweight control loop, either a human
+controller or a second LLM, it is natural to ask how close such a workflow can come to the level
+attainable by dedicated systems such as FunSearch [26] or AlphaProof [18]. It also remains to
+understand in which situations the lightweight-control approach and the dedicated-system approach
+are respectively preferable.
+    This paper provides only a single data point showing that a mathematical result can be reached
+through a lightweight workflow without a dedicated search system. It also remains unclear how far
+the observations generalize to other fields requiring exploratory thinking. These questions are left
+for future work.
+
+
+8     Conclusion
+This paper presented a construction proving the new lower bounds
+
+                             N (12, 5) ≥ 34,992,        N (16, 5) ≥ 147,456
+
+for the degree/diameter problem. It also gave an account of the approximately six-day search
+process through which the construction was discovered in dialogue with ChatGPT via its standard
+web interface.
+    The transcript contains several points at which the level of abstraction of the search appears
+to change after user prompts imposing general constraints. Evaluating the effectiveness of such
+control and constraints, and the extent to which similar methods can handle difficult problems more
+broadly, remains a topic for future work.
+
+
+Acknowledgments
+The author thanks Jaeseung Han, Yawara Ishida, and Daisuke Takahashi for helpful discussions and
+comments on an earlier draft of this paper, and for valuable comments on the direction of this work.
+
+
+A     Mathematical construction and proofs
+This appendix collects the mathematical constructions needed to prove Theorem 2.1.
+
+
+                                                   16
+A.1    Multigraphs and nonbacktracking walks
+For a finite set V , write              !
+                                    V
+                                            := {u, v} : u, v ∈ V, u ̸= v .
+                                                
+                                    2
+This is the set of all two-element subsets of V .
+Definition A.1. A loopless multigraph is a triple B = (V, E, ∂) where V and E are finite sets and
+∂ : E → V2 is a map. When ∂(e) = {u, v} for e ∈ E, we say that e is an edge joining u and v.
+Distinct edges e, e′ ∈ E with the same endpoint set {u, v} are allowed. On the other hand, by the
+              V
+definition of 2 , ∂(e) always consists of two distinct vertices, so there are no loops.
+Definition A.2. A walk of length ℓ in B = (V, E, ∂) is a sequence
+
+                                        P = (v0 , e1 , v1 , e2 , . . . , eℓ , vℓ )
+
+with vi ∈ V , ei ∈ E and ∂(ei ) = {vi−1 , vi } for all 1 ≤ i ≤ ℓ. This walk is nonbacktracking (NB) if
+
+                                            ei+1 ̸= ei          (1 ≤ i < ℓ)
+
+is satisfied. For simple graphs, this coincides with the usual condition vi+1 ̸= vi−1 .
+
+A.2    Voltage lifts and the controller
+Voltage graphs and regular coverings are standard construction tools. In this paper we use voltage
+assignments with values in a finite abelian group [15]. In the degree/diameter problem, the method
+of giving a voltage assignment to a small base graph to build a large lift, and reducing the diameter
+condition to a condition on walks in the base graph and net voltages, has been used [6, 20].
+    Let B = (V, E, ∂) be a loopless multigraph. For each edge e ∈ E, with ∂(e) = {u, v}, consider
+                                                                                                    →
+                                                                                                    −
+the two orientations (u, e, v) and (v, e, u). We call these the directed edges of B, and write E (B)
+for the set of all directed edges. We write the reverse of a directed edge ⃗e = (u, e, v) as ⃗e = (v, e, u).
+Definition A.3. Let H be a finite abelian group. An H-valued voltage assignment is a map
+                                            →
+                                            −
+                                        γ : E (B) → H
+
+satisfying, for every directed edge ⃗e,
+                                                    γ(⃗e) = −γ(⃗e).
+The group element γ(⃗e) assigned to a directed edge ⃗e is called the voltage of that directed edge.
+   The regular lift B γ of a voltage-equipped multigraph (B, γ) is the following, not necessarily
+simple, undirected multigraph. The vertex set is
+
+                                              V (B γ ) = V (B) × H.
+
+For each edge e ∈ E(B), choose one of its two orientations, say ⃗e = (u, e, v). For each h ∈ H, add
+an undirected edge, with edge id (e, h), joining
+
+                                         (u, h)      and     (v, h + γ(⃗e)).
+
+This definition is independent of the chosen orientation. Indeed, if the reverse orientation is used
+and h′ = h + γ(⃗e), then
+                                          h = h′ + γ(⃗e),
+
+                                                           17
+so the same undirected edge is obtained.
+    Given a walk P = (v0 , e1 , v1 , . . . , eℓ , vℓ ) and an initial value h0 ∈ H, let the directed edge of the
+i-th step be ⃗ei = (vi−1 , ei , vi ) and set
+
+                                             hi = hi−1 + γ(⃗ei ).
+
+Then hℓ − h0 =            ei ) is called the voltage sum of P .
+                  Pℓ
+                    i=1 γ(⃗
+
+Lemma A.4. Let (B, γ) be an H-valued voltage-equipped loopless multigraph, and set C = B γ .
+Assume that for some s ≥ 1 the following holds.
+
+      ∀i, j ∈ V (B), ∀h ∈ H : there is a length-s NB walk i → j in B with voltage sum h.                  (A.0)
+
+Then, for any (c, d) ∈ V (C)2 , there exists a nonbacktracking walk of length exactly s from c to d in
+C.
+
+Proof. Write c = (i, h1 ), d = (j, h2 ). Applying (A.0) to h = h2 − h1 , there is a length-s NB walk P
+in B from i to j whose voltage sum is h2 − h1 . Lifting P from the initial value h1 by the rule above,
+the second component of the endpoint is h1 + (h2 − h1 ) = h2 . The NB condition is the condition of
+not immediately returning along the same edge id, and is therefore preserved after lifting. Hence a
+length-s NB walk from c to d is obtained in C.
+
+    A simple graph C with the above property is called an exact-NB-s controller.
+
+A.3     Symmetric alphabets and inverse-consistent labelings
+Definition A.5. When a map ι : S → S on a finite set S satisfies ι(ι(t)) = t for all t ∈ S, ι is called
+an involution. If furthermore ι(t) ̸= t holds for all t ∈ S, then ι is said to be fixed-point-free. In this
+paper, a finite set S equipped with a fixed-point-free involution is called a symmetric alphabet, and
+we write ι(t) as t−1 .
+
+    A word w = t1 · · · ts of length s is reduced if
+
+                                         ti+1 ̸= t−1
+                                                  i         (1 ≤ i < s).
+
+    Let C be a ρ-regular simple undirected graph and S a symmetric alphabet with |S| = ρ. Write
+→
+−                                                       →
+                                                        −
+E (C) for the set of all directed edges of C. A map ℓ : E (C) → S is an inverse-consistent labeling if
+it satisfies the following two conditions.
+
+   1. For each vertex u ∈ V (C), the labels of the ρ directed edges leaving u take each element of S
+      exactly once.
+   2. For any directed edge u → v, ℓ(v → u) = ℓ(u → v)−1 .
+
+    Then the label sequence of any NB walk in C is a reduced word. Let two consecutive directed
+edges of a walk be ci−1 → ci and ci → ci+1 , and let the label of the former be t. By condition 2,
+the label of the reverse directed edge ci → ci−1 is t−1 . By condition 1, there is exactly one directed
+edge leaving ci with label t−1 , so if the next label is t−1 then ci → ci+1 is the directed edge that
+reverses the previous edge. This contradicts the NB condition.
+    By Petersen’s 2-factor theorem [24], an even-regular simple undirected graph admits a 2-factor
+decomposition. Assign a distinct inverse pair {t, t−1 } of S to each 2-factor. Choose an orientation
+of each cycle, and assign t to the forward directed edges and t−1 to the backward directed edges.
+
+                                                       18
+Then, at each vertex, the pair {t, t−1 } appears once from each 2-factor, and an inverse-consistent
+labeling is obtained. In this paper we take two inverse pairs, namely S = {a, a−1 , b, b−1 }.
+    In the cleaned verification scripts, this step is made completely deterministic for the 4-regular
+controller used below. An Euler circuit is used to two-color the controller edges by parity along
+the circuit, giving two 2-factors, and each cycle in the two factors is then oriented. This produces
+the inverse-consistent labeling used by the bundled edge-list generator. The proof of Theorem A.8,
+however, only needs the inverse-consistency property and does not depend on this particular choice
+of labeling.
+
+A.4    Route charts and chart lifts
+Let S be a symmetric alphabet, Fq a finite field, and s ≥ 1.
+
+Definition A.6. A route chart on Fsq is an assignment, to each t ∈ S, of
+
+                                         At ∈ GLs (Fq ),         bt ∈ Fsq ,
+
+satisfying, for all t ∈ S,
+                                       At−1 = A−1
+                                               t ,           bt−1 = A−1
+                                                                     t bt .                          (A.1)
+   For a word w = t1 · · · ts of length s, set
+
+                                            Aw := Ats Ats−1 · · · At1 .
+
+For a reduced word w = t1 · · · ts of length s, define the controllability matrix by
+
+                  Mw = Ats · · · At2 bt1 | Ats · · · At3 bt2 | · · · | Ats bts−1 | bts ∈ Ms (Fq ).   (A.2)
+                                                                                  
+
+
+A route chart is universal if Mw is nonsingular for every reduced word w of length s.
+
+Definition A.7. Let C be a ρ-regular simple undirected graph, S a symmetric alphabet with
+             →
+             −
+|S| = ρ, ℓ : E (C) → S an inverse-consistent labeling, and (At , bt )t∈S a route chart on Fsq . Define
+the route-chart lift graph
+                                       G = G(C, S, ℓ, A, b)
+as follows. The vertex set is
+                                             V (G) = V (C) × Fsq .
+For an undirected edge {u, v} of C with ℓ(u → v) = t, for each x ∈ Fsq and each λ ∈ Fq , add the
+undirected edge joining the two vertices
+
+                                          (u, x),       (v, At x + λbt ).
+
+   We show that this rule is independent of the orientation chosen for the undirected edge {u, v}.
+Let the label of the direction u → v be t. For arbitrary x ∈ Fsq and λ ∈ Fq , set
+
+                                                 y = At x + λbt .
+
+Then the rule using the orientation u → v adds the edge joining (u, x) and (v, y).
+   The reverse direction v → u has label t−1 . By (A.1), for any µ ∈ Fq ,
+
+                   At−1 y + µbt−1 = A−1                  −1                 −1
+                                     t (At x + λbt ) + µAt bt = x + (λ + µ)At bt .
+
+
+
+                                                        19
+Taking µ = −λ gives At−1 y + µbt−1 = x. Thus the reverse orientation adds the same edge
+{(v, y), (u, x)}. Since λ 7→ −λ is a bijection of Fq , the two orientations give the same family of edges,
+and the edge-adding rule is well-defined for the undirected edge. In particular, for any directed edge
+u → v of C (label t),
+                    (u, x) and (v, y) are adjacent ⇐⇒ ∃λ ∈ Fq : y = At x + λbt .
+Lemma A.8. With the above notation, suppose the route chart is universal. Then the following
+hold.
+  1. G is a simple undirected graph.
+  2. G is ρq-regular.
+  3. If C is an exact-NB-s controller then G is connected and diam(G) ≤ s.
+  4. |V (G)| = |V (C)|q s .
+Proof. The graph is undirected by Theorem A.7. We first prove simplicity and the degree. Since C is
+simple, for a directed edge u → v of C we always have u =
+                                                        ̸ v. Hence G has no loops. By universality,
+each bt is nonzero. Indeed, the word ts is reduced, and the last column of the corresponding Mts is
+bt ; if Mts is nonsingular then bt ̸= 0.
+      Consider a fixed vertex (u, x) ∈ V (G). There are ρ directed edges leaving u, and for each,
+choosing λ ∈ Fq yields the candidate neighbor
+                                             (v, At x + λbt ).
+By the argument at the end of Theorem A.7, these are all the neighbors of (u, x) ∈ V (G). Distinct
+directed edges go to distinct controller vertices v because C is simple. For the same directed edge, if
+                                        At x + λbt = At x + λ′ bt ,
+then (λ − λ′ )bt = 0, and from bt ̸= 0 we get λ = λ′ . Hence (u, x) has exactly ρq distinct neighbors.
+Therefore G is simple and ρq-regular.
+   Next we show the diameter. Take any (c, x), (d, y) ∈ V (G). Since C is exact-NB-s, there is an
+NB walk of length s in C,
+                                        c = c0 , c1 , . . . , cs = d.
+Let the label of ci−1 → ci be ti . As shown in the previous subsection, under the inverse-consistent
+labeling, the label sequence w = t1 · · · ts of an NB walk is a reduced word.
+   Choose control parameters λ1 , . . . , λs ∈ Fq along this walk. Starting the fiber coordinate at
+x0 = x and setting
+                                  xi = Ati xi−1 + λi bti  (1 ≤ i ≤ s),
+we obtain inductively
+                                                        λ1
+                                                                   
+                                                        .. 
+                                        xs = Aw x + Mw  .  .
+                                                               λs
+By universality Mw is nonsingular, so the linear equation
+                                             λ1
+                                                     
+                                             .. 
+                                         Mw  .  = y − A w x
+                                                 λs
+has a solution. Using this solution, we obtain a walk of length s from (c, x) to (d, y). In particular
+G is connected, and diam(G) ≤ s. The vertex count follows immediately from the definition.
+
+                                                      20
+Remark. The route-chart lift of Theorem A.7 can also be described as a permutation voltage lift
+over the expanded base multigraph. That is, replace each directed edge of C with label t by q
+directed edges indexed by λ ∈ Fq , and assign to that directed edge the permutation of Fsq
+
+                                         πt,λ (x) = At x + λbt .
+
+By condition (A.1), replacing the control parameter λ by −λ makes the affine map on the reverse
+directed edge the inverse permutation. Hence the route-chart lift is an instance of a graph lift by
+a permutation voltage assignment [15, 11]. In this paper, in addition to this permutation lift, we
+impose the nonsingularity of the controllability matrix for all reduced routes of length s, thereby
+reducing the diameter proof to a finite list of rank certificates.
+
+A.5    The 144-vertex controller
+Let the vertex set of B be {0, 1, 2, 3, 4, 5} and the voltage group be
+
+                                     H = C4 × C6 = Z/4Z × Z/6Z.
+
+Each edge is as in Table 5, with the orientation u → v in the table taken as the forward direction.
+
+                        Table 5: Base multigraph B and voltage assignment.
+
+                           edge id   u   v   C4 component      C6 component
+                                0    0   2                 1              0
+                                1    0   3                 2              4
+                                2    0   4                 2              0
+                                3    0   4                 2              5
+                                4    1   2                 1              2
+                                5    1   3                 3              5
+                                6    1   5                 1              1
+                                7    1   5                 1              0
+                                8    2   4                 2              2
+                                9    2   5                 1              5
+                                10   3   4                 1              5
+                                11   3   5                 3              1
+
+   Each vertex occurs four times in Table 5, and there are no loops. Hence B is a loopless 4-regular
+multigraph. Setting C := B γ ,
+
+                                 V (C) = {0, 1, 2, 3, 4, 5} × C4 × C6 ,
+
+so |V (C)| = 6 · 4 · 6 = 144.
+
+Proposition A.9. C is a simple 4-regular connected graph and an exact-NB-5 controller.
+
+
+                                                   21
+Proof. Regularity follows from the definition of the regular lift and the 4-regularity of B. As for
+simplicity, since B has no loop, the lift has no loop. The only parallel pairs of base edges are edges
+2 and 3, and edges 6 and 7; in each pair, the voltages are different. For two base edges joining the
+same two base vertices to give the same lift edge, their voltages must be equal, so no multiple edge
+arises.
+    The base multigraph B is connected by inspection of Table 5. Connectivity of the lift follows
+from the fact that the closed-walk voltages of the base generate all of H = C4 × C6 . For example,
+the voltage of
+                                                 e        e−1
+                                             0 −→
+                                                3
+                                                  4 −−
+                                                     2
+                                                      →0
+is (2, 5) − (2, 0) = (0, 5), which generates the C6 component. Also, the voltage of
+
+                                             e       e      e−1
+                                          0 −→
+                                             0
+                                               2 −→
+                                                  8
+                                                    4 −−
+                                                       2
+                                                        →0
+
+is (1, 0) + (2, 2) − (2, 0) = (1, 2). Together with (0, 5), this generates all of H. Hence C is connected.
+    For the exact-NB-5 property, by Theorem A.4 it suffices to verify that, for any i, j ∈ {0, . . . , 5}
+and any h ∈ C4 × C6 , there is a length-5 NB walk i → j in B with voltage sum h. The number
+of length-5 NB walks from each starting vertex of B is at most 4 · 34 = 324, and over all starting
+vertices it is at most 6 · 324 = 1944, so a complete enumeration is possible. The supplementary
+scripts/*/verify_candidate.py enumerates these by DFS and verifies that, for each of the 36
+ordered base pairs, all 24 voltages of H are realized, i.e. all 36 · 24 = 864 pair–voltage combinations
+of condition (A.0).
+
+A.6     Universal route charts for s = 5
+In this section we set S = {0, 1, 2, 3} with the correspondence 0 = a, 1 = a−1 , 2 = b, 3 = b−1 . The
+involution is 0 ↔ 1, 2 ↔ 3. There are 4 · 34 = 324 reduced words of length 5.
+
+A.6.1    Chart on F53
+Let F3 = {0, 1, 2}. We use the following matrices and vectors.
+
+                                   1 2 0 2 0                     0 0 0 2 0
+                                                                        
+                                 1 2 1 2 0                   2 2 1 2 0
+                                                                       
+                            A0 = 1 2 1 1 0 ,            A1 = 2 1 0 0 0 ,
+                                                                       
+                                 2 0 0 0 0                   0 1 2 0 0
+                                                                       
+
+                                   1 2 2 0 1                     1 0 1 0 1
+                                   2 1 0 0 0                     1 2 0 1 0
+                                                                        
+                                 0 1 1 0 0                   2 2 0 1 0
+                                                                       
+                            A2 = 2 2 0 1 0 ,            A3 = 1 2 0 2 0 ,
+                                                                       
+                                 2 0 1 0 0                   0 1 1 2 0
+                                                                       
+
+                                   2 2 1 1 1                     2 1 2 1 1
+                               2             0                  2              1
+                                                                      
+                              2           1                1          0
+                                                                       
+                         b0 = 2 ,    b1 = 0 ,         b2 = 2 ,   b3 = 1 .
+                                                                       
+                              0           0                0          0
+                                                                       
+
+                               0             1                  2              2
+
+
+                                                     22
+Proposition A.10. The correspondence (At , bt )t∈S is a universal route chart on F53 .
+
+Proof. The supplementary scripts/12_5_34992/verify_candidate.py verifies the following with
+arithmetic over F3 .
+
+  1. A0 A1 = A1 A0 = I5 , A2 A3 = A3 A2 = I5 .
+  2. A1 b0 = b1 , A0 b1 = b0 , A3 b2 = b3 , A2 b3 = b2 .
+  3. For all 324 reduced words w of length 5, the matrix Mw of (A.2) has rank 5.
+
+   These are exactly the conditions of Theorem A.6 and universality.
+
+A.6.2    Chart on F54
+Let F4 = F2 [α]/(α2 + α + 1), with the encoding 0 = 0, 1 = 1, 2 = α, 3 = α + 1. We use the following
+matrices and vectors.
+
+                                  2 0 1 2 0                   2 0 3 2 0
+                                                                      
+                                1 2 2 0 0                 0 3 1 1 0
+                                                                    
+                           A0 = 3 0 0 3 0 ,          A1 = 1 0 3 0 0 ,
+                                                                    
+                                0 0 1 3 0                 2 0 1 2 0
+                                                                    
+
+                                  2 1 2 2 2                   1 2 2 3 3
+                                  3 1 3 2 0                   0 3 0 3 0
+                                                                      
+                                0 1 0 0 0                 0 1 0 0 0
+                                                                    
+                           A2 = 1 0 2 0 0 ,          A3 = 0 2 3 2 0 ,
+                                                                    
+                                2 1 0 0 0                 3 1 1 2 0
+                                                                    
+
+                                  3 2 2 0 2                   0 2 3 3 3
+                              2            2                 2                2
+                                                                    
+                             1          1               1          1
+                                                                    
+                        b0 = 2 ,   b1 = 3 ,        b2 = 0 ,   b3 = 1 .
+                                                                    
+                             0          1               2          3
+                                                                    
+
+                              2            2                 2                2
+
+Proposition A.11. The correspondence (At , bt )t∈S is a universal route chart on F54 .
+
+Proof. The supplementary scripts/16_5_147456/verify_candidate.py verifies, with F4 arith-
+metic using the above encoding, the same three kinds of conditions as in Theorem A.10. That is,
+the inverse relations (A.1) and the rank-5 condition for all 324 controllability matrices hold.
+
+A.7     Proof of the main theorem
+Theorem A.12. The following inequalities hold:
+
+                            N (12, 5) ≥ 34,992,        N (16, 5) ≥ 147,456.
+
+Proof. Fix the 144-vertex controller C of §A.5 and an inverse-consistent labeling of its directed
+edges, which exists by §A.3.
+   First let q = 3 and use the universal route chart of §A.6.1. By Theorem A.9, C is exact-NB-5,
+and by Theorem A.10 the chart is universal. By Theorem A.8,
+
+                                       G3 = G(C, S, ℓ, A, b)
+
+                                                  23
+is simple connected 4q = 12-regular with diam(G3 ) ≤ 5, and satisfies
+
+                              |V (G3 )| = |V (C)|q 5 = 144 · 35 = 34,992.
+
+   Similarly, letting q = 4 and using the universal route chart of §A.6.2, by Theorem A.8,
+
+                                         G4 = G(C, S, ℓ, A, b)
+
+is simple connected 16-regular with diam(G4 ) ≤ 5, and satisfies
+
+                                    |V (G4 )| = 144 · 45 = 147,456.
+
+Hence the two claimed lower bounds follow.
+    Furthermore, 34,992 exceeds the (12, 4) Moore upper bound 17,569, and 147,456 exceeds the
+(16, 4) Moore upper bound 57,857. Hence the diameters of these graphs cannot be at most 4, and in
+both cases the diameter is exactly 5.
+
+A.8    Verification and reproducibility
+Every computer-dependent part of the proof in this paper consists of verifying finitely many
+conditions. The supplementary materials provide the data and scripts in two packages, which record
+the same graphs.
+
+   • route_chart_verified_graphs_package/ is a frozen provenance artifact, not a cleaned
+     software release. It preserves the process by which the construction was obtained. Some
+     generating scripts contain unstandardized elements, including default output paths from the
+     execution environment used during the dialogue and minor differences in the format of the
+     edge-list header. The natural-language description files are kept as provenance only and are
+     not parsed by the certificate-level or generation-level verification. This package is not used in
+     Checks 1–3 below. The optional Check 0 only compares the clean package against it in order
+     to record provenance equivalence.
+   • route_chart_clean_package/ is cleaned and runnable, and is the package to execute. For
+     each parameter set, the construction data are collected in a single machine-readable certificate,
+     certificates/*/certificate.json. This certificate records the voltage assignment on the
+     base multigraph, given in Table 5, together with the universal route chart on F5q defined in
+     §A.6, namely the transition matrices At and vectors bt . The corresponding edge list is bundled
+     as graphs/*/final_graph_edges.tsv.gz, and the step-by-step procedure is given in route_
+     chart_clean_package/VERIFY.md.
+
+    The objects used in the mathematical proof are the construction data made explicit in Appendix
+A and the corresponding finite list of certificate conditions. The runnable verification is organized as
+the following four checks. The commands are run from the root of route_chart_clean_package/.
+
+   0. Provenance equivalence (optional). verify_provenance_equivalence.py confirms that
+      the certificate and the edge list in the clean package describe the same construction as the
+      provenance package. The comparison of certificates is semantic, since the clean package uses
+      a unified JSON format while the provenance package keeps the original text files. This ties
+      the runnable artifact to the recorded discovery.
+
+
+
+
+                                                  24
+    1. Certificate-level verification. scripts/*/verify_candidate.py loads the certificate and
+       verifies the voltage coverage of length-5 nonbacktracking walks on the base multigraph, the
+       simplicity, 4-regularity, and connectivity of the regular lift controller, the inverse-consistent
+       labeling, the direct exact length-5 nonbacktracking coverage of all ordered vertex pairs on the
+       144-vertex controller, and the rank-5 condition of the controllability matrix for all 324 reduced
+       words of length 5. The expected output has the following form.
+
+       Base voltage coverage over C4 x C6: OK
+       Controller: OK; 144 vertices, simple 4-regular,
+         exact labeled NB length-5 coverage
+       GF(3)^5 universal chart: OK; 324 reduced words checked,
+         min rank 5; inverse-symbol data verified
+       Certificate complete: degree 12, diameter <=5,
+         vertices = 144*3^5 = 34992
+
+
+      This is the output for (12, 5). The (16, 5) case prints GF(4)ˆ5, degree 16, and 144*4ˆ5 =
+      147456 in the corresponding positions.
+
+    2. Generation-level identity check. scripts/*/generate_final_graph.py rebuilds the
+       edge list from the certificate, writing it to a path specified on the command line. The top-
+       level verify_graphs_identical.py then checks that this graph and the bundled route_
+       chart_clean_package/graphs/*/final_graph_edges.tsv.gz are identical, in two parts: it
+       compares the SHA-256 hash of the edge rows, excluding the header, and it checks agreement of
+       the edge sets after normalizing the orientation of each edge. The first part verifies agreement
+       of the edge rows in the same order. The second verifies graph-theoretic identity independently
+       of file format or row order.
+
+    3. Graph-level independent check. verify_with_igraph.py reads the bundled edge list
+       directly and checks the absence of self-loops, the absence of multiple edges, the number of
+       vertices, the number of edges, the regular degree, the handshake equality, the connectivity,
+       and the exact diameter computed by igraph. This script uses only the edge list, and depends
+       on neither the certificate nor the generating scripts. The exact diameter computation is an
+       additional check. The diameter-5 proof of this paper does not depend on it.
+
+    In summary, the mathematical proof relies on the explicit data in Appendix A and on the finite
+certificate conditions checked in Check 1. Check 2 verifies that the bundled edge lists are exactly
+the graphs generated from those data. Check 3 is an additional, construction-free verification of the
+bundled edge lists.
+
+
+B      Structure of the supplementary materials
+The supplementary materials contain the visible transcript of the discovery process, the script that
+produces that transcript from the conversation log, the construction package preserved as provenance,
+a cleaned and runnable version of that package, and the scripts for provenance comparison, identity
+checking, and independent graph-level verification.
+
+    • dump_ddp_visible.py: a script that extracts, from the conversation log obtained via the
+      official ChatGPT download function, the ordinary user prompt bubbles and assistant answer
+      bubbles visible in the browser UI. Other non-chat records in the export, such as hidden
+
+                                                   25
+   reasoning, tool calls, tool outputs, and system messages, are not included in the released
+   transcript. The only export metadata retained are per-message timestamps and model
+   identifiers, together with a brief conversation-level header, kept as annotations.
+ • extracted/DDP_visible_transcript.md: the visible transcript extracted by dump_ddp_
+   visible.py. It targets Rounds 001–052 relevant to the present discovery and verification.
+ • route_chart_verified_graphs_package/: the construction package produced by the LLM
+   during the dialogue, preserved as a provenance artifact rather than as the runnable verification
+   package. Details are given in §A.8 of Appendix A.
+ • route_chart_clean_package/: a cleaned, runnable version of route_chart_verified_
+   graphs_package/, intended to be executed by verifiers. Details are given in §A.8 of Ap-
+   pendix A.
+ • verify_provenance_equivalence.py: a script that confirms that the clean package describes
+   the same construction as the provenance package, by a semantic comparison of the certificates
+   and a content comparison of the bundled edge lists.
+ • verify_graphs_identical.py: a script that verifies that the graph generated by generate_
+   final_graph.py and the graph bundled under route_chart_clean_package/graphs/ are
+   identical. It checks the SHA-256 of the edge rows excluding the header, and the agreement of
+   the normalized edge set.
+ • verify_with_igraph.py: independent verification script. It checks the bundled graph for
+   the absence of self-loops, the absence of multiple edges, the number of vertices, the number of
+   edges, the regular degree, the handshake equality, and the connectivity, and computes the
+   exact diameter with igraph. The diameter computation is an optional additional check, and
+   the diameter-5 proof of this paper does not depend on this script.
+
+
+References
+[1] N. Alon, T. F. Bloom, W. T. Gowers, D. Litt, W. Sawin, A. Shankar, J. Tsimerman,
+    V. Wang, and M. M. Wood. Remarks on the disproof of the unit distance conjecture, 2026.
+    arXiv:2605.20695.
+
+[2] E. Bannai and T. Ito. On finite Moore graphs. J. Fac. Sci. Univ. Tokyo Sect. IA Math., 20:
+    191–208, 1973.
+
+[3] J.-C. Bermond, C. Delorme, and G. Farhi. Large graphs with given degree and diameter. II. J.
+    Combin. Theory Ser. B, 36:32–48, 1984. doi: 10.1016/0095-8956(84)90012-1.
+
+[4] J.-C. Bermond, C. Delorme, and J.-J. Quisquater. Strategies for interconnection networks:
+    some methods from graph theory. J. Parallel Distrib. Comput., 3:433–449, 1986. doi: 10.1016/
+    0743-7315(86)90008-0.
+
+[5] J. Bhan, N. Nobili, and P. Langer. New bounds for Zarankiewicz numbers via reinforced LLM
+    evolutionary search, 2026. arXiv:2605.01120.
+
+[6] L. Branković, M. Miller, J. Plesník, J. Ryan, and J. Širáň. Large graphs with small degree and
+    diameter: a voltage assignment approach. Australas. J. Combin., 18:65–76, 1998.
+
+[7] S. Bubeck, C. Coester, R. Eldan, T. Gowers, Y. T. Lee, A. Lupsasca, M. Sawhney, R. Scherrer,
+    M. Sellke, B. K. Spears, D. Unutmaz, K. Weil, S. Yin, and N. Zhivotovskiy. Early science
+    acceleration experiments with GPT-5, 2025. arXiv:2511.16072.
+
+
+                                               26
+ [8] F. Comellas. New results on the degree-diameter problem for undirected graphs. Electron. J.
+     Graph Theory Appl., 13(1):211–215, 2025. doi: 10.5614/ejgta.2025.13.1.14.
+
+ [9] F. Comellas. Table of large graphs with given degree and diameter, 2026. arXiv:2406.18994v2.
+
+[10] F. Comellas. Table of large degree/diameter graphs. Mendeley Data, Version 11, published 28
+     January 2026, 2026.
+
+[11] C. Dalfó, M. A. Fiol, S. Pavlíková, and J. Širáň. Spectra and eigenspaces of arbitrary lifts of
+     graphs. J. Algebraic Combin., 54:651–672, 2021. doi: 10.1007/s10801-021-01049-3.
+
+[12] R. M. Damerell. On Moore graphs. Math. Proc. Cambridge Philos. Soc., 74(2):227–236, 1973.
+     doi: 10.1017/S0305004100048015.
+
+[13] C. Delorme. Large bipartite graphs with given degree and diameter. J. Graph Theory, 9(3):
+     325–334, 1985. doi: 10.1002/jgt.3190090304.
+
+[14] T. Gowers.     A recent experience with ChatGPT 5.5 Pro.      Gowers’s We-
+     blog, 8 May 2026, 2026.        URL https://gowers.wordpress.com/2026/05/08/
+     a-recent-experience-with-chatgpt-5-5-pro/.
+
+[15] J. L. Gross and T. W. Tucker. Topological Graph Theory. Dover, 2001.
+
+[16] A. J. Hoffman and R. R. Singleton. On Moore graphs with diameters two and three. IBM J.
+     Res. Develop., 4(5):497–504, 1960. doi: 10.1147/rd.45.0497.
+
+[17] J. Howlett. An amateur just solved a 60-year-old math problem—by asking AI. Scientific
+     American, 24 April 2026, 2026.
+
+[18] T. Hubert, R. Mehta, L. Sartran, M. Z. Horváth, G. Žužić, E. Wieser, A. Huang, J. Schrit-
+     twieser, Y. Schroecker, H. Masoom, et al. Olympiad-level formal mathematical reasoning with
+     reinforcement learning. Nature, 651:607–613, 2026. doi: 10.1038/s41586-025-09833-y.
+
+[19] H. Ju, G. Gao, J. Jiang, B. Wu, Z. Sun, S. Liu, L. Chen, Y. Wang, Y. Wang, Z. Wang, W. He,
+     P. Wu, L. Xiao, R. Liu, B. Dai, and B. Dong. Automated conjecture resolution with formal
+     verification, 2026. arXiv:2604.03789.
+
+[20] E. Loz and J. Širáň. New record graphs in the degree-diameter problem. Australas. J. Combin.,
+     41:63–80, 2008.
+
+[21] M. Miller and J. Širáň. Moore graphs and beyond: a survey of the degree/diameter problem.
+     Electron. J. Combin., 2013. doi: 10.37236/35. Dynamic Survey DS14, 2nd edition.
+
+[22] A. Nagda, P. Raghavan, and A. Thakurta. Reinforced generation of combinatorial structures:
+     Ramsey numbers, 2026. arXiv:2603.09172.
+
+[23] OpenAI. An OpenAI model has disproved a central conjecture in discrete geometry, 2026. URL
+     https://openai.com/index/model-disproves-discrete-geometry-conjecture/.
+
+[24] J. Petersen. Die Theorie der regulären Graphs. Acta Math., 15:193–220, 1891.
+
+[25] B. Przybocki, J. Mackey, M. J. H. Heule, and B. Subercaseaux. Doubly saturated Ramsey
+     graphs: a case study in computer-assisted mathematical discovery, 2026. arXiv:2604.21187.
+
+
+                                                27
+[26] B. Romera-Paredes, M. Barekatain, A. Novikov, M. Balog, M. P. Kumar, E. Dupont, F. J. R.
+     Ruiz, J. S. Ellenberg, P. Wang, O. Fawzi, P. Kohli, and A. Fawzi. Mathematical discoveries
+     from program search with large language models. Nature, 625:468–475, 2024. doi: 10.1038/
+     s41586-023-06924-6.
+
+[27] A. Salim. Accelerating mathematical research with language models: a case study of an
+     interaction with GPT-5-Pro on a convex analysis problem, 2025. arXiv:2510.26647.
+
+[28] T. H. Trinh, Y. Wu, Q. V. Le, H. He, and T. Luong. Solving olympiad geometry without
+     human demonstrations. Nature, 625:476–482, 2024. doi: 10.1038/s41586-023-06747-5.
+
+[29] G. Tsoukalas, A. Kovsharov, S. Shirobokov, A. Surina, M. Firsching, G. Bérczi, F. J. R.
+     Ruiz, A. Suggala, A. Z. Wagner, E. Wieser, L. Yu, A. Huang, M. Z. Horváth, A. Ferrauiolo,
+     H. Michalewski, C. Grosu, T. Hubert, M. Balog, P. Kohli, and S. Chaudhuri. Advancing
+     mathematics research with AI-driven formal proof search, 2026. arXiv:2605.22763.
+
+[30] B. Verbeken, B. Vagenende, M.-A. Guerry, A. Algaba, and V. Ginis. Early evidence of
+     vibe-proving with consumer LLMs: a case study on spectral region characterization with
+     ChatGPT-5.2 (Thinking), 2026. arXiv:2602.18918.
+
+[31] D. P. Woodruff, V. Cohen-Addad, L. Jain, J. Mao, S. Zuo, M.-H. Bateni, S. Branzei, M. P.
+     Brenner, L. Chen, Y. Feng, L. Fortnow, G. Fu, Z. Guan, Z. Hadizadeh, M. T. Hajiaghayi,
+     et al. Accelerating scientific research with Gemini: case studies and common techniques, 2026.
+     arXiv:2602.03837.
+
+[32] C. Zhang, J. Song, S. Li, Y. Liang, Y. Ma, W. Wang, Y. Zhu, and S.-C. Zhu. Proposing and
+     solving olympiad geometry with guided tree search. Nat. Mach. Intell., 8:84–95, 2026. doi:
+     10.1038/s42256-025-01164-x.
+
+
+
+
+                                                28
+

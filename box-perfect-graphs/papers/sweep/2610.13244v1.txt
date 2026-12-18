@@ -1,0 +1,249 @@
+                                        Equitable Subpartitionability Does Not Characterize Box-TDI
+                                                                 Polyhedra
+                                                                     Emiliano Lancini∗1 and Francesco Pisanu†2
+                                            1
+                                                LAMSADE, CNRS UMR 7243, Université Paris Dauphine–PSL, Paris, France.
+arXiv:2610.13244v1 [cs.DM] 9 Oct 2026
+
+
+
+
+                                            2
+                                                Venice School of Management, Ca’ Foscari University of Venice, Venice, Italy.
+
+                                                                                            Abstract
+                                                    Equitable subpartitionability (ESP) is a sufficient condition for an integral system to be box-
+                                                 totally dual integral. We show that the converse fails even when alternative descriptions of the
+                                                 same polyhedron are allowed. We provide a geometrical characterization of polyhedra that can
+                                                 be described by ESP systems in terms of normal cones. We construct a four-dimensional integer
+                                                 polytope described by a totally equimodular matrix that admits no integral ESP description.
+                                                 This answers negatively a previously posed question by the same authors.
+
+
+                                        1        Introduction
+                                        In this work we compare a system and a polyhedral property both of which generalize total
+                                        unimodularity and yield strong integrality. These two properties are equitable subpartitionability
+                                        and box-total dual integrality.
+                                            A rational system Ax ≤ b, x ≥ 0 is totally dual integral (TDI) if the dual of max{c⊤ x : Ax ≤
+                                        b, x ≥ 0} admits an integer optimal solution for every integer vector c for which the optimum is
+                                        finite. When this property is preserved under the addition of arbitrary rational bounds the variables,
+                                        we say that the system is box-totally dual integral. A polyhedron that can be described by a box-TDI
+                                        system is called a box-TDI polyhedron. We refer to Schrijver [7, 8] and to Lancini and Pisanu [6] for
+                                        a general introduction and an overview of these properties.
+                                            A sufficient condition for box-TDIness is equitable subpartitionability, abbreviated ESP. This
+                                        property was introduced by Ding and Zang [5] in 2002 in their study of packing and covering cycles
+                                        in graphs. It was subsequently used by Chen, Chen, and Zang [1] for box-Mengerian hypergraphs,
+                                        and extended to general systems of linear inequalities by Ding, Tan, and Zang [4]. Roughly speaking,
+                                        a system is ESP if every collection of its rows admits two collections satisfying prescribed inequalities
+                                        on their row sums and their total right-hand side. The two collections need not be subcollections of
+                                        the original one. This condition generalizes the equitable partition property of totally unimodular
+                                        matrices. Every ESP system with an integer matrix is box-TDI.
+                                            Since equitable subpartitionability implies box-TDIness, one may ask whether every box-TDI
+                                        polyhedron admits an ESP description, possibly different from its initial description. This question
+                                        was raised by Lancini and Pisanu [6, Question 4.10].
+                                            ∗ emiliano.lancini@lamsade.dauphine.fr—Corresponding Author
+                                            † francesco.pisanu@unive.it
+
+
+
+
+                                                                                                 1
+   In this work, we answer this question negatively. We provide a four-dimensional integer polytope
+which admits a TE description but cannot be described by any ESP system with integer coefficients,
+and we give a new sufficient condition for a box-TDI polyhedron to admit a ESP description.
+
+Outline. In Section 2, we introduce the definitions and results used throughout the paper. In
+Section 3, we characterize the existence of an integer ESP description using normal cones. Section 4
+presents a box-TDI polyhedron that does not admit an ESP description, together with a general
+rule for building one.
+
+
+2     Preliminaries
+Throughout the paper, all polyhedra are rational and contained in R>0 . We denote by [n] the set
+{1, ..., n}.
+    Consider a linear system Ax ≤ b, x ≥ 0, where A is an integral matrix and b is rational. Let R
+be the set of indices of the rows of A, and let ar denote row r. A collection of elements of R is a
+subset of elements of R, where each element can P   appear multiple times. For a collection
+                                                                                      P       Λ of rows
+of the system Ax ≤ b, we define the vector dΛ = r∈Λ ar , and the scalar b(Λ) = r∈Λ br .
+    An equitable subpartition of Λ is a pair of collections Λ1 , Λ2 satisfying three conditions:
+
+                                       b(Λ1 ) + b(Λ2 ) ≤ b(Λ),                                    (E1)
+                                           dΛ1 + dΛ2 ≥ dΛ ,                                       (E2)
+                                                         
+                                                         dΛ
+                                            dΛ1 , dΛ2 ≥     ,                                     (E3)
+                                                          2
+
+Where (E2) and (E3) are componentwise. Remark that the collections Λ1 and Λ2 need not be
+subcollections of Λ. The system is equitably subpartitionable (ESP ) if every collection admits an
+equitable subpartition. We say that a polyhedron admits an ESP description if there exists an
+ESP system that describes it. Remark that, under our assumptions, a polyhedron admits an ESP
+description only if it is contained in the nonnegative orthant.
+    The ESP property was used in several papers to prove strong integrality conditions (see for
+instance [1, 5]). In particular, we have that being ESP is a sufficient condition for box-TDIness.
+Theorem 2.1 (Ding et al. [4]). Every ESP system Ax ≤ b, x ≥ 0 with A integral is box-TDI.
+
+    This can be translated in polyhedral terms.
+Corollary 2.2. Every polyhedron that admits a ESP description is a box-TDI polyhedron.
+    Another sufficient condition for a polyhedron to be box-TDI is the existence of a description
+that uses either totally unimodular or totally equimodular matrices. An integer matrix is totally
+equimodular (TE) if, for every subset of linearly independent rows, all nonzero maximal minors have
+the same absolute value; if those values are only in {0, ±1}, the matrix is totally unimodular (TU).
+Theorem 2.3 (Chervet, Grappe, and Robert [3]). Let A be an integer matrix. Then A is TE if
+and only if {x : Ax ≤ b} is box-TDI for every rational vector b.
+
+
+
+
+                                                  2
+   Throughout the paper, a cone is a polyhedron closed under scalar nonnegative multiplication; in
+particular, if the cone is pointed, that is it has a vertex, it must be pointed in 0. For a polyhedron
+P and a point v ∈ P , its normal cone at v is NP (v) := {z : z ⊤ (x − v) ≤ 0 for every x ∈ P }. Thus,
+z ∈ NP (v) if and only if v maximizes z ⊤ x over P . For a polytope P , we denote its support function
+by hP (z) = maxx∈P z ⊤ x.
+   A Hilbert basis of a rational pointed cone C is a finite set of integer vectors of C which generates
+C ∩ Zn by nonnegative integer combinations.
+
+
+3      Balanced Cones
+Let C be a rational cone, we say that the cone is balanced if for every integer vector z in C, there
+exist two integer vectors z1 , z2 in C such that:
+    • z1 + z2 = z and
+    • |z1 − z2 | ≤ 1.
+    To test balancedness of a cone, it suffices to consider all vectors obtained by 0, 1 combinations of
+elements of a Hilbert basis H of the cone. Note that those combinations can grow superpolynomially
+in the size of the basis, hence this observation does not yield a polynomial-time test.
+Proposition 3.1. Let P be a polyhedron that admits an ESP description, and let v be a vertex of
+P with only strictly positive components. Then NP (v) is balanced.
+Proof. Let Ax ≤ b, x ≥ 0 be an ESP description of P , and let z ∈ NP (v) ∩ Zn . Since the system
+is TDI by Theorem 2.1 and v maximizes z ⊤ x, there exists an integer optimal dual solution y ≥ 0.
+By the strong duality theorem, we have that z ⊤ v = b⊤ y ≥ (A⊤ y)⊤ v ≥ z ⊤ v, thus all members are
+equal. In particular, since v has only nonzero components, A⊤ y = z. Moreover, every row used with
+positive multiplicity in y is tight at v.
+     Let Λ be the collection in which row r occurs yr times. Then, dΛ = z and b(Λ) = z ⊤ v. Let
+Λ1 , Λ2 be an equitable subpartition of Λ, we have that:
+    1. b(Λ) ≥ b(Λ1 ) + b(Λ2 ) for (E1),
+    2. b(Λi ) ≥ d⊤
+                 Λi v for i = 1, 2, because v is feasible,
+
+    3. (dΛ1 + dΛ2 )⊤ v ≥ d⊤
+                          Λ v for (E2).
+
+Combining these facts together, with the fact that v has only positive components, we have:
+z = dΛ1 + dΛ2 . Moreover, since equality holds in point 2, for each i = 1, 2, 0 = b(Λi ) − d⊤  Λi v =
+             ⊤
+P
+      (b
+  r∈Λi r −  ar v). Therefore, every row appearing in Λ 1 or Λ 2 is tight at v. Thus, we have that dΛ1
+and dΛ2 are integer vectors of NP (v), and (E3) proves the result.
+   Note that nonnegativity of v alone is not sufficient for this argument. If a component of v is
+zero, then dΛ1 + dΛ2 ≥ z and (dΛ1 + dΛ2 − z)⊤ v = 0 need not imply equality in that component.
+   We now prove that if the normal cone of a polyhedron is balanced at every vertex, then we can
+build an ESP description.
+Theorem 3.2. Let P be a full-dimensional polyhedron. If every vertex normal cone of P is balanced,
+then P admits a finite ESP description.
+
+                                                      3
+Proof. For each vertex v of P , let Hv be a Hilbert basis of NP (v). Consider the system:
+                     ⊤
+                       a x ≤ hP (a) for all a ∈ Hv , for all v vertex of P
+                                                                                                  (1)
+                       x≥0
+
+By construction, System (1) describes P and has integer coefficients.
+   Let Λ be a collection of rows of this system. Choose a vertex v maximizing d⊤ Λ x over P . Then,
+dΛ is an integer vector of NP (v) that is balanced, hence, there exist two integer vectors z1 , z2 in
+NP (v) such that z1 + z2 = dΛ and z1 , z2 ≥ ⌊dΛ /2⌋.
+   Since Hv is a Hilbert basis, both z1 and z2 are nonnegative integer combinations of its elements.
+Let Λ1 and Λ2 be the corresponding collections of rows. Every such row is tight at v, so
+
+                           b(Λ1 ) + b(Λ2 ) = z1⊤ v + z2⊤ v = hP (dΛ ) ≤ b(Λ).
+
+Together with the choice of z1 and z2 , this proves that Λ1 , Λ2 form an equitable subpartition of
+Λ.
+   The two results above characterize completely polyhedra strictly contained in the positive orthant
+that admit an ESP description.
+Corollary 3.3. Let P be full-dimensional polyhedron in R>0 , then it admits an ESP description if
+and only if the normal cone on each of its vertices is balanced.
+
+
+4    The Counterexample
+The results in Section 3 yield to a building rule for generating box-TDI polyhedra that do not admit
+a ESP description.
+Theorem 4.1. Let G be a non-singular n × n TE matrix. Suppose that C = cone(rows of G) is not
+balanced. Let t be a positive integer such that tG−1 is integral, and denote by T the uniform vector
+of components t. Let v ∈ Zn satisfy
+                                    X
+                         vi ≥ 1 +       max{(tG−1 )ij , 0}     for all i ∈ [n].
+                                  j∈[n]
+
+Then, P = {x : −T ≤ G(x − v) ≤ 0} is an integer box-TDI polytope contained in Rn>0 that does not
+admit an ESP description.
+Proof. The constraint matrix of P is totally equimodular, hence P is box-TDI by 2.3. Since G is
+nonsingular, the polytope is bounded and its vertices are v − tG−1 z for all {0, 1} vectors z. In
+particular, x ≥ 1 for all x in P . At the vertex v, we have NP (v) = C. Since C is not balanced, P
+does not admit a ESP description.
+    Theorem 4.1 does not fully answer our investigation, since we must still prove that there exists
+at least one matrix satisfying the hypotheses of the theorem. The smallest matrix we were able to
+find is:                                                
+                                              1 0 0 1
+                                           0 1 0 1
+                                       Γ= 0 0 1 1 .
+                                                         
+
+                                              1 1 1 1
+
+                                                   4
+Γ is a well-known minimally non-TU matrix, in particular, it is TE. We proceed by showing that
+the cone generated by the rows of Γ is not balanced.
+Proposition 4.2. The cone C generated by the rows of Γ, γ1 , . . . γ4 , is not balanced.
+Proof. Consider the vector z = (1, 1, 1, 2), this vector belong to C because z = (γ1 + γ2 + γ3 + γ4 )/2.
+In any balanced decomposition z = x1 + x2 , both x1 and x2 have last component equal to 1 and first
+three components in {0, 1}. Since C ∩ {x4 = 1} = conv{γ1 , . . . , γ4 }, the only such integer points are
+γ1 , . . . , γ4 . However, z cannot be the sum of two rows of Γ: each row has an odd sum of its first
+three components, and that sum for z is 3. Thus C is not balanced.
+
+
+5    Conclusions
+In this paper we answered negatively to a question raised in [6]: there exist box-TDI polyhedra
+that do not admit an ESP description. In order to do so, we translated the ESP property in to
+a geometrical property on the normal cones of a polyhedron, the balancedness. We both gave
+an example of such a polyhedron and a tool to generate an infinite family of such examples. In
+particular, our example can be used to build polyhedra of every dimension ≥ 4 that are box-TDI
+and do not admit an ESP description. Recognizing box-TDI polyhedra is co-NP-complete [2]. This
+motivates the following conjecture, which we leave open.
+Conjecture 5.1. Testing whether a cone is balanced is Co-NP-complete.
+
+Acknowledgment of AI usage
+The mathematical results and proofs in this paper were obtained independently by the authors, the
+counterexample in Proposition 4.2 was obtained by an AI. Generative AI was also used to assist
+with the language editing. All mathematical claims, citations, and references were independently
+checked by the authors, who take full responsibility for the content of the paper.
+
+
+References
+[1] Xujin Chen, Zhibin Chen, and Wenan Zang. A unified approach to box-mengerian hypergraphs.
+    Mathematics of Operations Research, 35(3):655–668, 2010.
+[2] Patrick Chervet, Roland Grappe, Mathieu Lacroix, Francesco Pisanu, and Roberto Wolfler Calvo.
+    Hard problems on box-totally dual integral polyhedra. Discrete Optimization, 50:100810, 2023.
+[3] Patrick Chervet, Roland Grappe, and Louis-Hadrien Robert. Box-total dual integrality, box-
+    integrality, and equimodular matrices. Mathematical Programming, 188(1):319–349, 2021.
+[4] Guoli Ding, Lei Tan, and Wenan Zang. When is the matching polytope box-totally dual integral?
+    Mathematics of Operations Research, 43(1):64–99, 2017.
+[5] Guoli Ding and Wenan Zang. Packing cycles in graphs. Journal of Combinatorial Theory Series
+    B, 86:381–407, 2002.
+[6] Emiliano Lancini and Francesco Pisanu. A Horizon Tour of Box-Total Dual Integrality. Computer
+    Science Review, 61:100928, 2026.
+
+                                                   5
+[7] Alexander Schrijver. Theory of linear and integer programming. In Wiley-Interscience series in
+    discrete mathematics and optimization, 1986.
+[8] Alexander Schrijver. Combinatorial Optimization: Polyhedra and Efficiency, volume A-B-C.
+    Springer Berlin, 01 2003.
+
+
+
+
+                                                6
+

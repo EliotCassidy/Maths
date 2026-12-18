@@ -1,0 +1,299 @@
+arXiv:1803.07684v1 [cs.DM] 20 Mar 2018
+
+
+
+
+                                                Characterization by forbidden induced
+                                               subgraphs of some subclasses of chordal
+                                                               graphs0
+
+                                                                    Sérgio H. Nogueira 1,2
+                                                                         IEF , PPGMMC
+                                            Universidade Federal de Viçosa, Centro Federal de Educação Tecnológica de
+                                                                           Minas Gerais
+                                                                     Belo Horizonte, Brazil
+
+
+                                                                  Vinicius F. dos Santos 1,3
+                                                                        DCC, PPGMMC
+                                         Universidade Federal de Minas Gerais, Centro Federal de Educação Tecnológica de
+                                                                         Minas Gerais
+                                                                     Belo Horizonte, Brazil
+
+
+
+                                         Abstract
+                                         Chordal graphs are the graphs in which every cycle of length at least four has a
+                                         chord. A set S is a vertex separator for vertices a and b if the removal of S of the
+                                         graph separates a and b into distinct connected components. A graph G is chordal
+                                         if and only if every minimal vertex separator is a clique. We study subclasses of
+                                         chordal graphs defined by restrictions imposed on the intersections of its minimal
+                                         separator cliques. Our goal is to characterize them by forbidden induced subgraphs.
+                                         Some of these classes have already been studied such as chordal graphs in which two
+                                         minimal separators have no empty intersection if and only if they are equal. Those
+                                         graphs are known as strictly chordal graphs and they were first introduced as block
+duplicate graphs by Golumbic and Peled [5], they were also considered in [7] and
+[2], showing that strictly chordal graphs are exactly the (gem, dart)-free graphs. 0
+Keywords: chordal graphs, forbidden induced subgraphs, minimal vertex
+separators.
+
+
+
+
+1    Introduction
+Throughout this text, a graph is always simple, finite and undirected. For sets
+R and S, we denote R ⊆ S if R is a subset of S, and R ⊂ S if R is a proper
+subset of S. For a graph G we denote the set of vertices by V (G) and the
+set of edges by E(G). Given two non-adjacent vertices u and v in the same
+connected component of G, a uv-separator is a set S contained in V (G) such
+that u and v are in different connected components of G \ S. This separator
+S is minimal if no proper subset of S is also a uv-separator. We will just say
+minimal vertex separator to refer to a set S that is a uv-minimal separator
+for some pair of non-adjacent vertices u and v in G. A graph is chordal if it
+has no cycle of length at least four as induced graph. A clique is a maximal
+set of pairwise adjacent vertices. A clique tree of a connected chordal graph is
+any tree T whose vertices are the cliques of G such that for every two cliques
+C1 , C2 each clique on the path from C1 to C2 in T contains C1 ∩ C2 .
+     In this paper we study the relationship between the family of minimal
+vertex separators and the structure of the graph. In particular we characterize
+the graph classes arising from properties imposed on the family of minimal
+vertex separators.
+     An important characterization of chordal graphs is due to Dirac:
+
+Theorem 1.1 ([3]) A graph G is chordal if and only if every minimal vertex
+separator of G is a clique.
+
+   Two cliques C1 , C2 of G form a separating pair if C1 ∩ C2 is non-empty,
+and every path in G from a vertex of C1 \ C2 to a vertex of C2 \ C1 contains a
+vertex of C1 ∩ C2 . Every minimal separator of a chordal graph G is a clique
+and moreover, it is precisely the intersection of two cliques, as follows.
+
+0
+  Accepted for presentation at EURO/ALIO 2018
+1
+  Partially supported by CAPES, CNPq and Fapemig
+2
+  Email: sergiohnog@gmail.com
+3
+  Email: viniciussantos@dcc.ufmg.br
+Theorem 1.2 ([6]) A set S is a minimal separator of a chordal graph G if
+and only if there exist maximal cliques C1 , C2 forming a separating pair such
+that S = C1 ∩ C2 .
+    A chordal graph can also be characterized using clique trees as follows:
+Theorem 1.3 ([4]) A graph is chordal if and only if it has a clique tree.
+    Let G be a chordal graph and let T (G) be a clique tree of G. The edges
+of T (G) can be labeled as the intersection of the endpoints, and these labels
+are exactly the minimal vertex separators. We denote by ST (G) the multiset
+of labels of the edges of T (G). A graph can have several distinct clique trees
+and when we are studying chordal graphs, we have the next result giving us
+that the multiset ST (G) is independent of the clique tree.
+Theorem 1.4 ([1]) Let G be a chordal graph. The multiset ST (G) of mini-
+mal vertex separators of G is the same for every clique tree T (G).
+    In the light of Theorem 1.4 from now on we omit the subscript and use
+simply S(G).
+    A graph class G is hereditary if, for every G ∈ G and every induced sub-
+graph H of G, H ∈ G.
+    Our goal is to characterize hereditary subclasses of chordal graphs by the
+intersection and containment relations of their minimal vertex separators and
+by forbidden induced subgraphs.
+    As we shall see, not every restriction on the minimal vertex separators
+leads to a hereditary graph class. In order to obtain characterization by for-
+bidden induced subgraphs we will impose the additional requirement of being
+hereditary.
+
+2    Results
+We start with an auxiliary result showing that minimal vertex separators are,
+in some sense, hereditary.
+Lemma 2.1 Let G be a chordal graph, S be a minimal vertex separator of G,
+R be a proper subset of S and S ′ = S \ R. Then there exist cliques C1′ , C2′ in
+G \ R such that S ′ separates C1′ and C2′ .
+Proof. Since S is a minimal vertex separator of G, there exist cliques C1 , C2
+in G such that S = C1 ∩ C2 . Let C1′ , C2′ be cliques in G′ = G \ R such that
+(Ci \ R) ⊂ Ci′ , i = 1, 2. S ′ separates C1′ and C2′ , because if there exists a path
+in G′ between a vertex u1 ∈ C1′ and u2 ∈ C2′ in G′ , then there exists a path
+from a vertex of C1 to a vertex of C2 in G \ S, contradicting the fact that S
+separates C1 and C2 in G. Now suppose that S ′ is not minimal and let R′
+be a non-empty subset of S ′ such that S ′ \ R′ separates C1′ , C2′ . Then S \ R′
+separates C1 , C2 , contradicting the fact that S is minimal vertex separator of
+G.                                                                             ✷
+     In the following, we will consider the graphs depicted in Figure 1:
+
+
+
+
+          claw       gem        dart        Hajós         butterfly
+        Figure 1 - Forbidden Induced subgraphs considered in this work
+
+Lemma 2.2 Let G be a chordal graph. The following statements are equiva-
+lent:
+•   i) For every induced subgraph G′ of G and for every pair Si , Sj ∈ S(G′ ),
+    Si ∩ Sj 6= ∅;
+•   ii) G is (P4 , 2P3 )-free.
+Proof. Let G be a graph satisfying i) and suppose that ii) is not valid. Sup-
+pose that there exists an induced subgraph G′ of G isomorphic to P4 with ver-
+tices v1 , v2 , v3 , v4 and cliques C1 = {v1 , v2 }, C2 = {v2 , v3 } and C3 = {v3 , v4 }.
+Then we have S1 = C1 ∩C2 = {v2 }, S2 = C2 ∩C3 = {v3 } and S1 ∩S2 = ∅, a con-
+tradiction. Now suppose we have an induced subgraph G′ of G isomorphic to
+2P3 with vertices v1 v2 v3 and v4 v5 v6 and cliques C1 = {v1 , v2 }, C2 = {v2 , v3 },
+C3 = {v4 , v5 } and C4 = {v5 , v6 }. Then we have S1 = C1 ∩ C2 = {v2 },
+S2 = C3 ∩ C4 = {v5 } and S1 ∩ S2 = ∅, a contradiction. Hence G is (P4 , 2P3 )-
+free. Therefore i) ⇒ ii).
+     Conversely, let G be a graph satisfying ii) and suppose that i) is not valid.
+Let G′ be an induced subgraph of G. Let T ′ be a clique tree of G′ and S(G′ )
+be the multiset of minimal vertex separators of G′ . Suppose that there exist
+S1 , S2 ∈ S(G′ ), with S1 ∩ S2 = ∅. First, suppose that there exist adjacent
+edges e1 , e2 ∈ E(T ′ ) with labels S1 , S2 and let C1 , C2, C3 be cliques such that
+S1 = C1 ∩ C2 and S2 = C2 ∩ C3 . Suppose x ∈ S1 and y ∈ S2 . Since the cliques
+are maximal there must exist a ∈ C1 \ C2 and b ∈ C3 \ C2 . Then {a, x, y, b}
+induces a P4 . Now suppose that there exist non-adjacent edges e1 , e2 ∈ E(T ′ )
+with labels S1 , S2 and let C1 , C2 , C3, C4 be cliques such that S1 = C1 ∩ C2 and
+S2 = C3 ∩ C4 . Without loss of generality we can consider that the path in T ′
+from {C1 , C2 } to {C3 , C4 } contains C2 and C3 . Suppose x ∈ S1 and y ∈ S2 .
+Since the cliques are maximal we must have a ∈ C1 \ C2 , b ∈ C4 \ C3 and c ∈
+C2 \ C1 . If xy ∈ E(G′ ) then {a, x, y, b} is an induced P4 of G; otherwise if
+cy ∈ E(G′ ) then {a, x, c, y} induces a P4 ; else there exists d ∈ C3 \{a, b, c, x, y}.
+If dx ∈ E(G′ ) then {x, d, y, b} is P4 ; if cd ∈ E(G′ ) then {x, c, d, y} is P4 else
+{a, x, c}, {d, y, b} induce 2P3 , a contradiction. Therefore ii) ⇒ i).               ✷
+Lemma 2.3 Let G be a chordal graph. The following statements are equiva-
+lent:
+•   i) For every G′ induced subgraph of G and for every pair Si , Sj ∈ S(G′ ),
+    Si 6= Sj .
+•   ii) G is claw-free.
+
+Proof. Let G be a graph satisfying i) and suppose that ii) is not valid. Let
+G′ be an induced subgraph of G and let {x}{a, b, c} be an induced claw of
+G′ , with cliques C1 = {x, a}, C2 = {x, b}, C3 = {x, c}. Then we have S1 =
+C1 ∩ C2 = {x} = C2 ∩ C3 = S2 , a contradiction. Hence G is claw-free and
+i) ⇒ ii).
+    Conversely let G be a graph satisfying ii) and suppose that i) is not valid.
+Let G′ be an induced subgraph of G. Let T ′ be a clique tree of G′ , S(G′ ) be the
+multiset of minimal vertex separators of G′ and suppose that ∃S1 , S2 ∈ S(G′ ),
+with S1 = S2 . First, suppose that there exist adjacent edges e1 , e2 ∈ E(T ′ )
+with labels S1 , S2 and let C1 , C2 , C3 be cliques such that S1 = C1 ∩ C2 and
+S2 = C2 ∩C3 . Since the separators are equal, take x ∈ S1 ∩S2 . Since the cliques
+are maximal there must exist a ∈ C1 \ C2 , b ∈ C3 \ C2 and c ∈ C2 \ (C1 ∪ C3 ).
+Then {x, a, b, c} induces a claw, a contradiction. Now suppose that ∄ e1 , e2 ∈
+E(T ′ ) adjacent with labels S1 , S2 and let C1 , C2 , C3 , C4 be distinct cliques
+such that S1 = C1 ∩ C2 and S2 = C3 ∩ C4 . Without loss of generality we can
+consider Tthat every path in T ′ from {C1 , C2 } to {C3 , C4 } contains C2 and C3 .
+Let x ∈ i=1,...,4 Ci . Since the cliques are maximal we must have a ∈ C1 \ C2 ,
+b ∈ C4 \C3 and c ∈ C2 \C1 and then {x, a, b, c} induces a claw, a contradiction.
+Hence ii) ⇒ i).                                                                 ✷
+
+   Due to space restrictions the proofs of the following two lemmas will be
+omitted.
+Lemma 2.4 Let G be a chordal graph. The following statements are equiva-
+lent:
+•   i) For every G′ induced subgraph of G and for every pair Si , Sj ∈ S(G′ ), Si
+    is not strictly contained in Sj ;
+•   ii) G is dart-free.
+Lemma 2.5 Let G be a chordal graph. The following statements are equiva-
+lent:
+•   i) For every G′ induced subgraph of G and for every pair Si , Sj ∈ S(G′ ),
+    Si ⊆ Sj or Sj ⊆ Si ;
+•   ii) G is (gem, butterfly)-free.
+    Let H be a hereditary subclass of chordal graphs. Let G ∈ H, T be a
+clique tree of G and S(G) be the multiset of minimal vertex separators of G.
+For each pair Si , Sj ∈ S(G) one of the following situations holds:
+•   (a) Disjunction: Si ∩ Sj = ∅.
+•   (b) Equality: Si = Sj .
+•   (c) Containment: Si ⊂ Sj or Sj ⊂ Si .
+•   (d) Overlap: Si * Sj and Sj * Si .
+Remark 2.6 Since we are interested in a hereditary class H, we can note
+that, by Lemma 2.1, if we have Containment then we must allow Equality
+and if we have Overlap then we must allow Equality and Disjunction.
+Remark 2.7 And again by hereditarity we can note that if a class is claw-free
+then it is dart-free; if it is P4 -free then it is gem-free and if it is dart-free or
+2P3 -free then it is butterfly-free.
+    Hence all possible combinations of properties (a) − (d) are characterized
+in the following theorem.
+Theorem 2.8 Let G be a chordal graph. Then for every G′ induced subgraph
+of G and for every pair Si , Sj ∈ S(G′ ), i 6= j, we have:
+•   (i) Si ∩ Sj = ∅ ⇔ G is (claw, gem)-free.
+•   (ii) Si = Sj ⇔ G is (P4 , gem, butterfly)-free.
+•   (iii) Si ∩ Sj = ∅ or Si = Sj ⇔ G is (dart, gem)-free.
+•   (iv) Si ∩ Sj = ∅ or Si = Sj or Si ⊂ Sj or Sj ⊂ Si ⇔ G is (gem, butterfly)-
+    free.
+•   (v) Si ∩ Sj = ∅ or Si = Sj or (Si * Sj and Sj * Si ) ⇔ G is dart-free.
+•   (vi) Si = Sj or Si ⊂ Sj or Sj ⊂ Si ⇔ G is (2P3 , P4 )-free.
+Proof. It follows from Lemmas 2.2-2.5 and Remark 2.7.                              ✷
+    We remark that (iii) had been previously proved in [7] and [2].
+    We now move our attention to Helly Property. Let F be a family of subsets
+of a set S. We say that F satisfies the Helly property when every subfamily
+F ′ of F consisting of pairwise intersecting subsets satisfies ∩F ∈F ′ F 6= ∅.
+    We say that a set X is a witness that the Helly property does not hold if:
+• Si ∩ Sj 6= ∅, ∀Si , Sj ∈ X and
+  T
+    Si ∈X Si = ∅.
+•
+
+Lemma 2.9 Let G be a chordal graph such that S(G) does not satisfy the
+Helly property and such that for every induced subgraph G′ the family S(G′ )
+satisfies the Helly property. Let T be a clique tree of G and Sℓ (T ) be the set of
+minimal vertex separators incident to leaves of T . Then Sℓ (T ) is a witness.
+Proof. If there exist separators Si , Sj ∈ Sℓ (T ) with Si ∩ Sj = ∅ then Si , Sj
+cannot be simultaneously in a witness. But then there exists witness R ⊂
+S(G)\Si or R ⊂ S(G)\Sj , wich contradicts the minimality of G. Then suppose
+that Si ∩ SjT6= ∅ for all pairs Si , Sj ∈ Sℓ (T ). Since Sℓ (T ) is not a witness there
+exists x ∈ Si ∈Sℓ (T ) Si and then x is universal in G and this implies that x
+belongs to all minimal vertex separators of G. But this implies that S(G)
+satisfies the Helly property, a contradiction.                                       ✷
+Theorem 2.10 Let G be the hereditary class of chordal graphs such that ∀G ∈
+G, S(G) satisfies the Helly property. Then for any chordal graph G, G ∈ G ⇔
+G is Hajós-free.
+Proof. Let G ∈ G and let xyzabc be an induced Hajós of G, with cliques
+C1 = {x, y, a}, C2 = {x, z, b}, C3 = {y, z, c}, C4 = {x, y, z}. Let S1 = C1 ∩
+C4 = {x, y}, S2 = C2 ∩ C4 = {x, z}, S3 = C3 ∩ C4 = {y, z}. Then we have
+S1 ∩ S2 = {x}, S1 ∩ S3 = {y}, S2 ∩ S3 = {z} and S1 ∩ S2 ∩ S3 = ∅, so S(G)
+does not satisfy the Helly property.
+    Conversely let G 6∈ G and let G′ be an induced subgraph of G minimal in
+relation to the property that S(G′ ) does not satisfy the Helly property and
+let T ′ be a clique tree of G′ . By the previous Lemma, Sℓ (T ′) is a witness.
+Let S1 , S2 ∈ Sℓ (T ′ ). Then ∃x1 ∈ S1 ∩ S2 and ∃Si ∈ Sℓ (T ′ ) such that x1 ∈
+                                                                             / Si .
+                                                                           ′
+Without lost of generality, let Si = S3 . Note that if A, B, C ∈ Sℓ (T ) then
+A ∩ BT6⊆ C. Indeed, suppose A ∩ B ⊆ C. Since Sℓ (T ′ ) is a witness, we know
+that X∈Sℓ (T ′ ) X = ∅. Then we have:
+                                       
+                             \
+                                    X ∩ A ∩ B ∩ C = ∅ ⇒
+                      X∈Sℓ (T ′ )\{A,B,C}
+                                              
+                               \
+                                             X ∩ A ∩ B = ∅ ⇒
+                        X∈Sℓ (T ′ )\{A,B,C}
+                                       \
+                                                   X = ∅.
+                                 X∈Sℓ (T ′ )\{C}
+
+But this implies that there exists a proper subset of Sℓ (T ′ ) that does not
+satisfy the Helly property, contradicting the minimality of G′ . Then we can
+suppose that ∃y ∈ S3 ∩ S1 \S2 and ∃z ∈ S3 ∩ S2 \ S1 . Let C1 , C2 , C3 be the
+leaves of edges labeled by S1 , S2 , S3 respectively in T ′ . Let vi be an exclusive
+vertex of Ci , i = 1...3. Then {x, y, z, v1 , v2 , v3 } induces a Hajós.         ✷
+
+
+References
+
+ [1] Blair, J.R.S. and Peyton, B., An Introduction to Chordal Graphs and Clique
+     Trees, Graph Theory and Sparc Matrix Computation, IMA 56 (1992) 1-29.
+
+ [2] De Caria, P. and Gutiérrez, M., On basic chordal graphs and some of its
+     subclasses, Discrete Applied Mathematics, 210 (2016) 261-276.
+
+ [3] Dirac, G. A., On rigid circuit graphs, Abh. Math. Sem. Univ. HamDurg, 25
+     (1961) 71-76.
+
+ [4] Gavril, F., The intersection graphs of subtrees in trees are exactly the chordal
+     graphs, Journal of Combinatory Theory, B 116 (1974) 47-56.
+
+ [5] Golumbic, M. C. and Peled, U. N., Block duplicate graphs and a hierarchy of
+     chordal graphs, Discrete Applied Mathematics, 124 (2002) 67-71.
+
+ [6] Habib, M. and Stacho, L., Reduced clique graphs of chordal graphs, European
+     Journal of Combinatorics, 33 (2012) 712-735.
+
+ [7] Kennedy, W., “Strictly chordal graphs and phylogenetic roots”, Master Thesis,
+     University of Alberta, 2005.
+

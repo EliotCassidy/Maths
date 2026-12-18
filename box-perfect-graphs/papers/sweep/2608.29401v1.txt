@@ -1,0 +1,253 @@
+                                                 EXPLANATIONS, PROMPTS, AND FORMALIZATIONS:
+                                                  ARGUMENTS FOR NEW NORMS IN LLM-ENABLED
+                                                          MATHEMATICAL RESEARCH
+arXiv:2608.29401v1 [math.HO] 29 Aug 2026
+
+
+
+
+                                                                                  AXEL BOLDT
+
+
+
+
+                                                   Abstract. As several mathematical conjectures have recently been settled
+                                                   using large language models (LLMs), the mathematical community has for-
+                                                   mulated norms and recommendations regarding the publishing of such results.
+                                                   These norms do not cover the disclosure of the prompts and precise software
+                                                   setup used to obtain those results, nor do they require that results be formal-
+                                                   ized in a manner that allows for machine verification. I argue that both of
+                                                   these are essential. In addition, since LLM-obtained results may be hard to
+                                                   understand, human authors have the responsibility to invent intuitive expla-
+                                                   nations.
+
+                                                   1. Recent LLM-supported developments in mathematics
+                                              The mathematical community has for several years worked to translate known
+                                           mathematical definitions, theorems, and proofs into formal computer languages,
+                                           thereby allowing proofs to be verified automatically and facilitating machine-assisted
+                                           construction of new proofs. Perhaps the most advanced effort in this area is
+                                           mathlib, a large library of definitions, theorems, and proofs in the Lean language.[1]
+                                           While formalizing a given mathematical result is a laborious and nontrivial task,
+                                           recently some large language models (LLMs) have made advances in this realm.[2]
+                                              Beginning in late 2025, LLMs became significantly more capable of proving or
+                                           disproving mathematical conjectures outright. Such a system, when given an ap-
+                                           propriate prompt, can search the internet for prior work and proceed to construct,
+                                           albeit sometimes incorrectly, proofs or disproofs written in the mathematical ver-
+                                           nacular. Several minor conjectures were settled in this manner, many of them
+                                           formulated by the prolific mathematician Paul Erdős (1913–1996).
+                                              In order to get a better understanding of the mathematical capabilities of LLMs,
+                                           in February 2026 the First Proof project released a batch of ten research-level
+                                           mathematical questions that had previously been solved by experts, but whose
+                                           solutions had not yet been published.[3] LLM solutions were collected, and many
+                                           of them were found to be unsatisfying or defective. A second batch of similar
+                                           problems was released in June; this time, it was guaranteed that the LLMs worked
+                                           entirely autonomously, with no human help, and each solution was evaluated by
+                                           several independent blinded experts. The prompts and harnesses—a harness is
+                                           software that interacts with and guides an LLM, for instance by providing it with
+                                           further prompts, data, or tools based on its prior output—were fully published.
+                                           Four systems were tested, each on the ten problems; seven of the ten problems
+                                           received at least one acceptable solution.[4]
+
+                                             Date: 6 August 2026.
+                                                                                         1
+2                                  AXEL BOLDT
+
+
+    A breakthrough occurred in May 2026, when an LLM settled a major prob-
+lem in combinatorial geometry, Erdős’s unit-distance conjecture. This conjec-
+ture was widely believed to be true; the LLM disproved it by constructing a
+counterexample.[5] The conjecture concerns n points in the plane and claims a
+bound on the maximal number of pairs of points that have mutual distance 1. The
+counterexample used an innovative construction from algebraic number theory. In
+an accompanying article, a number of experts explained the proof and the result’s
+significance.[6] The LLM’s “Chain-of-Thought” document was also released; this is
+akin to scratch paper used by the LLM for brainstorming while constructing the
+proof. Neither the exact version of the LLM nor the exact prompt nor any harness,
+if one was used, was revealed. A formalization of the result in Lean was constructed
+with LLM assistance one month later.[7]
+    The cycle double cover conjecture, a famous and longstanding open problem in
+graph theory, was proved true by an LLM in July 2026. The short proof built on
+prior work and employed one new and essential trick. It was released along with
+the exact prompt used to create the proof, as well as a formalization in Lean of the
+prior work and of the proof.[8]
+    Later in the same month, the important Jacobian conjecture in algebraic geom-
+etry was disproved by an LLM. The short counterexample was published on social
+media, without any elaboration.[9] Shortly thereafter, other authors attempted to
+explain the counterexample, with LLM assistance.[10, 11]
+
+
+
+
+                      2. Reactions and evolving norms
+   Since solving problems, proving theorems, and constructing counterexamples
+have traditionally been among the main activities of research mathematicians, it
+comes as no surprise that the mathematical community had to formulate a response.
+In a widely discussed blog post, David Bessis criticizes Geoff Hinton’s view that
+mathematics, like chess and Go, is a closed system with rules, ready for the tak-
+ing by AI.[12] He approvingly cites prominent mathematicians Bill Thurston and
+Terence Tao, who argue that the true task of mathematicians is to create human
+understanding, not just produce definitions, theorems, and proofs.
+   The widely endorsed Leiden Declaration of June 2026 records a number of norms
+and expectations regarding the use of LLMs by authors and publishers of mathe-
+matical works.[13] For our purposes, the most significant of these are: (a) LLM use
+should always be disclosed; (b) authors should make an effort to track down refer-
+ences to prior work even if the LLM did not cite those works; and (c) formalizations
+should be provided if feasible and appropriate.
+   Regarding LLM-produced formalizations of new proofs, it has been pointed out
+that these, while desirable, are often not provided in a form that allows incorpora-
+tion into mathlib, which follows conventions and norms intended to facilitate reuse
+of the results in further formalizations. The process of turning raw formalizations
+into useful additions to mathlib is known as canonization; at the moment, this task
+is almost exclusively performed by humans.[14]
+                  EXPLANATIONS, PROMPTS, AND FORMALIZATIONS                          3
+
+
+                    3. Demand on authors: explanations
+    If we endorse the common view that the foremost task of a mathematician is to
+facilitate and enlarge mathematical understanding, it becomes obvious that math-
+ematical results obtained by LLMs should be accompanied by human-written ex-
+planations. LLMs often do not properly cite all relevant prior work, even work that
+may have been part of their training sets and may have contributed to the final
+output. Furthermore, solutions written by LLMs will often explain routine steps of
+a derivation in exhausting detail while glossing over the new and interesting parts,
+as was pointed out by several referees of the First Proof second batch.[4] This is
+likely a consequence of the LLM’s training: the routine steps, unlike the innovative
+ones, will have occurred repeatedly in its training set. It is clear that the human
+mathematician must correct this disproportion in a pedagogical manner. Lengthy
+calculations can sometimes be summarized or explained in a conceptual manner or
+illustrated by suggestive figures; it is the task of the human to provide these if they
+are not already present.
+    LLM-provided proofs commonly contain subtle mistakes, some small and some
+fatal. This may be a consequence of their training procedure: they are designed
+to produce text that statistically matches proofs—text that looks like a proof—
+but such text need not be a proof. As the Leiden Declaration also points out, the
+human author must accept full responsibility for the correctness of the published
+results,[13] which necessitates a complete understanding of all arguments.
+    At the current stage of LLM development, human experts retain a better overview
+of a field, can explain the significance of a result, point out connections to other
+problems and developments, and suggest future research directions. All of these
+ought to be required of human reporters of LLM-derived results.
+
+
+
+
+                   4. Demand on authors: formalizations
+   As mentioned above, LLM-supplied proofs can be, and often are, wrong, typically
+in very subtle ways. LLMs can also aid in the formalization of definitions, theorems,
+and proofs, so that the work may be checked automatically. I believe it is the
+responsibility of a mathematician reporting on LLM-obtained work to provide such
+a formalization.
+   To be sure, a formalization does not provide absolute certainty regarding the
+correctness of the work. There can be subtle mistakes in the formalization of the
+definitions and theorems, so that the formalized work does not precisely match the
+informal presentation. Furthermore, LLMs have been known to detect bugs in the
+Lean kernel and other automated proof checkers, allowing them to cheat and con-
+struct defective proofs that the proof checkers accept as correct.[15] Nevertheless,
+a formalized proof has a much higher likelihood of being correct and is easier to
+check than a complicated, lengthy, and novel informal argument.
+   As a best practice, it would be desirable that the formalization be canonized and
+follow the conventions of mathlib so that it can easily be incorporated into that
+library, accelerating the growth of that increasingly important resource. However,
+producing such a canonized formalization requires quite specialized knowledge, so
+I would not demand it of authors.
+4                                         AXEL BOLDT
+
+
+                  5. Demand on authors: prompts and harnesses
+   Several of the reports about LLM-produced mathematical work that I described
+in Section 1 lack crucial information. The precise version of the LLM is often
+not mentioned; sometimes it is described only as an “internal model.” The precise
+prompt or prompts given to the LLM are often not given. Nor, if a harness was
+used, is the precise version of that harness mentioned. I consider this deplorable.
+   There is a danger that the “art of prompting” could turn into a secret art, known
+only to insiders. This would be reminiscent of sixteenth-century mathematicians
+hiding their solution to the cubic equation, or of alchemists keeping their experi-
+ments secret. In order to maximally expand human understanding, we should not
+only explain the mathematics but also how the mathematics was discovered. This
+transparency will allow others to learn.
+   A laudable example is the proof of the cycle double cover conjecture: the en-
+tire two-page prompt was published.[8] It was undoubtedly written by experts who
+knew about the pitfalls of the conjecture, and it also contained several new and
+interesting techniques, such as having a number of independent agents pursue dif-
+ferent approaches in parallel and having adversarial agents double-check one an-
+other’s work. This is crucially important information that can help many other
+mathematicians in their work. The version of the LLM, however, was not revealed.
+   It is true that, even if the LLM version, prompt(s), and harness are specified,
+the output of a system is not fully deterministic and the experiment is therefore
+not completely reproducible. But given that information, the experiment can be
+repeated several times and the outputs compared. The situation is akin to that in
+chemistry, where researchers are expected to describe their experimental setup in
+as much detail as possible, knowing that an element of chance will always remain.
+
+
+                              6. Objections and rationale
+   Authors of articles reporting on LLM-produced work might object that require-
+ments such as those outlined in this article, which are not normally imposed on
+other mathematicians, are unfair. I would argue that these authors already do sub-
+stantially less work than other mathematicians and should face a higher “burden of
+proof.” This is, in part, a defense of the refereeing and publishing pipeline against
+a flood of quickly produced, automatically generated work of low quality. It also
+follows from the overarching goal of maximizing all aspects of human understand-
+ing.
+
+
+                                         References
+    [1] Sebastian Ullrich, “Lean: Past, Present, and Future,” in 9th International Conference on
+        Formal Structures for Computation and Deduction (FSCD 2024), Leibniz International Pro-
+        ceedings in Informatics (LIPIcs), vol. 299, DOI: 10.4230/LIPIcs.FSCD.2024.3.
+    [2] Sidharth Hariharan, Christopher Birkbeck, Seewoo Lee, Ho Kiu Gareth Ma, Bhavik Mehta,
+        Auguste Poiroux, and Maryna Viazovska, “Progress in Formalizing Sphere Packing in Di-
+        mension 8,” arXiv:2604.23468v3, 2026. URL: https://arxiv.org/abs/2604.23468 (accessed
+        5 August 2026).
+    [3] Mohammed Abouzaid, Andrew J. Blumberg, Martin Hairer, Joe Kileel, Tamara G. Kolda,
+        Paul D. Nelson, Daniel Spielman, Nikhil Srivastava, Rachel Ward, Shmuel Weinberger, and
+        Lauren Williams, “First Proof,” arXiv:2602.05192v2, 16 March 2026. URL: https://arxiv.
+        org/abs/2602.05192v2 (accessed 5 August 2026).
+                 EXPLANATIONS, PROMPTS, AND FORMALIZATIONS                         5
+
+
+ [4] Mohammed Abouzaid, Nikhil Srivastava, Rachel Ward, and Lauren Williams, “First Proof
+     Second Batch,” arXiv:2606.18119v1, 16 June 2026. URL: https://arxiv.org/abs/2606.
+     18119v1 (accessed 5 August 2026).
+ [5] OpenAI,     “An     OpenAI      model    has    disproved     a    central   conjecture    in
+     discrete    geometry,”       20    May      2026.     URL:       https://openai.com/index/
+     model-disproves-discrete-geometry-conjecture/ (accessed 5 August 2026).
+ [6] Noga Alon, Thomas F. Bloom, W. T. Gowers, Daniel Litt, Will Sawin, Arul Shankar, Jacob
+     Tsimerman, Victor Wang, and Melanie Matchett Wood, “Remarks on the Disproof of the Unit
+     Distance Conjecture,” arXiv:2605.20695, 2026. URL: https://arxiv.org/abs/2605.20695
+     (accessed 5 August 2026).
+ [7] “Erdős’s unit-distance conjecture is false,” Lean AI formalization leaderboard, 26 June
+     2026. URL: https://lean-lang.org/eval/problems/erdos_unit_distance_conjecture_
+     false/ (accessed 5 August 2026).
+ [8] OpenAI, “A Proof of the Cycle Double Cover Conjecture,” technical report, 10
+     July 2026. Proof: https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/
+     cdc_proof.pdf (accessed 5 August 2026); prompt:               https://cdn.openai.com/pdf/
+     04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf (accessed 5 August 2026); Lean
+     formalization: https://github.com/openai/cdc-lean (accessed 5 August 2026).
+ [9] Levent Alpöge (@__alpoge__), “hello there the jacobian conjecture is false . . . ,” X post,
+     20 July 2026. URL: https://x.com/__alpoge__/status/2079028340955197566 (accessed 5
+     August 2026).
+[10] Terence Tao,       “A Digestion of the Jacobian Conjecture Counterexample,”
+     What’s New, 21 July 2026. URL: https://terrytao.wordpress.com/2026/07/21/
+     a-digestion-of-the-jacobian-conjecture-counterexample/ (accessed 5 August 2026).
+[11] Aaron Lou (@aaron_lou), X post noting an internal OpenAI Codex model’s independent
+     discovery of essentially the same counterexample and releasing its prompt, 20 July 2026.
+     URL: https://x.com/aaron_lou/status/2079218394276966804 (accessed 5 August 2026).
+[12] David Bessis, “The Fall of the Theorem Economy,” 21 April 2026. URL: https:
+     //davidbessis.substack.com/p/the-fall-of-the-theorem-economy (accessed 5 August
+     2026).
+[13] Leiden Declaration on Artificial Intelligence and Mathematics, 2 June 2026. URL: https:
+     //leidendeclaration.ai/ (accessed 5 August 2026).
+[14] Alex     Kontorovich,       “Lecture:        Interactions     of     AI     with     Research
+     Math     and     Formalization    at    Newton     Institute,     Cambridge,”      5    April
+     2026.             URL:               https://alexkontorovich.wordpress.com/2026/04/05/
+     lecture-interactions-of-ai-with-research-math-and-formalization-at-newton-insitute-cambridge/
+     (accessed 5 August 2026).
+[15] Leonardo       de     Moura,       “Postmortem       for      Kernel      Soundness      Bug
+     #14576,”        1    August      2026.     URL:      https://leodemoura.github.io/blog/
+     2026-8-1-postmortem-for-kernel-soundness-bug-14576/ (accessed 5 August 2026).
+
+  Department of Mathematics and Statistics, Metropolitan State University, Saint
+Paul, Minnesota, U.S.A.
+  Email address: Axel.Boldt@metrostate.edu
+

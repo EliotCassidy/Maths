@@ -1,0 +1,2363 @@
+                                              TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND
+                                                              TRIANGULATION
+
+                                                         PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+
+                                                  Abstract. Totally equimodular matrices generalize totally unimodular matrices and
+                                                  arise in the context of box-total dual integral polyhedra. This work further explores
+                                                  the parallels between these two classes and introduces foundational building blocks for
+                                                  constructing totally equimodular matrices. Consequently, we present a decomposition
+                                                  theorem for totally equimodular matrices of full row rank.
+                                                     Building on this decomposition theorem, we prove that simplicial cones whose gen-
+arXiv:2504.05930v2 [math.CO] 9 Apr 2025
+
+
+
+
+                                                  erators form the rows of a totally equimodular matrix satisfy strong integrality decom-
+                                                  position properties. More precisely, we provide the Hilbert basis for these cones and
+                                                  construct regular unimodular Hilbert triangulations in most cases. We conjecture that
+                                                  cases not covered here do not exist.
+
+
+
+
+                                                                                  1. Introduction
+                                          1.1. Box-total dual integrality and matrices. A rational system of linear inequalities
+                                          Ax ⩽ b is totally dual integral (TDI ) if the minimization problem in the linear program-
+                                          ming duality:
+                                                              max{c⊤ x : Ax ⩽ b} = min{b⊤ y : A⊤ y = c, y ⩾ 0}
+                                          admits an integer optimal solution for each integer vector c such that the maximum is
+                                          finite.
+                                             A system Ax ⩽ b is box-totally dual integral [14] (box-TDI ) if Ax ⩽ b, ℓ ⩽ x ⩽ u
+                                          is TDI for all rational vectors ℓ and u (with possible infinite entries). TDI and box-TDI
+                                          systems were introduced in the late 1970’s and serve as a general framework for establishing
+                                          various min-max relations in combinatorial optimization [29]. General properties of such
+                                          systems can be found in [11], [29, Chap. 5.20] and [28, Chap. 22.4]. Two famous examples
+                                          of box-TDI systems are the systems behind the MaxFlow-MinCut theorem of Ford and
+                                          Fulkerson [17] and Kőnig’s theorem about matchings in bipartite graphs [25].
+                                             More precisely, the box-TDIness of the two latter systems comes from the total unimod-
+                                          ularity of the underlying matrix. A matrix is totally unimodular when all its subdetermi-
+                                          nants are 0,±1. Totally unimodular matrices can be characterized in terms of box-TDI
+                                          systems as follows.
+                                          Theorem 1.1 (Hoffman and Kruskal [23]). A matrix A of Zm×n is totally unimodular if
+                                          and only if the system Ax ⩽ b is box-TDI for all b ∈ Zm .
+                                            Then, the total unimodularity of incidence matrices of directed graphs and that of
+                                          bipartite graphs yields the two aforementioned theorems.
+                                            Although every polyhedron can be described by a TDI system [28, Theorem 22.6], not
+                                          every polyhedron can be described by a box-TDI system. Box-TDI polyhedra [11] are
+                                          those that can be described by a box-TDI system.
+
+                                             Date: April 10, 2025.
+                                             2020 Mathematics Subject Classification. 90C27, 05B20, 90C10 .
+                                             Key words and phrases. Hilbert basis, Polyhedral cone, Totally equimodular matrices, Totally unimod-
+                                          ular matrices, Triangulation.
+                                                                                            1
+2                PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+   In the context of box-TDI polyhedra, a generalization of totally unimodular matrices
+arises naturally: totally equimodular matrices [10]. An equivalent definition of total uni-
+modularity is to ask for every set of linearly independent rows to be unimodular, where an
+m × n matrix is unimodular if it has full row rank and all its nonzero m × m determinants
+are ±1. More generally, an m × n matrix is equimodular if it has full row rank and all
+its nonzero m × m determinants have the same absolute value. Then, totally equimodular
+matrices are those for which every set of linearly independent rows forms an equimodular
+matrix.
+   It turns out that totally equimodular matrices fulfill the same role for box-TDI polyhe-
+dra as totally unimodular matrices do for box-TDI systems.
+
+Theorem 1.2 (Chervet, Grappe, and Robert [10, Corollary 8]). A matrix A of Qm×n is
+totally equimodular if and only if the polyhedron {x : Ax ⩽ b} is box-TDI for all b ∈ Qm .
+
+   The question of their recognition is raised in [10, Open problem 1], and [20, Open
+problem 3.24] asks whether there exists a decomposition theorem for them.
+Contributions. We start by further investigations on the connections between totally
+unimodular and totally equimodular matrices, and provide two new parallels: one in
+terms of pivots and trims, and another involving the transpose and the inverse. Then,
+we give our first main result: a decomposition theorem of totally equimodular matrices of
+full row rank. As a consequence, this provides a unified framework in which well-known
+classes of matrices appear intertwined, such as minimally non-totally unimodular, com-
+plement totally unimodular, and complement minimally non-totally unimodular matrices.
+Incidentally, linear systems associated with totally equimodular matrices are totally dual
+dyadic.
+
+
+1.2. Hilbert triangulation of cones. Integer decomposition properties of cones and
+polytopes appear in various fields such as combinatorial optimization, toric geometry, and
+combinatorial commutative algebra.
+   By Carathéodory’s theorem [8], each point of a pointed (rational polyhedral) cone C
+is the nonnegative combination of at most dim(C) generators of C. In combinatorial
+optimization, a preferable property is the so-called integer Carathéodory property. A
+Hilbert basis of C is a minimal set of integer vectors of C whose nonnegative integer
+combinations generate all the integer points of C. A cone C has the integer Carathéodory
+property (ICP ) when each of its integer points can be expressed as a nonnegative integer
+combination of at most dim(C) Hilbert basis elements. This property coincides with the
+integer Carathéodory property for polytopes [19] in the following sense: a polytope P
+has the integer Carathéodory property if and only if the Hilbert basis of the cone C =
+cone(P × {1}) consists of the lattice points in P × {1} and C has the integer Carathéodory
+property.
+   Hilbert bases play a fundamental role in combinatorial optimization, as they underlie
+the notion of TDI systems [28, Theorem 22.5]. The integer Carathéodory property then
+ensures that an optimal solution of the dual problem is sparse [12]. Unfortunately, finding
+a Hilbert basis of a cone is hard in general [26].
+
+   Over the years, a hierarchy of increasingly stronger integer decomposition properties has
+emerged: having a unimodular Hilbert cover (UHC ), a unimodular Hilbert triangulation
+(UHT ), and a regular unimodular Hilbert triangulation (RUHT ). We have RUHT =⇒
+ UHT =⇒ UHC =⇒ ICP. Backgrounds about these properties can be found in [16, 6,
+5, 4, 19], as well as the fact they strictly imply one another. Like the integer Carathéodory
+property, all these properties have polyhedral counterparts [21, Section 1.2.5].
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                      3
+
+   Notably, Sebő [30] proved that cones of dimension at most three have a unimodular
+Hilbert triangulation. Matroid base polytopes satisfy the integer Carathéodory prop-
+erty [19], and it was recently shown that they admit a regular unimodular Hilbert trian-
+gulation [3], although this triangulation is nonexplicit. There exists a nonsimplicial cone
+for which no unimodular Hilbert triangulation is regular [16]. If a simplicial cone [24] or
+its dual [2] has small determinants, then it has the integer Carathéodory property. Inci-
+dentally, Kuhlmann asks [24]: Does every simplicial cone have the integer Carathéodory
+property? A related notion studied in [2] and [15] is the integer Carathéodory rank, which
+is the maximum number of Hilbert basis elements needed to generate the integer points
+of the cone.
+Contributions. We call te-cones the simplicial cones whose generators form the rows of
+a totally equimodular matrix. As a consequence of the decomposition theorem mentioned
+in the previous section, we first derive the Hilbert basis of te-cones. Building on this, we
+construct an explicit regular unimodular Hilbert triangulation for most te-cones, with a
+well-described combinatorial structure. Supported by computational experiments, we con-
+jecture that the untreated cases do not exist. In contrast to previous results on simplicial
+cones, our findings include simplicial cones of any dimension, with determinants that can
+grow exponentially with the dimension. For instance, the following new result is a special
+case of our main triangulation theorem:
+
+Corollary 1.3. Simplicial box-totally dual integral cones in the nonnegative orthant have
+the integer Carathéodory property.
+
+1.3. Outline. The remainder of the paper is organized in two parts. The first part (Sec-
+tion 2 to 4) contains the main results with only sketches of proofs, while the second block
+(Sections 5 and 6) contains the detailed proofs.
+   Section 2 introduces the definitions and notations used throughout. In Section 3, we first
+establish two new parallels between totally unimodular and totally equimodular matrices.
+We then present our decomposition theorem for totally equimodular matrices of full row
+rank. We also discuss connections with known matrix classes and propose a conjecture to
+refine the decomposition. Section 4 is divided in two. First, we provide the Hilbert basis
+of all te-cones. Then, we construct a regular unimodular Hilbert triangulation for most
+te-cones.
+   The second part starts with Section 5, which is devoted to the proof of the decomposition
+theorem. In Section 6, we prove that the aforementioned triangulation is indeed regular,
+unimodular, and Hilbert.
+
+
+
+                             2. Definitions and notation
+2.1. Sets of vectors and matrices. Throughout, all the entries will be rational. More-
+over, we will identify a set of vectors A with the matrix, also denoted by A, whose rows are
+those vectors. All the considered sets will be linearly independent, and equivalently the
+matrices will have full row rank. A linearly independent set A ⊆ Rn is full-dimensional
+when it spans Rn , or equivalently when its associated matrix is square and invertible. A
+subset X of A is proper when ∅ ⊊ X ⊊ A. The disjoint union of two disjoint sets A and
+B is denoted by A ⊔ B.
+   We will use the following notations. Let A be an m × n matrix. The i-th row of A
+is denoted by Ai , its j-th column by Aj , and its coefficient (i, j) by Aji . The vectors 0
+and 1 are the vectors with all entries being 0 and 1 of appropriate size, respectively. The
+matrix J is the all-ones matrix. The support supp(x) of a vector x is the set of its nonzero
+coordinates.
+4                  PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+   A pivot1 will be a position p = (i, j) at row index i and column index j of A whose
+coefficient Aji is not zero. Then, p-pivoting A, or pivoting A with respect to p, means
+dividing Ai by Aji , and then adding an appropriate scalar multiplication of this new row
+to the other rows of A, so that afterwards all the coefficients in Aj are zero, except that at
+row i which is now 1. The resulting matrix is called the p-pivot of A and will be denoted
+by A/p.
+   The matrix trimmed from A with respect to p = (i, j) is the matrix obtained from A/p
+by deleting row i and column j and will be denoted by A//p, the p-trim of A.
+   The equideterminant of an m × n equimodular matrix A is the absolute value of any
+nonzero m × m determinant of A, and is denoted eqdet(A). Then, rescaling a totally
+equimodular matrix A means dividing each row Ai by eqdet(Ai ), and yields a 0,±1 matrix.
+Multiplying some rows or columns by −1 is called resigning. Notice that resigning preserves
+total unimodularity and total equimodularity.
+
+2.2. Cones, Hilbert basis, and triangulations. A (finitely generated) cone C is the
+set of all nonnegative linear combinations of a finite collection of vectors A:
+                                           (                   )
+                                             X
+                            C = cone(A) =         λa a : λa ⩾ 0 .
+                                                    a∈A
+
+Let C ⊆ Rn be a cone and A its set of generators, that is, A is inclusionwise minimal
+such that C = cone(A). Throughout, we suppose all cones to be simplicial, that is, their
+generators are linearly independent. Thus, they are pointed, that is, they contain no lines.
+The dimension dim(C) of C is the dimension of the linear subspace it spans. The cone
+C is full-dimensional if dim(C) = n. A face of a cone C is the intersection of C with a
+hyperplane such that one of the half-spaces defined by the hyperplane contains C. As a
+result, any face of C is a cone generated by a subset of the generators of C. The Minkowski
+sum of two cones cone(A) and cone(B) is cone(A) + cone(B) = cone(A ∪ B).
+   An integer vector x ∈ Zn is called primitive if the greatest common divisor of all its
+coefficients is 1. We will always assume the generators to be primitive. An integer vector
+h of C is a Hilbert basis element if we cannot express it as the sum of two nonzero integer
+vectors of C. A Hilbert basis H ⊆ C ∩Zn is a finite set of Hilbert basis elements generating
+all the integer points of the cone with nonnegative integer coefficients. Here, since the cones
+are pointed, the Hilbert basis H(C) of a cone C is unique [27]. The Hilbert basis of C
+contains its generators, the other Hilbert basis elements are called nontrivial. A simplicial
+cone C = cone(A) is unimodular if the gcd of the maximum size determinants of A is 1.
+In this case, we have H(C) = A.
+   A triangulation of a cone C is a collection of cones whose union is C, with the property
+that the intersection of any two cones in the collection is a face of each. A triangulation
+of C is called Hilbert if the generators of each cone in the triangulation are Hilbert basis
+elements of C. It is unimodular if all its cones are unimodular, and regular if each cone
+corresponds to the domain of regularity of a convex piecewise linear function on C. We
+refer the reader to [35, Chap. 5] and [32, Chap. 8] for more details.
+
+                 3. Decomposition of totally equimodular matrices
+3.1. Parallels between total equimodularity and total unimodularity. In the in-
+troduction, we mentioned a parallel between totally equimodular and totally unimodular
+matrices in terms of box-TDIness, which is how totally equimodular matrices appeared.
+Another connexion exists in terms of undirected graphs: the edge-vertex incidence matrix
+
+    1Note that this is the definition of the classical Gauss-pivot, which differs from the pivot used by
+Seymour [31] in the decomposition theorem of totally unimodular matrices.
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                              5
+
+of a graph is always totally equimodular [9], and it is totally unimodular if and only if the
+graph is bipartite [22].
+   We report two new parallels between these two classes: the first one concerns pivots
+and trims, and the second one involves the transpose and the inverse.
+  Since values that appear when pivoting and trimming are values of subdeterminants of
+the original matrix, totally unimodular matrices can be characterized as follows.
+Theorem 3.1 (Folklore). A matrix is totally unimodular if and only if any sequence of
+pivots and trims yields a 0,±1 matrix.
+   It turns out that this extends to totally equimodular matrices as follows. A matrix is
+essentially 0,±1 if, in each of its rows, the nonzero coefficients all have the same absolute
+value. In other words, multiplying each row by an appropriate coefficient yields a 0,±1
+matrix. Note that totally equimodular matrices are essentially 0,±1.
+Theorem 3.2 (Theorem 5.3). 2 A matrix is totally equimodular if and only if any sequence
+of pivots and trims yields an essentially 0,±1 matrix.
+Sketch. It is immediate that pivoting and trimming preserve equimodularity. This can be
+turned into an equivalence as follows, by considering directly the involved determinants.
+Lemma 3.3 (Lemma 5.2). Let Ai be a 0,±1 row of a full row rank matrix A. Then, A is
+equimodular if and only if A//(i, j) is equimodular for all j ∈ supp(Ai ).
+  Then, the theorem follows.                                                                        □
+
+   We mention that Lemma 3.3 will be essential throughout the proof of the decomposition
+theorem of the next section.
+   Note that Theorems 3.1 and 3.2 can be rephrased as follows: A matrix is totally uni-
+modular (resp. totally equimodular) if and only if any sequence of pivots and trims yields
+a totally unimodular (resp. totally equimodular) matrix.
+   It is known that taking the transpose or the inverse of a matrix preserves total unimod-
+ularity [28, Page 280]. The transpose operation does not preserve total equimodularity in
+general, as it is highlighted for incidence matrices of graphs in [9]. Neither does taking
+the inverse. However, the combination of both operations preserves total equimodularity.
+Theorem 3.4. Let A be an invertible square matrix, then A is totally equimodular if and
+only if (A−1 )⊤ is totally equimodular.
+Proof. We will use the following [10, Theorem 2]: a cone is box-TDI if and only if the affine
+hull of each of its faces is described by an equimodular matrix. A full row rank matrix B is
+face-defining for a cone C when there exists a face F of C such that aff(F ) = {x : Bx = 0}.
+Note that a face has an equimodular face-defining matrix if and only if all its face-defining
+matrices are equimodular.
+   Let us prove that an invertible matrix A is totally equimodular if and only if (A−1 )⊤ is
+totally equimodular.
+   Since A is invertible, every subset of rows of A forms a face-defining matrix of C =
+{x : Ax ⩾ 0}. Therefore, by [10, Theorem 2], A is totally equimodular if and only if C
+is box-TDI. By [10, Lemma 6], the latter holds if and only if the polar C ⋆ = {x : x⊤ z ⩽
+0, for all z ∈ C} of C is box-TDI. Since C is full-dimensional and simplicial, so is its polar,
+which is decribed by C ⋆ = {x : (A−1 )⊤ x ⩾ 0}. Then, this polar is box-TDI if and only if
+(A−1 )⊤ is totally equimodular, which concludes.                                             □
+
+  2Here and in the next section, such a reference points to the statement and its complete proof.
+6                 PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+3.2. The decomposition theorem. Recall that we identify a set of vectors as the matrix
+whose rows consist of those vectors. A linearly independent set of 0,±1 vectors is called a:
+      • totally equimodular set (te-set) if its associated matrix is totally equimodular,
+      • totally unimodular set (tu-set) if its associated matrix is totally unimodular,
+      • te-lace if it is a te-set, not a tu-set, and all its proper subsets are tu-sets,
+      • te-interlace if it is a te-set, not a tu-set, and each pair of vectors is a te-lace.
+Note that, since the vectors in a te-interlace A pairwise form te-laces,   they share the same
+support. Therefore, up to permuting columns, we can write A = A′ 0 · · · 0 , where
+A′ is a ±1 matrix. When appropriate, the 0 columns can be omitted. A te-interlace of
+size ℓ is thin if its equideterminant is 2ℓ−1 and thick if it is 2ℓ . A te-brick is either a tu-set,
+a te-lace, a thin te-interlace, or a thick te-interlace. Disjoint te-bricks are mutually totally
+unimodular (mutually-tu) when, if a set intersects several of them, contains none of the
+te-laces, and at most one vector of each te-interlace, then it is a tu-set.
+  These te-bricks are the basic structures onto which te-sets are built upon, as shown
+below. The property of being mutually-tu implies that the decomposition is unique.
+Theorem 3.5 (Theorem 5.22). A linearly independent set of 0,±1 vectors A is a te-set if
+and only if it is the disjoint union of mutually-tu te-bricks. More precisely:
+                 A = U ⊔ L1 ⊔ · · · ⊔ Lk ⊔ S1 ⊔ · · · ⊔ Sℓ ⊔ T1 ⊔ · · · ⊔ Tm .
+                    |{z} |     {z      }   |    {z       } |       {z      }
+                      tu-set       te-laces      thin te-interlaces   thick te-interlaces
+
+Sketch. There are two directions to be proven. First, that a te-set A is the disjoint union
+of mutually-tu te-bricks. The starting point is that a te-set which
+                                                              S     is not a tu-set contains a
+te-lace. Let L be the family of te-laces of A. Then, U = A\( L∈L L) is a tu-set. Moreover,
+by the following key lemma, pairwise intersecting members of L form a te-interlace.
+Lemma 3.6 (Lemma 5.21). In a te-set, if two distinct te-laces intersect, then they are
+both of size two and their symmetric difference is a te-lace.
+Sketch. The proof starts with a minimal counterexample, and studies the impact of various
+trims. First, we prove that the intersection of the two sets is a singleton. Following this,
+we show that one of them has size two and the other has size three. Afterwards, we
+study the different possibilities concerning the supports of the four involved vector, as two
+independent vectors form a te-lace if and only if they have the same support, and a tu-set
+if and only if they either coincide or are opposite on their common support. This ends up
+contradicting their linear independence when one of them has size three.                    □
+   Regroup the intersecting members of L into a family I of maximal te-interlaces: the
+remaining te-laces L′ of L are pairwise disjoint and intersect no te-interlace of I. The last
+ingredient to finish the decomposition is to prove that these te-interlaces are only of two
+types: the thin ones S and the thick ones T . This is done by systematically studying the
+trims of te-interlaces.
+   By construction, no te-lace intersects distinct sets among, U , L ∈ L′ , S ∈ S, and T ∈ T ,
+thus these sets are mutually-tu, and A is the disjoint union of mutually-tu te-bricks.
+   Now, there remains to prove that disjoint unions of mutually-tu te-bricks form te-sets.
+The proof is by induction: let A be such a set, and assume that all smaller sets which are
+the mutually-tu disjoint union of te-bricks are te-sets. All that remains to prove is that A
+is equimodular.
+   We start by proving that every A′ ⊊ A also is a mutually-tu disjoint union of te-bricks.
+Then, we study the impact of trimming on the different te-bricks involved. Let B be a
+te-brick of A and a = Ai a row of A. We first prove the following thanks to the mutually-tu
+property: if a ∈/ B, then the set obtained from B after (i, j)-trimming A, for any column
+               j
+j of A with Ai ̸= 0, is of the same type as B. If a ∈ B, there are several cases: if B is a
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                            7
+
+tu-set or a te-lace of size two, then, after rescaling, B//(i, j) is a tu-set; if B is a te-lace of
+size at least three, then B//(i, j) is a te-lace.
+   Now, if A contains a row which is in no te-interlace, this row is used to trim A, and to
+retrieve its equimodularity thanks to the above facts and Lemma 3.3. Otherwise, each row
+of A is in a te-interlace, and we need an additional property: trimming and then rescaling
+a te-interlace yields a te-set in which there are no te-interlaces. By the first direction of
+the theorem, it becomes the disjoint union of a tu-set and te-laces which are mutually-tu.
+We then prove that the set resulting from A by rescaling such a trim is the mutually-tu
+disjoint union of te-bricks, and hence is a te-set by the induction hypothesis. In particular,
+fixing a row and performing all possible trims yields an equimodular matrix, and hence A
+is equimodular, again by Lemma 3.3.                                                              □
+   Theorem 3.5 raises a complexity question: Can the decomposition be obtained in poly-
+nomial time? Finding a candidate for the decomposition into disjoint te-bricks can be
+done in polynomial time, because testing total unimodularity can be done in polynomial
+time [31]. However, deciding if these te-bricks are mutually-tu seems challenging.
+   Once the decomposition is known, so is the equideterminant:
+                                                       P            P if A is a te-set that
+                                                     k+ i (|Si |−1)+ j |Tj |
+decomposes as in Theorem 3.5, we have eqdet(A) = 2                           . Together with [1,
+Theorem 1.7], this yields the following3.
+Corollary 3.7. For a totally equimodular matrix A ∈ {0,±1}m×n and b ∈ Zm , the system
+Ax ⩽ b is totally dual dyadic.
+   We mention that the full row rank hypothesis is essential to derive the above decom-
+position theorem, as the key lemma fails without it. The situation might be dramatically
+intricated as shows the example in Figure 1. This raises the question: Is there a decom-
+position theorem for general totally equimodular matrices?
+                                                      
+                                         1 1 1 0 0
+                                         2 
+                                           1 0 1 0
+                                                       
+                                         3 1 0 0 1
+                                           
+                                  M=                   
+                                         4 
+                                           1 1 1 1
+                                                       
+                                         5 0 1 0 1
+                                         6 0 0 1 1
+
+        Figure 1. A totally equimodular matrix M without full row rank, in
+        which the te-laces are {1, 2, 3, 4}, {3, 4, 5, 6}, {1, 3, 5}, and {2, 3, 6}, and
+        pairwise intersect. Note that there are even intersections of size two.
+
+
+3.3. A conjecture and connections with other classes of matrices. Supported
+by the fact that a brute force enumeration by computer showed that there are no thick
+te-interlaces of size 8, we conjecture the following.
+Conjecture 3.8. There are only two full-dimensional thick te-interlaces, up to resigning
+or permuting rows and columns:
+                                                                    
+                                        1   1    1    1     1    1
+                 1    1   1    1        1
+                                             1    1    1 −1 −1     
+                1 −1 −1       1 
+                                        1   1    1 −1 −1         1 
+               
+                1 −1              and 
+                                                                    .
+                          1 −1         1    1 −1 −1         1    1 
+                                                                     
+                 1    1 −1 −1           1 −1 −1        1     1    1 
+                                          1 −1     1    1     1 −1
+  3Note that the full row rank assumption is dropped here.
+8                 PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+   This conjecture connects with other classes of matrices, beyond the parallel between
+totally equimodular and totally unimodular matrices.
+   First, it turns out that there are further relations between each types of te-bricks. Let
+                                                                                      −1
+A be a square invertible matrix. Then, A is a thin te-interlace if and only if 21 A       is
+a te-lace. In other words, thin te-interlaces are essentially the inverses of minimally non-
+totally unimodular matrices, where a matrix is minimally non-totally unimodular if it is
+not totally unimodular, but all its proper submatrices are totally unimodular. Moreover,
+                                              −1
+A is a thick te-interlace if and only if 41 A     is a thick te-interlace.
+   More generally, te-interlaces encode classes of 0,1 matrices studied by Truemper in [33]
+and [34]. Let A be a 0,1 matrix and i a row index of A. The row-i complement of A is the
+0,1 matrix obtained from A whose i-th row is unchanged and whose i′ -th rows are Ai + Ai′
+(mod 2), for i′ ̸= i. Column-j complements are defined similarly. The complement orbit of
+A is the set of 0,1 matrices obtained from A by any sequence of complement operations. A
+0,1 matrix A is complement totally unimodular if its complement orbit contains only totally
+unimodular matrices, and complement minimally non-totally unimodular if its complement
+orbit contains only minimally non-totally unimodular matrices. Let A be a ±1 matrix that
+we write, up to resigning or permuting rows and columns, as
+                                                   1⊤
+                                                       
+                                             1
+(1)                                  A=                   ,
+                                            1 J − 2B
+for some 0,1 matrix B. Then, up to resigning and rescaling, the trims of A run across
+the complement orbit of B. An ingredient of the proof of Theorem 3.5 is that, in (1), A
+is a thin te-interlace if and only if B is complement totally unimodular, and A is a thick
+te-interlace if and only if B is complement minimally non-totally unimodular.
+
+                         4. Hilbert triangulation of te-cones
+4.1. Hilbert basis of te-cones. In this section, we explicitly identify the Hilbert basis of
+te-cones. Recall that te-cones are simplicial cones generated by te-sets. By Theorem 3.5,
+a te-cone is the Minkowski sum of cones generated by mutually-tu te-bricks whose union
+is linearly independent. Thanks to the following, we can focus on each te-brick separately.
+Lemma 4.1 (Lemma 6.6). The Hilbert basis of the Minkowski sum of cones generated by
+mutually totally unimodular te-bricks whose union is linearly independent is the union of
+the Hilbert basis of each.
+    Then, here is the Hilbert basis of each type of te-brick.
+Theorem 4.2 (Theorem 6.10). Let A = {a1 , . . . , an } be a te-brick and C = cone(A).
+      1. If A is a tu-set, then H(C) = A.
+      2. If A is a te-lace, then H(C) = A ∪ { 21 j aj }.
+                                                 P
+
+      3. If A is a thin te-interlace, then H(C) = A ∪ 12 (ai + aj ) 1⩽i<j⩽n .
+                                                       
+
+      4. If A is a thick te-interlace, then one of the
+                                                    n following
+                                                             o holds:
+                            1 i      j               1P   j
+           a. H(C) = A ∪ 2 (a + a ) 1⩽i<j⩽n ∪ 4 j a ,
+                                                    n               o
+           b. H(C) = A ∪ 12 (ai + aj ) 1⩽i<j⩽n ∪ 34 ai + 14 j̸=i aj
+                                                            P
+                                                                              .
+                                                                      i∈{1,...,n}
+          Moreover, the number of 1’s and −1’s in each column of A have the same parity
+          p ∈ {0, 1}, and 4.a occurs if and only if n ≡ 2p (mod 4).
+Sketch.
+      1. Simplicial cones generated by tu-sets have no nontrivial Hilbert basis elements.
+      2. The only nontrivial Hilbert basis element of a simplicial cone generated by a te-lace
+         is the half sum of its generators.
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                          9
+
+  3-4. For cones generated by te-interlaces, a result of Sebő [30] tells us that the Hilbert
+       basis of a cone lies within the half-open zonotope generated by the generators of
+       the cone. We know that this number of points is the equideterminant of A. Let
+       S be the set of vectors in Case 3., 4.a, or 4.b. In each case, we find out that the
+       number of distinct nonnegative integer combinations of the vectors in S within
+       the half-open zonotope is also equal to the equideterminant of A. This implies
+       that H(C) ⊆ S. Finally, S = H(C) since no vectors of S is a nonnegative integer
+       combinations of the others.
+                                                                                           □
+4.2. Regular unimodular Hilbert triangulation of te-cones. In this section, we
+prove that cones generated by te-sets with no thick te-interlace of size greater than six
+admit a regular unimodular Hilbert triangulation. Thanks to Theorems 3.5 and 4.2, and
+to the lemma below, it is enough to provide a regular unimodular Hilbert triangulation
+for each type of te-brick involved.
+   The join of two triangulations T1 and T2 of two cones generated by disjoint sets whose
+union is linearly independent is the triangulation T1 ∗ T2 = {C1 + C2 : C1 ∈ T1 , C2 ∈ T2 }.
+Lemma 4.3 (Lemma 6.11). The join of the regular unimodular Hilbert triangulations
+of cones generated by disjoint te-bricks whose union is linearly independent is a regular
+unimodular Hilbert triangulation of their Minkowski sum.
+Sketch. By Lemma 4.1, this construction gives a Hilbert triangulation. The te-bricks are
+disjoint and their union is linearly independent, so this join triangulation is regular by [21,
+Sect. 2.3.2]. Moreover, each cone in the join is unimodular by the fact the te-bricks are
+mutually totally unimodular.                                                                 □
+  If Conjecture 3.8 is true, then the following theorem together with Lemma 4.3 implies
+that all te-cones admit a regular unimodular Hilbert triangulation.
+Theorem 4.4 (Theorem 6.12). Let A be a te-set without thick te-interlace of size greater
+than six. Then, cone(A) has a regular unimodular Hilbert triangulation.
+Sketch. By Theorem 3.5, A is the disjoint union of mutually-tu te-bricks, and then C =
+cone(A) is the Minkowski sum of the cones generated by these te-bricks. By Lemma 4.3,
+there remains to triangulate the cones generated by each of the four te-bricks. We thus
+suppose that A = {a1 , . . . , an } is a te-brick. We organize the proof according to the
+different cases for the Hilbert basis of Theorem 4.2.
+     1. When A is a tu-set, the regular unimodular Hilbert triangulation          is the cone.
+                                                                         1P    j
+     2. When A is a te-lace, the stellar triangulation at h = 2 j a , namely the one
+        formed by the n cones generated by h and n − 1 generators among n, is regu-
+        lar since its coincides with the strong pulling at h which preserved regularity [21,
+        Lemma 2.1]. Moreover, a determinant computation yields the unimodularity. Fi-
+        nally all the cones are generated by Hilbert basis elements.
+     3. Suppose A is a thin te-interlace. Inspired by the regular triangulation in [13],
+        we start this case with some definitions. A spanning subgraph of a graph G =
+        (V, E(G)) is a connected graph H = (V, F ) with F ⊆ E(G). Let K̊n be a complete
+        graph with n vertices to which we added an edge ii called a loop at each vertex
+        i. The edges of K̊n encode the Hilbert basis elements of C as follows: an edge ij
+        represents 21 (ai +aj ). The latter is ai for a loop ii. Embed K̊n as a convex n-gon in
+        R2 , with clockwise labeled vertices v1 , . . . , vn , edges ij embedded as line segments
+        [vi , vj ], for each i ̸= j, and loops ii as circles outside the n-gon, intersecting the
+        n-gon only at vi . We say that two distinct edges intersect if the associated curves
+        intersect. This happens either if they have a common extremity, or if the edges are
+10                    PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+
+          ik and jl with i < j < k < l. A stellar cycle of this embedding K̊n is a spanning
+          subgraph with n pairwise intersecting edges or loops. Let Sn denote the set of
+          stellar cycles of K̊n .
+          Claim 4.5. The cones CS = cone( 12 (ai + aj ) : ij ∈ E(S)), for all S ∈ Sn , form a
+          regular unimodular Hilbert triangulation of C.
+        Sketch. These cones are all Hilbert. Up to a linear transformation by (2A−1 )⊤ , it
+        is the regular triangulation of the second hypersimplex given in [13] to which we at-
+        tach the simplex composed of 2ei and the simplicial facet {xi = 1}, for i = 1, . . . , n.
+        Attaching these simplices preserves regularity and determinant computations yield
+        unimodularity.                                                                            □
+     4. Suppose that A is a thick te-interlace. There are four cases: n = 4 or 6 and
+        Case 4.a or 4.b. We used Polymake [18] to check regularity and a simple algorithm
+        to check unimodularity. See Figure 2 for the case n = 4.
+          a. By taking the triangulation of Case 3. restricted     P to the boundary of C and
+              adding to each of its cones the generator h = 41 j aj , we obtain a unimodular
+              triangulation of C, see Figure
+                                          P 2a.
+           b. Here, we set hi = 34 ai + 14 j̸=i aj , for i = 1, . . . , n, and the triangulation has
+              a more complex structure, see Figure 2b.
+
+                 a4                                   a4                             a4
+
+
+          m14                                  m14          m34                m14         m34
+                      m34                              h4                             h4
+                 m24                               m24                             m24
+                  h 13                    a1           13                 a1           13
+     a1            m                              h1 m h3           a3            h1 m h3        a3
+                             a3
+                                                   h2                              h2
+                      m23                 m12           m23               m12           m23
+     m12
+            a2                                   a2                             a2
+
+          4 of this type.                      12 of this type.                8 of this type.
+                 a4                                   a4                             a4
+
+
+          m14                                  m14          m34                m14         m34
+                      m34                              h4                             h4
+                 m24                               m24                             m24
+     a1           h 13                    a1           13                 a1           13
+                   m
+                             a3                   h1 m h3           a3            h1 m h3        a3
+                                                   h2                              h2
+     m12              m23                 m12           m23               m12           m23
+
+            a2                                   a2                             a2
+
+          12 of this type.                     4 of this type.                 4 of this type.
+
+           (a) Case 4.a.                                          (b) Case 4.b.
+
+          Figure 2. The regular unimodular Hilbert triangulation in the case n = 4.
+          We define mij = 21 (ai + aj ), for i ̸= j. Up to symmetry, the cones in the
+          triangulations are generated by the vertices of the colored tetrahedra in
+          each case.
+
+                                                                                                      □
+  In Section 3, we raised the question of the existence of a decomposition theorem without
+the full row rank hypothesis. One could hope nevertheless that Theorem 4.2 provides a
+Hilbert basis in the general case, for instance by applying it to each simplicial subcone,
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                    11
+
+which would be a te-cone. This is not the case as the following example shows. For the
+cone C = cone(M ) generated by the rows of the matrix M given at the end of Section 3,
+this strategy yields four vectors, namely the half-sum of each te-lace:
+     h⊤
+                        ⊤                 ⊤                 ⊤           
+       1 = 2 1 1 1 , h2 = 1 1 1 2 , h3 = 1 1 0 1 , h4 = 1 0 1 1 .
+
+Yet, h1 and h2 are not Hilbert basis elements of C as h1 = h4 + M1⊤ and h2 = h3 +
+M6⊤ . Independently from the existence of a decomposition theorem, the following question
+remains open: In general, which integer decomposition properties do cones generated by
+totally equimodular matrices satisfy?
+
+             5. Proofs of the results of Section 3: decomposition
+   We first provide notations and remarks that will be used throughout the next two
+sections.
+   Let A be an m × n matrix. For subsets I ⊆ {1, . . . , m} and J ⊆ {1, . . . , n} we write
+AI the |I| × n submatrix of A whose rows are indexed by I, AJ the m × |J| submatrix
+of A whose columns are indexed by J, and AJI = (AI )J = (AJ )I the associated |I| × |J|
+submatrix of A. Whenever I or J is a singleton, we omit the curly brackets. For instance,
+choosing of row index i and a column index j, we write Ai = A{i} the i-th row vector
+of A, and Aj = A{j} the j-th column vector of A. We write Abi = A{1,...,i−1,i+1,...,m} and
+Aj = A{1,...,j−1,j+1,...,n} . Moreover, we will write A<j = A{1,...,j−1} and A>j = A{j+1,...,m} ,
+ b
+
+with A<i and A>i defined similarly. For a transposition (ij), we define Π(ij) the matrix
+obtained from the identity matrix In by exchanging the coefficients (i, i) and (j, j) with
+the coefficients (i, j) and (j, i), respectively.
+  For a ∈ Qn , we define diag(a) the square matrix whose i-th diagonal coefficient is ai ,
+and whose other coefficients are zeroes. When a is ±1, diag(a) is called a signing matrix.
+  To simplify notation, we will often directly write r ∈ A to denote a row r = Ai of A.
+Then, a pivot (r, j) with j ∈ supp(r), is the same as the pivot (i, j) defined in Section 2.
+When A is totally equimodular, we denote by A         b the rescaled version of A obtained by
+dividing each row r of A by eqdet(r), which is a 0,±1 matrix.
+  We say that r and s coincide on their common support when rsupp(r)∩supp(s) = ssupp(r)∩supp(s) .
+They are opposites on their common support when r and −s coincide on their common
+support. For two vectors r and s which coincide on they common support, r△s denotes
+the vector obtained from r + s by setting the coordinates in supp(r) ∩ supp(r) to 0.
+  We will use intensively the following
+                                        easy remarks about full row rank sets of size two,
+                                   1 1
+which come from the fact that              is the only 2×2 minimally non-totally unimodular
+                                   1 −1
+matrix, up to resigning rows and columns:
+     • {r, s} is a tu-set if and only if supp(r) ̸= supp(s) and r and s either coincide or
+       are opposites on their common support.
+     • {r, s} is a te-lace if and only if supp(r) = supp(s) and r ̸= ±s.
+     • In a te-interlace, all the rows have the same support.
+     • If r and s coincide on their common support and c ∈ supp(r) ∩ supp(s), then
+       s′ = {r, s}//(r, c) = s − r = s△(−r). Hence supp(s′ ) = supp(s)△ supp(r).
+     • Trimming a te-interlace yields a matrix of the form 2B, where B can be made 0,1
+       by resigning rows and columns.
+5.1. Pivoting and trimming in te-bricks. In this section, we provide preliminary
+results about the impact of pivoting and trimming on equimodularity and te-bricks.
+   First, the following is immediate.
+Lemma 5.1. Let A be a full row rank m × n matrix and (i, j) be a pivot of A. Then, A
+is equimodular if and only if A/(i, j) is equimodular.
+12                   PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+Proof. The row operations involved in the (i, j)-pivot divide all the m × m determinants
+of A by Aji .                                                                         □
+     The previous result has a counterpart in terms of trims.
+Lemma 5.2 (Lemma 3.3). 4 Let r be a 0,±1 row of a full row rank m × n matrix A.
+Then, A is equimodular if and only if A//(r, j) is equimodular for all j ∈ supp(r).
+Proof. The “only   if” part follows from Lemma
+                                                 5.1, in fact,
+                                                               for J ⊔ {j} ⊆ {1, . . . , n} of size
+                              J⊔{j}                      J
+m, we have det (A/(r, j))             = ± det (A//(r, j)) .
+   Suppose now that, for all k ∈ supp(r), A//(r, k) is equimodular, and let dk = eqdet(A//(r, k)).
+We have dk ̸= 0 for all k ∈ supp(r).
+   Let i ̸= j be in supp(r). Note that both Ai and Aj are nonzero. If Ai = ±Aj , then
+trimming with respect to (r, i) and (r, j) yield the same determinants, up to the sign, thus
+di = dj . Otherwise, there exists a submatrix D of A containing both Ai and Aj which
+is invertible. Let Di = D//(r, i) and Dj = D//(r, j). By definition, | det(Di )| = di and
+| det(Dj )| = dj . Now, since r is 0,±1, and Di and Dj are respectively trimmed from D by
+pivoting with respect to (r, i) and (r, j), we have | det(Di )| = | det(D)| = | det(Dj )|. Thus
+di = dj , and all nonzero dk ’s have the same value.
+   Thoses values are presicely the values of the n × n nonzero determinants of A, thus A
+is equimodular.                                                                                   □
+  Lemmas 5.1 and 5.2 imply the following, which is an equivalent formulation of Theo-
+rem 3.2.
+Theorem 5.3 (Theorem 3.2). A matrix is totally equimodular if and only if any sequence
+of pivots and trims yields a totally equimodular matrix.
+     We provide additional properties about trimming in te-laces and te-interlaces.
+Lemma 5.4. Trimming a te-lace of size at least three yields a te-lace.
+Proof. This holds because trimming a minimally non-totally unimodular matrix of size
+at least three yields a minimally non-totally unimodular matrix, as trimming in a 0,±1
+square matrix preserves the determinant of the whole matrix, and total unimodularity of
+the proper submatrices.                                                              □
+Lemma 5.5. After trimming and rescaling a te-interlace, there are no te-laces of size two.
+In particular, there are no te-interlaces.
+Proof. Let p = (r, j) be a pivot of a te-interlace I, and let I ′ = I//p. Recall that all the
+rows of I have the same support. Up to resigning rows and columns, we may assume that
+r has only ones on its support, and that tj = −1 for all t ∈ I \ r. Then, I ′ is composed of
+the rows t + r, for all t ∈ I \ r, to which we deleted the j-th column. Since every such t is
+0,±1, the vectors in I ′ have entries only in {0, 2}. Hence, rescaling I ′ yields a 0,1 matrix
+which contains no te-lace of size two, as there are no 0,1 minimally non-totally unimodular
+matrices of size 2 × 2.                                                                     □
+Lemma 5.6. Let X = {ℓ, r, s} be a te-set with {ℓ, r} a tu-set and | supp(z)| ⩾ 2 for all
+z ∈ X. Let {r′ , s′ } = (X/(ℓ, j))\{ℓ} for some j ∈ supp(r)∩supp(ℓ). If supp(r′ ) = supp(s′ ),
+then either {r, s} or {ℓ, r, s} is a te-lace.
+Proof. Suppose that {r, s} is not a te-lace, that is, it is a tu-set and in particular supp(r) ̸=
+supp(s). Let us prove that then {ℓ, r, s} is a te-lace.
+   Since {ℓ, r} and {r, s} are both tu-sets, up to resigning rows, we may assume that r and
+ℓ coincide on their common support, as well as r and s. Moreover, r′ = r△(−ℓ). Since X
+has full row rank, {r′ , s′ } has full row rank, and hence is a te-lace as supp(r′ ) = supp(s′ ).
+     4Here and in the next section, such a reference points to the same statement in the first part.
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                       13
+
+   If s′ = s, then supp(s) ̸= supp(ℓ) hence {s, ℓ} is a tu-set. Since X//(ℓ, j) is a te-lace, X
+is not tu. But all its proper subsets are tu, thus X is a te-lace. If s′ ̸= s, then s′ = s△(−ℓ)
+up to resigning. But then supp(r) = supp(s), contradicting the assumption that {r, s} is
+a tu-set.                                                                                     □
+5.2. Two kinds of te-interlaces. This section is devoted to the proof that only two
+types of te-interlaces exist: the thin and thick ones. Before, let us provide a few technical
+results that we shall use.
+
+5.2.1. Minimally non-totally unimodular matrices. Recall that a matrix is minimally non-
+totally unimodular when it is not totally unimodular but all its proper submatrices are.
+First, Camion [7] provides the following about minimal non-totally unimodular matrices.
+Theorem 5.7 ([7]). Let A be a minimally non-totally unimodular matrix, then det(A) =
+±2 and A−1 has only ± 21 entries. Furthermore, each row and each column of A has an
+even number of nonzeroes and the sum of all entries in A equals 2 (mod 4).
+  As a consequence we obtain the following useful lemma.
+Lemma 5.8. Adding a column x to a minimally non-totally unimodular matrix A yields
+a totally equimodular matrix A′ if and only if x is 0 or ±Aj for some column Aj of A.
+Proof. The “if” part is direct. Let us prove the “only if” part. When A is of size 2,
+the result is immediate since there are only four ±1 vectors in    2
+                                                                R and up to resigning,
+                                                                 1 1
+the only minimally non-totally unimodular matrix of size 2 is           . Let A be of size
+                                                                −1 1
+greater than 2 and x ̸= 0. There exists a column Aj of A such that the matrix B obtained
+from A′ by removing column Aj is invertible. Since A′ is totally equimodular and A is
+minimally non-totally unimodular, B is minimally non-totally unimodular. By the second
+part of Theorem 5.7, each row of both A and B has an even sum. Consequently,      x and 
+  j                                          j                        ′            1 1
+A have the same support. Now, if x ̸= ±A , then, up to resigning, A contains
+                                                                                  −1 1
+of determinant 2 as a proper submatrix, which contradicts the total equimodularity of
+A′ .                                                                                    □
+  The following follows from the definition of total equimodularity and the fact that if a
+0,±1 matrix is not totally unimodular, then it contains a minimally non-totally unimodular
+matrix.
+Lemma 5.9. A te-set which is not a tu-set contains a te-lace.
+5.2.2. Complement matrices. During the proof of Lemma 5.5, we observed that a single
+trim in a te-interlace yields a 0,1 matrix, up to rescaling and resigning. We introduce
+specific classes of 0,1 matrices that arise from trims of te-interlaces. Notably, these ma-
+trices generalize complement totally unimodular and complement minimally non-totally
+unimodular matrices, which are thoroughly studied in Truemper’s book [34] and in [33].
+   In {0, 1}, we define the following operation which corresponds the mod 2 sum: a ⊕ b =
+a + b (mod 2). More explicitly, we have 0 ⊕ 0 = 1 ⊕ 1 = 0 and 1 ⊕ 0 = 0 ⊕ 1 = 1. Let A
+be a 0,1 matrix of size m × n, and i a row index of A. The row-i complement A[i] of A is
+the 0,1 matrix whose i′ -th row is
+                                  (
+                                    Ai , if i′ = i,
+                                    Ai′ ⊕ Ai , otherwise.
+   Column-j complements A[j] are defined similarly. Some interesting properties arise
+from row or column complement operations. These operations are involutions: (A[i] )[i] =
+A = (A[j] )[j] . Any row and column complement operation commute: (A[i] )[j] = (A[j] )[i] .
+14                 PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+Moreover, up to permutation of rows, respectively of columns, we have (A[i] )[i′ ] = Π(ii′ ) A[i′ ] ,
+                      ′       ′                                               [0]         [0]
+respectively (A[j] )[j ] = A[j ] Π(jj ′ ) . For convenience, we will write A[0] = A, A[i] = A[i] ,
+ [j]                 [j]
+A[0] = A[j] , and A[i] = (A[i] )[j] = (A[j] )[i] , for 1 ⩽ i ⩽ m and 1 ⩽ j ⩽ n. Hence, up to
+permutation of rows and columns, there are (m + 1) · (n + 1) matrices obtainable from A
+using row and column complement operations, and the set composed of these matrices is
+called the complement orbit O(A) of A:
+                                      n                                         o
+                                [j]      [j]
+                 O(A) = O(A[i] ) = A[i] : i ∈ {0, . . . , m}, j ∈ {0, . . . , n} .
+
+A 0,1 matrix is complement totally equimodular if all the matrices in its complement orbit
+are totally equimodular. Special cases are complement totally unimodular matrices, for
+whom the complement orbit consists of totally unimodular matrices only, and complement
+minimally non-totally unimodular whose complement orbit is composed of minimally non-
+totally unimodular matrices.
+     Truemper [33] proved the following, for which we provide a shorter proof.
+Theorem 5.10 ([33]). Complement minimally non-totally unimodular matrices are of odd
+size.
+Proof. Let A be a 0,1 minimally non-totally unimodular matrix of even size n, and Aji ̸= 0.
+By Theorem 5.7, the column Aj of A has even support and has an even number of zeroes,
+since n is even. Performing the row-i complement operation replaces the support of Aj
+by its complement, except at coefficient i. This yields a column of odd support, hence
+A[i] is not minimally non-totally unimodular by Theorem 5.7, and A is not complement
+minimally non-totally unimodular.                                                        □
+
+   Let A be a ±1 matrix of size m × n. We define neg(A) to be the 0,1 matrix whose
+support is the location of the −1 entries of A. In particular A = J − 2 neg(A). Note that
+we have neg(Ai ) = neg(A)i and neg(Aj ) = neg(A)j , for 1 ⩽ i ⩽ m and 1 ⩽ j ⩽ n. For B
+a 0,1 matrix, we denote by B = J − B the 0,1 matrix whose support is the complement
+of that of B. Since A is a ±1 matrix, we have neg(−A) = neg(A).
+Lemma 5.11. Let A be a ±1 matrix of size m × n. Then, for every ε ∈ {±1}m , we have:
+
+                                               neg (A)1 ⊕ neg (ε)⊤
+                                                                  
+
+                           neg (A diag(ε)) =           ..
+                                                                   ,
+                                                                  
+                                                         .
+                                                neg (A)m ⊕ neg (ε)⊤
+     and for every µ ∈ {±1}n , we have:
+
+               neg (diag(µ)A) = neg (A)1 ⊕ neg (µ) · · ·       neg (A)n ⊕ neg (µ) .
+                                                                                
+
+Proof. This comes from neg(x · y) = neg(x) ⊕ neg(y), for all x, y ∈ {±1}.                         □
+
+   Up to resigining rows and columns, let us write
+                                              1⊤
+                                                  
+                                          1
+(2)                               A=                 ,
+                                          1 J − 2B
+                                                                   0 0⊤
+                                                                            
+for a 0,1 matrix B called a core of A. Note that we have neg (A) =        . Finally, we
+                                                                   0 B
+write A ≃ A′ when A equals A′ up to permutation of rows and columns.
+     In the following, we relate trims of ±1 matrices with the complement orbit of their core.
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                                15
+
+Lemma 5.12. Let A be a ±1 matrix of size (m + 1) × (n + 1), and B a core of A as
+in (2). Then, for any pivot p = (i + 1, j + 1) of A, with 0 ⩽ i ⩽ m and 0 ⩽ j ⩽ n, we have
+                                                              [j]
+(3)                           A//p ≃ −2Aj+1
+                                        i+1 diag(ε)B[i] diag(µ),
+
+where diag(ε) and diag(µ) are signing matrices with ε = 1 − 2B j and µ = 1⊤ − 2Bi , and
+the convention B 0 = 0 and B0 = 0⊤ .
+                                                                                [0]
+Proof. First, note that A//(1, 1) = −2B = −2A11 diag(1 − 2B 0 )B[0] diag(1⊤ − 2B0 ). Simi-
+larly, with a matrix of the form
+
+                                 j                                                 j    
+                    J − 2D        1 J − 2E                                         D 0 E
+(4)     A′ =     i    1⊤         1   1⊤  , we have neg (A′ ) =                i 0⊤ 0 0⊤  ,
+                     J − 2F       1 J − 2G                                         F 0 G
+
+                                     
+                                  D E
+and we get A′ //(i, j) = −2            .
+                                  F G
+
+Claim 5.13. For A ∈ {±1}m×n , ε ∈ {±1}m , µ ∈ {±1}n , i ∈ {1, . . . , m}, and j ∈
+{1, . . . , n}, we have:
+(5)               (diag(ε)A diag(µ)) //(i, j) = diag(εbi )(A//(i, j)) diag(µbj ).
+
+Proof. Since A is ±1, we have Aji =              1
+                                                     , and the classical formula for pivoting yields
+                                                 Aji
+
+A//(i, j) = Abj − Aji Abj Aji . By applying this formula to M = diag(ε)A diag(µ), and since ε
+             b           b
+              i         i
+and µ are ±1, we have:
+
+         M//(i, j) = Mbj − Mij Mbj Mij
+                         b                   b
+                        i               i
+
+                   = diag(εbi )(Abj ) diag(µbj ) − εi Aji µj (diag(εbi )Abj µj )(εi Aji diag(µbj ))
+                                    b                                                   b
+
+                                ib                                      i
+                                    j     j j b  j
+                   = diag(εbi ) Ab − Ai Ab Ai diag(µbj )
+                                     i           i
+                   = diag(εbi )(A//(i, j)) diag(µbj ).
+
+Thus, the claim is proved.                                                                            □
+
+   Our strategy is to sign A in order to obtain a matrix A′ of the form (4), and then
+perform the (i, j)-trim, which is the matrix neg (A′ ) after removing the i-th row and j-th
+column of 0, and multiplying it by −2. We then compare it to the different types of
+matrices in the complement orbit of B.
+Case 1: (i + 1, 1)-pivot and (1, j + 1)-pivot.
+Let 1 ⩽ i ⩽ m, by Lemma 5.11, we have
+                                                                                
+                                    neg (A)1 ⊕ neg (A)i+1        0 0⊤ ⊕ Bi
+                                  neg (A) ⊕ neg (A)           0 B1 ⊕ Bi 
+                                          2            i+1                      
+                                             ..                ..        ..     
+                                 
+                                              .               
+                                                                 .         .     
+                                                                                   
+                                  neg (A) ⊕ neg (A)           0 Bi−1 ⊕ Bi 
+           neg (A diag(Ai+1 )) =          i            i+1
+                                                              =
+                                                                                ,
+                                 neg (A)i+1 ⊕ neg (A)i+1  0           0⊤        
+                                                                                   
+                                 neg (A)
+                                         i+2 ⊕   neg (A) i+1
+                                                               
+                                                               0   B i+1    ⊕ Bi
+                                                                                   
+                                                                                   
+                                              ..               ..       ..      
+                                               .              .          .      
+                                            neg (A)m ⊕ neg (A)i+1           0         Bm ⊕ Bi
+16               PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+Since 0⊤ ⊕Bi = Bi , we have (A diag(Ai+1 ))//(i+1, 1) ≃ −2B[i] , up to a cyclic permutation
+of the first i rows. By (5) and Ai+1 = 1⊤ − 2Bi we obtain:
+
+           A//(i + 1, 1) ≃ −2B[i] diag(1⊤ − 2Bi ) ≃ −2A1i+1 B[i] diag(1⊤ − 2Bi ).
+
+We obtain by similar computations and by (5) that, for 1 ⩽ j ⩽ n:
+
+            A//(1, j + 1) ≃ −2 diag(1 − 2B j )B [j] ≃ −2Aj+1
+                                                         1   diag(1 − 2B j )B [j] .
+
+
+
+Case 2: (i + 1, j + 1)-pivots.
+                                                        [j]
+Now, let 1 ⩽ i ⩽ m and 1 ⩽ j ⩽ n. We first look at how B[i] looks like, depending
+on Bij . Let J1 = supp(Bi ) \ {j}, J0 = {1, . . . , m} \ supp(Bi ), I1 = supp(B j ) \ {i} and
+I0 = {1, . . . , n} \ supp(B j ). Up to putting row i at the top of B and column j to the left,
+and up to reorganizing the rows and columns, and if Bij = 0, we may assume that
+
+                           j   J1    J0                                   j   J1    J0
+                                                                                      
+                   i       0   1⊤   0⊤                            i       0   1⊤   0⊤
+                                                                                      
+                                                         [j]
+           B=     I1 1 BIJ11       BIJ10  , therefore B[i] =   I1 1 BIJ11       BIJ10  .
+                                                                                      
+                                                                                      
+                  I0 0 BIJ01        BIJ00                        I0 0 BIJ01        BIJ00
+
+
+
+If Bij = 1, we have
+
+                           j   J1    J0                                   j   J1    J0
+                                                                                      
+                   i       1   1⊤   0⊤                            i       1   0⊤   1⊤
+                                                                                      
+                                                         [j]
+           B=     I1 1 BIJ11       BIJ10  , therefore B[i] =   I1 0 BIJ11       BIJ10  .
+                                                                                      
+                                                                                      
+                  I0 0 BIJ01        BIJ00                        I0 1 BIJ01          J0
+                                                                                   BI0
+
+
+
+   We now relate the two cases Bij = 0 and Bij = 1 with the cases Aj+1             j+1
+                                                                    i+1 = 1 and Ai+1 = −1,
+respectively.
+   Assume Aj+1i+1 = 1, and let J− = supp(neg(Ai+1 )) and J+ = ({2, . . . , m+1}\supp(neg(Ai+1 )))\
+{j + 1} and I− = supp(neg(Aj+1 )) and I+ = ({2, . . . , n + 1} \ supp(neg(Aj+1 ))) \ {i + 1}.
+We have, up to reordering the rows and columns:
+
+                                                  1 J− j + 1 J+
+                                                                     
+                                         1   1     11⊤           1⊤
+                                                         
+                                                J−    J+ 
+                                            1 AI− −1 AI− 
+                                           
+                                       I−  
+                               A≃                         ,
+                                     i + 1  1 −1⊤ 1 1⊤ 
+                                                         
+                                                         
+                                                J     J
+                                       I+   1 AI+− 1 AI++
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                             17
+
+thus,
+
+                                                               1 J− j + 1 J+
+                                                                                             
+                                                 1         1         −1⊤        1        1⊤
+                                                                                             
+                                                          J                             J 
+                                                 I− −1 AI−−                          −AI−+ 
+                                                    
+                                                                                1
+               diag(Aj+1 )A diag(Ai+1 ) ≃           
+                                                                                            ,
+                                                                                            
+                                                i+1  1  1⊤                     1      1⊤ 
+                                                    
+                                                                                          
+                                                           J                            J+
+                                                 I+   1 −AI+−                   1      AI+
+
+
+therefore,
+                                                                                        
+                                                   0                 1⊤     0       0⊤
+                                                                                        
+                                                 1 BIJ11                           BIJ10 
+                                                                                         
+                              j+1
+                                                                            0
+                    neg(diag(A )A diag(Ai+1 )) ≃                                   ,
+                                                                                          
+                                                  0 0⊤                     0  0 
+                                                 
+                                                                                   
+                                                  0 BIJ01                   0 BIJ00
+
+with J1 = {j − 1 : j ∈ J− }, J0 = {j − 1 : j ∈ J+ }, I1 = {i − 1 : i ∈ I− }, I0 = {i − 1 : i ∈ I+ }.
+                                                               [j]
+This yields, diag(Aj+1 )A diag(Ai+1 )//(i + 1, j + 1) ≃ −2B[i] , up to cyclic permutation of
+the first i rows and j columns. Finally, by (5)
+                                                               [j]
+                A//(i + 1, j + 1) ≃ −2 diag(1 − 2B j )B[i] diag(1 − 2Bi )
+                                                                      [j]
+                                   ≃ −2Aj+1            j
+                                        i+1 diag(1 − 2B )B[i] diag(1 − 2Bi ).
+
+
+  Assume Aj+1
+            i+1 = −1, and let J− = supp(neg(Ai+1 )) \ {j + 1} and J+ = {2, . . . , m +
+1} \ supp(neg(Ai+1 )) and I− = supp(neg(Aj+1 )) \ {i + 1} and I+ = {2, . . . , n + 1} \
+supp(neg(Aj+1 )), we have:
+
+                                               1 J− j + 1 J+
+                                                                           
+                                       1     1    1⊤
+                                                   1                 1⊤
+                                                         
+                                                J−     J 
+                                       I− 1 AI− −1 AI−+ 
+                                           
+                             A=                           .
+                                     i + 1  1 −1⊤ −1 1⊤ 
+                                                         
+                                                         
+                                                J      J
+                                       I+   1 AI+− 1 AI++
+
+
+
+Multiplying by diag(−Aj+1 ) and diag(Ai+1 ), we obtain the following:
+
+                                                               1 J− j + 1 J+
+                                                                                              
+                                                  1   −1              1⊤        1        −1⊤
+                                                                                              
+                                                           J                              J 
+                                                 I−  1 −AI−−                            AI−+ 
+                                                    
+                                                                                1
+              diag(−Aj+1 )A diag(Ai+1 ) =           
+                                                                                         ,
+                                                                                              
+                                                i+1  1  1⊤                     1  1⊤ 
+                                                    
+                                                                                       
+                                                          J                         J
+                                                 I+  −1 AI+−                    1 −AI++
+18                PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+therefore                                                                      
+                                                             1   0⊤    0   1⊤
+                                                                              
+                                                 0 BIJ11              0 BIJ10 
+                                                                              
+                              j+1
+                   neg(diag(−A )A diag(Ai+1 )) =                              ,
+                                                  0 0⊤                0 0 
+                                                                              
+                                                                              
+                                                  1 BIJ01              0 BIJ00
+with J1 = {j − 1 : j ∈ J− }, J0 = {j − 1 : j ∈ J+ }, I1 = {i − 1 : i ∈ I− }, I0 = {i − 1 : i ∈ I+ }.
+                                                                [j]
+This yields, diag(−Aj+1 )A diag(Ai+1 )//(i + 1, j + 1) ≃ −2B[i] , up to cyclic permutation of
+the first i rows and j columns. Finally, by (5)
+                                                         [j]
+                A//(i + 1, j + 1) ≃ 2 diag(1 − 2B j )B[i] diag(1 − 2Bi )
+                                                                 [j]
+                                   ≃ −2Aj+1            j
+                                        i+1 diag(1 − 2B )B[i] diag(1 − 2Bi ).
+
+                                                                                                  □
+5.2.3. Classification of te-interlaces. This section is devoted to the proof of the following.
+
+
+Lemma 5.14. Only two types of te-interlaces exist: the thin and the thick ones.
+Proof. Let A be a te-interlace. Since the rows of A all have the same support, up to
+restricting to a subset of columns of A, we may assume that A is ±1. We write
+                                              1⊤
+                                                  
+                                           1
+                                    A=               ,
+                                          1 J − 2B
+for B a core of A. By Theorem 3.3, all the trims of A are totally equimodular. Since the
+complement orbit of B is composed of resigning of these trims by Lemma 5.12, B and
+all the matrices in its complement orbit are totally equimodular 0,1 matrices. Moreover,
+                          [j]                                             [j]
+eqdet(A) = 2n−1 eqdet(B[i] ) for every pivot (i + 1, j + 1), hence eqdet(B[i] ) = eqdet(B).
+                                                                                [j]
+  If eqdet(B) = 1, then B is totally unimodular, as well as all the B[i] ’s, since B and its
+complements are all totally equimodular. Therefore B is complement totally unimodular.
+Moreover, eqdet(A) = 2n−1 eqdet(B) = 2n−1 . Hence, A is a thin te-interlace.
+  We now show that if eqdet(B) ⩾ 2, then A is a thick te-interlace. Then, by Lemma 5.9,
+B contains a te-lace D. Let M be a |D| × |D| invertible submatrix of D. Note that M is
+minimally non-totally unimodular.
+Claim 5.14.1. M is complement minimally non-totally unimodular.
+Proof. Since A is totally equimodular, its submatrix
+                                               1⊤
+                                                    
+                                    ′     1
+                                  A =                  ,
+                                          1 J − 2M
+is totally equimodular. Again, Lemmas 5.3 and 5.12 imply that the complement orbit of
+M contains only totally equimodular matrices of determinant det(M ) = ±2. Since proper
+submatrices of M are totally unimodular, removing a row at index s > 1 and a column
+at index d > 1 of A′ , and then applying Lemmas 5.3 and 5.12 yields a totally unimodular
+matrix. All the proper submatrices of M are therefore complement totally unimodular.
+Therefore, M is complement minimally non-totally unimodular, as desired.              □
+  Moreover, M is of odd size by Theorem 5.10. By Lemma 5.8 and since D is 0,1, the
+nonzero columns of D are copies of those of M .
+Claim 5.14.2. B is a te-lace.
+        TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                    19
+
+Proof. Suppose not, then D ⊊ B, and let r ∈ B \ D. There exists a (|D| + 1) × (|D| + 1)
+totally equimodular invertible submatrix N of D ∪ {r} that we write:
+                                           t w⊤
+                                               
+                                    N=            ,
+                                          v M
+where M , the scalar t, and the vectors v and w are 0,1, and M is complement minimally
+non-totally unimodular by Claim 5.14.1. Since N is a submatrix of B whose complement
+orbit contains only totally equimodular 0, 1 matrices, every matrix in the complement
+orbit of N is totally equimodular.
+      Fact. We may assume v = 0 and t = 1.
+          By Lemma 5.8, since N is totally equimodular and 0,1, v is either 0 or M j ,
+       for some j. Suppose v = M j . Since N is invertible, this implies that t and the
+       coefficient wj above M j are distinct, and up to permutation of these two columns,
+       suppose t = 1. Therefore, N and its column-(j + 1) complement are as follows:
+                              ⊤            ⊤                     1 w⊤
+                                                                     
+                        1   w<j     0     w>j          [j+1]
+                 N=                              and N       =            .
+                       M j M <j M j M >j                        0 M [j]
+       Moreover, M [j] is minimally non-totally unimodular by Claim 5.14.1. We are
+       therefore in the case v = 0, as desired.
+     Fact. We may assume w = 0.
+          We have
+                         1 w⊤                             0⊤
+                                                              
+                                                −1 ⊤  1
+                      N=               and (N     ) =              ,
+                         0 M                          z (M −1 )⊤
+      where z = −(M −1 )⊤ w. Up to replacing N by N [1] , which changes w to w′ =
+      2 · 1 − w, having complementary support to w, and since w is of odd size, we
+      may assume that supp(w) is even. By Theorem 5.7, M −1 has only ± 21 entries, and
+      hence z = −(M −1 )⊤ w is integer. If w ̸= 0, then z ̸= 0 since M is invertible. Then,
+      any row of (N −1 )⊤ indexed in supp(−(M −1 )⊤ w) contains a nonzero integer in its
+      first column and ± 21 elsewhere. Such a row is not equimodular, contradicting the
+      total equimodularity of (N −1 )⊤ given by that of N and Theorem 3.4.
+  We now end the proof of Claim 5.14.2. By the two above facts, we may assume
+                            1 0⊤                             1 0⊤
+                                                                
+                    N=              and therefore N[1] =             .
+                           0 M                              1 M
+By Theorem 5.7, since M is 0,1 and minimally non-totally unimodular, it has an even
+number of 1’s in each column. As M is of odd size, 1 is not a column of M . Therefore, by
+Lemma 5.8, N[1] is not totally equimodular, a contradiction since N[1] is in the complement
+orbit of N . Thus, B is a te-lace.                                                       □
+  Therefore, eqdet(A) = ±2n−1 eqdet(B) = ±2n , and hence A is a thick te-interlace.      □
+5.2.4. Consequences. Lemma 5.14 and the interplay between te-interlaces and complement
+matrices have several consequences. First, combined with Lemma 5.12, this gives the
+following.
+Corollary 5.15. Let p be a pivot of a te-interlace A. Then, we have:
+    • A is thin if and only if A/
+                                d/p is a tu-set,
+    • A is thick if and only if A//p is a te-lace.
+                                d
+
+   In particular, the second point of Corollary 5.15 combined with Lemma 5.8 yield the
+following.
+20                PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+Corollary 5.16. Let A′ be an n × n invertible submatrix of a thick te-interlace A of size
+n. Then, each nonzero column of A is a column of A′ or its opposite.
+     Corollary 5.15 can be strengthened as follows, in the case of square matrices.
+Corollary 5.17. Let A be a ±1 square invertible matrix and B a core of A. Then, the
+following holds:
+      • A is a thin te-interlace if and only if B is complement totally unimodular,
+      • A is a thick te-interlace if and only if B is complement minimally non-totally
+        unimodular.
+Proof. For both cases, the “only if” part comes from the proof of Lemma 5.14. To see the
+“if” part, first note that, up to resigning, the trims of A are in the complement orbit of B by
+Lemma 5.12. Since B is either complement totally unimodular or complement minimally
+non-totally unimodular, all these trims are either totally unimodular or minimally non-
+totally unimodular, hence are all totally equimodular. Therefore, so is A by Theorem 3.2.
+Since A is ±1, it is a te-interlace, and a determinant computation concludes each case. □
+  In particular, since proper minors of complement minimally non-totally unimodular
+matrices are complement totally unimodular matrices, we have the following.
+Remark 5.18. Let A be a te-interlace. If A is thin, then eqdet(B) = 2|B|−1 , for every
+B ⊆ A. If A is thick, then eqdet(B) = 2|B|−1 , for every B ⊊ A, and eqdet(A) = 2|A| .
+     Moreover, we also obtain the following.
+Corollary 5.19. For a square invertible ±1 matrix A, the following statements are equiv-
+alent:
+      • A is totally equimodular,
+      • A⊤ is totally equimodular,
+      • A−1 is totally equimodular,
+             ⊤
+      • A−1      is totally equimodular.
+Proof. Square invertible totally equimodular ±1 matrices are te-interlaces. By Lemma 5.14,
+if A is totally equimodular then it is either a thick or a thin te-interlace. In both cases,
+by Remark 5.18 the k × k determinants of A are either 0 or ±2k−1 , for k < n. Hence, A
+is totally equimodular if and only A⊤ is, and Theorem 3.4 concludes.                      □
+     Using the comatrix and determinant computations yield the following.
+Corollary 5.20. Let A be a square ±1 matrix, then
+                                                   −1
+    • A is a thin te-interlace if and only if 21 A      is a te-lace,
+                                                1
+                                                    −1
+    • A is a thick te-interlace if and only if 4 A       is a thick te-interlace.
+  The first statement means that, up to rescaling, the inverse of minimally non-totally
+unimodular matrices are the thin te-interlaces.
+5.3. Proof of Lemma 3.6. A crucial result to decompose te-sets is the following, which
+can be restated as: if two distinct te-laces of a te-set intersect, then their union is a subset
+of a te-interlace.
+   In brief, the proof is constructed by considering a counterexample with a minimum
+number of rows. The impact of well-chosen trims is then examined. The analysis yields
+a set of properties for such a counterexample, in particular on how the trims modify the
+supports of the rows of the matrix, ultimately leading to a contradiction of the linear
+independence.
+Lemma 5.21 (Lemma 3.6). In a te-set, if two distinct te-laces intersect, then they are
+both of size two and their symmetric difference is also a te-lace.
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                          21
+
+Proof. Let M be a counterexample having a minimum number of rows, that is, M is a
+te-set, such that M is the union of two te-laces A and B with r ∈ A ∩ B, both B \ A and
+A \ B nonempty, and without loss of generality |A| ⩾ 3.
+Claim 5.21.1. We may assume that A ∩ B = {r}.
+Proof. If supp(a) = supp(b) for some a ∈ A \ B and b ∈ B \ A, then {a, b} is a te-lace and
+A ∪ {a, b} satisfies the claim. Thus, assume that supp(a) ̸= supp(b) for all a ∈ A \ B and
+b ∈ B \ A.
+   By contradiction, assume |A ∩ B| ⩾ 2, and let s ∈ A ∩ B \ {r}. Let p = (s, j) be a pivot
+of M , and A′ = A//p and B ′ = B//p. Since s ∈ A ∩ B and pivoting preserves te-laces by
+Lemma 5.4, both A′ and B ′ are te-laces. By p-pivoting M , the only row that disappeared
+is s and the row obtained from r belongs to both A′ and B ′ , hence A′ and B ′ intersect.
+Moreover, A′ ∪ B ′ is a te-set by Theorem 5.3.
+   Therefore, since M is a minimum counterexample, we have |A′ | = |B ′ | = 2, and thus
+|A| = |B| = 3 and A ∩ B = {r, s}. More precisely, let A = {a, r, s}, B = {b, r, s},
+A′ = {a′ , r′ }, and B ′ = {b′ , r′ }, where x′ is obtained from x by the p-pivot for x = a, r, b.
+Note that a, b, and r all have a different support: supp(a) ̸= supp(r) and supp(b) ̸= supp(r)
+because A and B are both te-laces of size three; and supp(a) ̸= supp(b). Moreover, for
+all x = a, b, r, since {x, s} is a tu-set, we have either supp(x′ ) = supp(x) or supp(x′ ) =
+supp(x)△ supp(s).
+   Now, since A′ and B ′ are te-laces of size two, we have supp(a′ ) = supp(r′ ) = supp(b′ ).
+For that to happen, the p-pivot changed exactly: one row among a and r, one among b
+and r, and one among a and b. This is impossible.                                               □
+Claim 5.21.2. |B| = 2.
+Proof. By contradiction, assume that |B| ⩾ 3. We first prove that:
+                    (⋆)   Ab = A \ {r} ∪ {b} is a tu-set for all b ∈ B \ A.
+Otherwise, there exists b ∈ B \ A such that Ab contains a te-lace X, by Lemma 5.9 and
+because every Ab is a te-set. If X = Ab , then |A ∪ X| = |A| + 1 < |A ∪ B|, since |B| ⩾ 3.
+Thus, A ∪ X is a smaller counterexample, because |A| ⩾ 3. Therefore, X ⊊ Ab , but then
+B ∪ X is a smaller counterexample because |B| ⩾ 3. Hence, (⋆) is proved.
+   Now, let b ∈ B \ {r} and p = (b, j) be a pivot of M . Let r′ denote the row obtained
+from r by p-pivoting. By Lemma 5.4, B//p is a te-lace. Since A ∪ {b} is a te-set and not a
+tu-set, and since trimming preserves te-sets and tu-sets, A//p contains a te-lace X ′ = X//p
+for some X ⊆ A ∪ {b}, with b ∈ X. Then, X ′ contains r′ because A//p = (Ab //p) ∪ {r′ },
+and because Ab //p is a tu-set, by Theorem 3.1 and by the fact that Ab is a tu-set by (⋆).
+In particular, r ∈ X.
+   Note that X ′ and B//p are te-laces and intersect as both contain r′ . Moreover, we
+have X ′ = X//p ⊆ A//p. Therefore, if |X ′ | = |A| ⩾ 3, then X ′ and B//p form a smaller
+counterexample, a contradiction. Otherwise, we have |X ′ | < |A| and hence |X| ⩽ |A|.
+Suppose |X| = |A|, since b ∈ X, we have X ̸= A, so X = A \ {a} ∪ {b}, for some a ∈ A.
+Moreover, a ̸= r, as otherwise, X = Ab is a tu-set, which is impossible since X ′ is a te-lace.
+Then, X contains a te-lace Y that contains r and b as X \ {r} and X \ {b} are tu-sets.
+Hence Y \ A = {r, b} and A \ Y ̸= ∅, and Y ∩ A ̸= ∅, so |Y | = 2 + |Y ∩ A| ⩾ 3. Since
+|Y ∩ B| = 1 and |B| ⩾ 3, there exists an element of B neither in A nor in Y . Thus, A
+and Y form a smaller counterexample. Finally, we have |X| < |A|, and since X is not
+a tu-set, it contains a te-lace Y , that must contain both b and r and another element
+of A, as otherwise it is a proper subset of B which is a tu-set, so |Y | ⩾ 3. We have
+|Y ∪ B| ⩽ |X ∪ B| < |A ∪ B|, hence Y and B are two intersecting te-laces with |B| ⩾ 3,
+hence form a smaller counterexample, a contradiction.                                        □
+Claim 5.21.3. |A| = 3.
+22               PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+Proof. Let B = {r, b}. Take a pivot p = (a, j) of M with a ∈ A \ B, and let A′ = A//p
+and B ′ = B//p = {r′ , b′ }.
+   By Lemma 5.4, A′ is a te-lace. Let us prove that B ′ is a te-lace. Since B is a te-lace of
+size two, we have supp(r) = supp(b). Hence, the p-pivot modified either both r and b, or
+none of them. In the latter case, B ′ = B is a te-lace. In the former case, x′ = x△(±a),
+for x = r, b, thus supp(r′ ) = supp(b′ ) and B ′ is a te-lace.
+   Since M is a minimum counterexample and M//p is a smaller te-set composed of two
+intersecting te-lace A′ and B ′ , we get |A′ | = |B ′ | = 2. Thus, |A| = 3.                □
+   From now on, let A = {a, s, r} and B = {r, b}. We will analyze the effect of (s, j)-
+pivoting M for some pivot p = (s, j). Since A is a te-lace of size three, supp(a) and supp(s)
+intersect, and we may assume that the p-pivot is performed with j ∈ supp(a) ∩ supp(s).
+For x = a, b, r, let x′ denote the row obtained after p-pivoting M . The choice of the pivot
+implies supp(a′ ) = supp(a)△ supp(s) because {a, s} is a tu-set.
+   Since A and B are te-laces respectively of size three and two, a, s, and r have pairwise
+different supports and supp(r) = supp(b). In particular, as M is a te-set, {a, b} and {s, b}
+are tu-sets.
+Claim 5.21.4. supp(r) = supp(b) = supp(a)△ supp(s).
+Proof. We show that {a′ , b′ , r′ } is a te-interlace of size three. By Lemma 5.4, {a′ , r′ } is
+a te-lace because A is. In particular, supp(a′ ) = supp(r′ ). As {s, r} is a tu-set, either
+r′ = r or supp(r′ ) = supp(r)△ supp(s). But since supp(a) ̸= supp(r) and supp(a′ ) =
+supp(a)△ supp(s), we have r′ = r. Since supp(r) = supp(b), we also have b′ = b. Thus a′ ,
+b′ , and r′ all have the same support, and {a′ , b′ , r′ } is a te-interlace of size three.
+    Therefore, back to M , we have supp(r) = supp(b) = supp(a)△ supp(s).                      □
+   Since A is a te-lace and has size three, a, s, and r have pairwise intersecting support
+and, by Claim 5.21.4, we have supp(a) ∪ supp(s) = supp(a) ∪ supp(r) = supp(r) ∪ supp(s).
+Claim 5.21.4 also implies that supp(a) ∩ supp(s) ∩ supp(r) is empty. In particular, supp(a)
+is the disjoint union of supp(a) ∩ supp(s) and supp(a) ∩ supp(r), and similarly for s and r.
+Claim 5.21.5. a, s, and r pairwise coincide on their respective common support (up to
+resigning rows).
+Proof. Since {a, s} is a tu-set, a and s coincide on supp(a) ∩ supp(p), up to replacing s by
+−s. Since {a, r} is a tu-set, then a and r either coincide or are opposite on their common
+support. The same holds for s and r.
+   As we may multiply rows by −1, it is enough to prove that either both coincide, or both
+are opposite, because supp(a) ∩ supp(s) ∩ supp(r) is empty. By contradiction, suppose
+without loss of generality that a and r are opposite on supp(a) ∩ supp(r) and s and r
+coincide on supp(s) ∩ supp(r). Then, we have a − s + r = 0, a contradiction to the full
+row rank hypothesis.                                                                       □
+  Since supp(b) = supp(r), supp(b) is the disjoint union of supp(b)∩supp(a) and supp(b)∩
+supp(s).
+Claim 5.21.6. b coincides with a and with −s on their respective common support (up to
+multiplying b by −1).
+Proof. Since {a, b} is a tu-set, a and b either coincide or are opposite on their common
+support. The same holds for b and s. Since supp(b) = supp(r) and b ̸= r, the previous
+claim implies the result.                                                              □
+  Claims 5.21.5 and 5.21.6 imply that b = s−a, contradicting the full row rank of M . This
+proves that there is no minimal counterexample and the first part of the lemma follows.
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                       23
+
+   Therefore, A = {a, r} and B = {b, r} where a, b, and r are linearly independent. Since
+A and B are te-laces, we have supp(a) = supp(b) = supp(r), and hence A△B = {a, b} is
+also a te-lace.                                                                        □
+5.4. Proof of the decomposition theorem. Thank to the results of the previous sec-
+tions, we are now in position to prove the decomposition theorem.
+   Recall that disjoint te-bricks are mutually-tu when the sets which intersect several of
+them while containing none of the te-laces and at most one vector of each te-interlace are
+tu-sets.
+Theorem 5.22 (Theorem 3.5). A linearly independent set of 0,±1 vectors A is a te-set
+if and only if it is the disjoint union of mutually-tu te-bricks. More precisely:
+                A = U ⊔ L1 ⊔ · · · ⊔ Lk ⊔ S1 ⊔ · · · ⊔ Sℓ ⊔ T1 ⊔ · · · ⊔ Tm .
+                   |{z} |     {z      }   |    {z       } |       {z      }
+                     tu-set      te-laces       thin te-interlaces   thick te-interlaces
+
+Proof. Let us denote the property on the right by (∗). Note that the property of being
+mutually-tu implies that the decomposition is unique, up to considering te-laces of size
+two either as te-interlaces or as te-laces. In this proof, we will make no distinction between
+thin and thick te-interlaces. In fact, once we obtain a decomposition of the form
+                          A = U ⊔ L1 ⊔ · · · ⊔ Lk ⊔ I1 ⊔ · · · ⊔ Is,
+                             |{z} |     {z      } |      {z       }
+                               tu-set       te-laces         te-interlaces
+we use Lemma 5.14 to obtain that the Ii ’s are either thin or thick.
+   The fact that te-sets satisfy (∗) comes from LemmaS 5.21. Indeed, let A be a te-set and
+L its family of te-laces. By Lemma 5.9, U = A \ ( L∈L L) is a tu-set. By Lemma 5.21,
+intersecting te-laces are part of a te-interlace. Thus, the intersecting sets of L can be
+regrouped into disjoint maximal te-interlaces. Let I denote this family of te-interlaces.
+The remaining te-laces L′ of L are disjoint. Note that {U } ∪ L′ ∪ I is a partition of A. By
+construction, no te-lace intersects distinct sets among, U , L ∈ L′ , and I ∈ I, thus these
+sets are mutually-tu, and A satisfies (∗).
+   To see the converse, we will need the following claims, where A is a full row rank matrix
+satisfying (∗), B ⊊ A denotes a subset of rows of A, and ℓ is a row of A which is not in B.
+   First remark that if ℓ ∈ A has | supp(ℓ)| = 1, then A \ {ℓ} is a te-set if and only if A is
+a te-set.
+Claim 5.22.1. If B ⊆ A, then B satisfies (∗).
+Proof. Denote by U ∪L∪I the decomposition of the rows of A given by (∗), where U = {U }
+and U is a tu-set, every L ∈ L is a te-lace, and every I ∈ I is a maximal te-interlace.
+Let LB = {L : for L ∈ L with L ⊆ B}, IB = {I ∩ B : for I ∈ I with |I ∩ B| ⩾ 2}, and
+UB = {UB }, where UB is the union of U ∩ B, L ∩ B for L ∈ L with L \ B ̸= L, and I ∩ B
+for I ∈ I with |I ∩ B| = 1.
+   Note that UB ∪ LB ∪ IB is a partition of B. By construction, UB is a tu-set since the te-
+bricks of A are mutually-tu. Each set of LB is a te-lace, and each set of IB is a te-interlace.
+Now, the sets of this partition are mutually-tu because B ⊆ A and A satisfies (∗).
+   Therefore, B satisfies (∗).                                                               □
+Claim 5.22.2. If B is a te-lace contained in no te-interlace and ℓ ∈ A \ B, then (B ∪
+{ℓ})//(ℓ, j) is a te-lace for all j ∈ supp(ℓ).
+Proof. Let p = (ℓ, j) be a pivot of A.
+   We first prove that B ∪ {ℓ} is a te-set by induction on its number of rows. Since the
+te-bricks of A are mutually-tu, B \ {b} ∪ {ℓ} is a tu-set for all b ∈ B. Moreover, B is a
+te-lace. Therefore, all there is to show is that B ∪ {ℓ} is equimodular.
+24                   PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+   If B = {b1 , b2 } has size two, then the result holds since supp(b1 ) = supp(b2 ) and both
+{ℓ, b1 } and {ℓ, b2 } are tu-sets by (∗). Thus, assume |B| ⩾ 3 and let q = (b, j ′ ) be a pivot of
+B ∪ {ℓ} for some b ∈ B. By Lemma 5.4 and since trimming preserves tu-sets, (B ∪ {ℓ})//q
+is the disjoint union of the te-lace B//q and the row obtained from ℓ by q-trimming, and
+they are mutually-tu. In particular, the associated matrix is equimodular by induction.
+Since this holds for all j ′ ∈ supp(b), B ∪ {ℓ} is equimodular by Lemma 5.2.
+   Therefore, B ∪ {ℓ} is a te-set, and hence so is B ′ = (B ∪ {ℓ})//p by Theorem 5.3.
+Moreover, B ′ is not a tu-set as B ∪ {ℓ} is not a tu-set. The fact that B ′ is a te-lace then
+follows, because all its proper subsets are tu. Indeed, B \ {b} ∪ {ℓ} is a tu-set for all b ∈ B,
+and tu-sets are preserved by trimming. Hence, if b′ denotes the row obtained from b by
+p-trimming, B ′ \ {b′ } is a tu-set for all b′ ∈ B ′ .                                          □
+Claim 5.22.3. If B is a maximal te-interlace of A and ℓ ∈ A\B, then B ′ = (B∪{ℓ})//(ℓ, j)
+is a maximal te-interlace of A//(ℓ, j) for all j ∈ supp(ℓ). Moreover, eqdet(B ′ ) = eqdet(B).
+Proof. Let p = (ℓ, j) be a pivot of A, B ′ = (B ∪ {ℓ})//p, and A′ = A//p. We may assume
+that the p-pivot modifies B, as otherwise B ′ is obtained from B by removing a column of
+zeros and the result holds. Recall that all the rows of B have the same support, which we
+denote by supp(B). Since each pair of rows of B is a te-lace, they remain te-laces after
+p-trimming by Claim 5.22.2, thus B ′ is not a tu-set, and each pair of rows of B ′ forms a
+te-lace.
+   Let us prove that B ′ is a te-set5 and eqdet(B ′ ) = eqdet(B). Since {ℓ, b} is a tu-set,
+ℓ and b coincide on their common support (up to multiplying b by −1), for all b ∈ B.
+Therefore B ′ is composed of B on supp(B) \ supp(ℓ), of −ℓ on supp(ℓ) \ supp(B), and of
+zeros elsewhere. The new nonzero columns indexed at supp(ℓ) \ supp(B) are either equal
+or opposite to the column of B on which the p-pivot occured. Since B is a te-interlace,
+it is a te-set, and hence B ′ is a te-set. This also shows that all the nonzero maximal
+determinants of B and B ′ have the same absolute value.
+   Therefore, B ′ is a te-interlace, and all that remains to prove is that it is a maximal
+te-interlace of A′ , that is, no row of A′ \ B ′ has supp(B ′ ) as support. By contradiction,
+suppose not and let s′ be a row of A′ \ B ′ with supp(s′ ) = supp(r′ ) for some r′ ∈ B ′ , let s
+be the corresponding row of A \ B. Lemma 5.6 applies as {ℓ, r} is a tu-set, hence either
+{r, s} os {ℓ, r, s} is a te-lace. The first possibility is impossible because B is maximal and
+s∈ / B, thus {r, s} is a tu-set. Neither is the other possibility, as it contradicts the fact
+that the te-bricks of A are mutually-tu.                                                      □
+   Now, we proceed by induction on the cardinality of the set, that is, on the number
+of rows of the associated matrix. The case of a singleton is immediate. Assume that A
+satisfies (∗), and that all full row rank sets with fewer elements that satisfy (∗) are te-sets.
+Then, all there is to prove is that A is equimodular. We will trim A while preserving (∗),
+hence find equimodular matrices by the induction hypothesis. Then, we will retrieve the
+equimodularity of A using Lemma 5.2.
+   Denote by {U } ∪ L ∪ I the decomposition of the rows of A given by (∗), where U is a
+tu-set, each L ∈ L is a te-lace, and each I ∈ I is a te-interlace, and these sets are disjoint
+and mutually-tu. We assume that |L| ⩾ 3 for all L ∈ L by considering possible te-laces of
+size 2 of L as te-interlaces. Note that each of U , L, and I can be empty. Moreover, the
+full row rank of A together with (∗) imply that each I ∈ I is a maximal te-interlace of A.
+In particular, for each I ∈ I and ℓ ∈ A \ I, the support of ℓ differs from that of the rows
+of I.
+     The proof is divided in two cases.
+
+     5We mention a subtlety here: in any full row rank ±1 matrix, each pair of rows forms a te-lace. However,
+there are ±1 matrices which are not te-sets, hence not te-interlaces.
+          TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                              25
+
+Case 1. A contains a row ℓ which is in no te-interlace.
+  This case is handled in the following claim.
+Claim 5.22.4. Then, A//p satisfies (∗) for all pivots p = (ℓ, j) of A.
+Proof. Let p = (ℓ, j) be a pivot of A. Recall that ℓ belongs either to U , or to some te-lace
+Lℓ of L. We treat both cases simultaneously. The two previous claims imply that the
+te-lace and te-interlaces of A and A′ = A//p are the same sets of rows, except possibly for
+Lℓ if it exists.
+   When ℓ ∈ Lℓ of L, we have |Lℓ | ⩾ 3 since ℓ is in no te-interlace, hence L′ℓ = Lℓ //p
+is a te-lace of A′ by Lemma 5.4. Moreover, either ℓ ∈ U , or U ∪ {ℓ} is a tu-set by the
+mutually-tu property in (∗). In both cases, U ′ = (U ∪ {ℓ})//p is a tu-set by Theorem 3.1.
+Let L′ = {L′ℓ } ∪ {(L ∪ {ℓ})//p, for all L ∈ L} and I ′ = {(I ∪ {ℓ})//p, for all I ∈ I}, then
+{U ′ } ∪ L′ ∪ I ′ is a partition of A′ .
+   To prove that A′ satisfies (∗), there remains to prove that these sets are mutually-tu.
+Suppose by contradiction that a non-tu set X ′ ⊂ A′ intersects several sets in {U ′ }∪L′ ∪I ′ ,
+while X ′ contains no te-lace of L′ and shares at most one row with each te-interlace of I ′ .
+Let X ⊂ A be such that X ′ = X//p, with ℓ ∈ X. Since ℓ is the only row index that differs
+between X ′ and X, the same holds for X \ {ℓ} with respect to L and I, hence X \ {ℓ}
+is a tu-set by (∗) in A. If X = A, then necessarily X = A = U ∪ Lℓ . Otherwise, by the
+induction hypothesis, X is a te-set. Since X is not a tu-set as trimming preserves tu-sets,
+it contains a te-lace by Lemma 5.9. This te-lace contains ℓ since X \ {ℓ} is a tu-set. If
+ℓ ∈ U , ℓ belongs to no te-lace by the mutually-tu property, hence ℓ ∈
+                                                                     / U . Therefore, ℓ ∈ Lℓ
+and Lℓ ⊆ X. But then, L′ℓ ⊆ X ′ , which contradicts the choice of X ′ .                    □
+  Since A//(ℓ, j) has full row rank, it is equimodular by the above claim and the induction
+hypothesis. Note that this holds for all pivot (ℓ, j) of A, that is, for all j ∈ supp(ℓ).
+Therefore, Lemma 5.2 implies that A is equimodular.
+Case 2. Every row of A is in a te-interlace.
+    In this case, by (∗), A is the disjoint union of te-interlaces I1 , . . . , It so that every set
+intersecting each Ii in at most one row is a tu-set. We may assume that t ⩾ 2, as otherwise
+we are done since a te-interlace is a te-set by definition.
+    Let ℓ be a row of I1 . Let p = (ℓ, j) be a pivot of A and let Ii′ be the rescaled matrix
+obtained from Ii by p-trimming A, for i = 1, . . . , t and let A′ = A/       d /p. By Claim 5.22.3,
+ ′            ′                               ′               ′          ′
+I2 , . . . , It are maximal te-interlaces of A . Moreover, I2 , . . . , It satisfy (∗). Indeed, their
+union is equal to (A \ (I1 \ {ℓ}))//p, and A \ (I1 \ {ℓ}) is a te-set by |I1 | ⩾ 2, the induction
+hypothesis, and Claim 5.22.1.
+    Since I1 is a te-interlace, by Corollary 5.15, I1′ = I[
+                                                          1 //p is either a tu-set or a te-lace.
+
+Claim 5.22.5. The sets I1′ , I2′ , . . . , It′ are mutually-tu.
+Proof. By contradiction, suppose that a minimal non-tu set X ′ intersects several of these
+sets, with I1′ ̸⊆ X ′ when I1′ is a te-lace, and with |X ′ ∩ Ii′ | ⩽ 1, for i ⩾ 2, and let X ′ = X/d /p.
+                                                                         ′    ′
+Since trimming preserves tu-sets, X is not a tu-set. Since |X ∩ Ii | ⩽ 1 for all i ⩾ 2, we
+have |X ∩ Ii | ⩽ 1 for all i ⩾ 2. By Claim 5.22.1, A \ I1 satisfies (∗), hence it is a te-set
+by the induction hypothesis. Therefore X \ I1 is a te-set, and hence in fact a tu-set, as
+otherwise it would contain a te-lace by Lemma 5.9 and contradict (∗) in A \ I1 .
+   Since I1′ is either a te-lace or a tu-set, it satisfies (∗), hence X ′ \ I1′ ̸= ∅. Moreover,
+X ∩ I1′ ̸= ∅ because I2′ , . . . , It′ satisfy (∗). In particular, X ′ ∩ I1′ and X ′ \ I1′ are both
+  ′
+
+tu-sets.
+   To sum up, X is the disjoint union of a te-interlace IX = X ∩ I1 and a tu-set UX =
+X \ I1 , and moreover I\                                                                   |IX |−1 . By
+                          X //p is a tu-set. The latter implies that eqdet(IX ) = 2
+Claim 5.22.3 and the fact that trimming preserves tu-sets, successively (r, j ′ )-trimming X
+26                 PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+with respects to rows r of UX maintains (∗), and hence yields eqdet(X) = eqdet(IX ) =
+2|IX |−1 .
+   If A is a square submatrix of X and A′ the corresponding one in X ′ , the definition of
+X gives the following, since the scaled rows to get X ′ are precisely the rows of IX \ {ℓ}:
+det(A) = 2|IX |−1 det(A′ ). Thus det(A′ ) = 0,±1 for all square submatrices A′ of X ′ . Since
+X ′ is a minimal nontu-set, all its proper subsets are tu-sets. But then, X ′ is also a tu-set,
+and this contradiction finishes the proof.                                                   □
+  Claim 5.22.5 implies that A//p satisfies (∗), and hence is equimodular by the induction
+hypothesis. This holds for all p = (ℓ, j) with j ∈ supp(ℓ), therefore A is equimodular by
+Lemma 5.2.                                                                              □
+
+                         6. Proofs of the results of Section 4
+6.1. Proofs of the results of Section 4.1: Hilbert bases. Recall that all the cones
+are pointed. For a set A of linearly independent integer vectors, we write gcddet(A) for
+the gcd of the determinants of size |A| × |A| in the matrix associated with A. We set
+gcddet(∅) = 1.
+     The following follows from the definition of Hilbert basis elements.
+Lemma 6.1. Hilbert basis elements of faces of a cone are Hilbert basis elements of the
+cone.
+     The half-open zonotope generated by a finite set of vectors A is:
+                                       (                      )
+                                         X
+                             Z < (A) =      λa a : 0 ⩽ λa < 1 ,
+                                           a∈A
+and contains the Hilbert basis of the cone generated by A.
+Lemma 6.2 ([30]). For a cone C = cone(A), we have H(C) ⊆ Z < (A) ∩ Zn .
+     A common result in group theory gives the following.
+Theorem 6.3 (Folklore). Let A be a set of linearly independent vectors of Zn . The number
+of integer points in the half-open zonotope Z < (A) is equal to gcddet(A).
+Remark 6.4. Notice that if A is unimodular or a tu-set, the number of integer points
+in Z < (A) is 1, and when A is a te-set, we have gcddet(AI ) = eqdet(AI ), for every I ⊆
+{1, . . . , k}.
+   Any two disjoint sets of integer vectors A and B are lattice orthogonal when A ⊔ B is
+linearly independent and gcddet(A ⊔ B) = gcddet(A) gcddet(B). In that case, there is a
+nice relation between the integer points of the associated half-open zonotopes.
+Corollary 6.5. Let A and B be lattice orthogonal sets of vectors of Zn , then we have
+                      |Z < (A ⊔ B) ∩ Zn | = |Z < (A) ∩ Zn | · |Z < (B) ∩ Zn |.
+Proof. By applying three times Theorem 6.3, and by the lattice orthogonality, we have:
+                      |Z < (A ⊔ B) ∩ Zn | = gcddet(A ⊔ B)
+                                          = gcddet(A) gcddet(B)
+                                          = |Z < (A) ∩ Zn | · |Z < (B) ∩ Zn |,
+as desired.                                                                                  □
+Lemma 6.6. The Hilbert basis of the Minkowski sum of cones generated by lattice orthog-
+onal sets is the union of the Hilbert basis of each.
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                       27
+
+Proof. Let C = cone(A1 ⊔ · · · ⊔ Ak ) = cone(A1 ) + · · · + cone(Ak ) = C1 + · · · + Ck be
+the Minkowski sum of cones generated by lattice orthogonal sets A1 , . . . , Ak of Rn . Since
+S1 ⊔ · · · ⊔ Ak is linearly independent, each Ci is a face of C. By Lemma 6.1,
+A
+                                                                                   <(
+                                                                                     Swe have
+  i H(C  i ) ⊆ H(C).  An  immediate induction  relying on Corollary 6.5  yields |Z     i Ai ) ∩
+Zn | = i |Z < (Ai ) ∩ Zn |. Therefore, any integer point in Z < ( i Ai ) can be expressed as
+       Q                                                         S
+aSnonnegative integer combination of integer points in each Z < (Ai ). This yields H(C) ⊆
+  i H(Ci ), which concludes.                                                                  □
+  The formula for the determinant of a te-set given after the proof of Theorem 3.5 implies
+the following, which also proves Lemma 4.1.
+Remark 6.7. Mututally-tu te-bricks are lattice orthogonal.
+
+  The following lemma will be very useful in the proof of Theorem 4.2.
+Lemma 6.8. Let C = cone(A) be a cone and S ⊆ Z < (A)∩Zn be a set in which no element
+is a nonnegative integral combination of other elements of S. If the set of nonnegative
+integer combinations of S contains Z < (A) ∩ Zn , then H(C) = S.
+Proof. First, we have H(C) ⊆ S, as if h ∈ H(C) \ S, then h belongs to Z < (A) ∩ Zn by
+Lemma 6.2, yet cannot be expressed as an nonnegative integral combination of elements
+in S since it is a Hilbert basis element, a contradiction. Then, the definition of S implies
+H(C) = S.                                                                                 □
+  We will also use the following well-known formula in the proof of Theorem 4.2.
+Lemma 6.9. For every positive integer n, we have the following:
+                            n          n  
+                           X      n     X    n
+                                     =           = 2n−1 .
+                                  i           i
+                                       i even               i odd
+
+Proof. This comes from that both quantities equal the half sum of
+                         n         n  
+                        X     n     X     n
+                                  +           = (1 + 1)n = 2n ,
+                              i            i
+                                 i even             i odd
+and
+         n             n                n         n  
+         X  n            X  n               X  n     i
+                                                        X  n
+                     −                    =      (−1) +      (−1)i = (1 − 1)n = 0.
+                 i                 i           i           i
+        i even           i odd             i even                   i odd
+                                                                                             □
+  We can now give the proof of Theorem 4.2, which we restate below.
+Theorem 6.10 (Theorem 4.2). Let A = {a1 , . . . , an } be a te-brick and C = cone(A).
+   1. If A is a tu-set, then H(C) = A.
+   2. If A is a te-lace, then H(C) = A ∪ { 21 j aj }.
+                                              P
+
+   3. If A is a thin te-interlace, then H(C) = A ∪ 12 (ai + aj ) 1⩽i<j⩽n .
+                                                      
+
+   4. If A is a thick te-interlace, then one of the
+                                                 n following
+                                                           o holds:
+                         1 i      j               1P    j
+        a. H(C) = A ∪ 2 (a + a ) 1⩽i<j⩽n ∪ 4 j a ,
+                         1 i                    n                  o
+                                   j               3 i  1P        j
+        b. H(C) = A ∪ 2 (a + a ) 1⩽i<j⩽n ∪ 4 a + 4 j̸=i a                  .
+                                                                            i∈{1,...,n}
+       Moreover, the number of 1’s and −1’s in each column of A have the same parity
+       p ∈ {0, 1}, and 4.a occurs if and only if n ≡ 2p (mod 4).
+Proof. Let A = {a1 , . . . , an } be a te-brick and C = cone(A).
+1. tu-sets. Simplicial cones generated by tu-sets have no nontrivial Hilbert basis elements.
+28               PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+2. te-laces. The only nontrivial Hilbert basis element of a simplicial cone generated by a
+te-lace is the half sum of its generators.
+  Now, suppose A is a te-interlace of size n.
+Claim 6.10.1. 21 (ai + aj ) 1⩽i⩽j⩽n ⊆ H(C).
+              
+
+Proof. For 1 ⩽ i < j ⩽ n, note that 21 (ai + aj ) is an integer point of C since the ai ’s are ±1
+vectors. Moreover, cone{ai , aj } is a face of C, and H cone{ai , aj } = {ai , aj , 12 (ai + aj )}
+since it is a cone generated by the te-lace {ai , aj }. By Lemma 6.1, each 21 (ai + aj ) is a
+Hilbert basis elements of C.                                                                     □
+3. Thin te-interlaces. In this case, A has equideterminant 2n−1 . By Theorem 6.3, the
+number of points in Z < (A) is 2n−1 . The result follows from Claim 6.10.1, Lemma 6.8, and
+the following claim.
+Claim 6.10.2. The number
+                        1 i of distinct integer points of Z < (A) which are nonnegative
+integer combinations of 2 (a + a ) 1⩽i⩽j⩽n is 2n−1 .
+                                 j
+
+
+Proof.
+    1 Let us denote the set of integer points of Z < (A) which are nonnegative combinations
+of 2 (ai + aj ) 1⩽i⩽j⩽n by X. Since the cone is simplicial, a point x ∈ X is uniquely
+expressed as
+                                             Xn
+                                        x=       λk ak .
+                                              k=1
+Since x is in Z < (A), we have λk ∈ {0, 12 }, for k ∈ {1, . . . , n}. Moreover, since x is integer
+and the ak ’s are ±1, an even number of λk ’s are equal to 21 . Thus, the points of X are
+obtained by setting to 12 an even number i of the λk ’s, and by setting the rest to 0 the n − i
+remaining λk ’s. Each choice yields a different point since the ak ’s are linearly independent.
+Therefore, by Lemma 6.9, we have
+                                          X n
+                                  |X| =              = 2n−1 .
+                                                  i
+                                          i even
+                                                                                                □
+4. Thick te-interlaces. By Corollary 5.16, we may assume that A is square and invert-
+ible. In this case, A has determinant 2n . By Theorem 6.3, the number of points in
+Z <     is 2n . We first compute a candidate set for the Hilbert basis of cone(A). We have
+ 1 (A)
+      i    j
+  2 (a + a ) 1⩽i⩽j⩽n ⊆ H(C) by Claim 6.10.1. Moreover, the following holds.
+                                    n                 o
+Claim 6.10.3. Either 14 j aj or 34 ai + 14 j̸=i aj           is contained in Z < (A) ∩ Zn .
+                           P                 P
+                                                          1⩽i⩽n
+Proof. By definition of the half-open zonotope, all these points are in Z < (A). By Lemma 5.12
+and Corollary 5.17, we have:
+                                                1⊤
+                                                     
+                                           1
+(6)                          A = diag(ε)                diag(µ),
+                                           1 J − 2B
+for two signing matrices diag(ε) and diag(µ) and a complement minimally non-totally
+unimodular 0,1 matrix B, of odd size by Theorem 5.10. The numbers of 1’s and −1’s have
+the same parity in every column of A, because diag(ε)A diag(µ) contains an even number
+of 1’s and −1’s in each column. In the first column, this is due to B being of odd size. In
+the other columns, it holds because B is 0,1 and minimally non-totally unimodular, and
+hence contains an even number of 1’s in each column, by Theorem 5.7. Multiplying by
+the signing matrices then impacts the parity of the numbers of 1’s and −1’s similarly in
+every column of A.
+   There are two cases, according to whether this parity is (E) even or (O) odd.
+        TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                           29
+
+   (E) Suppose n ≡ 0 (mod 4). Then, P        since A has an even number of 1’s and −1’s in
+       each column, the coordinates of j aj are all congruent to 0 (mod 4). Therefore,
+       1P     j                                        <
+       4   j a is an integer point of C and is in Z (A).
+       Suppose n ≡ 2 (mod 4). Then, for i ∈ {1, . . . , n}, the coordinates of 3ai + j̸=i aj
+                                                                                    P
+
+       are all congruent to 0 (mod 4). Therefore, 43 ai + 14 j̸=i aj is an integer point of
+                                                              P
+
+       C and is in Z < (A), for i ∈ {1, . . . , n}.
+   (O) This case is similar to the previous one, except that the situations n ≡ 0 (mod 4)
+       and n ≡ 2 (mod 4) are reversed.                                                    □
+                                                                                          □
+  According to Claim 6.10.3, there are two cases, namely cases 4.a and 4.b. In each case,
+we will apply Lemma 6.8 to determine the Hilbert basis. By Theorem 6.3, the half-open
+zonotope spanned by A contains 2n integer points.
+                                      n P o
+   4.a Let S = 12 (ai + aj ) 1⩽i⩽j⩽n ∪ 41 j aj .
+                
+
+       Claim 6.10.4. The number of distinct integer points of Z < (A) which are nonneg-
+       ative integer combinations of S is 2n .
+       Proof. Let X denote the set of integer points ofPZ < (A) obtained by nonnegative
+       integer combinations of points in S. Let h = 41 j aj . A point x ∈ X is uniquely
+       expressed as
+                                          Xn
+                                     x=      λ k ak .
+                                                       k=1
+                                                 1 1 3
+       Since x is in Z < (A), we have λ  k ∈ {0, 4 , 2 , 4 }, for k ∈ {1, . . . , n}. The points in
+                               1
+       X with all λk ’s in {0, 2 } do not imply h in the combination, hence their number
+       is 2n−1 as in the proof of Claim 6.10.2.
+          We need to compute the number of points of X having coefficients also in { 14 , 34 }.
+       Since the ak ’s are ±1, such points are expressed as h + x̃, where x̃ = nk=1 µk ak is
+                                                                              P
+
+       a point in X with all µk ’s in {0, 21 }, an even number of them being positive. We
+       find all such x̃ by setting an even number of µk ’s to 12 and the other ones to 0.
+          Thus, such points x are obtained by setting an even number of λk ’s to 43 and
+       the others to 14 , and, by Lemma 6.9, their number is
+                                      X n
+                                                 = 2n−1 .
+                                             i
+                                          i even
+
+       Finally, we have |X| = 2n−1 + 2n−1 = 2n .                                                □
+                 1                               n                          o
+                         i + aj )                     3 i     1P         j
+   4.b Let S =    2 (a              1⩽i⩽j⩽n
+                                              ∪       4a + 4       j̸=i a            .
+                                                                             1⩽i⩽n
+
+       Claim 6.10.5. The number of integer points of Z < (A) which are nonnegative
+       integer combinations of S is 2n .
+       Proof. Let us denote this set of integer points by X and let hi = 34 ai + 14 j̸=i aj ,
+                                                                                   P
+
+       for i ∈ {1, . . . , n}. A point x ∈ X is uniquely expressed as
+                                                       n
+                                                       X
+                                              x=             λk ak .
+                                                       k=1
+
+       Since x is in Z < (A), we have λk ∈ {0, 41 , 12 , 34 }, for k ∈ {1, . . . , n}. Since we are
+       considering points in the zonotope, the points in X with all λk ’s in {0, 12 } imply no
+       hi ’s in the combination, hence their number is 2n−1 as in the proof of Claim 6.10.2.
+30               PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+           We need to compute the number of points x of X having λk ’s also in { 41 , 34 },
+        whose decomposition involves at least one hi . Since          <
+                                                             Pxn ∈ Z (A),   its decomposition
+        involves at most one h , hence h + x̃, where x̃ = k=1 µk ak is a point in X with
+                                    i       i
+
+        all µk ’s in {0, 12 }, an even number of them being positive, and µi = 0. Thus, every
+        such x is obtained by setting to 43 an odd number of λk ’s, one coming from hi and
+        the others from the nonzero µk ’s. The other λk ’s are 14 . Hence, by Lemma 6.9,
+        their number is
+                                          n  
+                                         X    n
+                                                  = 2n−1 .
+                                              s
+                                      s odd
+        Finally, this implies |X| = 2n .                                                      □
+In both cases 4.a and 4.b, note that no point of S is an integer combination of the oth-
+ers. The conclusion then comes from Lemma 6.8 together with either Claim 6.10.4 or
+Claim 6.10.5.                                                                         □
+
+6.2. Proofs of the results of Section 4.2: triangulations. We first prove that the
+join of the triangulations of each individual cone generated by a te-brick yields a regular
+unimodular Hilbert triangulation. This section ends with a proof of Corollary 1.3.
+   Recall that the join of two triangulations T1 and T2 of two cones generated by two
+disjoint sets of vectors whose union is linearly independent is the triangulation T1 ∗ T2 =
+{C1 + C2 : C1 ∈ T1 , C2 ∈ T2 }.
+Lemma 6.11 (Lemma 4.3). The join of the regular unimodular Hilbert triangulations of
+cones generated by disjoint mutually-tu te-bricks whose union is linearly independent is a
+regular unimodular Hilbert triangulation of their Minkowski sum.
+Proof. By Remark 6.7, the te-bricks are lattice orthogonal. Hence, by Lemma 6.11, the
+join of the triangulations of each individual cone generated by disjoint mututally-tu te-
+bricks is a Hilbert triangulation. Let C = cone(A1 ⊔· · ·⊔Ak ) = cone(A1 )+· · ·+cone(Ak ) =
+C1 + · · · + Ck be the Minkowski sum of simplicial cones generated by mutually-tu te-bricks
+A1 , . . . , Ak , with A = A1 ⊔ · · · ⊔ Ak linearly independent. Let C1′ + · · · + Ck′ be a cone
+in the join, where Ci′ = cone(Bi ) is a unimodular cone in the triangulation of Ci and
+Bi ⊆ H(Ci ), for i = 1, . . . , k. Since Ai and Bi are sets of linearly independent vectors
+and span the same subspace, we have Bi = Qi Ai , for some square invertible matrices
+Qi . In particular, we have gcddet(Bi ) = eqdet(Bi ) = | det(Ci′ )| = 1. Consequently,
+B = QA, where B = B1 ⊔ · · · ⊔ Bk and Q is the block diagonal matrix whose blocks
+are the Qi ’s. Combining the previous remarks and the fact that A1 , . . . , Ak are lattice
+orthogonal, we compute the determinant of the simplicial cone C1′ + · · · + Ck′ , whose
+generators are B1 ⊔ · · · ⊔ Bk :
+               det(C1′ + · · · + Ck′ ) = ± gcddet(B1 ⊔ · · · ⊔ Bk )
+                                                       !
+                                             Y
+                                       =±      det(Qi ) gcddet(A1 ⊔ · · · ⊔ Ak )
+                                               i
+                                                              !                 !
+                                               Y                  Y
+                                    =±             det(Qi )           gcddet(Ai )
+                                               i                  i
+                                           Y
+                                    =±         det(Qi ) eqdet(Ai )
+                                           i
+                                           Y
+                                    =±         eqdet(Bi )
+                                           i
+                                    = ±1
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                         31
+
+Therefore, the join is also a unimodular triangulation. The Minkowski sum of two sim-
+plicial cones generated by two sets of vectors whose union is linearly independent is a
+simplicial cone as it combinatorially corresponds to the join of two affinely independent
+simplices, which is again a simplex. Moreover, the join preserves regularity by [21, Sec-
+tion 2.3.2].                                                                           □
+   Thanks to Theorem 6.10 and Lemma 6.11 all that remains to find is a regular unimodular
+Hilbert triangulation of the cones generated by each type of te-brick, to finally obtain the
+following.
+Theorem 6.12 (Theorem 4.4). Let A be a te-set without thick te-interlace of size greater
+than six. Then, cone(A) has a regular unimodular Hilbert triangulation.
+Proof. Let A = {a1 , . . . , an } be a te-brick and C = cone(A).
+
+1. A is a tu-set. The regular unimodular Hilbert triangulation is the cone itself.
+
+2. A is a te-lace. The stellar triangulation at h = 12 j aj , namely the one formed by the
+                                                      P
+n cones generated by h and n − 1 generators among n, is regular since its coincides with
+the strong pulling at h which preserved regularity [21, Lemma 2.1]. For j ∈ {1, . . . , n}, we
+have gcddet({h} ∪ {ai : i ̸= j}) = 21 eqdet(A) = 1, which yields the unimodularity. Finally,
+all the cones are generated by Hilbert basis elements.
+
+3. A is a thin te-interlace. Inspired by the regular triangulation in [13], we start this case
+with some definitions. Let G = (V, E(G)) be a graph. An edge of G whose extremities
+coincide is called a loop. Let {ev }v∈V be the canonical basis of RV . If ij ∈ E(G) is an
+edge of G, its characteristic vector is χij = ei + ej . The characteristic vector of a loop ii is
+χii = ei + ei = 2ei . The incidence matrix AG ∈ {0, 1}|E(G)|×|V | is the matrix whose rows
+are the characteristic vectors of the edges of G. A spanning subgraph of G is a connected
+graph H = (V, F ) with F ⊆ E(G).
+   Let K̊n denote a complete graph with n vertices to which we added a loop ii at each ver-
+tex i. Embed K̊n as a convex n-gon in R2 , with with clockwise labeled vertices v1 , . . . , vn ,
+edges ij embedded as line segments [vi , vj ], for each i ̸= j, and loops ii as circles outside
+the n-gon intersecting the n-gon only at vi . The edges of K̊n encode the Hilbert basis
+elements of C as follows: an edge ij represents 21 (ai + aj ). The latter is ai for a loop ii.
+We say that two distinct edges intersect if the associated curves intersect. This happens
+either if they have a common extremity, or if the edges are ik and jl with i < j < k < l.
+A loop intersects an edge if they share a vertex. A stellar cycle of this embedding K̊n is
+a spanning subgraph with n pairwise intersecting edges or loops. Let Sn denote the set
+of stellar cycles of K̊n . As a loop is considered as a cycle of length 1, note that a stellar
+cycle contains a unique cycle which is odd. Consequently, for each loop, there is precisely
+one stellar cycle whose unique cycle is this loop.
+Remark 6.13. We mention that stellar cycles are in one-to-one correspondence with odd
+sets of vertices of K̊n . Indeed, given an odd number of vertices of K̊n , there is a unique
+cycle on these vertices whose edges pairwise intersect. Then, all the remaining edges are
+uniquely determined since they have to intersect all the edges of the cycle. Therefore, up
+to permutation of rows or columns, the incidence matrix AS of a stellar cycle S is a square
+matrix of size n of the form:                     
+                                         AD     0
+                                                     ,
+                                          ∗ In−|D|
+                                     
+for D the odd cycle of S (AD = 2 if the cycle is a loop). Since D is an odd cycle, its
+incidence matrix AD has determinant ±2, therefore det(AS ) = ±2. We refer the reader
+to [13] for more details.
+32                 PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+Claim 6.14. The collection T of the cones CS = cone( 21 (ai + aj ) : ij ∈ E(S)), for all
+S ∈ Sn , forms a regular unimodular Hilbert triangulation of C.
+Proof. By Theorem 6.10, all the cones in T are generated by Hilbert basis elements.
+Note that a triangulation       of P = conv(A) yields a triangulation             of C. Let ∆2,A =
+conv 21 (ai + aj ) : i ̸= j and Ti = conv ai , 12 (ai + aj ) : j ̸= iS, for i ∈ {1, . . . , n}. All these
+                                                                    
+
+sets have disjoint relative interiors and we have P = ∆2,A ∪ ni=1 Ti . The simplex Ti shares
+only the facet Fi = conv( 12 (ai + aj ) : j ̸= i) with ∆2,A , for i ∈ {1, . . . , n}. Therefore, from
+any triangulation of ∆2,A , we obtain one for P by attaching the simplex Ti at each facet
+Fi .
+    By [13, Theorem 2.3 and Lemma 2.4] the set of simplices
+                                                                                 
+                             1 i      j
+                     conv      (e + e ) : ij ∈ E(S) , for all loopless S ∈ Sn
+                             2
+                                   of ∆2 = conv 21 (ei + ej ) : i ̸= j . Therefore, the simplices
+                                                                        
+forms a regular triangulation
+conv 12 (ai + aj ) : ij ∈ E(S) for all loopless S ∈ Sn , form a regular triangulation of ∆2,A ,
+                                 
+
+as ∆2,A = A⊤ ∆2 is the image of ∆2 by the linear map A⊤ .
+    We now attach the Ti ’s. The triangulation we obtain remains regular by assigning a
+sufficiently large weight to every ai , which is separated from the other aj ’s by the facet Fi ,
+and those facets have maximal weight among the other ones of the triangulation. Since
+the cones associated with these simplices are the cones CS defined above for all loopless
+S, the collection of Hilbert cones T is indeed a regular triangulation of C.
+  All that remains to show is that each cone of T is unimodular. Recall that A is thin
+and eqdet(A) = ±2n−1 . For i ∈ {1, . . . , n}, the cone Ci associated with the stellar cycle
+with loop ii is generated by ai and 21 (ai + aj ) for j ̸= i. It is unimodular since:
+                                                   
+                                   Ii−1 1        0
+                                1                                 1
+           det(Ci ) = ± eqdet   0⊤ 2 0⊤  A = ± n 2 eqdet(A) = ±1.
+                                2                                2
+                                     0 1 In−i
+For a stellar cycle S ∈ Sn , by Remark 6.13, we have:
+                                         
+                                    1 ⊤           1
+               det(CS ) = ± eqdet     AS A = ± n det(AS ) eqdet(A) = ±1,
+                                    2            2
+as desired.                                                                                           □
+
+4. A is a thick te-interlace of size at most 6. There are four cases: either n equals 4 or
+6, and either 4.a or 4.b occurs in Theorem 6.10. In each case, we used Polymake [18]
+to generate a regular Hilbert triangulation, inspired by [13], and a simple determinant
+computation algorithm to check unimodularity. In Section 6.3, the reader will find figures,
+generated from the output of our Polymake script, representing the cones of the triangu-
+lations for each of these cases. Each figure corresponds to a set of n Hilbert basis elements
+generating a unimodular Hilbert cone in one of the four regular unimodular Hilbert tri-
+angulations. More precisely, in each figure there are n vertices labelled from 1 to n and
+colored loops and edges, which correspond to Hilbert basis elements as follows.
+     In all figures:
+        • ai is represented by a blue loop at vertex i, for i = 1, . . . , n,
+        • 21 (ai + aj ) is represented by a blue edge ij, for i ̸= j.
+     In Case 4.a, the additional Hilbert basis element is:
+        • 14 j aj , which is represented by a green dot in the center of the figure.
+             P
+
+     In Case 4.b, there are n additional Hilbert basis elements, which are:
+         TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                     33
+
+      • 34 ai + 14 j̸=i aj , which are each represented by a red circle around vertex i, for
+                   P
+        i = 1, . . . , n.
+All the associated figures are in Section 6.3.                                            □
+  Finally, we prove Corollary 1.3.
+Corollary 6.15 (Corollary 1.3). Simplicial box-totally dual integral cones in the nonneg-
+ative orthant have the integer Carathéodory property.
+Proof. As mentioned in the proof of Theorem 3.4, a simplicial cone is box-TDI if and only
+if it is generated by a te-set. If the cone is in the nonnegative orthant, then the te-set is
+0,1. Since 0,1 te-sets contain no te-interlaces, Theorem 6.12 provides a regular unimodular
+Hilbert triangulation of the cone, hence it has the integer Carathéodory property.        □
+34             PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+6.3. Figures for the case 4. of Theorem 4.2.
+                                 n = 4, Case 4.a:
+         2                    2                     2                2
+
+
+ 3                1   3                1   3              1   3          1
+
+
+         4                    4                     4                4
+         2                    2                     2                2
+
+
+ 3                1   3                1   3              1   3          1
+
+
+         4                    4                     4                4
+         2                    2                     2                2
+
+
+ 3                1   3                1   3              1   3          1
+
+
+         4                    4                     4                4
+         2                    2                     2                2
+
+
+
+ 3                1   3                1   3              1   3          1
+
+
+
+         4                    4                     4                4
+        TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                                                                                             35
+
+                                                          n = 6, Case 4.a:
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2                   3       2                       3       2                       3       2               3   2           3   2
+
+
+4             1   4           1       4                       1       4                       1       4                       1   4           1   4           1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6               5   6           5   6
+    3     2           3   2               3       2                       3       2                       3       2
+
+
+4             1   4           1   4                       1       4                       1       4                       1
+
+
+    5     6           5   6               5       6                       5       6                       5       6
+36       PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+                                 n = 4, Case 4.b:
+     2                   2                              2                   2
+
+
+ 3       1       3                     1       3                1       3       1
+
+
+     4                   4                              4                   4
+     2                   2                              2                   2
+
+
+ 3       1       3                     1       3                1       3       1
+
+
+     4                   4                              4                   4
+     2                   2                              2                   2
+
+
+ 3       1       3                     1       3                1       3       1
+
+
+     4                   4                              4                   4
+     2                   2                              2                   2
+
+
+ 3       1       3                     1       3                1       3       1
+
+
+     4                   4                              4                   4
+     2                   2                              2                   2
+
+
+ 3       1       3                     1       3                1       3       1
+
+
+     4                   4                              4                   4
+     2                   2                              2                   2
+
+
+ 3       1       3                     1       3                1       3       1
+
+
+     4                   4                              4                   4
+     2               2                     2                        2
+
+
+ 3       1   3               1     3                1       3           1
+
+
+     4               4                     4                        4
+        TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                                                                                                                             37
+
+                                                          n = 6, Case 4.b:
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                    1          4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                    1          4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2                   3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1       4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6                   5       6                       5       6                       5       6                       5       6                       5       6
+    3     2           3   2               3       2                       3       2                       3       2                       3       2                       3       2
+
+
+4             1   4           1   4                       1       4                       1       4                       1       4                       1       4                       1
+
+
+    5     6           5   6               5       6                       5       6                       5       6                       5       6                       5       6
+38                   PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2           3   2           3   2           3   2           3   2           3   2           3   2
+
+
+     4           1   4           1   4           1   4           1   4           1   4           1   4           1
+
+
+         5   6           5   6           5   6           5   6           5   6           5   6           5   6
+         3   2
+
+
+     4           1
+
+
+         5   6
+
+
+
+                                                 Declarations
+   The authors have no conflicts of interest to declare that are relevant to the content of
+this article.
+          TOTALLY EQUIMODULAR MATRICES: DECOMPOSITION AND TRIANGULATION                                  39
+
+                                             References
+ [1] Abdi, A., Cornuéjols, G., Guenin, B., Tunçel, L.: Total dual dyadicness and dyadic generating sets.
+     Mathematical Programming 206(1), 125–143 (2024)
+ [2] Aliev, I., Henk, M., Hogan, M., Kuhlmann, S., Oertel, T.: New bounds for the integer carathéodory
+     rank. SIAM Journal on Optimization 34(1), 190–200 (2024)
+ [3] Backman, S., Liu, G.: A regular unimodular triangulation of the matroid base polytope. Séminaire
+     Lotharingien de Combinatoire 91(B) (2024)
+ [4] Bruns, W.: On the integral Carathéodory property. Experimental Mathematics 16(3), 359–365 (2007)
+ [5] Bruns, W., Gubeladze, J.: Unimodular covers of multiples of polytopes. Documenta Mathematica 7,
+     463–480 (2002)
+ [6] Bruns, W., Gubeladze, J., Henk, M., Martin, A., Weismantel, R.: A counterexample to an inte-
+     ger analogue of Carathéodory’s theorem. Journal für die reine und angewandte Mathematik (Crelles
+     Journal) 1999(510), 179–185 (1999)
+ [7] Camion, P.: Characterization of totally unimodular matrices. Proceedings of the American Mathe-
+     matical Society 16(5), 1068–1073 (1965)
+ [8] Carathéodory, C.: Über den variabilitätsbereich der fourier’schen konstanten von positiven harmonis-
+     chen funktionen. Rendiconti del Circolo Matematico di Palermo (1884-1940) 32(1), 193–217 (1911)
+ [9] Chervet, P., Grappe, R., Lacroix, M., Pisanu, F., Wolfler Calvo, R.: Hard problems on box-totally
+     dual integral polyhedra. Discrete Optimization 50, 100810 (2023)
+[10] Chervet, P., Grappe, R., Robert, L.H.: Box-total dual integrality, box-integrality, and equimodular
+     matrices. Mathematical Programming 188(1), 319–349 (2021)
+[11] Cook, W.: On box totally dual integral polyhedra. Mathematical Programming 34(1), 48–61 (1986)
+[12] Cook, W., Fonlupt, J., Schrijver, A.: An integer analogue of Carathéodory’s theorem. Journal of
+     Combinatorial Theory, Series B 40(1), 63–70 (1986)
+[13] De Loera, J.A., Sturmfels, B., Thomas, R.R.: Gröbner bases and triangulations of the second hyper-
+     simplex. Combinatorica 15(3), 409–424 (1995)
+[14] Edmonds, J., Giles, R.: A Min-Max Relation for Submodular Functions on Graphs, Annals of Discrete
+     Mathematics, vol. 1, pp. 185–204. Elsevier (1977)
+[15] Eisenbrand, F., Shmonin, G.: Carathéodory bounds for integer cones. Operations Research Letters
+     34(5), 564–568 (2006)
+[16] Firla, R.T., Ziegler, G.M.: Hilbert bases, unimodular triangulations, and binary covers of rational
+     polyhedral cones. Discrete & Computational Geometry 21(2), 205–216 (1999)
+[17] Ford, L.R., Fulkerson, D.R.: Maximal flow through a network. Canadian Journal of Mathematics 8,
+     399–404 (1956)
+[18] Gawrilow, E., Joswig, M.: Polymake: a framework for analyzing convex polytopes. In: G. Kalai, G.M.
+     Ziegler (eds.) Polytopes — Combinatorics and Computation, p. 43–73. Birkhäuser Basel, Basel (2000)
+[19] Gijswijt, D., Regts, G.: Polyhedra with the integer Carathéodory property. Journal of Combinatorial
+     Theory, Series B 102(1), 62–70 (2012)
+[20] Grappe, R.: Polyhedra: Some matricial perspectives (2021)
+[21] Haase, C., Paffenholz, A., Piechnik, L., Santos, F.: Existence of unimodular triangulations — positive
+     results. Memoirs of the American Mathematical Society 270(1321) (2021)
+[22] Hoffman, A.J., Kruskal, J.B.: Integral Boundary Points of Convex Polyhedra, 50 Years of Integer
+     Programming 1958-2008: From the Early Years to the State-of-the-Art, pp. 49–76. Springer Berlin
+     Heidelberg, Berlin, Heidelberg (2010)
+[23] Hoffman, A.J., Kruskal, J.G.: Integral boundary points of convex polyhedra. Annals of Mathematics
+     Studies 38, 223–246 (1956)
+[24] Kuhlmann, S.: Integer Carathéodory results with bounded multiplicity. Beiträge zur Algebra und
+     Geometrie / Contributions to Algebra and Geometry (2024)
+[25] König, D.: Graphen und matrices. Matematikai és Fizikai Lapok 38, 116–119 (1931)
+[26] Pap, J.: Recognizing conic TDI systems is hard. Mathematical Programming 128(1–2), 43–48 (2011)
+[27] Schrijver, A.: On total dual integrality. Linear Algebra and its Applications 38, 27–32 (1981)
+[28] Schrijver, A.: Theory of linear and integer programming. Wiley-Interscience series in discrete mathe-
+     matics and optimization. Wiley, Chichester (1999)
+[29] Schrijver, A.: Combinatorial optimization. Polyhedra and efficiency. Springer, Berlin (2003)
+[30] Sebő, A.: Hilbert bases, Carathéodory’s theorem and combinatorial optimization. In: Proceedings of
+     the 1st Integer Programming and Combinatorial Optimization Conference, vol. 1, pp. 431–455 (1990)
+[31] Seymour, P.D.: Decomposition of regular matroids. Journal of Combinatorial Theory, Series B 28(3),
+     305–359 (1980)
+[32] Sturmfels, B.: Gröbner bases and convex polytopes, University Lecture Series, vol. 8. AMS, American
+     Mathematical Society, Providece, RI (1996)
+40                PATRICK CHERVET, ROLAND GRAPPE, AND MATHIEU VALLÉE
+
+[33] Truemper, K.: Complement total unimodularity. Linear Algebra and its Applications 30, 77–92 (1980)
+[34] Truemper, K.: Matroid decomposition. Academic Press, Inc., Boston, MA (1992)
+[35] Ziegler, G.M.: Lectures on Polytopes, Graduate Texts in Mathematics, vol. 152. Springer New York,
+     New York, NY (1995)
+
+     Lycée Olympe de Gouges, Rue de Montreuil à Claye, Noisy le Sec, 93130 France
+     Email address: patrick.chervet@ac-creteil.com
+
+  LAMSADE (CNRS UMR7243), Université Paris-Dauphine, PSL, Place du Maréchal de Lat-
+tre de Tassigny, 75775 PARIS Cedex 16 France
+  Email address: roland.grappe@lamsade.dauphine.fr
+
+     Université Sorbonne Paris Nord, LIPN, CNRS UMR 7030, F-93430, Villetaneuse, France
+     Email address: vallee@lipn.univ-paris13.fr
+

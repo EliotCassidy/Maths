@@ -1,0 +1,1250 @@
+                                                  Characterization and linear-time recognition of balanced
+                                                                 distance-hereditary graphs
+                                                            Lucı́a Busolini∗         Guillermo Durán†            Martı́n D. Safe‡
+
+
+
+                                                                                           Abstract
+                                                      A graph is balanced if its clique-matrix contains no square submatrix of odd order with
+arXiv:2607.00730v1 [math.CO] 1 Jul 2026
+
+
+
+
+                                                  exactly two 1’s in each row and in each column. Although it is known that a graph is balanced
+                                                  if and only if it contains no induced extended odd sun, a characterization of balanced graphs
+                                                  by minimal forbidden induced subgraphs is still unknown. In this work, we prove that, within
+                                                  the class of distance-hereditary graphs, balanced graphs are exactly the hereditary clique-
+                                                  Helly graphs. Equivalently, they are characterized by a single forbidden induced subgraph,
+                                                  namely 3K2 . From this result, we derive an explicit linear-time algorithm that decides
+                                                  balancedness within the class of distance-hereditary graphs and returns an induced 3K2
+                                                  when the input graph is not balanced.
+
+
+                                          1       Introduction
+                                          Let G be a graph. Let Q1 , . . . , Qk be the maximal cliques and let v1 , . . . , vn be the vertices of
+                                          G. A clique-matrix of G is the matrix A = (aij ) whose rows are indexed by Q1 , . . . , Qk , whose
+                                          columns are indexed by v1 , . . . , vn , and such that aij = 1 if vj ∈ Qi and aij = 0 otherwise.
+                                          A graph G is balanced [6] if its clique-matrix contains no square submatrix of odd order with
+                                          exactly two 1’s in each row and in each column. The name ‘balanced graphs’ was introduced by
+                                          Berge and Chvátal [6]. Berge and Las Vergnas [7] proved that balanced graphs are perfect and
+                                          clique-perfect, and Berge [4] proved that they are also hereditary clique-Helly (see Section 2).
+                                              Since balanced graphs are perfect, they have no odd holes and no odd antiholes, where an
+                                          odd hole in a graph G is a chordless cycle of G whose length is odd and at least 5 and an odd
+                                          antihole in G is an odd hole in the complement G. Moreover, Lehel and Tuza [26] showed that
+                                          balanced graphs contain no induced odd suns. Finally, Bonomo et al. [8] characterized balanced
+                                          graphs by means of extended odd suns, a family of graphs that generalizes odd holes and odd
+                                          suns.
+                                          Theorem 1.1 ([8]). A graph is balanced if and only if it contains no induced extended odd sun.
+                                              However, this characterization is not by minimal forbidden induced subgraphs. Indeed, some
+                                          extended odd suns contain other extended odd suns as proper induced subgraphs (see Figure 1).
+                                          In fact, the characterization of balanced graphs by minimal forbidden induced subgraphs remains
+                                          unknown, but some partial results are known [12].
+                                              ∗
+                                               Departamento de Matemática, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires,
+                                          Buenos Aires, Argentina and Instituto de Cálculo, CONICET-Universidad de Buenos Aires, Buenos Aires, Ar-
+                                          gentina. E-mail: lbusolini@dm.uba.ar
+                                             †
+                                               Departamento de Matemática, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires,
+                                          Buenos Aires, Argentina and Instituto de Cálculo, CONICET-Universidad de Buenos Aires, Buenos Aires, Ar-
+                                          gentina. E-mail: gduran@dm.uba.ar
+                                             ‡
+                                               Departamento de Matemática, Universidad Nacional del Sur (UNS), Bahı́a Blanca, Argentina and INMABB,
+                                          Universidad Nacional del Sur (UNS)-CONICET, Bahı́a Blanca, Argentina. E-mail: msafe@uns.edu.ar
+
+
+                                                                                               1
+Figure 1: An extended odd sun that is not a minimal induced subgraph for the class of balanced
+graphs. Bold lines are the edges of a proper induced extended odd sun.
+
+
+
+
+                                   Figure 2: The graph 3K2 .
+
+
+    Balanced graphs were characterized by minimal forbidden induced subgraphs when restricted
+to diamond-free graphs [1], some subclasses of circular-arc graphs [10], paw-free graphs [11], P4 -
+tidy graphs [11], claw-free graphs [13], complements of bipartite graphs, line graphs of multi-
+graphs, and complements of line graphs of multigraphs [9].
+    Balanced graphs can be recognized in polynomial time by applying Zambelli’s recognition
+algorithm for balanced matrices [30]. More precisely, as observed in [9], the balancedness of a
+graph with n vertices and m edges can be decided in O(m9 +n) time. Within some graph classes,
+however, structural characterizations lead to linear-time algorithms for recognizing balanced-
+ness. This is the case for P4 -tidy graphs and paw-free graphs [11], complements of bipartite
+graphs, line graphs of multigraphs, and complements of line graphs of multigraphs [9].
+    Since the class of P4 -tidy graphs contains all cographs (i.e., all P4 -free graphs), the re-
+sults of [11] imply that, within the class of cographs, a graph is balanced if and only if it is
+hereditary clique-Helly and balancedness of cographs is characterized by the single forbidden
+induced subgraph 3K2 . Moreover, the same work implies a linear-time recognition algorithm
+for balancedness of cographs. The graph 3K2 is shown in Figure 2.
+    We study balancedness in the class of distance-hereditary graphs. A graph is distance-
+hereditary if, in every connected induced subgraph, each pair of vertices is at the same distance
+as in the original graph [24]. Distance-hereditary graphs are known to be perfect [24] and clique-
+perfect [25]. The class of distance-hereditary graphs contains all cographs, but it is neither a
+subclass nor a superclass of the class of P4 -tidy graphs. For instance, C5 is P4 -tidy but not
+distance-hereditary, whereas P6 is distance-hereditary but not P4 -tidy. Thus, the results for
+P4 -tidy graphs do not cover the distance-hereditary case considered here.
+    In this work, we extend the balancedness results for cographs to the class of distance-
+hereditary graphs. More precisely, we prove that, within this larger class, balanced graphs are
+exactly the hereditary clique-Helly graphs and are characterized by the same single forbidden
+induced subgraph, namely 3K2 . From this result, we derive an explicit linear-time algorithm
+
+
+                                                2
+that decides balancedness within the class of distance-hereditary graphs and returns an induced
+3K2 whenever the input graph is not balanced.
+    This work is organized as follows. In Section 2, we introduce the graph and hypergraph ter-
+minology and preliminary results used throughout the paper. In Section 3, we recall character-
+izations and recognition results for distance-hereditary graphs, including their characterization
+in terms of one-vertex-extension trees. In Section 4, we derive from Berge’s bicoloring character-
+ization of balanced hypergraphs a corresponding bicoloring characterization of balanced graphs
+and then adapt it to the case of graphs with false twins. In Section 5, we prove the forbid-
+den induced subgraph characterization of balancedness within the class of distance-hereditary
+graphs. In Section 6, we give a linear-time algorithm to recognize balancedness within the class
+of distance-hereditary graphs.
+
+
+2    Preliminaries
+Graphs. All graphs in this work are finite, undirected, and without loops or multiple edges. If G
+is a graph, we denote its vertex set and edge set by V (G) and E(G), respectively. If S ⊆ V (G),
+we denote by G − S the graph that arises from G by removing all vertices in S. The subgraph
+of G induced by S, denoted by G[S], is defined as G − (V (G) − S). If v ∈ V (G), we write G − v
+instead of G − {v}. We denote by G the complement of G. If G1 and G2 are vertex-disjoint
+graphs, then G1 ∪ G2 denotes their disjoint union. If r is a positive integer and G is a graph,
+rG denotes the disjoint union of r copies of G.
+     Let G be a graph. We denote by NG (v) the neighborhood of a vertex v in G and by NG [v]
+its closed neighborhood in G, which is NG (v) ∪ {v}. A vertex is pendant if its degree is one. A
+vertex v of G is universal if NG [v] = V (G). Two distinct vertices u and v of G are called false
+twins if NG (u) = NG (v) and true twins if NG [u] = NG [v]. In particular, true twins are adjacent
+to each other, while false twins are not.
+     A clique in a graph is a set of pairwise adjacent vertices. A maximal clique is an inclusion-
+wise maximal clique.
+     Let G be a graph. If A ⊆ V (G), a vertex v ∈ V (G) is complete to A in G if A ⊆ NG (v). If
+A, B ⊆ V (G), then B is complete to A in G if b is complete to A in G for each b ∈ B.
+     A path P in a graph G is a sequence P = v1 , v2 , . . . , vk of distinct vertices of G such that vi
+and vi+1 are adjacent in G for each i ∈ {1, 2, . . . , k − 1}. It is called a path on k vertices and
+its length is k − 1. If x and y are vertices of G in the same connected component, the distance
+between x and y in G is the length of a shortest path of G joining x and y. A chord of P is
+an edge of G joining vertices vi and vj for two distinct nonconsecutive i, j ∈ {1, 2, . . . , k}. The
+path P is chordless if it has no chords. We denote the chordless path, the chordless cycle, and
+the complete graph on n vertices by Pn , Cn , and Kn , respectively. A hole in a graph G is a
+chordless cycle of G of length at least 4 and an antihole in G is a hole in G. For n ≥ 3, the
+wheel Wn is the graph that arises from Cn by adding one vertex adjacent to every vertex of Cn .
+     If G and H are graphs, we say that G is H-free if G has no induced subgraph isomorphic
+to H. A class G of graphs is hereditary if, for every graph G ∈ G, each induced subgraph of
+G belongs to G. If G is a hereditary class of graphs, then a graph H is a minimal forbidden
+induced subgraph for G if H ∈  / G and every proper induced subgraph of H belongs to G.
+     A graph G is perfect [3] if, in every induced subgraph of G, the chromatic number equals
+the size of a maximum clique. That perfect graphs are precisely the graphs having no odd holes
+and no odd antiholes was conjectured by Berge around 1960 [3] and proved by Chudnovsky et
+al. [15].
+     A clique-transversal of a graph G is a set of vertices of G meeting every maximal clique
+of G. A clique-independent set of a graph G is a set of pairwise disjoint maximal cliques of
+
+                                                   3
+G. A graph G is clique-perfect [22] if, in every induced subgraph of G, the minimum size of
+a clique-transversal equals the maximum size of a clique-independent set. For clique-perfect
+graphs, neither a characterization by minimal forbidden induced subgraphs nor a polynomial-
+time recognition algorithm is known, although several partial results are available (see [12]).
+    A graph G is clique-Helly if every family of pairwise intersecting maximal cliques of G
+has nonempty total intersection. A graph G is hereditary clique-Helly [28] if every induced
+subgraph of G is clique-Helly. Prisner characterized hereditary clique-Helly graphs by four six-
+vertex minimal forbidden induced subgraphs [28]. The following result of Berge is used in the
+proof of our main theorem.
+Theorem 2.1 ([4, Proposition 7]). Every balanced graph is hereditary clique-Helly.
+    For graph terminology not defined here, the reader is referred to [29].
+Matrices and hypergraphs. A {0, 1}-matrix is a matrix whose entries belong to {0, 1}. A {0, 1}-
+matrix is balanced [4] if it contains no square submatrix of odd order with exactly two 1’s in
+each row and in each column.
+    A hypergraph [5] is an ordered pair H = (V, E) where V = {v1 , v2 , . . . , vn } is a finite
+                                                                                             S set, called
+the vertices, and E = {Ei : i ∈ I} is a family of nonempty subsets of V such that i∈I Ei = V .
+The elements of E are called the edges of H. The subhypergraph of H induced by S ⊆ V is the
+hypergraph HS = (S, ES ) where ES = {Ei ∩ S : i ∈ I and Ei ∩ S ̸= ∅}.
+    The clique hypergraph of a graph G is the hypergraph C(G) whose vertex set is V (G) and
+whose edge family is the set of maximal cliques of G. If H is a hypergraph, an incidence matrix
+of H is a {0, 1}-matrix having a row for each edge and a column for each vertex such that an
+entry is 1 if the vertex corresponding to its column belongs to the edge corresponding to its
+row.
+    A hypergraph H is balanced [4] if an incidence matrix of H is balanced. A clique-matrix of
+a graph G is an incidence matrix of C(G). Thus, a graph G is balanced if and only if C(G) is
+balanced.
+    A k-coloring of a hypergraph H is an assignment of one of the colors 1, 2, . . . , k to each of
+its vertices. A proper k-coloring of H is a k-coloring such that no edge of H with at least two
+vertices is monochromatic.
+    Berge proved the following characterization of balanced hypergraphs in terms of proper
+2-colorings.
+Theorem 2.2 ([4]). A hypergraph H = (V, E) is balanced if and only if, for every S ⊆ V , the
+induced subhypergraph HS admits a proper 2-coloring.
+
+
+3      Characterizations and recognition of distance-hereditary graphs
+Distance-hereditary graphs were introduced by Howorka [24], who also proved that they are
+perfect. In this section, we recall some characterizations and recognition results for this class.
+We first state standard characterizations in terms of one-vertex extensions and forbidden induced
+subgraphs. We then recall the characterization of Chang et al. [14] in terms of OVE-trees, which
+provides the recursive representation used throughout the rest of the paper.
+Theorem 3.1 ([2, 23]). For a graph G, the following assertions are equivalent:
+    (i) G is distance-hereditary;
+ (ii) the vertices of G admit an ordering v1 , . . . , vn such that, for each i ∈ {2, . . . , n}, the graph
+      G[{v1 , . . . , vi }] arises from G[{v1 , . . . , vi−1 }] by adding vi as a pendant vertex, as a true
+      twin of one of its vertices, or as a false twin of one of its vertices;
+
+                                                    4
+               house                            gem                       domino
+
+                        Figure 3: The house, the gem, and the domino.
+
+(iii) G contains no induced house, gem, or domino (shown in Figure 3) and has no hole of
+      length at least 5.
+    Chang et al. [14] gave another characterization of distance-hereditary graphs in terms of
+one-vertex-extension trees. The characterization is based on the following recursively defined
+trees.
+Definition 3.2 ([14]). A one-vertex-extension tree, or OVE-tree, is a finite rooted ordered tree
+whose edges are labeled in {f, t, p} and for which exactly one of the following statements holds:
+ (i) T has exactly one vertex.
+ (ii) There exist vertex-disjoint OVE-trees T1 and T2 and a label α ∈ {f, t, p} such that T is
+      obtained from the disjoint union of T1 and T2 by joining the root of T1 to the root of T2
+      with an edge labeled α, taking the root of T1 as the root of T , making the root of T2 the
+      first child of the root of T1 and keeping all other child orders as in T1 and T2 .
+When (ii) holds, we write T = T1 ⊕α T2 .
+   We associate with each OVE-tree T a graph DH(T ) and a vertex set TS(T ).
+Definition 3.3 ([14]). Let T be an OVE-tree. We define DH(T ) and TS(T ) recursively as
+follows:
+ (i) If T has exactly one vertex v, then DH(T ) is the graph with vertex set {v} and no edges
+     and TS(T ) = {v}.
+ (ii) If T = T1 ⊕f T2 , then DH(T ) = DH(T1 ) ∪ DH(T2 ) and TS(T ) = TS(T1 ) ∪ TS(T2 ).
+(iii) If T = T1 ⊕t T2 , then DH(T ) is the graph that arises from DH(T1 ) ∪ DH(T2 ) by adding all
+      edges uv with u ∈ TS(T1 ) and v ∈ TS(T2 ) and TS(T ) = TS(T1 ) ∪ TS(T2 ).
+(iv) If T = T1 ⊕p T2 , then DH(T ) is the graph that arises from DH(T1 ) ∪ DH(T2 ) by adding all
+     edges uv with u ∈ TS(T1 ) and v ∈ TS(T2 ) and TS(T ) = TS(T1 ).
+The graph DH(T ) is called the graph associated with T and the set TS(T ) is called the twin-set
+associated with T . If T = T1 ⊕α T2 , we say that DH(T ) arises from DH(T1 ) and DH(T2 ) by
+a false twin operation if α = f, by a true twin operation if α = t, and by a pendant vertex
+operation if α = p.
+Remark 3.4. Let T be an OVE-tree and let G = DH(T ). Notice that V (G) = V (T ). Moreover,
+if T = T1 ⊕α T2 with α ∈ {f, t, p} and Gi = DH(Ti ) for each i ∈ {1, 2}, then
+                              Gi = G[V (Ti )]   for each i ∈ {1, 2}.
+Also, the root of T belongs to TS(T ).
+
+                                                 5
+    Chang et al. characterized distance-hereditary graphs as the graphs associated with OVE-
+trees.
+
+Theorem 3.5 ([14]). A graph G is distance-hereditary if and only if G is isomorphic to DH(T )
+for some OVE-tree T .
+
+    If G = DH(T ) for an OVE-tree T , we say that T is an OVE-tree of G. Hammer and
+Maffray [23] proposed a linear-time algorithm to produce an ordering satisfying Theorem 3.1(ii).
+Damiand et al. [19] later reported a counterexample to the algorithm proposed in [23] and gave a
+corrected linear-time algorithm producing such an ordering, in the equivalent form of a pruning
+sequence. Chang et al. [14] gave a linear-time algorithm that, from such an ordering, builds an
+OVE-tree of G. Thus, the result below follows.
+
+Theorem 3.6 ([14, 19, 23]). There is a linear-time algorithm that, given a graph G, decides
+whether G is distance-hereditary and, if so, returns an OVE-tree of G.
+
+
+4    Balanced graphs and proper 2-colorings
+In this section, we first derive from Berge’s bicoloring characterization of balanced hypergraphs
+a bicoloring characterization of balanced graphs (Lemma 4.1). We then adapt this characteri-
+zation to the case of graphs with false twins, showing that it suffices to consider only subsets
+containing one of the false twins and not the other (Lemma 4.2). These characterizations are
+the main tools used to prove balancedness throughout the paper.
+    If G is a graph and W ⊆ V (G), we define a proper 2-coloring of W with respect to G to be
+a proper 2-coloring of the induced subhypergraph C(G)W . Equivalently, it is a 2-coloring ϕ of
+W such that, for every maximal clique Q of G with |Q ∩ W | ≥ 2, Q ∩ W is not monochromatic
+under ϕ.
+
+Lemma 4.1. A graph G is balanced if and only if, for every W ⊆ V (G), there is a proper
+2-coloring of W with respect to G.
+
+Proof. By definition, G is balanced if and only if C(G) is balanced. By Theorem 2.2, this is
+equivalent to saying that, for every W ⊆ V (G), the induced subhypergraph C(G)W admits a
+proper 2-coloring. It remains only to observe that a proper 2-coloring of C(G)W is exactly a
+proper 2-coloring of W with respect to G.
+
+    We now adapt the preceding characterization to graphs with false twins.
+
+Lemma 4.2. Let G be a graph and let v and v ′ be false twins of G. The graph G is balanced if
+and only if every set W ⊆ V (G) such that v ∈ W and v ′ ∈/ W admits a proper 2-coloring with
+respect to G.
+
+Proof. The ‘only if’ implication follows immediately from Lemma 4.1. To prove the ‘if’ impli-
+cation, assume that each subset W ⊆ V (G) such that v ∈ W and v ′ ∈      / W admits a proper
+2-coloring with respect to G. We prove that, as a consequence, such a coloring also exists for
+every subset W ⊆ V (G) such that v ∈  / W or v ′ ∈ W . Let W be such a subset. We consider the
+three possible cases.
+   Case 1: v ∈/ W and v ′ ∈ W . Let W0 = (W − {v ′ }) ∪ {v}. Since v ∈ W0 and v ′ ∈     / W0 , our
+assumption yields a proper 2-coloring ϕ0 of W0 with respect to G. Let ϕ be the 2-coloring of W
+such that ϕ|W −{v′ } = ϕ0 |W −{v′ } and ϕ(v ′ ) = ϕ0 (v). Let Q be a maximal clique of G such that
+|Q ∩ W | ≥ 2. Suppose first that Q contains neither v nor v ′ . Thus, Q ∩ W = Q ∩ W0 and this
+
+
+                                                6
+set has at least two vertices. Since ϕ0 is proper and ϕ agrees with ϕ0 on Q ∩ W , Q ∩ W is not
+monochromatic under ϕ. Suppose now that v ′ ∈ Q. Let Q0 = (Q − {v ′ }) ∪ {v}. Since v and v ′
+are false twins in G, Q0 is a maximal clique of G. Since Q0 ∩ W0 is obtained from Q ∩ W by
+replacing v ′ with v, we have |Q0 ∩ W0 | = |Q ∩ W | ≥ 2. By the properness of ϕ0 , Q0 ∩ W0 is not
+monochromatic under ϕ0 . By the definition of ϕ, this implies that Q ∩ W is not monochromatic
+under ϕ. Suppose finally that v ∈ Q. Let Q0 = (Q − {v}) ∪ {v ′ }. Since v and v ′ are false twins
+in G, Q0 is a maximal clique of G and Q0 ∩ W0 = Q ∩ W . Hence, by the properness of ϕ0 and
+since ϕ and ϕ0 agree on Q ∩ W , Q ∩ W is not monochromatic under ϕ. Therefore, ϕ is a proper
+2-coloring of W with respect to G.
+     Case 2: v ∈ W and v ′ ∈ W .       Let W0 = W − {v ′ }. Since v ∈ W0 and v ′ ∈     / W0 , our
+assumption yields a proper 2-coloring ϕ0 of W0 with respect to G. Let ϕ be the 2-coloring of W
+such that ϕ|W0 = ϕ0 and ϕ(v ′ ) = ϕ0 (v). Let Q be a maximal clique of G such that |Q ∩ W | ≥ 2.
+Suppose first that v ′ ∈
+                       / Q. Thus, Q ∩ W = Q ∩ W0 and this set has at least two vertices. Since
+ϕ0 is proper and ϕ agrees with ϕ0 on Q ∩ W , Q ∩ W is not monochromatic under ϕ. Suppose
+otherwise that v ′ ∈ Q and let Q0 = (Q − {v ′ }) ∪ {v}. Since v and v ′ are false twins in G, Q0
+is a maximal clique of G. Since Q0 ∩ W0 is obtained from Q ∩ W by replacing v ′ with v, we
+have |Q0 ∩ W0 | = |Q ∩ W | ≥ 2. By the properness of ϕ0 , Q0 ∩ W0 is not monochromatic under
+ϕ0 . Since ϕ agrees with ϕ0 on (Q ∩ W ) − {v ′ } and ϕ(v ′ ) = ϕ0 (v), Q ∩ W is not monochromatic
+under ϕ. Therefore, ϕ is a proper 2-coloring of W with respect to G.
+              / W and v ′ ∈
+    Case 3: v ∈           / W . Let W0 = W ∪{v}. Since v ∈ W0 and v ′ ∈     / W0 , our assumption
+yields a proper 2-coloring ϕ0 of W0 with respect to G. Let ϕ = ϕ0 |W . Let Q be a maximal
+clique of G such that |Q ∩ W | ≥ 2. Suppose first that v ∈   / Q. Since Q ∩ W = Q ∩ W0 and
+ϕ = ϕ0 |W , the properness of ϕ0 implies that Q ∩ W is not monochromatic under ϕ. Suppose
+otherwise that v ∈ Q and let Q0 = (Q − {v}) ∪ {v ′ }. Since v and v ′ are false twins in G, Q0 is a
+maximal clique of G. Since Q0 ∩ W0 = Q ∩ W and ϕ = ϕ0 |W , the properness of ϕ0 implies that
+Q ∩ W is not monochromatic under ϕ. Therefore, ϕ is a proper 2-coloring of W with respect to
+G.
+   As we have proved that every subset W ⊆ V (G) admits a proper 2-coloring with respect to
+G, Lemma 4.1 implies that G is balanced. This completes the proof of the lemma.
+
+
+5    Structural characterization of balanced distance-hereditary
+     graphs
+In this section, we prove the main result of this work (Theorem 5.5). The result states that,
+for distance-hereditary graphs, being balanced, being hereditary clique-Helly, and containing
+no induced 3K2 are equivalent. Thus, within this class, balanced graphs are characterized by a
+single forbidden induced subgraph.
+    The ‘only if’ implication of Theorem 5.5 is immediate. For the ‘if’ implication, by Theo-
+rem 3.5, it suffices to consider graphs of the form G = DH(T ), where T is an OVE-tree. This
+allows us to prove this implication by induction on the definition of OVE-trees. In the inductive
+step, when T = T1 ⊕α T2 with α ∈ {t, p}, we express G through Cunningham’s composition for
+undirected graphs. To assess balancedness in these cases, we first prove Proposition 5.2, which
+characterizes when a graph obtained by this composition is balanced. We then prove Proposi-
+tion 5.4, which provides assertions about the balancedness of the augmentations required when
+applying Proposition 5.2.
+    We recall Cunningham’s composition for undirected graphs [18]. Let H1 and H2 be graphs
+such that V (H1 ) ∩ V (H2 ) = {v}. For each i ∈ {1, 2}, let Gi = Hi − v and Xi = NHi (v). The
+
+
+                                                7
+composition of H1 and H2 , denoted H1 ∗ H2 , is the graph that arises from G1 ∪ G2 by adding
+all edges with one endpoint in X1 and the other in X2 .
+    Let T = T1 ⊕α T2 with α ∈ {t, p}. Let G = DH(T ). For each i ∈ {1, 2}, let Gi = DH(Ti )
+and Xi = TS(Ti ). If, for each i ∈ {1, 2}, Hi arises from Gi by adding the same vertex v with
+NHi (v) = Xi , then G = H1 ∗ H2 .
+    Below, in Proposition 5.2, we characterize when H1 ∗ H2 is balanced. This result is relevant
+in two ways. First, it is key for proving balancedness in the cases of the proof of Theorem 5.5
+where T = T1 ⊕α T2 and α ∈ {t, p}. Second, Proposition 5.2 is stated for arbitrary graphs H1
+and H2 sharing a single common vertex v and therefore gives a balancedness criterion for this
+composition beyond distance-hereditary graphs.
+    The proof of Proposition 5.2 relies on the following lemma about the maximal cliques of
+H1 ∗ H2 .
+
+Lemma 5.1. Let H1 and H2 be graphs such that V (H1 ) ∩ V (H2 ) = {v}. For each i ∈ {1, 2}, let
+Gi = Hi − v and Xi = NHi (v). Suppose that X1 and X2 are both nonempty. If Q is a maximal
+clique of H1 ∗ H2 , then one of the following assertions holds:
+
+ (i) Q is a maximal clique of Gi not contained in Xi , for some i ∈ {1, 2}.
+
+ (ii) Q = R1 ∪ R2 , where Ri is a maximal clique of Gi [Xi ] for each i ∈ {1, 2}.
+
+Proof. Let G = H1 ∗ H2 and let Q be a maximal clique of G.
+    Suppose first that Q ⊆ V (Gi ) for some i ∈ {1, 2}. Since Gi is an induced subgraph of G, Q
+is a maximal clique of Gi . Moreover, Q is not contained in Xi , since otherwise a vertex of X3−i
+would be adjacent in G to every vertex of Q, contradicting the maximality of Q in G. Thus, in
+this case, assertion (i) holds.
+    Suppose now that Q is contained in neither V (G1 ) nor V (G2 ). For each i ∈ {1, 2}, let
+Ri = Q ∩ V (Gi ). Since V (G1 ) and V (G2 ) partition V (G), we have Q = R1 ∪ R2 , where R1 and
+R2 are both nonempty. Since Q is a clique of G, R1 is complete to R2 in G. By the definition
+of H1 ∗ H2 , this implies that R1 ⊆ X1 and R2 ⊆ X2 . Since Gi is an induced subgraph of G, Ri
+is a clique of Gi [Xi ] for each i ∈ {1, 2}. Finally, for each i ∈ {1, 2}, Ri is a maximal clique of
+Gi [Xi ], since any vertex of Xi − Ri complete to Ri in Gi would also be complete to R3−i in G
+(as Xi is complete to X3−i in G and R3−i ⊆ X3−i ) and hence complete to Q in G, contradicting
+the maximality of Q in G. Therefore, in this case, assertion (ii) holds. This completes the proof
+of the lemma.
+
+   We are now ready to prove the following characterization of when H1 ∗ H2 is balanced.
+
+Proposition 5.2. Let H1 and H2 be graphs such that V (H1 )∩V (H2 ) = {v}. For each i ∈ {1, 2},
+let Xi = NHi (v) and let Hi+ be the graph that arises from Hi by adding a false twin of v. If X1
+and X2 are nonempty, then the following assertions hold:
+
+ (i) If X1 is a clique of H1 and X2 is a clique of H2 , then H1 ∗ H2 is balanced if and only if
+     H1 and H2 are balanced.
+
+ (ii) If X1 is a clique of H1 and X2 is not a clique of H2 , then H1 ∗ H2 is balanced if and only
+      if H1+ and H2 are balanced.
+
+(iii) If neither X1 is a clique of H1 nor X2 is a clique of H2 , then H1 ∗ H2 is balanced if and
+      only if H1+ and H2+ are balanced.
+
+
+
+
+                                                 8
+Proof. Throughout this proof, let G = H1 ∗ H2 , let Gi = Hi − v for each i ∈ {1, 2}, and let v ′
+denote, for each i ∈ {1, 2}, the false twin of v in Hi+ .
+     Suppose that G is balanced. Since X1 and X2 are nonempty, let xi be a vertex of X3−i for
+each i ∈ {1, 2}. For each i ∈ {1, 2}, Hi is isomorphic to G[V (Gi ) ∪ {xi }], which is balanced as
+an induced subgraph of the balanced graph G. We now show that, for each i ∈ {1, 2}, if X3−i is
+not a clique of H3−i , then Hi+ is balanced. Let i ∈ {1, 2} and suppose that X3−i is not a clique
+of H3−i . Let y and y ′ be two vertices of X3−i that are nonadjacent in H3−i . The graph Hi+
+is isomorphic to G[V (Gi ) ∪ {y, y ′ }], which is balanced as an induced subgraph of the balanced
+graph G. Hence, Hi+ is balanced. Thus, the ‘only if’ implications in assertions (i), (ii), and (iii)
+hold. It only remains to prove the ‘if’ implication in each assertion.
+     For each of the three ‘if’ implications below, let W be an arbitrary subset of V (G). By
+Lemma 4.1, to prove that G is balanced under the hypotheses of the corresponding assertion,
+it suffices to give a proper 2-coloring of W with respect to G.
+    Proof of the ‘if ’ implication in assertion (i). Suppose that X1 is a clique of H1 and X2 is
+a clique of H2 . Suppose, in addition, that H1 and H2 are balanced. For each i ∈ {1, 2}, let
+Wi = W ∩V (Gi ) if W ∩X3−i = ∅ and let Wi = (W ∩V (Gi ))∪{v} otherwise. Since Hi is balanced
+for each i ∈ {1, 2}, Lemma 4.1 yields, for each i ∈ {1, 2}, a proper 2-coloring ϕi of Wi with
+respect to Hi . If v ∈ W1 ∩ W2 , interchange the colors of ϕ2 if necessary so that ϕ1 (v) ̸= ϕ2 (v).
+Let ϕ be the 2-coloring of W such that ϕ|W ∩V (Gi ) = ϕi |W ∩V (Gi ) for each i ∈ {1, 2}. This is well
+defined because V (G1 ) and V (G2 ) partition V (G).
+    Let Q be a maximal clique of G such that |Q ∩ W | ≥ 2. Since X1 is a clique of G1 and X2
+is a clique of G2 , Lemma 5.1 implies that one of the following two cases holds for Q.
+    Case 1: Q is a maximal clique of Gi not contained in Xi , for some i ∈ {1, 2}. Hence,
+Q ∪ {v} is not a clique of Hi . Therefore, Q is a maximal clique of Hi and Q ∩ W = Q ∩ Wi .
+The properness of ϕi implies that Q ∩ Wi is not monochromatic under ϕi . Since ϕ agrees with
+ϕi on Q ∩ Wi , Q ∩ W is not monochromatic under ϕ.
+   Case 2: Q = X1 ∪ X2 . Hence, Xi ∪ {v} is a maximal clique of Hi for each i ∈ {1, 2},
+because NHi (v) = Xi . We consider the following two subcases.
+    Subcase 2.1: W ∩ X1 = ∅ or W ∩ X2 = ∅. Let i ∈ {1, 2} be such that W ∩ X3−i = ∅. Since
+Q = X1 ∪ X2 and |Q ∩ W | ≥ 2, we have Q ∩ W = Xi ∩ W and |Xi ∩ W | ≥ 2. By the definition,
+Wi = W ∩ V (Gi ). Thus, (Xi ∪ {v}) ∩ Wi = Xi ∩ W . Since Xi ∪ {v} is a maximal clique of Hi ,
+the properness of ϕi implies that Xi ∩ W is not monochromatic under ϕi . Since ϕ agrees with
+ϕi on Xi ∩ W , the equality Q ∩ W = Xi ∩ W implies that Q ∩ W is not monochromatic under
+ϕ.
+    Subcase 2.2: W ∩ X1 ̸= ∅ and W ∩ X2 ̸= ∅. By definition, v ∈ Wi for each i ∈ {1, 2}.
+Hence, (Xi ∪ {v}) ∩ Wi has at least two vertices for each i ∈ {1, 2}. Since Xi ∪ {v} is a maximal
+clique of Hi , the properness of ϕi ensures the existence of a vertex xi ∈ Xi ∩ W such that
+ϕi (xi ) ̸= ϕi (v) for each i ∈ {1, 2}. Since there are only two colors and ϕ1 (v) ̸= ϕ2 (v), it follows
+that ϕ(x1 ) ̸= ϕ(x2 ). Thus, Q ∩ W is not monochromatic under ϕ.
+   The two cases for Q above exhaust all possibilities and in each case Q ∩ W is not monochro-
+matic under ϕ. Since Q is an arbitrary maximal clique of G such that |Q ∩ W | ≥ 2, ϕ is a
+proper 2-coloring of W with respect to G. Since W is an arbitrary subset of V (G), Lemma 4.1
+implies that G is balanced. This completes the proof of the ‘if’ implication of assertion (i).
+    Proof of the ‘if ’ implication in assertion (ii). Suppose that X1 is a clique of H1 and X2 is not
+a clique of H2 . Suppose, in addition, that H1+ and H2 are balanced. Let W1 = (W ∩V (G1 ))∪{v}.
+Let W2 = W ∩ V (G2 ) if W ∩ X1 = ∅ and let W2 = (W ∩ V (G2 )) ∪ {v} otherwise. Since H1+
+and H2 are balanced, Lemma 4.1 yields a proper 2-coloring ϕ1 of W1 with respect to H1+ and
+
+                                                   9
+a proper 2-coloring ϕ2 of W2 with respect to H2 . If v ∈ W2 , interchange the colors of ϕ2 if
+necessary so that ϕ1 (v) ̸= ϕ2 (v). Let ϕ be the 2-coloring of W such that ϕ|W ∩V (Gi ) = ϕi |W ∩V (Gi )
+for each i ∈ {1, 2}.
+    Let Q be a maximal clique of G such that |Q∩W | ≥ 2. Since X1 is a clique of G1 , Lemma 5.1
+implies that one of the following two cases holds for Q.
+   Case 1: Q is a maximal clique of Gi not contained in Xi , for some i ∈ {1, 2}. If i = 1,
+then neither Q ∪ {v} nor Q ∪ {v ′ } is a clique of H1+ . Hence, Q is a maximal clique of H1+ . If
+i = 2, then Q ∪ {v} is not a clique of H2 . Hence, Q is a maximal clique of H2 . In either case,
+Q ∩ W = Q ∩ Wi . The properness of ϕi implies that Q ∩ Wi is not monochromatic under ϕi .
+Since ϕ agrees with ϕi on Q ∩ Wi , Q ∩ W is not monochromatic under ϕ.
+    Case 2: Q = X1 ∪ R2 , where R2 is a maximal clique of G2 [X2 ]. Since X1 is a clique of
+H1 , X1 ∪ {v} and X1 ∪ {v ′ } are maximal cliques of H1+ , because each of v and v ′ is adjacent
+exactly to X1 in H1+ and v and v ′ are nonadjacent in H1+ . Also, R2 ∪ {v} is a maximal clique
+of H2 , since any vertex of H2 complete to R2 ∪ {v} would belong to X2 − R2 , contradicting the
+maximality of R2 in G2 [X2 ]. We now consider subcases according to the size of X1 ∩ W .
+    Subcase 2.1: |X1 ∩ W | ≥ 2. Since (X1 ∪ {v ′ }) ∩ W1 = X1 ∩ W and X1 ∪ {v ′ } is a maximal
+clique of H1+ , the properness of ϕ1 implies that X1 ∩ W is not monochromatic under ϕ1 . Since
+X1 ∩ W ⊆ Q ∩ W and ϕ agrees with ϕ1 on X1 ∩ W , Q ∩ W is not monochromatic under ϕ.
+    Subcase 2.2: |X1 ∩ W | = 1. Let x1 be the unique vertex of X1 ∩ W . Since (X1 ∪ {v})∩ W1 =
+{x1 , v}, the properness of ϕ1 implies ϕ1 (x1 ) ̸= ϕ1 (v). Since Q = X1 ∪ R2 , the assumptions
+|X1 ∩ W | = 1 and |Q ∩ W | ≥ 2 imply that R2 ∩ W is nonempty. Moreover, since W ∩ X1 is
+nonempty, we have v ∈ W2 . Thus, the maximal clique R2 ∪ {v} of H2 has at least two vertices
+in W2 . Hence, the properness of ϕ2 ensures the existence of a vertex x2 ∈ R2 ∩ W such that
+ϕ2 (x2 ) ̸= ϕ2 (v). Since there are only two colors and ϕ1 (v) ̸= ϕ2 (v), it follows that ϕ(x1 ) ̸= ϕ(x2 ).
+Thus, Q ∩ W is not monochromatic under ϕ.
+    Subcase 2.3: X1 ∩ W = ∅. In this subcase, W2 = W ∩ V (G2 ) and Q ∩ W = R2 ∩ W . Since
+|Q ∩ W | ≥ 2, the maximal clique R2 ∪ {v} of H2 has at least two vertices in W2 . The properness
+of ϕ2 implies that Q ∩ W is not monochromatic under ϕ.
+   The two cases for Q above exhaust all possibilities and in each case Q ∩ W is not monochro-
+matic under ϕ. Since Q is an arbitrary maximal clique of G such that |Q ∩ W | ≥ 2, ϕ is a
+proper 2-coloring of W with respect to G. Since W is an arbitrary subset of V (G), Lemma 4.1
+implies that G is balanced. This completes the proof of the ‘if’ implication of assertion (ii).
+    Proof of the ‘if ’ implication in assertion (iii). Suppose that neither X1 is a clique of H1 nor
+X2 is a clique of H2 . Suppose, in addition, that H1+ and H2+ are balanced. For each i ∈ {1, 2},
+let Wi = (W ∩ V (Gi )) ∪ {v}. Since Hi+ is balanced for each i ∈ {1, 2}, Lemma 4.1 yields,
+for each i ∈ {1, 2}, a proper 2-coloring ϕi of Wi with respect to Hi+ . Interchanging the colors
+of ϕ2 if necessary, we assume that ϕ1 (v) ̸= ϕ2 (v). Let ϕ be the 2-coloring of W such that
+ϕ|W ∩V (Gi ) = ϕi |W ∩V (Gi ) for each i ∈ {1, 2}.
+    Let Q be a maximal clique of G such that |Q ∩ W | ≥ 2. By Lemma 5.1, one of the following
+two cases holds for Q.
+    Case 1: Q is a maximal clique of Gi not contained in Xi , for some i ∈ {1, 2}. Hence,
+neither Q ∪ {v} nor Q ∪ {v ′ } is a clique of Hi+ . Therefore, Q is a maximal clique of Hi+ . Since
+Q ∩ W = Q ∩ Wi , the properness of ϕi implies that Q ∩ Wi is not monochromatic under ϕi .
+Since ϕ agrees with ϕi on Q ∩ Wi , Q ∩ W is not monochromatic under ϕ.
+   Case 2: Q = R1 ∪ R2 , where Ri is a maximal clique of Gi [Xi ] for each i ∈ {1, 2}.                 We
+consider two subcases according to the sizes of R1 ∩ W and R2 ∩ W .
+
+
+                                                    10
+   Subcase 2.1: |Ri ∩ W | ≥ 2 for some i ∈ {1, 2}. The set Ri ∪ {v ′ } is a maximal clique
+of Hi+ , since any vertex of Hi+ complete to Ri ∪ {v ′ } would belong to Xi − Ri , contradicting
+the maximality of Ri in Gi [Xi ]. Since (Ri ∪ {v ′ }) ∩ Wi = Ri ∩ W , the properness of ϕi implies
+that Ri ∩ W is not monochromatic under ϕi . Since ϕ agrees with ϕi on Ri ∩ W , Q ∩ W is not
+monochromatic under ϕ.
+    Subcase 2.2: |Ri ∩ W | ≤ 1 for each i ∈ {1, 2}. Since Q ∩ W = (R1 ∩ W ) ∪ (R2 ∩ W ) and
+|Q ∩ W | ≥ 2, both R1 ∩ W and R2 ∩ W have exactly one vertex. Let xi be the unique vertex of
+Ri ∩ W for each i ∈ {1, 2}. For each i ∈ {1, 2}, the set Ri ∪ {v} is a maximal clique of Hi+ , since
+any vertex of Hi+ complete to Ri ∪ {v} would belong to Xi − Ri , contradicting the maximality
+of Ri in Gi [Xi ]. Since (Ri ∪ {v}) ∩ Wi = {xi , v}, the properness of ϕi implies ϕi (xi ) ̸= ϕi (v) for
+each i ∈ {1, 2}. Since there are only two colors and ϕ1 (v) ̸= ϕ2 (v), it follows that ϕ(x1 ) ̸= ϕ(x2 ).
+Thus, Q ∩ W is not monochromatic under ϕ.
+    The two cases for Q above exhaust all possibilities and in each case Q ∩ W is not monochro-
+matic under ϕ. Since Q is an arbitrary maximal clique of G such that |Q ∩ W | ≥ 2, ϕ is a proper
+2-coloring of W with respect to G. Since W is an arbitrary subset of V (G), Lemma 4.1 implies
+that G is balanced. This completes the proof of the ‘if’ implication of assertion (iii) and thus
+the proof of the proposition.
+
+Remark 5.3. Proposition 5.2 shows that the balancedness of H1 ∗ H2 is not determined solely
+by the balancedness of H1 and H2 . When one or both neighborhoods NHi (v) are not cliques, it
+also depends on the balancedness of the corresponding graphs Hi+ arising by adding a false twin
+of v. Consequently, any attempt to use a split decomposition tree to determine balancedness in
+general would have to keep track of these one-vertex augmentations Hi+ , rather than only the
+balancedness of H1 and H2 .
+
+    In the inductive proof of Theorem 5.5, applying Proposition 5.2 requires balancedness infor-
+mation for the augmentations of the graphs Gi = DH(Ti ) obtained by adding a vertex v with
+neighborhood TS(Ti ) and, when needed, by adding a false twin of v. The following proposition
+provides the assertions about the balancedness of these augmentations needed in that proof.
+
+Proposition 5.4. Let T be an OVE-tree. Let G = DH(T ), let H be the graph that arises from
+G by adding a vertex v such that NH (v) = TS(T ), and let H + be the graph that arises from H
+by adding a false twin v ′ of v. If G is balanced, then both the following assertions hold:
+
+ (i) if no induced 3K2 of H + contains both v and v ′ , then H + is balanced; and
+
+ (ii) if no induced 3K2 of H contains v, then H is balanced.
+
+Proof. Let T be an OVE-tree and let G, H, and H + be as in the statement. We prove by
+induction on the definition of OVE-trees that if G is balanced, then both assertions (i) and (ii)
+hold. The two assertions are proved simultaneously: in the inductive step, assertion (i) for
+T = T1 ⊕α T2 is proved using assertion (i) for T1 and T2 , while assertion (ii) for T is proved
+using, as needed, assertions (i) and (ii) for T1 and T2 , and assertion (i) already proved for the
+same tree T .
+    If T has exactly one vertex, then G = K1 , H = K2 , and H + = P3 . As H and H + are
+balanced, both assertions (i) and (ii) hold.
+    For the rest of the proof, suppose that T = T1 ⊕α T2 with α ∈ {f, t, p} and that G is balanced.
+For each i ∈ {1, 2}, let Gi = DH(Ti ) and let Xi = TS(Ti ). For each i ∈ {1, 2}, let Hi be the
+graph that arises from Gi by adding a vertex v such that NHi (v) = Xi and let Hi+ be the
+graph that arises from Hi by adding a false twin v ′ of v. By Remark 3.4, for each i ∈ {1, 2},
+Gi = G[V (Ti )] and thus Gi is balanced as an induced subgraph of the balanced graph G. By
+
+                                                  11
+the induction hypothesis, for each i ∈ {1, 2}, both assertions (i) and (ii) hold for Ti . Notice
+that, if α ∈ {t, p}, then, by Definition 3.3, G = H1 ∗ H2 .
+Proof of assertion (i). Assume that no induced 3K2 of H + contains both v and v ′ . We will
+prove that H + is balanced. By Lemma 4.2, it suffices to show that every subset W of V (H + )
+such that v ∈ W and v ′ ∈ / W admits a proper 2-coloring with respect to H + . Let W be such
+a subset. For each i ∈ {1, 2}, let Wi = W ∩ V (Hi ). Since v ∈ W , for each i ∈ {1, 2}, we have
+Wi = (W ∩ V (Gi )) ∪ {v}. Since v ′ ∈ / W , we also have Wi = W ∩ V (Hi+ ) for each i ∈ {1, 2}.
+In the cases and subcases below, we will define ϕ by prescribing its values either on W1 and
+W2 −{v}, or on W1 −{v} and W2 . Since W1 ∪W2 = W and W1 ∩W2 = {v}, each such 2-coloring
+ϕ will be well defined.
+    We first prove a claim that will be used in the case analysis.
+    Claim A: For every i ∈ {1, 2}, except possibly when both α = p and i = 2, Hi+ is balanced.
+Let i ∈ {1, 2} and suppose that (α, i) ̸= (p, 2). Thus, by Definition 3.3, we have Hi+ =
+H + [V (Gi ) ∪ {v, v ′ }]. Since Hi+ is an induced subgraph of H + , the assumption on H + implies
+that no induced 3K2 of Hi+ contains both v and v ′ . Hence, by assertion (i) for Ti , Hi+ is
+balanced.
+   We first consider three cases according to the value of α.
+    Case 1: α = f.       By Claim A, Hi+ is balanced for each i ∈ {1, 2}. Hence, Lemma 4.1
+yields, for each i ∈ {1, 2}, a proper 2-coloring ϕi of Wi with respect to Hi+ . Interchanging the
+colors of ϕ2 if necessary, we assume that ϕ1 (v) = ϕ2 (v). Let ϕ be the 2-coloring of W such that
+ϕ|W1 = ϕ1 and ϕ|W2 −{v} = ϕ2 |W2 −{v} . Since ϕ1 (v) = ϕ2 (v), ϕ agrees with ϕi on Wi for each
+i ∈ {1, 2}. Let Q be a maximal clique of H + such that |Q ∩ W | ≥ 2. In this case, there are no
+edges of H + with one endpoint in V (G1 ) and the other in V (G2 ). Hence, Q ⊆ V (Hi+ ) for some
+i ∈ {1, 2}. As Hi+ is an induced subgraph of H + , Q is maximal in Hi+ . Since Q ∩ W = Q ∩ Wi
+and |Q ∩ W | ≥ 2, the properness of ϕi implies that Q ∩ Wi is not monochromatic under ϕi .
+Since ϕ agrees with ϕi on Wi , Q ∩ W is not monochromatic under ϕ. Since Q is an arbitrary
+maximal clique of H + such that |Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of W with respect to H + .
+    Case 2: α = t. By Claim A, Hi+ is balanced for each i ∈ {1, 2}. Hence, Lemma 4.1 yields,
+for each i ∈ {1, 2}, a proper 2-coloring ϕi of Wi with respect to Hi+ .
+    We first show that X1 is a clique of G1 or X2 is a clique of G2 . Suppose, for a contradiction,
+that neither X1 is a clique of G1 nor X2 is a clique of G2 . Let x1 and y1 be two vertices of X1
+that are nonadjacent in G1 and let x2 and y2 be two vertices of X2 that are nonadjacent in G2 .
+Since α = t, X1 is complete to X2 in G. Therefore, {x1 , y1 , x2 , y2 , v, v ′ } induces 3K2 in H + .
+This contradicts the assumption that no induced 3K2 of H + contains both v and v ′ .
+    By symmetry, suppose that X1 is a clique of G1 . Hence, X1 ∪ {v} and X1 ∪ {v ′ } are
+maximal cliques of H1+ , because each of v and v ′ is adjacent exactly to X1 in H1+ and v and v ′
+are nonadjacent in H1+ .
+    We next prove a claim about maximal cliques contained in neither V (G1 ) nor V (G2 ) that
+will be used in the subcases below.
+    Claim B: If Q is a maximal clique of H + contained in neither V (G1 ) nor V (G2 ), then
+Q = X1 ∪ R2 ∪ {u}, where R2 is a maximal clique of G2 [X2 ] and u ∈ {v, v ′ }. In particular,
+Q − X1 equals R2 ∪ {u}, which is a maximal clique of H2+ . Let Q be a maximal clique of H +
+contained in neither V (G1 ) nor V (G2 ). Since v and v ′ are nonadjacent in H + , Q contains at
+most one of them. We first show that Q contains one of them. Suppose otherwise. Thus,
+Q ⊆ V (G) and, since G is an induced subgraph of H + , Q is a maximal clique of G. Since Q is
+contained in neither V (G1 ) nor V (G2 ), Lemma 5.1 implies that Q ⊆ X1 ∪ X2 . Hence, Q ∪ {v}
+is a clique of H + , contradicting the maximality of Q in H + . Thus, Q contains exactly one of v
+
+
+                                                 12
+and v ′ . Let u be this vertex. Moreover, (Q − {u}) ∩ V (Gi ) ̸= ∅ for each i ∈ {1, 2}. Indeed, if
+(Q − {u}) ∩ V (Gi ) = ∅ for some i ∈ {1, 2}, then Q − {u} ⊆ X3−i and hence any vertex of Xi
+would be complete to Q in H + , contradicting the maximality of Q in H + . Therefore, Q − {u}
+is a maximal clique of G, since any vertex of G complete to Q − {u} in G would have to lie in
+X1 ∪ X2 (because Q − {u} meets both V (G1 ) and V (G2 )) and would also be adjacent to u in
+H + , contradicting the maximality of Q in H + . Since Q − {u} is contained in neither V (G1 )
+nor V (G2 ) and X1 is a clique of G1 , Lemma 5.1 implies that Q − {u} = X1 ∪ R2 , where R2 is a
+maximal clique of G2 [X2 ]. Hence, Q = X1 ∪ R2 ∪ {u}. Finally, Q − X1 equals R2 ∪ {u}, which
+is a maximal clique of H2+ because NH + (u) = X2 . This proves the claim.
+                                          2
+   We now consider three subcases according to the size of X1 ∩ W .
+     Subcase 2.1: |X1 ∩ W | ≥ 2.       Let ϕ be the 2-coloring of W such that ϕ|W1 = ϕ1 and
+ϕ|W2 −{v} = ϕ2 |W2 −{v} . Let Q be a maximal clique of H + such that |Q ∩ W | ≥ 2. Suppose
+first that Q ⊆ V (Gi ) for some i ∈ {1, 2}. Thus, Q is a maximal clique of Hi+ , since Hi+ =
+H + [V (Gi ) ∪ {v, v ′ }]. Since Q ∩ W = Q ∩ Wi , the properness of ϕi implies that Q ∩ W is
+not monochromatic under ϕi . As ϕ agrees with ϕi on Q ∩ W , Q ∩ W is not monochromatic
+under ϕ. It only remains to consider the case where Q is contained in neither V (G1 ) nor
+V (G2 ). Thus, by Claim B, we have X1 ⊆ Q. Since X1 ∪ {v ′ } is a maximal clique of H1+ and
+(X1 ∪ {v ′ }) ∩ W1 = X1 ∩ W , the properness of ϕ1 implies that X1 ∩ W is not monochromatic
+under ϕ1 . Since X1 ∩ W ⊆ Q ∩ W and ϕ agrees with ϕ1 on W1 , Q ∩ W is not monochromatic
+under ϕ. Since Q is an arbitrary maximal clique of H + such that |Q ∩ W | ≥ 2, ϕ is a proper
+2-coloring of W with respect to H + .
+    Subcase 2.2: |X1 ∩ W | = 1. Let w1 be the unique vertex of X1 ∩ W . Since X1 ∪ {v} is
+a maximal clique of H1+ , the properness of ϕ1 applied to (X1 ∪ {v}) ∩ W1 = {w1 , v} implies
+ϕ1 (w1 ) ̸= ϕ1 (v). Interchanging the colors of ϕ2 if necessary, we assume that ϕ2 (v) = ϕ1 (w1 ).
+Let ϕ be the 2-coloring of W such that ϕ|W1 = ϕ1 and ϕ|W2 −{v} = ϕ2 |W2 −{v} . Let Q be a
+maximal clique of H + such that |Q ∩ W | ≥ 2. Suppose first that Q ⊆ V (Gi ) for some i ∈ {1, 2}.
+Thus, Q is a maximal clique of Hi+ , since Hi+ = H + [V (Gi ) ∪ {v, v ′ }]. Since Q ∩ W = Q ∩ Wi ,
+the properness of ϕi implies that Q ∩ W is not monochromatic under ϕi . As ϕ agrees with ϕi
+on Q ∩ W , Q ∩ W is not monochromatic under ϕ. It only remains to consider the case where Q
+is contained in neither V (G1 ) nor V (G2 ). Thus, by Claim B, there exist a maximal clique R2 of
+G2 [X2 ] and a vertex u ∈ {v, v ′ } such that Q = X1 ∪ R2 ∪ {u} and R2 ∪ {u} is a maximal clique of
+H2+ . Since X1 ∩W = {w1 }, we have w1 ∈ Q∩W . If u = v, then ϕ(v) = ϕ1 (v) ̸= ϕ1 (w1 ) = ϕ(w1 ),
+so Q ∩ W is not monochromatic under ϕ. It only remains to consider the case where u = v ′ .
+Let Q′ = R2 ∪ {v}. Since R2 ∪ {v ′ } is a maximal clique of H2+ and v and v ′ are false twins
+in H2+ , Q′ is also a maximal clique of H2+ . Since |Q ∩ W | ≥ 2, X1 ∩ W = {w1 }, and v ′ ∈   / W,
+                                                   ′
+R2 ∩ W is nonempty. Since v ∈ W , we have |Q ∩ W | ≥ 2. Thus, the properness of ϕ2 ensures
+the existence of a vertex w2 ∈ R2 ∩ W such that ϕ2 (w2 ) ̸= ϕ2 (v). Hence, w2 ∈ Q ∩ W and
+ϕ(w2 ) = ϕ2 (w2 ) ̸= ϕ2 (v) = ϕ1 (w1 ) = ϕ(w1 ). Thus, Q ∩ W is not monochromatic under ϕ. Since
+Q is an arbitrary maximal clique of H + such that |Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of W
+with respect to H + .
+     Subcase 2.3: X1 ∩ W = ∅. Let ϕ be the 2-coloring of W such that ϕ|W1 −{v} = ϕ1 |W1 −{v}
+and ϕ|W2 = ϕ2 . Let Q be a maximal clique of H + such that |Q∩W | ≥ 2. Suppose first that Q ⊆
+V (Gi ) for some i ∈ {1, 2}. Thus, Q is a maximal clique of Hi+ , since Hi+ = H + [V (Gi ) ∪ {v, v ′ }].
+Since Q ∩ W = Q ∩ Wi , the properness of ϕi implies that Q ∩ W is not monochromatic under
+ϕi . As ϕ agrees with ϕi on Q ∩ W , Q ∩ W is not monochromatic under ϕ. It only remains
+to consider the case where Q is contained in neither V (G1 ) nor V (G2 ). Thus, by Claim B,
+Q − X1 is a maximal clique of H2+ . Since X1 ∩ W = ∅, we have Q ∩ W = (Q − X1 ) ∩ W2 . Since
+|Q ∩ W | ≥ 2, the properness of ϕ2 implies that (Q − X1 ) ∩ W2 is not monochromatic under ϕ2 .
+
+
+                                                  13
+Since ϕ agrees with ϕ2 on W2 , Q ∩ W is not monochromatic under ϕ. Since Q is an arbitrary
+maximal clique of H + such that |Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of W with respect to H + .
+    The three subcases above cover all possibilities and, in each of them, W admits a proper
+2-coloring with respect to H + .
+   Case 3: α = p. By Claim A, H1+ is balanced. Hence, Lemma 4.1 yields a proper 2-coloring
+ϕ1 of W1 with respect to H1+ .
+   We first consider two subcases according to whether or not G2 [X2 ] contains an induced C4 .
+     Subcase 3.1: G2 [X2 ] contains no induced C4 . Notice that, if some induced 3K2 of H2+
+contained both v and v ′ , then the four vertices other than v and v ′ would have to lie in X2 and
+would induce a C4 in G2 [X2 ], a contradiction. Thus, no induced 3K2 of H2+ contains both v
+and v ′ . By assertion (i) for T2 , H2+ is balanced. Hence, Lemma 4.1 yields a proper 2-coloring
+ϕ2 of W2 with respect to H2+ . Interchanging the colors of ϕ2 if necessary, we assume that
+ϕ1 (v) ̸= ϕ2 (v). Let ϕ be the 2-coloring of W such that ϕ|W1 = ϕ1 and ϕ|W2 −{v} = ϕ2 |W2 −{v} .
+     Let Q be a maximal clique of H + such that |Q ∩ W | ≥ 2. Suppose first that Q ⊆ V (H1+ ).
+Thus, Q is a maximal clique of H1+ , since H1+ is an induced subgraph of H + . Since Q ∩ W =
+Q ∩ W1 and |Q ∩ W | ≥ 2, the properness of ϕ1 implies that Q ∩ W1 is not monochromatic
+under ϕ1 . Since ϕ agrees with ϕ1 on W1 , Q ∩ W is not monochromatic under ϕ. Suppose now
+that Q ⊆ V (G2 ). Thus, Q is a maximal clique of G2 . In fact, Q is a maximal clique of H2+ ,
+since otherwise one of v and v ′ would be complete to Q, forcing Q ⊆ X2 and thus Q ∪ {x1 }
+would be a clique of H + for any x1 ∈ X1 , contradicting the maximality of Q in H + . Since
+Q ∩ W = Q ∩ (W2 − {v}) and |Q ∩ W | ≥ 2, the properness of ϕ2 implies that Q ∩ W is not
+monochromatic under ϕ2 . Since ϕ agrees with ϕ2 on W2 − {v}, Q ∩ W is not monochromatic
+under ϕ.
+     It only remains to consider the case where Q is contained in neither V (H1+ ) nor V (G2 ).
+Since V (H1+ ) and V (G2 ) partition V (H + ), Q meets both V (H1+ ) and V (G2 ). As neither v nor
+v ′ is adjacent in H + to a vertex of G2 , Q meets both V (G1 ) and V (G2 ). Since α = p, the only
+edges of H + with one endpoint in V (G1 ) and the other in V (G2 ) have one endpoint in X1 and
+the other in X2 . Hence, Q ⊆ X1 ∪ X2 . Thus, Q ⊆ V (G). Since G is an induced subgraph of
+H + , Q is a maximal clique of G. Since Q meets both V (G1 ) and V (G2 ), Lemma 5.1 implies
+that Q = R1 ∪ R2 , where Ri is a maximal clique of Gi [Xi ] for each i ∈ {1, 2}. If |Ri ∩ W | ≥ 2
+for some i ∈ {1, 2}, then Ri ∪ {v ′ } is a maximal clique of Hi+ , because Ri is maximal in Gi [Xi ]
+and v ′ is adjacent exactly to Xi in Hi+ . Since (Ri ∪ {v ′ }) ∩ Wi = Ri ∩ W , the properness of ϕi
+implies that Ri ∩ W is not monochromatic under ϕi . Since Ri ∩ W ⊆ Q ∩ W and ϕ agrees with
+ϕi on Wi − {v}, Q ∩ W is not monochromatic under ϕ. It only remains to consider the case
+where |Ri ∩ W | = 1 for each i ∈ {1, 2}. Let wi be the unique vertex of Ri ∩ W for each i ∈ {1, 2}.
+Moreover, for each i ∈ {1, 2}, Ri ∪ {v} is a maximal clique of Hi+ and (Ri ∪ {v}) ∩ Wi = {v, wi }.
+Hence, ϕi (v) ̸= ϕi (wi ) for each i ∈ {1, 2}. Since ϕ1 (v) ̸= ϕ2 (v) and there are only two colors,
+it follows that ϕ(w1 ) ̸= ϕ(w2 ). Thus, Q ∩ W is not monochromatic under ϕ. Since Q is an
+arbitrary maximal clique of H + such that |Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of W with
+respect to H + .
+   Subcase 3.2: G2 [X2 ] contains an induced C4 . We first prove that X1 is a clique of G1 .
+Suppose, for a contradiction, that X1 contains two vertices x and x′ that are nonadjacent in G1 .
+Let C be a subset of X2 that induces a C4 in G2 . Since α = p, every vertex of X1 is adjacent in
+G to every vertex of X2 . Hence, C ∪ {x, x′ } induces 3K2 in G, contradicting the balancedness
+of G. Thus, X1 is a clique of G1 . Hence, X1 ∪ {v} and X1 ∪ {v ′ } are maximal cliques of H1+ ,
+because each of v and v ′ is adjacent exactly to X1 in H1+ and v and v ′ are nonadjacent in H1+ .
+   Since X1 is nonempty, let x be a vertex of X1 . Since α = p, the graph H2 is isomorphic to
+G[V (G2 ) ∪ {x}]. Thus, as G is balanced, H2 is balanced. Hence, Lemma 4.1 yields a proper
+
+
+                                                14
+2-coloring ϕ2 of W2 with respect to H2 . Since H2 is balanced, its clique hypergraph C(H2 ) is
+balanced. Theorem 2.2 yields a proper 2-coloring ψ2 of the induced subhypergraph C(H2 )W2 −{v} .
+    We prove three claims that will be used in the subcases below.
+    Claim C: If Q is a maximal clique of H2 contained in V (G2 ) and |Q ∩ W | ≥ 2, then Q ∩ W
+is not monochromatic under ψ2 . Indeed, since W2 − {v} = W ∩ V (G2 ) and Q ⊆ V (G2 ), we have
+Q ∩ W = Q ∩ (W2 − {v}). Hence, |Q ∩ (W2 − {v})| ≥ 2 and, by the choice of ψ2 , Q ∩ (W2 − {v})
+is not monochromatic under ψ2 . Therefore, Q ∩ W is not monochromatic under ψ2 . This proves
+the claim.
+    Claim D: If Q is a maximal clique of H + and Q ⊆ V (G2 ), then Q is a maximal clique of
+H2 . Since G2 is an induced subgraph of H + , Q is a maximal clique of G2 . Thus, if Q were not
+maximal in H2 , then v would be complete to Q in H2 and hence Q ⊆ X2 . Since X1 is nonempty
+and complete to X2 in H + , any vertex of X1 would be complete to Q in H + , contradicting the
+maximality of Q in H + . Thus, Q is a maximal clique of H2 . This proves the claim.
+     Claim E: If Q is a maximal clique of H + contained in neither V (H1+ ) nor V (G2 ), then
+Q = X1 ∪ R2 , where R2 is a maximal clique of G2 [X2 ] and R2 ∪ {v} is a maximal clique of H2 .
+Since V (H1+ ) and V (G2 ) partition V (H + ), Q meets both V (H1+ ) and V (G2 ). As neither v nor
+v ′ is adjacent in H + to a vertex of G2 , Q meets both V (G1 ) and V (G2 ) and is contained in
+V (G). Since G is an induced subgraph of H + , Q is a maximal clique of G. Since X1 is a clique
+of G1 , Lemma 5.1 implies that Q = X1 ∪ R2 , where R2 is a maximal clique of G2 [X2 ]. Since
+NH2 (v) = X2 , the maximality of R2 in G2 [X2 ] implies that R2 ∪ {v} is a maximal clique of H2 .
+This proves the claim.
+   We now consider three subcases according to the size of X1 ∩ W .
+    Subcase 3.2.1: |X1 ∩ W | ≥ 2. Let ϕ be the 2-coloring of W such that ϕ|W1 = ϕ1 and
+ϕ|W2 −{v} = ψ2 . Let Q be a maximal clique of H + such that |Q ∩ W | ≥ 2. Suppose first that
+Q ⊆ V (H1+ ). Since H1+ is an induced subgraph of H + , Q is a maximal clique of H1+ . Since
+Q ∩ W = Q ∩ W1 , the properness of ϕ1 implies that Q ∩ W is not monochromatic under ϕ1 and
+hence not monochromatic under ϕ. Suppose now that Q ⊆ V (G2 ). By Claim D, Q is a maximal
+clique of H2 . By Claim C, Q ∩ W is not monochromatic under ψ2 . Since Q ∩ W ⊆ W2 − {v}
+and ϕ agrees with ψ2 on W2 − {v}, Q ∩ W is not monochromatic under ϕ. It only remains to
+consider the case where Q is contained in neither V (H1+ ) nor V (G2 ). Thus, Claim E implies
+that X1 ⊆ Q. Since X1 ∪ {v ′ } is a maximal clique of H1+ and (X1 ∪ {v ′ }) ∩ W1 = X1 ∩ W , the
+properness of ϕ1 implies that X1 ∩ W is not monochromatic under ϕ1 . Since X1 ∩ W ⊆ Q ∩ W ,
+Q ∩ W is not monochromatic under ϕ. Since Q is an arbitrary maximal clique of H + such that
+|Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of W with respect to H + .
+    Subcase 3.2.2: |X1 ∩ W | = 1. Let w1 be the unique vertex of X1 ∩ W . Since X1 ∪ {v}
+is a maximal clique of H1+ , the properness of ϕ1 applied to (X1 ∪ {v}) ∩ W1 = {w1 , v} implies
+ϕ1 (w1 ) ̸= ϕ1 (v). Interchanging the colors of ϕ2 if necessary, we assume that ϕ2 (v) = ϕ1 (w1 ). Let
+ϕ be the 2-coloring of W such that ϕ|W1 = ϕ1 and ϕ|W2 −{v} = ϕ2 |W2 −{v} . Let Q be a maximal
+clique of H + such that |Q ∩ W | ≥ 2. Suppose first that Q ⊆ V (H1+ ). Since H1+ is an induced
+subgraph of H + , Q is a maximal clique of H1+ . Since Q ∩ W = Q ∩ W1 , the properness of ϕ1
+implies that Q ∩ W is not monochromatic under ϕ1 and hence not monochromatic under ϕ.
+Suppose now that Q ⊆ V (G2 ). By Claim D, Q is a maximal clique of H2 . Since Q∩W = Q∩W2 ,
+the properness of ϕ2 implies that Q∩W is not monochromatic under ϕ2 . Since Q∩W ⊆ W2 −{v}
+and ϕ agrees with ϕ2 on W2 − {v}, Q ∩ W is not monochromatic under ϕ. It only remains to
+consider the case where Q is contained in neither V (H1+ ) nor V (G2 ). Thus, by Claim E,
+Q = X1 ∪ R2 for some R2 ⊆ X2 such that R2 ∪ {v} is a maximal clique of H2 . Since |Q ∩ W | ≥ 2
+and X1 ∩ W = {w1 }, R2 ∩ W is nonempty. Since v ∈ W2 , we have |(R2 ∪ {v}) ∩ W2 | ≥ 2.
+The properness of ϕ2 ensures the existence of w2 ∈ R2 ∩ W such that ϕ2 (w2 ) ̸= ϕ2 (v). Hence,
+
+                                                 15
+w2 ∈ Q∩W and ϕ(w2 ) = ϕ2 (w2 ) ̸= ϕ2 (v) = ϕ1 (w1 ) = ϕ(w1 ). Thus, Q∩W is not monochromatic
+under ϕ. Since Q is an arbitrary maximal clique of H + such that |Q ∩ W | ≥ 2, ϕ is a proper
+2-coloring of W with respect to H + .
+    Subcase 3.2.3: X1 ∩ W = ∅.        Let ϕ be the 2-coloring of W such that ϕ|W1 = ϕ1 and
+ϕ|W2 −{v} = ψ2 . Let Q be a maximal clique of H + such that |Q ∩ W | ≥ 2. Suppose first that
+Q ⊆ V (H1+ ). Since H1+ is an induced subgraph of H + , Q is a maximal clique of H1+ . Since
+Q ∩ W = Q ∩ W1 , the properness of ϕ1 implies that Q ∩ W is not monochromatic under ϕ1 and
+hence not monochromatic under ϕ. Suppose now that Q ⊆ V (G2 ). By Claim D, Q is a maximal
+clique of H2 . By Claim C, Q ∩ W is not monochromatic under ψ2 . Since Q ∩ W ⊆ W2 − {v}
+and ϕ agrees with ψ2 on W2 − {v}, Q ∩ W is not monochromatic under ϕ. It only remains
+to consider the case where Q is contained in neither V (H1+ ) nor V (G2 ). Thus, by Claim E,
+Q = X1 ∪ R2 for some R2 ⊆ X2 such that R2 ∪ {v} is a maximal clique of H2 . Since X1 ∩ W = ∅,
+we have Q ∩ W = (R2 ∪ {v}) ∩ W ∩ V (G2 ). Since |Q ∩ W | ≥ 2 and R2 ∪ {v} is a maximal clique
+of H2 , the properness of ψ2 implies that Q ∩ W is not monochromatic under ψ2 and hence not
+monochromatic under ϕ. Since Q is an arbitrary maximal clique of H + such that |Q ∩ W | ≥ 2,
+ϕ is a proper 2-coloring of W with respect to H + .
+   Subcases 3.1 and 3.2 cover all possibilities in the case α = p and, in each of them, W admits
+a proper 2-coloring with respect to H + . We have reached the same conclusion in the cases
+where α = f or α = t. Since W is an arbitrary subset of V (H + ) with v ∈ W and v ′ ∈      / W,
+Lemma 4.2 implies that H + is balanced. This proves assertion (i).
+Proof of assertion (ii). Assume that no induced 3K2 of H contains v. We will prove that H is
+balanced.
+   We again consider three cases according to the value of α.
+    Case 1: α = f. Thus, Hi = H[V (Gi ) ∪ {v}] and no induced 3K2 of Hi contains v, for each
+i ∈ {1, 2}. Since assertion (ii) holds for Ti , Hi is balanced for each i ∈ {1, 2}.
+    Let W be an arbitrary subset of V (H). By Lemma 4.1, to prove that H is balanced, it
+suffices to give a proper 2-coloring of W with respect to H.
+    For each i ∈ {1, 2}, let Wi = W ∩ V (Hi ). Since both H1 and H2 are balanced, Lemma 4.1
+yields, for each i ∈ {1, 2}, a proper 2-coloring ϕi of Wi with respect to Hi . If v ∈ W , interchange
+the colors of ϕ2 if necessary so that ϕ1 (v) = ϕ2 (v). Let ϕ be the 2-coloring of W such that
+ϕ|Wi = ϕi for each i ∈ {1, 2}. This is well defined because W1 ∪W2 = W and either W1 ∩W2 = ∅
+or W1 ∩ W2 = {v} with the two colorings agreeing on v.
+    Let Q be a maximal clique of H such that |Q ∩ W | ≥ 2. In this case, there are no edges of
+H with one endpoint in V (G1 ) and the other in V (G2 ). Hence, Q ⊆ V (Hi ) for some i ∈ {1, 2}.
+Thus, as Hi is an induced subgraph of H, Q is a maximal clique of Hi . Since Q ∩ W = Q ∩ Wi
+and |Q ∩ Wi | ≥ 2, by the properness of ϕi , Q ∩ W is not monochromatic under ϕ. Since Q is
+an arbitrary maximal clique of H such that |Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of W with
+respect to H. Since W is an arbitrary subset of V (H), Lemma 4.1 implies that H is balanced
+in this case.
+    Case 2: α = t. Thus, Hi = H[V (Gi ) ∪ {v}] and no induced 3K2 of Hi contains v, for each
+i ∈ {1, 2}. Since assertion (ii) holds for Ti , Hi is balanced for each i ∈ {1, 2}.
+    Let W be an arbitrary subset of V (H). By Lemma 4.1, to prove that H is balanced, it
+suffices to give a proper 2-coloring of W with respect to H.
+    We prove three claims about maximal cliques of H that will be used in the subcases below.
+    Claim F: If Q is a maximal clique of H and Q ⊆ V (Gi ) for some i ∈ {1, 2}, then Q is a
+maximal clique of both Hi and Hi+ . Thus, as Hi is an induced subgraph of H, Q is a maximal
+clique of Hi . Moreover, Q is not contained in Xi , since otherwise Q ∪ {v} would be a clique of
+
+
+                                                 16
+Hi , contradicting the maximality of Q in Hi . As v ′ is adjacent exactly to Xi in Hi+ , the vertex
+v ′ is not complete to Q. Hence, Q is also a maximal clique of Hi+ . This proves the claim.
+     Claim G: If Q is a maximal clique of H contained in neither V (G1 ) nor V (G2 ), then
+Q = R1 ∪ R2 ∪ {v}, where Ri is a maximal clique of Gi [Xi ] for each i ∈ {1, 2}. Moreover, for
+each i ∈ {1, 2}, both Ri ∪ {v} and Ri ∪ {v ′ } are maximal cliques of Hi+ . In particular, Ri ∪ {v}
+is a maximal clique of Hi for each i ∈ {1, 2}. For each i ∈ {1, 2}, let Ri = Q ∩ V (Gi ). We first
+prove that Ri ̸= ∅ for each i ∈ {1, 2}. By symmetry, suppose, for a contradiction, that R2 = ∅.
+Since Q is not contained in V (G1 ), we have v ∈ Q. As Q is a clique and NH (v) ∩ V (G1 ) = X1 ,
+it follows that Q ⊆ X1 ∪ {v}. Since X2 is nonempty and complete to X1 ∪ {v} in H, a vertex of
+X2 is complete to Q in H, contradicting the maximality of Q in H. This contradiction proves
+that indeed R1 and R2 are nonempty.
+     For each i ∈ {1, 2}, every vertex of Ri has a neighbor outside V (Gi ) in H, because R3−i is
+nonempty and Q is a clique. Hence, Ri ⊆ Xi for each i ∈ {1, 2}. If v ∈       / Q, then Q = R1 ∪ R2
+and Q ∪ {v} is a clique of H, contradicting the maximality of Q in H. Thus, v ∈ Q and so
+Q = R1 ∪ R2 ∪ {v}. As G is an induced subgraph of H, the set Q − {v} is a clique of G.
+Moreover, Q − {v} is maximal in G, since any vertex of G complete to Q − {v} in G would
+belong to X1 ∪ X2 (because Q − {v} meets both V (G1 ) and V (G2 )) and thus would be adjacent
+to v in H, contradicting the maximality of Q in H. Hence, by Lemma 5.1, Ri is a maximal
+clique of Gi [Xi ] for each i ∈ {1, 2}. This proves the first assertion of the claim.
+     Let i ∈ {1, 2}. Since Ri ⊆ Xi , both Ri ∪ {v} and Ri ∪ {v ′ } are cliques of Hi+ . They are
+maximal because v and v ′ are nonadjacent in Hi+ and any vertex of Gi complete to one of them
+would belong to Xi − Ri and would be complete to Ri in Gi [Xi ], contradicting the maximality
+of Ri in Gi [Xi ]. Since Hi is an induced subgraph of Hi+ , it follows that Ri ∪ {v} is a maximal
+clique of Hi . Since i ∈ {1, 2} was arbitrary, this completes the proof of the claim.
+   We consider three subcases.
+    Subcase 2.1: v ∈ W . For each i ∈ {1, 2}, let Wi = W ∩ V (Hi ). Since Hi is balanced
+for each i ∈ {1, 2}, Lemma 4.1 yields, for each i ∈ {1, 2}, a proper 2-coloring ϕi of Wi with
+respect to Hi . Interchanging the colors of ϕ2 if necessary, we assume that ϕ1 (v) = ϕ2 (v). Let
+ϕ be the 2-coloring of W such that ϕ|Wi = ϕi for each i ∈ {1, 2}. This is well defined because
+W1 ∪ W2 = W , W1 ∩ W2 = {v}, and the two colorings agree on v.
+    Let Q be a maximal clique of H such that |Q ∩ W | ≥ 2. Suppose first that Q ⊆ V (Gi ) for
+some i ∈ {1, 2}. By Claim F, Q is a maximal clique of Hi . Since Q∩W = Q∩Wi , the properness
+of ϕi implies that Q ∩ W is not monochromatic under ϕi . As ϕ agrees with ϕi on Q ∩ W , Q ∩ W
+is not monochromatic under ϕ. It only remains to consider the case where Q is contained in
+neither V (G1 ) nor V (G2 ). By Claim G, Q = R1 ∪ R2 ∪ {v}, where Ri ⊆ Xi and Ri ∪ {v} is a
+maximal clique of Hi for each i ∈ {1, 2}. Since v ∈ W and |Q ∩ W | ≥ 2, there is some i ∈ {1, 2}
+such that (Ri ∪ {v}) ∩ Wi has at least two vertices. By the properness of ϕi , (Ri ∪ {v}) ∩ Wi is
+not monochromatic under ϕi . Since ϕ agrees with ϕi on Wi and (Ri ∪ {v}) ∩ Wi ⊆ Q ∩ W , it
+follows that Q ∩ W is not monochromatic under ϕ. Since Q is an arbitrary maximal clique of
+H such that |Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of W with respect to H in this subcase.
+    Subcase 2.2: v ∈ / W and neither G1 [X1 ] nor G2 [X2 ] contains an induced C4 . For each
+i ∈ {1, 2}, no induced 3K2 of Hi+ contains both v and v ′ , since otherwise the four remaining
+vertices would lie in Xi and induce a C4 in Gi [Xi ]. Thus, by assertion (i) for Ti , Hi+ is balanced
+for each i ∈ {1, 2}.
+    For each i ∈ {1, 2}, let Wi = (W ∩ V (Gi )) ∪ {v}. Since Hi+ is balanced for each i ∈
+{1, 2}, Lemma 4.1 yields, for each i ∈ {1, 2}, a proper 2-coloring ϕi of Wi with respect to
+Hi+ . Interchanging the colors of ϕ2 if necessary, we assume that ϕ1 (v) ̸= ϕ2 (v). Let ϕ be the
+2-coloring of W such that ϕ|W ∩V (Gi ) = ϕi |W ∩V (Gi ) for each i ∈ {1, 2}. This is well defined
+
+
+                                                 17
+because W ⊆ V (G) and V (G1 ) and V (G2 ) partition V (G).
+    Let Q be a maximal clique of H such that |Q ∩ W | ≥ 2. Suppose first that Q ⊆ V (Gi )
+for some i ∈ {1, 2}. By Claim F, Q is a maximal clique of Hi+ . Since Q ∩ W = Q ∩ Wi , the
+properness of ϕi implies that Q ∩ W is not monochromatic under ϕi . As ϕ agrees with ϕi on
+Q ∩ W , Q ∩ W is not monochromatic under ϕ. It only remains to consider the case where Q
+is contained in neither V (G1 ) nor V (G2 ). By Claim G, Q = R1 ∪ R2 ∪ {v}, where, for each
+i ∈ {1, 2}, Ri is a maximal clique of Gi [Xi ] and both Ri ∪ {v} and Ri ∪ {v ′ } are maximal
+cliques of Hi+ . Since v ∈   / W , it follows that Q ∩ W = (R1 ∩ W ) ∪ (R2 ∩ W ). Suppose first
+that |Ri ∩ W | ≥ 2 for some i ∈ {1, 2}. Since (Ri ∪ {v ′ }) ∩ Wi = Ri ∩ W , the properness of ϕi
+implies that Ri ∩ W is not monochromatic under ϕi . Since ϕ agrees with ϕi on Ri ∩ W and
+Ri ∩ W ⊆ Q ∩ W , it follows that Q ∩ W is not monochromatic under ϕ. It only remains to
+consider the case where |Ri ∩W | ≤ 1 for each i ∈ {1, 2}. Since |Q∩W | ≥ 2, we have |Ri ∩W | = 1
+for each i ∈ {1, 2}. Let wi be the unique vertex of Ri ∩ W . Since (Ri ∪ {v}) ∩ Wi = {wi , v}, the
+properness of ϕi implies that ϕi (wi ) ̸= ϕi (v) for each i ∈ {1, 2}. As there are only two colors
+and ϕ1 (v) ̸= ϕ2 (v), it follows that ϕ(w1 ) ̸= ϕ(w2 ). Thus, Q ∩ W is not monochromatic under ϕ.
+Since Q is an arbitrary maximal clique of H such that |Q ∩ W | ≥ 2, ϕ is a proper 2-coloring of
+W with respect to H in this subcase.
+    Subcase 2.3: v ∈  / W and Gi [Xi ] contains an induced C4 for some i ∈ {1, 2}. By symmetry,
+suppose that G1 [X1 ] contains an induced C4 . We first show that X2 is a clique of G2 . Suppose,
+for a contradiction, that X2 contains two vertices x2 and y2 that are nonadjacent in G2 . Let C
+be a subset of X1 inducing a C4 in G1 . Since X1 is complete to X2 in G, C ∪ {x2 , y2 } induces
+3K2 in G, contradicting the balancedness of G. Hence, X2 is a clique of G2 . In particular,
+G2 [X2 ] contains no induced C4 . Therefore, by assertion (i) for T2 , H2+ is balanced.
+    Let W1 = W ∩ V (G1 ), let W1v = (W ∩ V (G1 )) ∪ {v}, and let W2 = (W ∩ V (G2 )) ∪ {v}.
+Since H1 and H2+ are balanced, Lemma 4.1 yields a proper 2-coloring ϕ1 of W1 with respect to
+H1 , a proper 2-coloring ϕv1 of W1v with respect to H1 , and a proper 2-coloring ϕ2 of W2 with
+respect to H2+ . If |X2 ∩ W | = 1, let w2 be the unique vertex of X2 ∩ W and interchange the
+colors of ϕv1 if necessary so that ϕv1 (v) = ϕ2 (w2 ). Let ϕ be the 2-coloring of W defined as follows.
+If |X2 ∩ W | = 1, set ϕ|W ∩V (G1 ) = ϕv1 |W ∩V (G1 ) and ϕ|W ∩V (G2 ) = ϕ2 |W ∩V (G2 ) . Otherwise, set
+ϕ|W ∩V (G1 ) = ϕ1 and ϕ|W ∩V (G2 ) = ϕ2 |W ∩V (G2 ) .
+    Let Q be a maximal clique of H such that |Q ∩ W | ≥ 2. Suppose first that Q ⊆ V (G1 ). By
+Claim F, Q is a maximal clique of H1 . Since Q ⊆ V (G1 ), we have Q ∩ W = Q ∩ W1 = Q ∩ W1v .
+If |X2 ∩ W | = 1, then the properness of ϕv1 implies that Q ∩ W is not monochromatic under ϕv1
+and, since ϕ agrees with ϕv1 on Q ∩ W , Q ∩ W is not monochromatic under ϕ. If |X2 ∩ W | ̸= 1,
+then the properness of ϕ1 implies that Q∩W is not monochromatic under ϕ1 and, since ϕ agrees
+with ϕ1 on Q ∩ W , Q ∩ W is not monochromatic under ϕ. Suppose now that Q ⊆ V (G2 ). By
+Claim F, Q is a maximal clique of H2+ . Since Q ∩ W = Q ∩ W2 , the properness of ϕ2 implies
+that Q ∩ W is not monochromatic under ϕ2 . As ϕ agrees with ϕ2 on Q ∩ W , Q ∩ W is not
+monochromatic under ϕ. It only remains to consider the case where Q is contained in neither
+V (G1 ) nor V (G2 ). Since X2 is a clique of G2 , Claim G implies that Q = R1 ∪X2 ∪{v}, where R1
+is a maximal clique of G1 [X1 ], X2 ∪ {v ′ } is a maximal clique of H2+ , and R1 ∪ {v} is a maximal
+clique of H1 . Suppose first that |X2 ∩ W | ≥ 2. Since (X2 ∪ {v ′ }) ∩ W2 = X2 ∩ W , the properness
+of ϕ2 implies that X2 ∩ W is not monochromatic under ϕ2 . Since ϕ agrees with ϕ2 on X2 ∩ W
+and X2 ∩ W ⊆ Q ∩ W , it follows that Q ∩ W is not monochromatic under ϕ. Suppose next that
+X2 ∩ W = ∅. In this case, Q ∩ W = R1 ∩ W . Since (R1 ∪ {v}) ∩ W1 = R1 ∩ W = Q ∩ W , the
+properness of ϕ1 implies that Q ∩ W is not monochromatic under ϕ1 . As ϕ agrees with ϕ1 on
+Q ∩ W , Q ∩ W is not monochromatic under ϕ. Finally, suppose that |X2 ∩ W | = 1 and let w2
+be the unique vertex of X2 ∩ W . Since |Q ∩ W | ≥ 2 and X2 ∩ W = {w2 }, R1 ∩ W is nonempty.
+Since (R1 ∪ {v}) ∩ W1v contains v and at least one vertex of R1 ∩ W , by the properness of ϕv1 ,
+
+
+                                                  18
+there exists a vertex w1 ∈ R1 ∩ W such that ϕv1 (w1 ) ̸= ϕv1 (v) = ϕ2 (w2 ). Hence, Q ∩ W is not
+monochromatic under ϕ. Since Q is an arbitrary maximal clique of H such that |Q ∩ W | ≥ 2,
+ϕ is a proper 2-coloring of W with respect to H in this subcase.
+    The three subcases above cover all possibilities and, in each of them, W admits a proper
+2-coloring with respect to H. Since W is an arbitrary subset of V (H), Lemma 4.1 implies that
+H is balanced in this case.
+    Case 3: α = p. We first prove that no induced 3K2 of H + contains both v and v ′ . Suppose,
+for a contradiction, that such an induced subgraph exists. Since v and v ′ are false twins with
+common neighborhood TS(T ) = X1 , the other four vertices lie in X1 and induce a C4 in G1 [X1 ].
+By Remark 3.4, X2 is nonempty. Let x2 be a vertex of X2 . Since α = p, x2 is adjacent in H to
+every vertex of X1 and is nonadjacent to v in H. Thus, replacing v ′ by x2 produces an induced
+3K2 of H containing v, contradicting the assumption that no induced 3K2 of H contains v.
+Hence, no induced 3K2 of H + contains both v and v ′ . By assertion (i), already proved for
+T , H + is balanced. Since H = H + − v ′ and the class of balanced graphs is hereditary, H is
+balanced in this case.
+    The three cases above prove assertion (ii). Together with the proof of assertion (i), this shows
+that, assuming G is balanced and that both assertions hold for T1 and T2 , both assertions hold
+for T . Since the base case was proved at the beginning, this completes the induction and the
+proof of the proposition.
+
+    The following theorem is the main result of this work. It characterizes balancedness within
+the class of distance-hereditary graphs both by the hereditary clique-Helly property and by a
+single forbidden induced subgraph.
+
+Theorem 5.5. Let G be a distance-hereditary graph. The following assertions are equivalent:
+
+ (i) G is balanced.
+
+ (ii) G is hereditary clique-Helly.
+
+(iii) G contains no induced 3K2 .
+
+Proof. The implication (i) ⇒ (ii) follows from Theorem 2.1. The implication (ii) ⇒ (iii) fol-
+lows because 3K2 is not clique-Helly. Indeed, if aa′ , bb′ , and cc′ are its nonedges, then the
+maximal cliques {a, b, c′ }, {a, b′ , c}, and {a′ , b, c} are pairwise intersecting and have empty total
+intersection.
+    It only remains to prove (iii) ⇒ (i). By Theorem 3.5, it suffices to prove that, for each
+OVE-tree T , if G = DH(T ) and G contains no induced 3K2 , then G is balanced. We proceed
+by induction on the definition of OVE-trees.
+    If T has exactly one vertex and G = DH(T ), then G has one vertex and is balanced.
+    We now consider the case where T = T1 ⊕α T2 for some α ∈ {f, t, p}. Let G = DH(T ) and
+suppose that G contains no induced 3K2 . Let Gi = DH(Ti ) and Xi = TS(Ti ) for each i ∈ {1, 2}.
+By Remark 3.4, Gi is an induced subgraph of G for each i ∈ {1, 2}. In particular, neither G1 nor
+G2 contains an induced 3K2 . Hence, by the induction hypothesis applied to Ti , Gi is balanced
+for each i ∈ {1, 2}.
+    If α = f, then G = G1 ∪ G2 . Since G1 and G2 are balanced and the maximal cliques of G
+are precisely the maximal cliques of G1 and G2 , G is balanced. Thus, in the remainder of the
+proof, we only consider the case where α ∈ {t, p}. Let v be a vertex not in V (G). For each
+i ∈ {1, 2}, let Hi be the graph that arises from Gi by adding v such that NHi (v) = Xi . Thus,
+V (H1 ) ∩ V (H2 ) = {v} and, by Definition 3.3, G = H1 ∗ H2 .
+
+
+                                                  19
+    Claim A: Hi is balanced for each i ∈ {1, 2}. Let i ∈ {1, 2}. By Remark 3.4, X3−i is
+nonempty. Let x be a vertex of X3−i . If Hi contained an induced 3K2 containing v, then
+replacing v by x would produce an induced 3K2 in G, because x has in G the same neighbors in
+V (Gi ) as v has in Hi . This contradicts the assumption that G contains no induced 3K2 . Hence,
+Hi contains no induced 3K2 containing v. Since Gi is balanced, Proposition 5.4(ii) applied to
+Ti implies that Hi is balanced. This proves the claim.
+    For each i ∈ {1, 2}, let Hi+ be the graph that arises from Hi by adding a false twin v ′ of v.
+     Claim B: For each i ∈ {1, 2}, if X3−i is not a clique of G3−i , then Hi+ is balanced. Let
+i ∈ {1, 2} and suppose that X3−i is not a clique of G3−i . Let x and x′ be two vertices of
+X3−i that are nonadjacent in G3−i . If Hi+ contained an induced 3K2 containing v and v ′ ,
+then replacing v and v ′ by x and x′ , respectively, would produce an induced 3K2 in G. This
+replacement is valid because x and x′ are nonadjacent in G and have in G the same neighbors
+in V (Gi ) as v and v ′ have in Hi+ . This contradicts the assumption that G contains no induced
+3K2 . Hence, no induced 3K2 of Hi+ contains both v and v ′ . By Proposition 5.4(i) applied to
+Ti , Hi+ is balanced. This proves the claim.
+   We now apply Proposition 5.2 according to the three possible clique alternatives for X1 in
+G1 and X2 in G2 .
+   Case 1: X1 and X2 are both cliques of G1 and G2 , respectively. In this case, since H1 and
+H2 are balanced by Claim A, Proposition 5.2(i) implies that G is balanced.
+    Case 2: For some i ∈ {1, 2}, Xi is a clique of Gi and X3−i is not a clique of G3−i . For
+this index i, Claim B implies that Hi+ is balanced. Moreover, H3−i is balanced by Claim A.
+Hence, Proposition 5.2(ii) applied to Hi and H3−i in place of H1 and H2 implies that Hi ∗ H3−i
+is balanced. Since Hi ∗ H3−i = G, G is balanced.
+   Case 3: Neither X1 is a clique of G1 nor X2 is a clique of G2 . In this case, Claim B
+applied with i = 1 and i = 2 implies that H1+ and H2+ are balanced, respectively. Hence, by
+Proposition 5.2(iii), G is balanced.
+    Together with the case α = f considered above, the three cases above complete the inductive
+step. Since the base case was proved above, this completes the induction and the proof of the
+theorem.
+
+
+6    Algorithmic aspects
+In this section, we give an explicit linear-time algorithm for deciding balancedness within the
+class of distance-hereditary graphs. Given a distance-hereditary graph, the algorithm either
+returns a vertex set inducing a 3K2 as a certificate that the graph is not balanced or concludes
+that the graph is balanced.
+    By Theorem 5.5, balancedness of a distance-hereditary graph can be recognized in O(m2 +n)
+time by applying the algorithm of Lin and Szwarcfiter [27] for recognizing hereditary clique-
+Helly graphs, where n denotes the number of vertices and m the number of edges of the graph.
+Alternatively, since every distance-hereditary graph has clique-width at most 3 and a corre-
+sponding 3-expression can be built in linear time [21], the theorem of Courcelle et al. [17]
+on LinEMSOL(τ1 )-definable optimization problems yields a linear-time algorithm that, given
+a distance-hereditary graph, finds a vertex set inducing 3K2 or concludes that none exists.
+However, the constant factors hidden in the running time of such an algorithm are huge, even
+for small clique-width bounds, and this is unavoidable for general monadic second-order formu-
+las [16, 20]. Our algorithm works directly on an OVE-tree and keeps the certificate construction
+explicit.
+
+                                                20
+   We begin by defining a tuple of auxiliary certificates associated with an OVE-tree. Let T
+be an OVE-tree, let G = DH(T ), and let X = TS(T ). A certificate tuple for T is any quadruple
+(N, C, W, S) whose components satisfy the following assertions:
+ (i) N = ∅ if and only if X is a clique of G; otherwise, N is a pair of nonadjacent vertices in
+     G[X].
+ (ii) C = ∅ if and only if G[X] contains no induced C4 ; otherwise, C is the vertex set of an
+      induced C4 in G[X].
+(iii) W = ∅ if and only if G contains no induced W4 in which the vertices of the 4-cycle lie in
+      X and the universal vertex lies in V (G) − X; otherwise, W is the vertex set of such an
+      induced W4 in G.
+(iv) S = ∅ if and only if G contains no induced 3K2 ; otherwise, S is the vertex set of an induced
+     3K2 in G.
+  We now show that a certificate tuple for T can be computed in linear time by Algorithm 1.
+We denote its output on input T by cert(T ).
+Lemma 6.1. For every OVE-tree T , the output cert(T ) of Algorithm 1 is a certificate tuple for
+T . Moreover, Algorithm 1 can be performed in linear time.
+Proof. We first prove that cert(T ) is a certificate tuple for T . Let T be an OVE-tree. We
+proceed by induction on the definition of OVE-trees. Let G = DH(T ) and X = TS(T ).
+    If T has exactly one vertex, then G has one vertex. Hence, the algorithm returns (∅, ∅, ∅, ∅),
+which is a certificate tuple for T .
+    Suppose now that T = T1 ⊕α T2 for some α ∈ {f, t, p}. Let Gi = DH(Ti ) and Xi = TS(Ti ) for
+each i ∈ {1, 2}. By the induction hypothesis, the recursive calls in lines 4 and 5 of Algorithm 1
+return certificate tuples cert(T1 ) and cert(T2 ), respectively. We will prove that the output
+cert(T ) of Algorithm 1 is a certificate tuple for T .
+    Claim A: Suppose that α ∈ {t, p}. If S is the vertex set of an induced 3K2 in G and S is
+contained in neither V (G1 ) nor V (G2 ), then, for some i ∈ {1, 2}, either S = C ∪ N , where C is
+the vertex set of an induced C4 in Gi [Xi ] and N is a pair of nonadjacent vertices of G3−i [X3−i ],
+or S = Y ∪ {x}, where Y induces in Gi a W4 in which the vertices of the 4-cycle lie in Xi ,
+the universal vertex lies in V (Gi ) − Xi , and x ∈ X3−i . Let Si = S ∩ V (Gi ) for each i ∈ {1, 2}.
+Suppose first that |S1 | ≥ 2 and |S2 | ≥ 2. Thus, for each i ∈ {1, 2}, each vertex of Si has at least
+one neighbor in S3−i and, necessarily, Si ⊆ Xi . Hence, S1 is complete to S2 in G. Consequently,
+for some i ∈ {1, 2}, Si induces a C4 in Gi [Xi ] and S3−i is a pair of nonadjacent vertices of
+G3−i [X3−i ]. Taking C = Si and N = S3−i , the first alternative holds. By symmetry, it only
+remains to consider the case where |S2 | = 1. Let x be the unique vertex of S2 . Since x has
+exactly one nonneighbor in S1 and is adjacent to the other four vertices of S1 , x belongs to X2 ,
+its nonneighbor in S1 lies in V (G1 ) − X1 , and its four neighbors in S1 lie in X1 . These four
+vertices induce a C4 , and the remaining vertex of S1 is adjacent to all of them. Thus, taking
+Y = S1 , the second alternative holds.
+    We consider three cases according to the value of α.
+    Case 1: α = f. Since vi is the root of Ti for each i ∈ {1, 2}, Remark 3.4 implies that vi ∈ Xi
+for each i ∈ {1, 2}. Moreover, since G is the disjoint union of G1 and G2 and X = X1 ∪ X2 , v1
+and v2 are nonadjacent vertices in G[X] and every induced C4 in G[X], every induced W4 of
+the type described in (iii), and every induced 3K2 in G is contained in either G1 or G2 . Hence,
+the assignments in lines 7–10 make assertions (i)–(iv) in the definition of a certificate tuple for
+T hold.
+
+                                                 21
+ Algorithm 1: cert(T )
+   Input: An OVE-tree T .
+   Output: A certificate tuple for T .
+ 1 if |V (T )| = 1 then return (∅, ∅, ∅, ∅)
+ 2 else
+ 3     Let T1 , T2 , and α be such that T = T1 ⊕α T2 and let vi be the root of Ti for each
+         i ∈ {1, 2}
+ 4     (N (1) , C (1) , W (1) , S (1) ) ← cert(T1 )
+ 5     (N (2) , C (2) , W (2) , S (2) ) ← cert(T2 )
+ 6     if α = f then
+ 7          N ← {v1 , v2 }
+ 8          if C (1) ̸= ∅ then C ← C (1) else C ← C (2)
+ 9          if W (1) ̸= ∅ then W ← W (1) else W ← W (2)
+10          if S (1) ̸= ∅ then S ← S (1) else S ← S (2)
+11    else
+12       if α = t then
+13           if N (1) ̸= ∅ then N ← N (1) else N ← N (2)
+14           if C (1) ̸= ∅ then C ← C (1)
+15           else if C (2) ̸= ∅ then C ← C (2)
+16           else if N (1) ̸= ∅ and N (2) ̸= ∅ then C ← N (1) ∪ N (2)
+17           else C ← ∅
+18           if W (1) ̸= ∅ then W ← W (1) else W ← W (2)
+19        else if α = p then
+20           N ← N (1)
+21           C ← C (1)
+22           if C (1) ̸= ∅ then W ← C (1) ∪ {v2 } else W ← ∅
+23        if S (1) ̸= ∅ then S ← S (1)
+24        else if S (2) ̸= ∅ then S ← S (2)
+25        else if W (1) ̸= ∅ then S ← W (1) ∪ {v2 }
+26        else if W (2) ̸= ∅ then S ← W (2) ∪ {v1 }
+27        else if C (1) ̸= ∅ and N (2) ̸= ∅ then S ← C (1) ∪ N (2)
+28        else if C (2) ̸= ∅ and N (1) ̸= ∅ then S ← C (2) ∪ N (1)
+29        else S ← ∅
+30    return (N, C, W, S)
+
+
+
+
+                                               22
+     Case 2: α = t. Since every nonedge of G[X] is contained in G1 [X1 ] or in G2 [X2 ], line 13
+makes (i) hold. Also, any vertex set inducing a C4 in G[X] is either contained in X1 , contained
+in X2 , or is the union of a pair of nonadjacent vertices of G1 [X1 ] and a pair of nonadjacent
+vertices of G2 [X2 ]. Hence, lines 14–17 make (ii) in the definition of a certificate tuple for T hold.
+We now prove that line 18 makes (iii) in the definition of a certificate tuple for T hold. Suppose
+first that W (i) ̸= ∅ for some i ∈ {1, 2}. By the induction hypothesis, W (i) is the vertex set of
+an induced W4 in Gi in which the vertices of the 4-cycle lie in Xi and the universal vertex lies
+in V (Gi ) − Xi . Since Gi is an induced subgraph of G, Xi ⊆ X, and V (Gi ) − Xi ⊆ V (G) − X, if
+we let W = W (i) , then W satisfies (iii) in the definition of a certificate tuple for T . Conversely,
+let W ̸= ∅ be as in (iii) in the definition of a certificate tuple for T . If the vertices of the 4-cycle
+in G[W ] were not contained in Xi for some i ∈ {1, 2}, then, since X1 is complete to X2 , two
+of them would lie in X1 and the other two in X2 . But the universal vertex of G[W ] lies in
+V (G) − X and has neighbors in at most one of X1 and X2 , a contradiction. Thus, the vertices
+of the 4-cycle in G[W ] are contained in Xi for some i ∈ {1, 2}, and thus the universal vertex of
+G[W ] must lie in V (Gi ) − Xi . Consequently, W (i) ̸= ∅. Hence, such a vertex set W exists if
+and only if W (1) ̸= ∅ or W (2) ̸= ∅, and line 18 makes (iii) in the definition of a certificate tuple
+for T hold. Finally, Claim A shows that lines 23–29 make (iv) in the definition of a certificate
+tuple for T hold.
+    Case 3: α = p. Since X = X1 , a nonedge of G[X] is exactly a nonedge of G1 [X1 ], and
+an induced C4 in G[X] is exactly an induced C4 in G1 [X1 ]. Hence, the assignments in lines 20
+and 21 make (i) and (ii) in the definition of a certificate tuple for T hold. We now prove that
+line 22 makes (iii) in the definition of a certificate tuple for T hold. Since X = X1 , the vertices
+of the 4-cycle of any induced W4 of the type described in (iii) in the definition of a certificate
+tuple for T lie in X1 and therefore induce a C4 in G1 [X1 ]. Hence, by the induction hypothesis,
+C (1) ̸= ∅. Conversely, if C (1) ̸= ∅, then C (1) is the vertex set of an induced C4 in G1 [X1 ]. Since
+X1 is complete to X2 in G and v2 ∈ V (G) − X, the set C (1) ∪ {v2 } induces the required W4 in
+G. Hence, line 22 makes (iii) in the definition of a certificate tuple for T hold. Finally, Claim A
+shows that lines 23–29 make (iv) in the definition of a certificate tuple for T hold.
+    It only remains to prove the linear-time bound. Each tree considered by the recursion is
+represented by its root and by the first child of the root that belongs to that tree, if any. Line 1
+takes constant time. In addition, line 3 can be performed in constant time because v1 is the
+root of T , v2 is the first child of v1 in T , α is the label of the edge v1 v2 , the tree T2 is determined
+by the root v2 and by the first child of v2 , if any, while T1 is determined by the root v1 and by
+the next sibling of v2 among the children of v1 , if any. Moreover, lines 7–30 can be performed in
+constant time because all involved vertex sets have size at most six. By the induction hypothesis,
+the recursive calls in lines 4 and 5 take linear time in T1 and T2 , respectively. Thus, the total
+time is linear in T . This completes the proof of the lemma.
+
+    The structural characterization in Theorem 5.5 turns Algorithm 1 into a recognition algo-
+rithm for balancedness of distance-hereditary graphs. Given a distance-hereditary graph G,
+build an OVE-tree T of G, compute cert(T ), let S be its last component, and either return that
+G is not balanced together with S if S ̸= ∅, or return that G is balanced otherwise.
+Theorem 6.2. There is a linear-time algorithm that, given a distance-hereditary graph G,
+decides whether G is balanced. Moreover, if G is not balanced, the algorithm returns a vertex
+set inducing a 3K2 in G.
+Proof. Let G be a distance-hereditary graph and consider the algorithm described above. By
+Theorem 3.6, an OVE-tree T of G can be built in linear time. By Lemma 6.1, cert(T ) can also be
+computed in linear time and its last component S satisfies (iv). Since G is distance-hereditary,
+
+                                                    23
+Theorem 5.5 implies that G is balanced if and only if S = ∅. Hence, the whole algorithm is
+correct and can be completed in linear time.
+
+
+Acknowledgements
+L. Busolini and G. Durán were partially supported by UBACyT Grant 20020170100495BA, PIP-
+CONICET Grant 11220200100084CO, and ANPCyT-PICT Grant 2021-I-A-00755. G. Durán
+was partially supported by ISCI, Chile (ICM-FIC: P05-004-F, CONICYT: FB0816). M.D. Safe
+was partially supported by CONICET Grant PIBAA 28720210101185CO and UNS Grant PGI
+24/L133.
+
+
+References
+ [1] N. Apollonio and A. Galluccio. Minimally unbalanced diamond-free graphs and Dyck-
+     paths. SIAM J. Discrete Math., 29(4):1837–1863, 2015.
+
+ [2] H.-J. Bandelt and H. M. Mulder. Distance-hereditary graphs. J. Combin. Theory Ser. B,
+     41(2):182–208, 1986.
+
+ [3] C. Berge. Färbung von Graphen, deren sämtliche bzw. deren ungerade Kreise starr sind
+     (Zusammenfassung). Wissenschaftliche Zeitschrift der Martin-Luther-Universität Halle-
+     Wittenberg, Mathematisch-Naturwissenschaftliche Reihe, 10:114–115, 1961.
+
+ [4] C. Berge. Balanced matrices. Math. Programming, 2(1):19–31, 1972.
+
+ [5] C. Berge. Graphs and hypergraphs. North-Holland Publishing Co., Amsterdam, 1973.
+
+ [6] C. Berge and V. Chvátal, editors. Topics on perfect graphs, volume 88 of North-Holland
+     Mathematics Studies. North-Holland, Amsterdam, 1984. Annals of Discrete Mathematics,
+     21.
+
+ [7] C. Berge and M. Las Vergnas. Sur un théorème du type König pour hypergraphes. Ann.
+     New York Acad. Sci., 175:32–40, 1970.
+
+ [8] F. Bonomo, G. Durán, M. C. Lin, and J. L. Szwarcfiter. On balanced graphs. Math.
+     Program., 105(2-3, Ser. B):233–250, 2006.
+
+ [9] F. Bonomo, G. Durán, M. D. Safe, and A. K. Wagler. On minimal forbidden subgraph
+     characterizations of balanced graphs. Discrete Appl. Math., 161(13-14):1925–1942, 2013.
+
+[10] F. Bonomo, G. Durán, M. D. Safe, and A. K. Wagler. Balancedness of subclasses of
+     circular-arc graphs. Discrete Math. Theor. Comput. Sci., 16(3):1–22, 2014.
+
+[11] F. Bonomo, G. Durán, M. D. Safe, and A. K. Wagler. Clique-perfectness and balancedness
+     of some graph classes. Int. J. Comput. Math., 91(10):2118–2141, 2014.
+
+[12] F. Bonomo-Braberman, G. Durán, M. D. Safe, and A. K. Wagler. On some graph classes
+     related to perfect graphs: a survey. Discrete Appl. Math., 281:42–60, 2020.
+
+[13] L. Busolini, G. Durán, and M. D. Safe. Characterization of balanced graphs within claw-free
+     graphs. Procedia Comput. Sci., 223:258–266, 2023.
+
+
+
+
+                                               24
+[14] M.-S. Chang, S.-Y. Hsieh, and G.-H. Chen. Dynamic programming on distance-hereditary
+     graphs. In H. W. Leong, H. Imai, and S. Jain, editors, Algorithms and Computation, volume
+     1350 of Lecture Notes in Comput. Sci., pages 344–353. Springer, Berlin, Heidelberg, 1997.
+
+[15] M. Chudnovsky, N. Robertson, P. Seymour, and R. Thomas. The strong perfect graph
+     theorem. Ann. of Math. (2), 164(1):51–229, 2006.
+
+[16] B. Courcelle. Linear delay enumeration and monadic second-order logic. Discrete Appl.
+     Math., 157(12):2675–2700, 2009.
+
+[17] B. Courcelle, J. A. Makowsky, and U. Rotics. Linear time solvable optimization problems
+     on graphs of bounded clique-width. Theory Comput. Syst., 33(2):125–150, 2000.
+
+[18] W. H. Cunningham. Decomposition of directed graphs. SIAM J. Algebraic Discrete Meth-
+     ods, 3(2):214–228, 1982.
+
+[19] G. Damiand, M. Habib, and C. Paul. A simple paradigm for graph recognition: application
+     to cographs and distance hereditary graphs. Theoret. Comput. Sci., 263(1-2):99–111, 2001.
+
+[20] M. Frick and M. Grohe. The complexity of first-order and monadic second-order logic
+     revisited. Ann. Pure Appl. Logic, 130(1-3):3–31, 2004.
+
+[21] M. C. Golumbic and U. Rotics. On the clique-width of some perfect graph classes. Internat.
+     J. Found. Comput. Sci., 11(3):423–443, 2000.
+
+[22] V. Guruswami and C. P. Rangan. Algorithmic aspects of clique-transversal and clique-
+     independent sets. Discrete Appl. Math., 100(3):183–202, 2000.
+
+[23] P. L. Hammer and F. Maffray. Completely separable graphs. Discrete Appl. Math., 27(1-
+     2):85–99, 1990.
+
+[24] E. Howorka. A characterization of distance-hereditary graphs. Quart. J. Math. Oxford Ser.
+     (2), 28(112):417–420, 1977.
+
+[25] C.-M. Lee and M.-S. Chang. Distance-hereditary graphs are clique-perfect. Discrete Appl.
+     Math., 154(3):525–536, 2006.
+
+[26] J. Lehel and Zs. Tuza. Neighborhood perfect graphs. Discrete Math., 61(1):93–101, 1986.
+
+[27] M. C. Lin and J. L. Szwarcfiter. Faster recognition of clique-Helly and hereditary clique-
+     Helly graphs. Inform. Process. Lett., 103(1):40–43, 2007.
+
+[28] E. Prisner. Hereditary clique-Helly graphs. J. Combin. Math. Combin. Comput., 14:216–
+     220, 1993.
+
+[29] D. B. West. Introduction to graph theory. Prentice Hall, Inc., Upper Saddle River, NJ,
+     1996.
+
+[30] G. Zambelli. A polynomial recognition algorithm for balanced matrices. J. Combin. Theory
+     Ser. B, 95(1):49–67, 2005.
+
+
+
+
+                                              25
+

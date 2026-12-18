@@ -1,0 +1,2438 @@
+                                                   Lemmas and Conjectures in Spectral Graph Theory
+                                                                                   Tristan Cazenave
+
+                                                                                   December 8, 2026
+
+
+                                                                                        Abstract
+                                                   The corpus of Elie Duhamel and Tristan Cazenave [1] contains 305,755 automatically
+arXiv:2611.03879v2 [math.CO] 5 Dec 2026
+
+
+
+
+                                               generated conjectures relating spectral and metric invariants of connected graphs. A pipeline
+                                               (numerical refutation, proof by the SMT solver z3 from a library of lemmas, discovery of new
+                                               lemmas, formalisation in Lean 4/Mathlib) refuted 162,964 conjectures and proved 117,413
+                                               without any unproved hypothesis, of which 87,550 are verified end to end in Lean for every
+                                               connected graph.
+                                                   The main result of this report is a list of interesting conjectures that resist artificial
+                                               intelligence (Section 2): conjectures selected by an interest score, which survive a large
+                                               counterexample search and which language models, given increasing budgets, can neither
+                                               prove nor refute. We also list the interesting conjectures that the same attacks did settle
+                                               (Section 3).
+                                                   Most proofs in this report were found or written with the help of AI systems (language
+                                               models, an SMT solver, proof agents), which can make mistakes. Statements labelled
+                                               (verified in Lean) are certified by the Lean kernel; the other proofs were checked only by an
+                                               AI referee and have not yet been reviewed by a human mathematician and may contain
+                                               errors.
+                                                   The report also collects, with proofs written for mathematicians, the most interesting
+                                               lemmas that were discovered and proved, the ten most useful lemmas, the ten hardest
+                                               theorems, simpler proofs of known results (Bollobás–Erdős, Yang–Lu), and the resolution
+                                               of several conjectures of an earlier version, in particular Conjecture #643, R ≥ λ2 + 1,
+                                               proved in strict form (argument of R. Maskrey). All the proofs are gathered in an archive
+                                               (Section 12).
+
+
+                                          1    Setting and notation
+                                          All graphs are simple, undirected and connected, with n ≥ 2 vertices and m edges. We write dv
+                                          for the degree of v, ∆ and δ for the maximum and minimum degrees, u ∼ v for adjacency, dist for
+                                          the distance, ecc(v) = maxw dist(v, w), rad = minv ecc(v) for the radius and diam = maxv ecc(v)
+                                          for the diameter.
+                                             • A is the adjacency matrix, with eigenvalues λ1 ≥ λ2 ≥ · · · ≥ λn (counted with multiplicity)
+                                                and rank rk(A).
+                                             • L = D − A is the Laplacian, with eigenvalues µ1 ≥ µ2 ≥ · · · ≥ µn = 0.
+                                             • R = uv∈E (du dv )−1/2 is the Randić index.
+                                                     P
+
+                                              We shall freely use the following classical facts.
+                                          (F1) Rayleigh: λ1 = maxx̸=0 x⊤ Ax/x⊤ x. Courant–Fischer: for a symmetric matrix M with
+                                                eigenvalues ν1 ≥ ν2 ≥ · · · , we have ν2 = maxdim U =2 minz∈U \{0} z ⊤ M z/z ⊤ z.
+                                          (F2) Perron–Frobenius: since G is connected, λ1 > 0 is simple and has an eigenvector with all
+                                                coordinates strictly positive.
+                                          (F3) Traces: i λi = tr A = 0, i λ2i = tr A2 = 2m and i µi = 2m.
+                                                         P                   P                       P
+
+                                          (F4) Quadratic form: z ⊤ Lz = uv∈E (zu − zv )2 .
+                                                                            P
+
+                                          (F5) λ1 ≤ ∆ ≤ n − 1 and m ≥ n − 1, with equality if and only if G is a tree.
+
+
+                                                                                             1
+(F6) Smith [8]: if G is complete, then λ2 = −1, λ1 = n − 1, rk(A) = n and R = n/2; otherwise
+     G contains an induced P3 and, by interlacing, λ2 ≥ λ2 (P3 ) = 0.
+
+Status of the results. The label (verified in Lean) means that the statement is a Lean 4
+theorem proved for every connected graph SimpleGraph (Fin n). This theorem depends only
+on the standard axioms (propext, Classical.choice, Quot.sound) and contains no sorry.
+The proofs below are mathematical transcriptions of the formal proofs.
+
+Role of AI and reliability. This work relies throughout on AI systems: the conjectures were
+generated automatically, the proofs were found by an SMT solver and by language models, and
+the Lean proofs and most of the text of the proofs were written by AI agents. These systems can
+make mistakes, including convincing but false arguments. We therefore distinguish three levels
+of confidence: (i) statements labelled (verified in Lean), whose Lean proof is checked by the
+kernel against a statement fixed in advance (what remains to be trusted is the definitions and
+the statement); (ii) proofs accepted by an AI referee, without formal verification; (iii) numerical
+facts (counterexamples, tests), checked by computer. Results of levels (ii) and (iii) have not
+yet been reviewed by any mathematician. A formal proof, finally, only certifies its formal
+statement: the Lean statements and definitions were also written by AI, and a mismatch with
+the mathematical statement is possible. Section 11 collects them for human review. Likewise,
+“the AI cannot prove or refute this conjecture” only means that our attacks failed at the stated
+budgets.
+
+
+2    The most interesting conjectures that resist AI
+Selection. The candidates are the conjectures of the corpus that are still open after the
+solver and the numerical tests (Section 10), with degenerate statements and duplicates removed,
+ranked by an interest score. The score is a weighted sum, with weights obtained by the analytic
+hierarchy process, of seven criteria measured on our graph database: tightness (0.237: equality
+or near-equality on several families), strength (0.237), scale (0.129), novelty with respect to
+the lemma library (0.129), bridge between families of invariants (0.129), robustness (0.07) and
+simplicity (0.07). To avoid near-duplicates, at most two statements are kept for each pair
+(invariants of the left side, invariants of the right side).
+
+Resistance. Each candidate is then submitted to the three attacks of Section 10: (P) proof
+attempts and (R) refutation attempts by language models, with the ladder L1 (Claude Sonnet 5.5,
+no tools), L2 (Claude Opus 5.5, no tools), L3 (Claude Opus 5.5 with Python and a checker).
+A proof counts only if an AI referee accepts it; a counterexample only if our code confirms it.
+The candidates that survive (P) and (R) then undergo (C), simulated annealing (4 × 1.25 · 105
+evaluations, graphs with at most 30 vertices; fewer than in the first campaign, since the
+corpus statements had already been tested on all graphs with at most 9 vertices and on large
+families). A conjecture resists if all three attacks fail at every level. Notation: dv is the
+degree of v, τv = dv /(n − dv ), and rk(L) = n − 1; in the last rows, E = i |λi | is the energy,
+                                                                          P
+
+LE = i |µi − 2m/n| the Laplacian energy, α the independence number and δ the minimum
+       P
+
+degree.
+
+Caveat. Resisting these attacks does not make a statement true, nor hard for a mathematician:
+it only means that the AI systems we used, at the stated budgets, neither proved it nor found a
+counterexample. Some of these statements may be known results that we did not recognise.
+
+
+
+
+                                                2
+Status of the campaign. The campaign was stopped on 2 December 2026. 482 candidates
+were fully examined: 42 resist all attacks, 434 were settled (Section 3), five turned out to be
+                       √ 2
+undefined (division by 2 − 2 = 0; Section 3), and one, N2, also resisted but has since been
+announced proved (Section 10) and is no longer counted. The last 3 rows of Table 1 are survivors
+of the first campaign that were added to the candidates of the corpus; they are discussed in
+Section 10. The attacks on 152 further candidates were left unfinished; these candidates are
+counted in neither group and keep their status in the index.
+
+Massive counterexample search. After the campaign, the 40 conjectures of Table 1 that
+are written in the language of the corpus (all but N2b and C21s) were evaluated (i) on all
+1,018,417,136 connected graphs with 10 or 11 vertices, generated by geng; (ii) on 728,267
+structured graphs with up to 400 vertices (blow-ups of small graphs, joins of cliques, chains of
+blocks, trees, algebraic and random graphs); (iii) by 160 runs of simulated annealing of 20,000
+evaluations each. No counterexample was found. Fifteen statements, among them CH, reach
+equality on some graph; the closest one that does not, row 24 (#118975), comes within 0.044 of
+being violated, on two copies of K10 joined by an edge.
+
+
+                 Table 1: Interesting conjectures that resist all three attacks, by
+                 decreasing interest.
+
+            #    Statement                                                      Interest
+             1   rk(L) ≤ Rq− λ2
+                             2
+                                                                                  0.643
+             2   λ2 ≤ R − rad  2
+                                                                                  0.628
+                          √
+             3   λ2 ≤ R − rad2                                                    0.625
+                                   λ2
+             4   rad ≤ 1 + rk(A)                                                  0.623
+                          p
+
+             5   rad ≤ diam − log( diam
+                                     R )                                          0.609
+             6               2
+                 λ2 ≤ R − diam                                                    0.595
+             7              rad
+                 λ2 ≤ R − diam                                                    0.595
+             8             diam
+                 λ2 ≤ R − rk(A)                                                   0.592
+             9              rad
+                 λ2 ≤ R − rk(A)                                                   0.591
+            10   λ1 ≤ 2 R − log(rad)                                              0.584
+            11   rad ≤ 1 + (R − log(λ1 ))                                         0.582
+            12   rad ≤ R + µ11                                                    0.581
+            13   rad ≤ R + λ11                                                    0.580
+            14   rad ≤ R + µ21                                                    0.580
+                                 √ 
+            15   rk(A) ≤ R 1 + λ1                                                 0.577
+            16   rad ≤ R + rk(L)
+                               R
+                                                                                  0.577
+            17   rad ≤ rk(A) R                                                    0.577
+                       p
+
+            18   rad ≤ R + rk(A)
+                               R
+                                                                                  0.574
+            19   rad ≤ R + rk(A)                                                  0.573
+                          √rk(L)
+                              λ2
+            20   rad ≤ 2 + R                                                      0.568
+                           rk(L)
+            21   rad ≤ R + rk(A)                                                  0.567
+            22   diam ≤ 2rR − log(λ1 )                                            0.564
+                           qp
+            23   rad ≤ R        rk(L)                                             0.551
+                       √
+            24   λ2 ≤ 2 µ2                                                        0.546
+            25   rad ≤ R + rk(L)
+                           diam
+                                                                                  0.540
+            26   rad ≤ R + rk(A)
+                           diam
+                                                                                  0.539
+            27   rad ≤ R + λ1
+                           diam
+                                                                                  0.532
+            28   rad ≤ maxuv∈E R + √d1 d                                          0.520
+                                         
+                                            u v
+
+
+
+
+                                                  3
+            #    Statement                                                  Interest
+           29    λ2 ≤ maxv R + log(τq v)                                     0.516
+                                        
+
+           30    rad ≤ maxuv∈E R + √d1 d                                     0.511
+                                                 
+                                             u v
+                                 p√
+           31    rad ≤ R +  log(    R)                                       0.508
+           32    rad ≤ R (1 + R)                                            0.507
+                       p
+
+           33    rad ≤ maxv R + d1v                                          0.506
+                                      √ 
+           34    rad ≤ maxv R − log(    τv )                                 0.504
+           35    rad ≤ maxv R + d2v                                          0.499
+                                    
+                                  p√ 
+           36    rad ≤ maxv R +       τv                                     0.499
+           37    rad ≤ diam  R−λ2
+                                                                             0.495
+           38    rk(L) ≤ λ1 2+rad                                            0.466
+           39    R ≤ λ1 1+rad                                                0.457
+           40    LE ≥ 2(n − α) (N2b)                                           —
+           41    E ≥ n − 1√ + δ (A non singular) (C21s)                        —
+           42    R ≥ rad + 2 − 23 (CH)                                         —
+
+
+
+
+3    Interesting conjectures settled by AI
+These conjectures were selected by the same interest score as those of Section 2, but one of
+the attacks settled them. The proofs were found by a language model and accepted by an AI
+referee; they have not been formalised or checked by a mathematician, and may contain errors.
+The counterexamples were confirmed by our code. The settled statements of the first campaign
+are discussed in Section 10; nine candidates that are proved elsewhere in this report (#18099,
+#764799, #127304 and #1362170 in Proposition 20, #617786, #1128465, #1140575 and
+#2635746 in Lean through the theorem of Favaron, Mahéo and Saclé, and #112951 in Section 10)
+are not counted. Five candidates that the ladder “proved” at level L1 (#1131491, #2314345,
+#1143601, #2326455, #441398) are not counted either: their right-hand side divides by
+√ 2
+  2 − 2 = 0, so they are undefined, and they look true only through floating-point rounding (the
+model declared them vacuously true). The proofs and counterexamples, as written by the model,
+are given in a companion document of the archive (documents/campagne_preuves_en.pdf,
+Section 12), under the number of the conjecture in the corpus (first column).
+
+
+           #    Statement                                                 Outcome      Level
+                                      √
+      668357    λ1 ≤ maxuv∈E                                              proved       L1
+                                                  
+                                          dv du
+                        maxv dv
+     1551231    rad ≤                                                     proved       L1
+                        maxv τv
+                                            rk(A)
+     1412618    rad ≤ 2 + (diam √
+                                     −2)                                   proved       L1
+     1847233    diam ≤ 2 rad      λ2
+                                                                           proved       L1
+      759984    diam ≤ 2rad                                                proved       L1
+                         log(diam −1)
+     1392532    rad ≤ 22                                                   proved       L1
+      931199    diam ≤q2 radλ2                                             proved       L1
+                            √        diam
+     1678193    rad ≤ 2 √ diam                                             proved       L1
+                              rad −1
+     1840705    diam ≤ 2  2
+                                                                           proved       L1
+      747831    µ1 ≤ maxuv∈E dv + du                                       proved       L1
+                                      
+
+     1046941    λ1 ≤ rk(L) − log(rad)                                      proved       L1
+     2575166    λ1 ≤ 1 − (rad
+                           √ − rk(L))                                      proved       L1
+     2595011    λ1 ≤ 2 R − rad                                             refuted      L3
+
+
+                                                      4
+     #    Statement                                  Outcome   Level
+                                        √
+1887519   diam ≤ maxv rk(A) − log( τv )              proved     L1
+                                             
+
+ 895457   rad ≤ rk(A)+λ
+                    2√
+                        1
+                                                     proved     L2
+ 629812   rk(L) ≤ R µ1                               refuted    L2
+2462728   R ≤ log(rad +2rk(L) )                      proved     L1
+2466834   R ≤ log(diam +2rk(L) )                     proved     L1
+                                R
+ 862524   rad ≤ 2 + log(diam)                        proved     L1
+1889541   diam ≤ maxv rk(L)    − log(dv )           proved     L1
+                                           
+
+ 747695   µ1 ≤ maxv R + dv                           proved     L2
+                              R
+ 121183   λ2 ≤ log(rk(A))                            refuted    L2
+               p
+
+ 711577   λ2 ≤ R log( rk(A)
+                        2 )                          proved     L2
+1454678   rad ≤ rk(A)
+                p      −  λ2
+                           R                         proved     L2
+1710705   rad ≤ λ2 + 2    diam                       proved     L2
+2583171   λ1 ≤ maxuv∈E diam                          proved     L1
+                                   
+                            √ 1
+                q            du dv
+                         2
+1722667   rad ≤ rk(A) − λ2                           refuted    L2
+1901670   diam ≤ rk(A) λR1                           refuted    L2
+  74146   R ≤ rk(A)
+                 2                                   proved     L1
+                 λ1
+
+2583537   λ1 ≤ rk(A)
+                diam                                 refuted    L2
+                  R
+ 866861   rad ≤ max
+                  p v rk(A) + log(τv )               proved     L3
+                                        
+
+ 670632   λ1 ≤ R rk(A) − 1                           proved     L1
+ 741146   tr L ≤ rk(A) R2                            proved     L1
+1038475   rk(L) ≤ maxv dv rad                        proved     L1
+                              
+                                  √ 
+1439320   rad ≤ maxv rk(A) + log( τv )               proved     L2
+ 770100   rk(A) ≤ R (1 + diam)                       refuted    L2
+                         R
+1901672   diam ≤ rk(A)
+                    √
+                        λ1
+                                                     refuted    L2
+2544931   rk(L)p≤ R 2+diam                           proved     L1
+ 732471   λ2 ≤ tr L − rk(A)                          proved     L1
+ 804846   rk(L) ≤ λ1 diam
+                      √                              proved     L1
+                         √
+1094907   rk(A) ≤ 2 R       diam
+                                                     refuted    L2
+                             √ 
+1149959   rk(A) ≤ R diam + rad                       refuted    L1
+ 822175   rk(A) ≤ R 
+                    (rad + diam)                    refuted    L2
+                             √
+1150009   rk(A) ≤ R diam + diam                      refuted    L2
+                                    2
+2347569   R ≤ rk(L) − log(rad)                       proved     L1
+2583452   λ1 ≤ rk(A)
+                rad                                  proved     L2
+               √R
+730031    λ2 ≤ R µ 2                                 proved     L2
+112535    λ1 ≤ rk(A)
+                 2                                   proved     L1
+                  R
+ 121071   λ2 ≤ trRL                                  refuted    L1
+1453472   rad ≤ rk(A) λR1                            proved     L3
+1842183   diam ≤ 2 maxv rk(A) − τv                   proved     L1
+                                   
+
+ 768487   rk(A) ≤ 2 diam R                           refuted    L2
+ 710788              2
+          λ2 ≤ R − rk(L)                             proved     L1
+                     √
+              √         rk(L)
+484326    R≤ 1+2                                     proved     L1
+788450    diam ≤ maxv dτvv                           proved     L1
+                            
+
+710636               1
+          λ2 ≤ R − rk(L)                             proved     L2
+                         √
+2544291   rk(L) ≤ R1+ rad                            proved     L1
+2579773   λ1 ≤ 2 (R − log(rad))                      refuted    L3
+                                rk(A)
+1902492   diam ≤ rk(A)√+ (1 − 2)                     proved     L1
+1517264   rad ≤ λ2 + 2  diam
+                                                     proved     L1
+                  rad
+2409251   R ≤ µ21                                    refuted    L2
+
+
+
+                                                 5
+     #    Statement                            Outcome   Level
+2595020   λ1 ≤ 2 R − log(diam)                 refuted    L2
+                        R
+1453474   rad ≤ rk(A) λ1                       refuted    L3
+ 746339   µ1 ≤ 1 + λ1 2                        proved     L1
+2632198   λ2 ≤ R + rk(A)
+                      rad
+                                               proved     L3
+ 754725   µ2 ≤ maxuv∈E dv + du                 proved     L1
+                                
+
+2632293   λ2 ≤ R + rk(A)
+                    diam
+                                               proved     L2
+  79095   R ≤ λ1 (rk(A) − 1)                   proved     L2
+                               rk(A)
+1414763   rad ≤ 2 + log(diam)                 proved     L1
+                    p
+
+2626876   λ2 ≤ maxv dv log(diam)               refuted    L1
+                          √
+1552368   rad ≤ rk(A)
+                  2    + λ1                    proved     L2
+  90088   R ≤ log(1 + 2rk(L) )                 proved     L1
+1128355   rk(A) ≤ rad√+R (1 + 2)               refuted    L1
+                       rad
+2544371   rk(L) ≤ R2                           proved     L1
+ 854137   rad ≤ 1 + Rλ2                        proved     L2
+2637105   λ2 ≤ log(diam) µ2                    refuted    L1
+2632228   λ2 ≤ R + diam
+                     rad
+                                               proved     L2
+ 557188   R ≤ log(rk(A) + 2rk(L) )             proved     L1
+1986376   diam ≤ rk(A)
+                    1
+                         + 2rad                proved     L1
+1908092   diam ≤ rk(A) +  plog(log(2 R))       proved     L1
+ 869781   rad ≤ rk(A)− p   rk(A) − 2         proved     L2
+                              √
+1149039   rk(A) ≤ R 2 +         rad            refuted    L2
+1214513   rk(A) ≤ 2 (2pR) − rad                refuted    L2
+                        λ1
+1480232   rad ≤ diam 2                         proved     L1
+ 939127   diam ≤ rk(A) 2λ2                     proved     L1
+                      √R
+1474795   rad ≤ diam rk(A)                     proved     L2
+ 869776   rad ≤ rk(A) − log(rk(A) − 1)        proved     L2
+1038478   rk(L) ≤ maxv d√ v
+                            diam
+                                               proved     L1
+                               R
+2016264   diam ≤ (2 + λ2 )                     proved     L2
+1453490   rad ≤ rk(A) + R λ2                   proved     L1
+2303726   R ≤ rk(A) + rk(L)
+                          rad                  refuted    L1
+                              λ
+ 924161   diam ≤ 1 + rk(A) 2                   proved     L1
+                µ1 rad
+2433201   R≤ 2                                 proved     L1
+ 708473   λ2 ≤ maxv rk(L) − dv                 proved     L1
+                                 
+
+ 711655   λ2 ≤ R +  plog(µ1 )                  proved     L1
+ 975898   diam ≤ rk(A) 2rad                    proved     L1
+ 771517   rk(A) ≤ µ1 rad                       proved     L1
+1065269   rk(A) ≤ 1 + maxv dv rad              proved     L1
+                                   
+
+2637100   λ2 ≤ log(diam) µ1                    refuted    L1
+1890364   diam ≤ maxv 2 R − τv                 proved     L2
+                                 
+
+1441340   rad ≤ maxv rk(L)                     proved     L1
+                              
+                         √
+                       √ dv
+ 711660   λ2 ≤ R + µ2                          proved     L3
+                       √
+ 711650   λ2 ≤ R + µ1                          proved     L2
+ 740126   tr L ≤p2 Rrk(A)                      proved     L1
+ 729419   λ2 ≤ rk(A) µ1                       refuted    L2
+ 777025   rad ≤ max      dv
+                     v τ√v                   proved     L1
+2588137   λ1 ≤ R 1 + rad                       proved     L1
+1627413   rad ≤ rk(A)+µ
+                    2
+                        2
+                                               proved     L1
+1406868   rad ≤ 2 + λ2 rk(L)                   proved     L1
+1902850   diam ≤ rk(A) + λ2 rad                proved     L1
+                 rk(A)
+2588339   λ1 ≤ R diam                          refuted    L3
+
+
+
+                                           6
+     #    Statement                          Outcome   Level
+                    √
+1939054   diam ≤ R 2 + λ2                    proved     L2
+1913808   diam ≤ rad +Rpλ2                   proved     L1
+1851021   diam ≤ 2 + R log(rk(A))            proved     L2
+                                rad 
+1117353   rk(A) ≤ maxv (1 + dv )             proved     L1
+1478305   rad ≤ diamlog(1+λ1 )               proved     L1
+1989811   diam ≤ R1 + 2rad                   proved     L1
+2669830   µ1 ≤ 2 Rdiam                       proved     L1
+ 711645   λ2 ≤ R + log(tr L)                 proved     L2
+ 809660   rk(A) ≤ 1 + λ1 diam                proved     L1
+1406172   rad ≤ 2rk(L)−λ1                    proved     L1
+2634754   λ2 ≤ √rk(L)
+                 √                           refuted    L3
+                   rad
+ 937839   diam ≤ maxv rk(L)                  proved     L1
+                              
+                          τv
+2123761   diam ≤ 2 R rk(L)                   proved     L1
+                  p
+
+1129592   rk(A) ≤rad +λ1 diam              proved     L1
+                       √
+2588167   λ1 ≤ R 1 + diam                    proved     L1
+1141702   rk(A) ≤ diam +λ1    diam
+                                             proved     L1
+                  diam
+2409254   R ≤ µ21                            refuted    L2
+2547139   rk(L) ≤ λ1 2 rad                   proved     L1
+ 754589   µ2 ≤ maxv R + dv                   proved     L2
+                              
+
+2676754   µ2 ≤ 2 Rdiam                       proved     L1
+ 674576   λ1 ≤ log(rk(A))
+                  √
+                           µ1                proved     L1
+ 670744   λ1 ≤ R µ2                          proved     L2
+   1128   rk(A) ≤ R (1 + √ 2)                refuted    L3
+ 709277   λ2 ≤ maxuv∈E dv du                 proved     L1
+                                
+                           λ
+1362194   rad ≤p1 + rk(L) 2                  proved     L1
+  93983   R ≤ rk(A)p tr L                    proved     L1
+2634943   λ2 ≤ λ1 log(diam)                 refuted    L1
+                            maxv dv
+715418    λ2 ≤ log(rk(A))
+                     √                       proved     L3
+1851133   diam ≤ 2 R log(rad)                proved     L2
+1906501   diam ≤ rk(A) − log( rad
+                               R )           proved     L2
+1165429   rk(A) ≤ λ1 + diamR                 proved     L1
+ 714652   λ2 ≤ λ1 + log(log(rk(A)))
+                          p√               proved     L1
+ 200574   rk(A) ≤ R 1 +        R             refuted    L2
+                          µ2
+ 715503   λ2 ≤ log(rk(A))
+                    √                        proved     L2
+ 121082   λ2 ≤ µ1 − 2                        refuted    L3
+                                d 
+ 708499   λ2 ≤ maxv log(rk(A)) v             proved     L2
+1901683   diam √
+               ≤ rk(A) √ + (R − λ2 )         proved     L2
+ 720510   λ2 ≤ tr L − 2                      proved     L1
+1053896   λ2 ≤ λ1 log(diam)                  refuted    L1
+ 755833   µ2 ≤ rk(L) + log(rk(A))            proved     L1
+2583444   λ1 ≤ rk(A) + rad R                 refuted    L3
+1039266   rk(L) ≤ diam +2R                   proved     L1
+1040985   rk(L) ≤ µ1 rad                     proved     L1
+1901700   diam ≤ rk(A) Rλ2                   proved     L1
+ 709071   λ2 ≤ maxuv∈E R − √d1 d             proved     L1
+                                     
+                                 u v
+ 483729   R≤ √ tr L
+                                             refuted    L2
+               √λ1
+ 122905   λ2 ≤ R λ 1                         proved     L1
+                     rad
+2641197   λ2 ≤ rk(A) − diam                  refuted    L1
+                     rad
+1055222   λ2 ≤ rk(A) − 2                     refuted    L1
+                          µ
+ 715498   λ2 ≤ log(rk(A)) 1                  proved     L1
+                    √
+ 946201   diam ≤ R µ1                        proved     L2
+
+
+
+                                         7
+     #    Statement                             Outcome   Level
+               √
+  3684    λ2 ≤ R 2 p                            proved     L1
+175649    rk(A) ≤ 2 R rk(L)                     refuted    L2
+677023            tr L
+          λ1 ≤ log(rk(A))                       proved     L1
+867186    rad ≤ maxv rk(L)                      proved     L1
+                              
+                          τv
+708320    λ2 ≤ maxv √dτvv                       proved     L1
+771520    rk(A) ≤ µ1√ diam
+                                                proved     L1
+                        log(diam)
+2634785   λ2 ≤ rk(L)                            refuted    L2
+                              diam
+1217895   rk(A) ≤ (rad +λ1 )                    proved     L1
+2627014   λ2 ≤ maxuv∈E       rad
+                                                proved     L1
+                                   
+                            √ 1
+                          √ du dv
+ 708247   λ2 ≤ maxv R τv                        refuted    L2
+                      diam
+2679466   µ2 ≤ (2 R)      √
+                                                proved     L1
+1481577   rad ≤ diamlog( tr L)                  proved     L1
+1165326   rk(A) ≤ λ1 (rad +R)                   proved     L1
+                               λ
+1912577   diam ≤ rad +rk(A) 2                   proved     L1
+1065278   rk(A) ≤ 1 + maxv dv diam              proved     L1
+                                       
+                      diam
+2672542   µ1 ≤ (2 R)                            proved     L1
+                 diam
+2433213   R ≤ µ1 2                              proved     L1
+1053029   λ2 ≤ diam +2 rk(A)                    refuted    L2
+2677547   µ2 ≤ rad +2R                          proved     L2
+ 709070   λ2 ≤ maxuv∈E R + √d1 d                proved     L2
+                                        
+                                    u v
+1454667   rad ≤ rk(A)
+                √       + λ2 diam               proved     L1
+                   √
+ 707623   λ2 ≤ 2 tr Lp                          proved     L1
+1939576   diam ≤ R + rk(A) rad                  proved     L2
+1474756   rad ≤ diam √
+                     + (R − λ2 )                proved     L2
+1833625   diam ≤ 21+ rk(A)−2                    proved     L1
+2630488   λ2 ≤ diamp + rk(A) rad                refuted    L2
+2157045   diam ≤ rk(L) 2rad                     proved     L1
+1054826   λ2 ≤ tr L
+                rad                             refuted    L2
+ 715501   λ2 ≤ log(rk(A)) µ2                    proved     L1
+ 714669   λ2 ≤ λ1 log(R)                        proved     L2
+                   p
+                        √
+1963309   diam ≤ λ1 + 2 rk(A)                   proved     L1
+1051613   λ2 ≤ 2 (rk(A) + rad)                  refuted    L1
+2532004   rk(L) ≤ 1 + λ1 diam                   proved     L1
+2628136   λ2 ≤ rad − (2 − λ1 )                  proved     L1
+ 477350   R ≤ 2 rk(A)
+                   √ + µ1                       refuted    L2
+1873725   diam ≤2     rk(A)+λ1
+                                                proved     L1
+                          √      
+2622721   λ2 ≤ 2 rk(A) + diam                   refuted    L2
+                        
+ 125836   µ1 ≤ 2maxv dv                         proved     L1
+                                diam 
+1117356   rk(A) ≤ maxv (1 + dv )                proved     L1
+1805976   diam ≤√1 + rad µ2                     proved     L1
+ 705733   λ2 ≤ 2 rk(L)−1                        proved     L1
+ 709096   λ2 ≤ maxuv∈E dv − log(τu )            proved     L1
+                                     
+
+ 727498   λ2 ≤ log(2rk(L)−2
+                          √
+                             )                  proved     L1
+1847181   diam ≤ 2p+ rad    λ1
+                                                proved     L2
+ 714649   λ2 ≤ λ1 log(rk(A))                   proved     L1
+ 788573   diam ≤ maxuv∈E dτuv                   proved     L1
+1552363   rad ≤ rk(A)
+                  2   + log(rk(L))              proved     L2
+                      √ rk(A) 
+ 667597   λ1 ≤ maxv dv                          proved     L1
+                      log(µ2 )
+1514530   rad ≤ rk(L)                           proved     L1
+
+
+                                            8
+     #    Statement                            Outcome   Level
+1875790   diam ≤ 2log(R
+                    √
+                          rk(L))
+                                               proved     L1
+2631720   λ2 ≤ diam    µ2
+                                               proved     L3
+2310080   R ≤ rad (rk(A) +√λ1 )                refuted    L2
+2626843   λ2 ≤ maxv diam dv                    proved     L2
+                                 
+
+ 747138   µ1 ≤ 2 + λ 1 2                       proved     L1
+2399883   R ≤ rk(A) λ1 − rad                   proved     L1
+ 754857   µ2 ≤ rk(A) + 2R                      proved     L1
+                      rk(L)
+ 440413   R ≤ rk(A) rk(A)                      proved     L1
+1932987   diam ≤ R2                            proved     L1
+                  µ1    √√
+                            2
+ 676246   λ1 ≤ (2 + R)                         proved     L1
+ 403037   R ≤ 2 (rk(A) + µ1 )                  refuted    L2
+2348118   R ≤ λ1 + rk(A) diam
+                            √
+                                               refuted    L2
+1963724   diam ≤ λ1 + rad 2                    proved     L1
+ 746267   µ1 ≤p1 + Rrk(A)                      proved     L1
+                        µ2
+ 484671   R ≤ rk(L)  √
+                                               proved     L1
+              √        diam
+2392037   R ≤ tr L √                           refuted    L2
+ 636147   rk(L) ≤ µ1 R                         proved     L1
+ 201522   rk(A) ≤ R (2 + µ2 )                 proved     L1
+2627019   λ2 ≤ maxuv∈E diam   1                proved     L1
+                               √
+                                   du dv
+753233    µ2 ≤ 1 + λ 1   2
+                                               proved     L2
+714349    λ2 ≤ √ rk(L)                         refuted    L1
+                  log(rk(A))
+1934259   diam ≤ R + radλ2                     proved     L1
+ 160507   rk(A) ≤ 2 + R log(rk(L))             refuted    L2
+ 717943           tr L
+          λ2 ≤ log(rk(A))                      proved     L1
+                             rk(L)
+ 718432   λ2 ≤ log(rk(A))                      proved     L1
+               p
+
+ 663409   λ1 ≤ 2 + R log(R)                    proved     L2
+ 754032   µ2 ≤ 2 + λ1 2                        proved     L1
+ 708240   λ2 ≤ maxv√R + log(dv )               proved     L3
+                                   
+
+2631710   λ2 ≤ diam µ1                         proved     L1
+2322198   R ≤ diam + rk(A) λ1                  proved     L1
+                          2
+ 721201   λ2 ≤ (1 − µ2 )                       proved     L1
+ 428827   R ≤ maxv rk(A) d2v                   proved     L1
+                               
+
+2645372   λ2 ≤ rad rk(L) − 2                   proved     L1
+ 235101   rk(A) ≤ 2R + µ2                      proved     L1
+1552358   rad ≤ rk(A)  + rk(L)                 proved     L2
+                           p
+                   2
+ 112066        2log(tr L)
+          λ1 ≤ √                               proved     L1
+2487657   R ≤ 2rk(L)
+                  √ − diam                     proved     L1
+                     √
+1493722   rad ≤ R µ2                           proved     L2
+ 235096   rk(A) ≤ 2R + µ1√                    proved     L1
+ 708235   λ2 ≤ maxv R +   dv                  proved     L1
+ 119183   λ2 ≤ maxv τvdv
+                                               proved     L1
+1040988   rk(L) ≤ µ1 diam                      proved     L1
+ 754727   µ2 ≤ maxuv∈E dv du                   proved     L1
+                              
+
+ 668148   λ1 ≤ maxuv∈E rk(A)                   proved     L1
+                                
+                           1   √
+                               du dv
+                               λ
+1854406   diam ≤ 2 + rk(L) 2                   proved     L1
+                                dv 
+ 937855   diam ≤ maxv      rk(A)               proved     L1
+                        p
+
+1890923   diam ≤ maxv µτv1                     proved     L1
+                           
+                √ √tr L
+672168    λ1 ≤ 2                               proved     L1
+124595    tr L ≤ 22+R                          proved     L1
+
+
+                                           9
+     #    Statement                              Outcome   Level
+                                     dv 
+1890945   diam ≤pmaxv     rk(L)                  proved     L1
+                              p
+
+1708893   rad ≤ rk(L)
+                    p 2 +  diam                  proved     L1
+ 755830   µ2 ≤ rk(L) rk(A)                       proved     L1
+                         √ du 
+ 668285   λ1 ≤ maxuv∈E√ dv                       proved     L1
+                √       rk(L)
+1558723   rad ≤ 1 + 2                            proved     L1
+ 777148   rad ≤ maxuv∈E dτuv                     proved     L1
+                             
+                    √
+662349    λ1 ≤ 2√+ 2 rk(L)                       proved     L1
+ 665243   λ1 ≤ 2√ 2+rk(L)                        proved     L1
+ 706213   λ2 ≤ 2 2+λ1                            proved     L1
+2628925   λ2 ≤ rad (λ1 − 1)                      proved     L1
+1072799   rk(A) ≤ 1 +√µ1
+                           rad
+                                                 proved     L1
+  74973   R ≤ rk(A) tr L                         proved     L1
+1808196   diam ≤ 1 +pR µ2                        proved     L1
+1939454   diam ≤ R 2 + log(R)                    proved     L3
+ 766456   R ≤ λ1 diam                            proved     L1
+ 708477   λ2 ≤ maxv rk(L)                        proved     L1
+                             
+                        τv
+1850746   diam ≤ √2 + R µ2                       proved     L1
+ 753786   µ2 ≤ 22 R√                             proved     L2
+1703760   rad ≤ log( 2 2√rk(L) )                 proved     L1
+                            µ1
+1520674   rad ≤ rk(A)                            proved     L1
+                p
+                         √ rk(L)
+2170314   diam ≤ log( 2 2         )              proved     L1
+2541021   rk(L) ≤ rad√
+                       R rk(A)
+                                                 proved     L1
+ 703319   λ2 ≤ 2 + 2 λ1                          proved     L1
+                       λ1
+  82669   R ≤ rk(L)                              proved     L1
+              p
+
+ 932022   diam ≤ 2 + R log(R)                    proved     L2
+              √ 2+diam
+2378178   R ≤ λ1                                 refuted    L2
+1888772   diam ≤ max      τ + 2rad               proved     L1
+                                   
+                     √v v
+  41641   rk(A) ≤ µ1 R                           proved     L1
+2669672   µ1 ≤ 2rad +R                           proved     L1
+2539746   rk(L) ≤√rk(A) + Rdiam                  proved     L1
+  79185   R ≤ λ1     rk(L)
+                     √                           proved     L1
+ 629569   rk(L) ≤ R 2+rk(A)                      proved     L2
+  17838   rk(L) ≤ 2 + 2R                         proved     L1
+2676596   µ2 ≤ 2rad +R                           proved     L1
+                            rk(A)
+2553812   rk(L) ≤ (rad R)                        proved     L1
+                     √ log(rk(L))
+1998826   diam ≤ 2 2                             proved     L1
+ 429255   R ≤ maxv dv (rk(A) − 1)                proved     L1
+                                   
+                         diam
+2643710   λ2 ≤ log(tr√L)                         refuted    L3
+                √
+1581073   rad ≤ √µ1 rk(A)                        proved     L2
+                     R
+753796    µ2 ≤ 2 2
+                                                 proved     L3
+                    √ dv 
+667603    λ1 ≤ maxv √dv                          proved     L1
+                              √
+ 628894   rk(L) ≤ R1+ 2                          proved     L2
+2312446   R ≤ rad +λ1 diam                       proved     L1
+2631705   λ2 ≤ diamlog(tr L)                     proved     L1
+1442725   rad ≤ maxv µτv1                        proved     L1
+                          
+
+1440669   rad ≤ maxv τv + τ2v                    refuted    L3
+                              
+
+1814778   diam ≤ 1 + µ2 rk(A)                    proved     L1
+ 756493   µ2 ≤ tr L√− rk(A)                      proved     L1
+1493692   rad ≤ R        log(tr L)
+                                                 proved     L1
+
+
+                                            10
+     #    Statement                              Outcome   Level
+                  √
+ 670734   λ1 ≤ R µ1                              proved     L1
+1890131   diam ≤ maxv 1+d                        proved     L1
+                             
+                           v
+                       τv 
+ 709093   λ2 ≤ maxuv∈E √dτvu                     proved     L1
+                      2
+ 717630   λ2 ≤ rk(A) − 2 + 2                    refuted    L2
+ 105367   rk(L) ≤ maxv rk(A) dv                  proved     L1
+ 748264   µ1 ≤ R + 2R                            proved     L1
+2539691   rk(L) ≤ rk(A) + diamR                  proved     L1
+ 709514   λ2 ≤ rk(A) + 21+2                      refuted    L2
+                         λ
+1013048   R ≤ (1 + rad) 1                        refuted    L2
+  18224   rk(L) ≤ λ1  rk(A)
+                                                 proved     L1
+ 105753   rk(L) ≤ rk(A) µ1                       proved     L2
+                        √        dv 
+ 867226   rad ≤ maxv diam                        proved     L1
+1803081   diam ≤ 1 + maxv raddv                  proved     L1
+                                      
+
+ 709068   λ2 ≤ maxuv∈E rk(A)                     proved     L1
+                                    
+                            √ 1
+                     √        du dv
+ 629589   rk(L) ≤ R 2 rk(A)                      proved     L1
+ 124605   tr L ≤ 22 R                            proved     L1
+2312448   R ≤ rad λ1 diam                        proved     L1
+1558422   rad ≤ µ2 diam −1                       proved     L1
+1805982   diam ≤ 1 + radµ2                       proved     L1
+1887923   diam ≤ maxv R + τ2v                    proved     L2
+                                   
+
+2544521   rk(L) ≤ Rrad + diam                    proved     L1
+1446691   rad ≤ maxuv∈E τv + τ2u                 refuted    L3
+                                      
+                         √
+                  √        R
+2029191   diam ≤ tr L                            proved     L2
+                           diam −1
+1440137   rad ≤ max                              proved     L1
+                                    
+                √ v dµv2
+ 882159   rad ≤ diam                             proved     L1
+1894719   diam ≤ maxuv∈E dv +τ2u                refuted    L1
+                                        
+
+ 185571   rk(A) ≤ maxv τv + R2                  proved     L1
+ 127052   µ2 ≤ 2maxv dv                          proved     L1
+1072808   rk(A) ≤ 1 + µ1 diam                    proved     L1
+1446476   rad ≤ maxuv∈E dv + τ1u                 refuted    L2
+                                 
+              √      λ1
+495451    R ≤ √tr L                              proved     L1
+748640    µ1 ≤ 2 2R                              proved     L1
+127429    µ2 ≤ λ1 rk(A)                          proved     L1
+                        √ rk(A) 
+937903    diam ≤ maxv dv                         proved     L1
+ 21758    µ2 ≤ Rrk(A) √                          proved     L1
+                          log( tr L)
+1460306   rad ≤ rk(A)                            proved     L1
+ 739758   tr L ≤ 21+rk(L)
+                     √
+                                                 proved     L1
+                       µ1
+ 669491   λ1 ≤ rk(A)
+                  √
+                                                 proved     L1
+ 875560   rad ≤ R   µ2
+                                                 proved     L1
+ 812853   rk(A) ≤ 2rad λ√1                       proved     L1
+                   √
+210725    rk(A) ≤ 2 2 rk(L)                      proved     L1
+670729    λ1 ≤ Rlog(tr L)                        proved     L1
+                     λ
+127243    µ2 ≤ rk(A) 1                           proved     L1
+747018    µ1 ≤ 2 + Rrk(A)
+                       √                         proved     L1
+2006127   diam ≤ tr L       log(R)
+                                                 proved     L1
+                        rk(A)
+2047396   diam ≤ rk(L)
+                   R                             proved     L1
+                     log(tr L)
+ 669486   λ1 ≤ rk(A)                             proved     L1
+                    rk(L) 2
+2083356   diam ≤ log(rk(A))                      proved     L1
+ 185456   rk(A) ≤ maxv τv + 2R                   proved     L2
+                                       
+
+
+
+
+                                            11
+     #    Statement                                   Outcome   Level
+                   √     λ1
+2029167   diam ≤ tr L                                 proved     L1
+                                rk(L)
+2121692   diam ≤ log(2 rk(A)        )                proved     L1
+ 185005   rk(A) ≤ maxv dv + 2R                        proved     L1
+                             diam
+2642276   λ2 ≤ (rk(L) − 2)                            proved     L1
+1426772   rad ≤ 2 log(diam rk(L))
+                         √
+                                                      proved     L1
+                   √       rad
+2029179   diam ≤ tr L                                 proved     L1
+ 676384   λ1 ≤ 2 −√λ2
+                R
+                                                      proved     L2
+                          √
+ 176251   rk(A) ≤ 2 2 rk(L)                          proved     L2
+ 788439   diam ≤ maxv dv rad                          proved     L1
+2303056   R ≤ rk(A) + diamrk(L)                       proved     L1
+2588369   λ1 ≤ Rrad +√diam                            proved     L1
+ 957430   diam ≤ µ1 rad                               proved     L1
+ 754601   µ2 ≤ maxv dv rk(A)                         proved     L1
+                                   
+
+1394093   rad ≤ 2 + maxv diam     τv                  proved     L1
+                 √ √tr L
+1531856   rad ≤ R                                     proved     L1
+                                         rad 
+1890489   diam ≤ maxv (2 + τv )                       proved     L1
+                              √ du 
+ 709205   λ2 ≤ maxuv∈E dv                             proved     L1
+  73642   R ≤ maxuv∈E rk(A)                           proved     L1
+                                       
+                              √  1
+                            √ du dv
+1091299   rk(A) ≤ 2 √ rad + rk(L)
+                                                      proved     L1
+1964756   diam ≤ λ1 tr L                              proved     L1
+                 √       λ1
+1580969   rad ≤ tr L √                                proved     L1
+866962    rad ≤ maxv dv rk(A)                        proved     L2
+                                        
+
+798781    R ≤ maxv dv rad                             proved     L1
+                              λ1
+718139    λ2 ≤ log(rk(L))                             proved     L1
+                            µ2
+880679    rad ≤ rk(A) √                               proved     L1
+                 p
+
+1440265   rad ≤ maxv dv rk(L)                         proved     L1
+                                       
+                                      dv 
+ 867202   rad ≤ maxv         rk(A)                    proved     L1
+                          p
+                                 d 
+ 747689   µ1 ≤ maxv rk(A) v                           proved     L1
+                                 d 
+ 754583   µ2 ≤ maxv rk(A) v                           proved     L1
+                                       2
+ 640621   rk(L) ≤ (rk(A) + λ1 )                       refuted    L2
+ 742716   tr L ≤ µ1  rk(A)
+                                                      proved     L1
+ 708628   λ2 ≤ maxv 2dv − 2                           proved     L1
+                                   
+
+2303058   R ≤ rk(A)
+                 p diam
+                              rk(L)
+                                                      proved     L1
+                            µ2
+1559208   rad ≤ rk(L)                                 proved     L1
+2631974   λ2 ≤       diam
+                     p  √√                            refuted    L2
+                log(        2)
+                    √
+ 638684   rk(L) ≤ µ1 rk(A)                            proved     L1
+                                     2
+2644326   λ2 ≤ (1 + 2 + diam)                         refuted    L2
+1861716   diam ≤ 2 + µ2 rk(A)                         proved     L1
+                        √ dv 
+ 708523   λ2 ≤ maxv dv                                proved     L1
+2248123   R ≤ 1 + maxv d√v rad                        proved     L1
+                                     
+
+1093564   rk(A) ≤√ 2diam + rk(L)                      proved     L1
+2139749   diam ≤ rad +2rk(L)                          proved     L1
+                             2
+2644698   λ2 ≤ (2 + 2 + rad)                          refuted    L3
+                       diam
+1570792   rad ≤ rk(A)       − λ2                      refuted    L2
+ 756776   µ2 ≤ 2rk(L)
+                      −1                             proved     L1
+ 754605   µ2 ≤ maxv dv dv                            proved     L1
+ 105379   rk(L) ≤ maxv Rdv                           proved     L1
+ 105390   rk(L) ≤ maxv dv R                           proved     L2
+
+
+                                                 12
+           #    Statement                                                  Outcome    Level
+                                λ1
+      2041029   diam ≤ rk(A)
+                          √
+                         rad                                                proved     L2
+                                rk(L)
+       112669   λ1 ≤ rk(A)                                                  proved     L1
+       798784   R ≤ maxv dv diam                                            proved     L1
+                                       
+
+       163166   rk(A) ≤ 2rk(L)−λ2                                           proved     L2
+                                     rad
+      2052865   diam ≤ (µ1 − 1)                                             proved     L1
+                                        2
+      2644706   λ2 ≤ (2 (2 + rad))                                          refuted    L3
+                              λ1
+      1592834   rad ≤ rk(A)
+                        diam                                                proved     L1
+                            rk(L)
+       830548   rk(A) ≤ 2 rad                                               proved     L1
+                                rk(L)
+       124806   tr L ≤ rk(A)                                                proved     L1
+      2248132   R ≤ 1 + maxv√dv diam                                        proved     L1
+                                            
+
+       429385   R ≤ maxv dv rk(L)                                           proved     L1
+                                          
+                             rk(A)
+      2047503   diam ≤ λ1rad                                                proved     L1
+                             rk(L)
+      1200260   rk(A) ≤ √  2
+                             diam
+                                                                            proved     L1
+                                         dv 
+       431283   R ≤ maxv          rk(L)                                     proved     L1
+                               p
+                          rk(A)
+      1599308   rad ≤ λdiam
+                        1
+                                                                            proved     L1
+       718013   λ2 ≤ µ2 λ1                                                  proved     L1
+                                dv 
+       430943   R ≤ maxv 2τv                                                proved     L1
+       105387   rk(L) ≤ maxv dv rk(A)                                       proved     L1
+                                             
+                                R
+      2047413   diam ≤ rk(L)rad                                             proved     L2
+                                 rk(L)
+       113649   λ1 ≤ rk(A)                                                  proved     L1
+                      p
+                              R
+      1599218   rad ≤ rk(L)
+                        diam                                                proved     L1
+                            rk(L)
+      2044425   diam ≤ Rrad                                                 proved     L1
+       133017   rk(A) ≤ 1 + maxv Rdv                                       proved     L1
+                                              
+
+       788428   diam ≤ maxv Rdv                                            proved     L1
+       788445   diam ≤ maxv dv R                                            proved     L1
+                                µ
+       741181   tr L ≤ rk(A) 1                                              proved     L1
+                                     dv 
+       435844   R ≤ maxuv∈E 2τu                                             proved     L1
+       136851   rk(A) ≤ 1 + λ1 rk(L)                                        proved     L1
+
+
+
+
+4     Discovered and proved lemmas
+The lemmas of this section were discovered automatically. On a database of 281,672 graphs
+(all connected graphs with at most 9 vertices, plus extremal families), we searched for linear
+inequalities between two invariants that ruled out the abstract countermodels returned by z3.
+They were then proved.
+
+4.1   Laplacian and adjacency: µ2 ≥ λ2 + 1
+Theorem 1 ((verified in Lean)). For every connected graph, µ2 ≥ λ2 + 1. Equality holds for
+instance for stars (λ2 = 0, µ2 = 1).
+
+Proof. If n = 2, then G = K2 , λ2 = −1 and µ2 = 0. Assume n ≥ 3.
+   Case λ2 ≤ 0. It suffices to show µ2 ≥ 1. Since G is connected with n ≥ 3, it has a vertex
+c with two neighbours a, b. Let H be the spanning graph with edges ca, cb. The spectrum of
+LH is {3, 1, 0, . . . , 0}. Since LG = LH + LG\E(H) and the second term is positive semidefinite,
+Courant–Fischer gives µ2 (G) ≥ µ2 (H) = 1.
+
+
+
+                                                  13
+    Case λ2 > 0. Let x > 0 be the Perron vector (F2) and y an eigenvector of λ2 orthogonal
+to x. Since v xv yv = 0 with x > 0 and y = ̸ 0, the vector y takes both strictly positive and
+             P
+
+strictly negative values.
+    Let u be a vertex where y is maximal (yu > 0), P = {v ∼ u : yv > 0} and d+ = |P |. Then
+
+                          λ2 yu =                                                 so d+ ≥ λ2 .
+                                    X               X
+                                             yv ≤         yv ≤ d+ yu ,
+                                    v∼u             v∈P
+
+Likewise, if w attains the minimum of y (yw < 0), N = {v ∼ w : yv < 0} and d− = |N |, we get
+λ2 yw ≥ d− yw , hence d− ≥ λ2 . In particular d± ≥ 1.
+    The sets {u} ∪ P (where y > 0) and {w} ∪ N (where y < 0) are disjoint. Set
+
+                                 f1 = d+ eu − 1P ,                 f2 = d− ew − 1N .
+
+These vectors have disjoint supports, so they span a plane U . For z = af1 + bf2 , we keep in (F4)
+only the edges uj (j ∈ P ) and wj (j ∈ N ). These two families of edges are disjoint, because
+w∈/ P and u ∈ / N . On the edge uj we have zu − zj = a(d+ + 1), hence
+
+      z ⊤ Lz ≥ d+ (d+ + 1)2 a2 + d− (d− + 1)2 b2 ,                   z ⊤ z = d+ (d+ + 1)a2 + d− (d− + 1)b2 .
+
+The Rayleigh quotient is therefore at least min(d+ , d− ) + 1 on U . Courant–Fischer then gives
+µ2 ≥ min(d+ , d− ) + 1 ≥ λ2 + 1.
+
+Remark. The proof actually establishes the stronger inequality µ2 ≥ min(d+ , d− ) + 1, where d±
+are the “signed degrees” at the extremities of an eigenvector of λ2 . A quick literature search
+did not find the inequality µ2 ≥ λ2 + 1. A more thorough check is needed before claiming that
+it is new.
+
+4.2    Randić index and spectral radius
+The following two classical results serve as tools. They were formalised, which made the
+corollaries almost immediate.
+
+Theorem 2 (Favaron–Mahéo–Saclé [2], (verified in Lean)). m ≤ λ1 R.
+                 √                                                √
+Proof. With √xv = dv , we have x⊤ x = 2m and x⊤ Ax = 2 uv∈E du dv . Rayleigh gives
+                                                           P
+
+S := uv∈E du dv ≤ mλ1 . By Cauchy–Schwarz,
+     P
+
+                                X                                    2
+                         m2 =            (du dv )1/4 (du dv )−1/4          ≤ S · R ≤ mλ1 R.
+                                  uv∈E
+
+Theorem 3 (Hong [3], (verified in Lean)). λ21 ≤ 2m − n + 1.
+
+Proof. Let x be a unit eigenvector of λ1 and Pv = u∼v x2u . By Cauchy–Schwarz, λ21 x2v =
+                                                                       P
+
+( u∼v xu )2 ≤ dv Pv . Since v is not its own neighbour, Pv ≤ 1 − x2v . Since dv ≥ 1, we get
+ P
+
+dv Pv ≤ Pv + (dv − 1)(1 − x2v ). Summing over v, with v Pv = v dv x2v :
+                                                     P      P
+
+
+                              dv x2v +       (dv − 1) −            dv x2v +       x2v = 2m − n + 1.
+                         X               X                  X                 X
+                 λ21 ≤
+                          v              v                     v              v
+
+                                                    λ1 + 1
+Corollary 4 ((verified in Lean)). R ≥                      .
+                                                       2
+Proof. By Hong and λ1 ≤ n − 1: λ1 (λ1 + 1) ≤ (2m − n + 1) + (n − 1) = 2m. By Theorem 2,
+λ1 R ≥ m ≥ λ1 (λ1 + 1)/2. Divide by λ1 > 0.
+                                                                  √
+Corollary 5 (Bollobás–Erdős and upper bound, (verified in Lean)). n − 1 ≤ R ≤ n/2.
+
+                                                            14
+Proof. Upper bound. By the AM–GM inequality, (du dv )−1/2 ≤ 21 (1/du + 1/dv ). Summing over
+the edges, each vertex v appears dv times, so R ≤ 21 v dv · d1v = n/2.
+                                                    P
+
+    Lower bound. Set q = 2m − n + 1 > 0. Theorems 2 and 3 give m2 ≤ λ21 R2 ≤ qR2 . Moreover,
+m − (n − 1)q = (m − n + 1)2 ≥ 0. Hence (n − 1)q ≤ m2 ≤ qR2 , and we divide by q.
+  2
+
+                                     2     √
+Theorem 6 ((verified in Lean)). R ≥ λ2 + 2.
+                                     3
+                                    √
+Proof. Write L = λ1 , t = λ2 and s = 2. By Theorem 2, it suffices to prove
+                                                     
+                                             L 32 t + s ≤ m,                                           (1)
+
+because then LR ≥ m ≥ L( 23 t + s), and we divide by L > 0.
+     Case 1: G is not a tree. Then n ≥ 3 and m ≥ n. Set k = n − 2 ≥ 1. By (F3),
+  i≥3 λi = −(L + t) and    i≥3 λi = 2m − L − t . Cauchy–Schwarz on the k eigenvalues
+P                        P       2            2    2
+
+λ3 , . . . , λn gives
+                                (L + t)2 ≤ k (2m − L2 − t2 ).                    (2)
+One then checks the polynomial identity
+                                                              
+       k m − L 32 t + s        = 20
+                                 7
+                                    2mk − k(L2 + t2 ) − (L + t)2 + 10
+                                                                   3
+                                                                      k m − (k + 2) + Q,
+                                                                                        
+
+
+where Q = a t2 + b Lt + a L2 − s kL + 10
+                                      3
+                                         k(k + 2), with a = 20
+                                                            7
+                                                               (k + 1) and b = 10
+                                                                               7
+                                                                                     3 . The first
+                                                                                  − 2k
+two terms are nonnegative by (2) and because m ≥ n = k + 2. It remains to see that Q ≥ 0.
+With P = 900
+          41
+             k + 287
+                  150 > 0, we have
+
+             4aQ = (2at + bL)2 + k W,          W = P L2 − 75 (k + 1)sL + 21
+                                                                         50 (k + 1)(k + 2),
+                                       2                              2
+          4P W = 2P L − 75 (k + 1)s         + 14
+                                              25 (k + 1) V,    V = 41k −296k+1344
+                                                                         300      .
+
+The discriminant of 41k 2 − 296k + 1344 is 2962 − 4 · 41 · 1344 < 0, so V > 0. Hence W ≥ 0,
+then Q ≥ 0, which proves (1).
+    Case 2: G is a tree, so m = n − 1. A tree is bipartite. Let σv = ±1 according to the class
+of v. If Ax = λx, then the vector (σv xv )v is an eigenvector for −λ: the spectrum is symmetric.
+   • If t > 0, then L > t > 0, and L, t, −t, −L are four distinct eigenvalues. By (F3),
+      2L2 + 2t2 ≤ 2m, so n ≥ 4 and m ≥ 3. We conclude with the identity
+                                                                      2                √ 
+                                                                                              2
+      m − 23 Lt − sL = 16
+                       25 (m − L − t ) + 25 (m − 3) + 25 t − 48 L
+                                2   2    9            16     25
+                                                                           + 1679    1800 2
+                                                                             3600 L − 1679        + 41975
+                                                                                                     333
+                                                                                                          ,
+
+     all of whose terms are nonnegative.
+   • If t ≤ 0 and n = 2, then G = K2 and L( 23 t + s) = s − 32 < 1 = m.
+   • If t ≤ 0 and n ≥ 3, then L and −L are two eigenvalues, so 2L2 ≤ 2m. Thus L( 23 t + s) ≤
+            √
+     sL ≤ 2m ≤ m, since m ≥ 2.
+
+Remark. The certificate identities were found by a sum-of-squares search and checked symboli-
+cally; they are also checked by Lean.
+
+4.3    Distances and rank of the adjacency matrix
+Lemma 7. If v1 , . . . , vp is an induced path of G, then rk(A) ≥ p − 1. If moreover p ≥ 4, then
+rk(A) ≥ 4.
+
+Proof. Consider the submatrix of A with rows v1 , . . . , vp−1 and columns v2 , . . . , vp . Its (i, j)
+entry is Avi ,vj+1 .
+   • It equals 1 if j = i.
+
+                                                    15
+   • It is zero if j > i, because vi and vj+1 are not adjacent (j + 1 ≥ i + 2 and the path is
+      induced).
+The submatrix is therefore lower triangular with unit diagonal, of determinant 1, and rk(A) ≥
+p − 1. If p ≥ 4, the vertices v1 , . . . , v4 induce P4 , whose adjacency matrix has determinant 1.
+An invertible principal submatrix of order 4 gives rk(A) ≥ 4.
+
+Corollary 8 ((verified in Lean)). rk(A) ≥ diam, and rk(A) ≥ 4 as soon as diam ≥ 3.
+
+Proof. A geodesic between two vertices at distance diam is an induced path with diam +1
+vertices. Apply Lemma 7.
+                                          rk(A)
+Theorem 9 ((verified in Lean)). rad ≤           + 1.
+                                            2
+Proof. If rad ≤ 1, this is immediate since rk(A) ≥ 2. Otherwise, we use the induced path
+theorem of Erdős, Saks and Sós [5] (in F. Chung’s proof, which is also formalised): a connected
+graph of radius r contains an induced path with at least 2r − 1 vertices. Lemma 7 then gives
+rk(A) ≥ 2r − 2.
+
+Remark. This theorem relates a metric quantity, the radius, to a purely algebraic quantity, the
+rank. It is attained (zero margin) on the graph database.
+
+
+5    The ten most useful lemmas
+A proof found by the prover is a minimal (for inclusion) set of library lemmas from which
+the conjecture follows by nonlinear real arithmetic. We measure the usefulness of a lemma by
+the number of these proofs that use it, among the 117,390 conjectures that the prover proved
+without any unproved hypothesis (the 23 proved later are not counted). The hypothesis n ≥ 2
+of the setting, which appears in 7,670 proofs, is not counted as a lemma.
+
+             Name             Statement                                    Proofs    Lean
+         1   rad_dia_pos      rad ≥ 1, diam ≥ 1                             40,630    ✓
+         2   rank_range       2 ≤ rk(A) ≤ n                                 40,451    ✓
+         3   rad_dia          rad ≤ diam ≤ 2 rad                            40,124    ✓
+         4   rank_dia         rk(A) ≥ diam, and rk(A) ≥ 4 if diam ≥ 3
+                              √                                             28,147    ✓
+         5   randic_n           n − 1 ≤ R ≤ n/2                             24,731    ✓
+         6   R_pos            R>0           √                               20,614    ✓
+         7   yang_lu          R ≥ diam /2 + 2 − 1                           12,949    ✓
+         8   rad_n            2 rad ≤ n                                      9,545
+         9   dia_n            diam ≤ n − 1                                   8,374    ✓
+        10   m_bounds         n − 1 ≤ m ≤ n(n − 1)/2                         6,524    ✓
+
+   The most used lemmas are elementary. They mostly serve to rule out degenerate cases
+(small graphs, zero values, signs) in inequalities whose core lies elsewhere. Among the deep
+lemmas, the theorem of Yang and Lu clearly dominates: it occurs in 12,949 proofs, and in the
+proof of 2,301 of the 2,906 theorems that require a research-level
+                                                       √           result (Section 8). Next come
+R ≥ (λ1 + 1)/2 (Corollary 4, 550 proofs), R ≥ 23 λ2 + 2 (Theorem 6, 544), rad ≤ rk(A)/2 + 1
+(Theorem 9, 478) and µ2 ≥ λ2 + 1 (Theorem 1, 105).
+
+Lemma 10 (rad_dia_pos, (verified in Lean)). rad ≥ 1 and diam ≥ 1.
+
+Proof. Since n ≥ 2, every vertex v has another vertex w, and dist(v, w) ≥ 1. Hence ecc(v) ≥ 1
+for every v.
+
+
+                                                16
+Lemma 11 (rank_range, (verified in Lean)). 2 ≤ rk(A) ≤ n.
+
+Proof. The upper bound is obvious. Since G is connected with n ≥ 2, it has an edge uv. The
+principal submatrix of A on {u, v} is ( 01 10 ), of determinant −1. Hence rk(A) ≥ 2.
+
+Lemma 12 (rad_dia, (verified in Lean)). rad ≤ diam ≤ 2 rad.
+
+Proof. rad is a minimum and diam a maximum of the same eccentricities. If c attains the
+radius, the triangle inequality gives dist(u, v) ≤ dist(u, c) + dist(c, v) ≤ 2 rad for all u, v.
+
+Lemma 13 (rank_dia, (verified in Lean)). rk(A) ≥ diam, and rk(A) ≥ 4 if diam ≥ 3.
+
+Proof. This is Corollary 8.
+                                               √
+Lemma 14 (randic_n, (verified in Lean)).           n − 1 ≤ R ≤ n/2.
+
+Proof. This is Corollary 5. The lower bound is due to Bollobás and Erdős [4]; the shorter proof
+given here is discussed in Section 9.
+
+Lemma 15 (R_pos, (verified in Lean)). R > 0.
+
+Proof. G has at least one edge and every edge contributes (du dv )−1/2 > 0.
+                                                                  diam √
+Lemma 16 (yang_lu, Yang–Lu [6], (verified in Lean)). R ≥              + 2 − 1.
+                                                                    2
+Proof. See Section 9, which describes the formalised proof and how it differs from the one in
+the paper.
+
+Lemma 17 (rad_n). 2 rad ≤ n.
+
+Proof. Let T be a spanning tree of G; distances in T bound those of G from above. Let
+P = p0 p1 · · · pD be a longest path of T and c = pk with k = ⌈D/2⌉. Let w be a vertex, pj the
+first vertex of P met by the path of T from w to c, and h = distT (w, pj ).
+    • If j ≤ k, the path w → pj → pD has length h + D − j ≤ D, so h ≤ j and distT (w, c) =
+       h + k − j ≤ k.
+    • If j ≥ k, the path w → pj → p0 has length h+j ≤ D, so distT (w, c) = h+j−k ≤ D−k ≤ k.
+Thus rad ≤ eccG (c) ≤ eccT (c) ≤ ⌈D/2⌉ ≤ ⌈(n − 1)/2⌉ ≤ n/2.
+
+Lemma 18 (dia_n, (verified in Lean)). diam ≤ n − 1.
+
+Proof. A geodesic of length diam goes through diam +1 distinct vertices.
+
+Lemma 19 (m_bounds, (verified in Lean)). n − 1 ≤ m ≤ n(n − 1)/2.
+
+Proof. A connected graph contains a spanning tree, which has n − 1 edges. A simple graph has
+at most n2 edges.
+          
+
+
+
+6    Useful and hard lemmas
+The ten most useful lemmas of Section 5 are elementary. This section keeps only the lemmas
+that are also hard, in the following sense.
+  (i) Hard: the lemma is of level 2 (classical result of spectral graph theory) or level 3 (research-
+      level result) in the library of the prover. It does not follow from counting arguments or
+      elementary linear algebra alone (levels 0 and 1). The mined lemmas are classified by the
+      proof found for them.
+ (ii) Useful: it occurs in at least 100 of the 117,390 proofs without any unproved hypothesis.
+
+
+                                                 17
+The last column gives the size of the Lean formalisation (number of lines of the files that prove
+the lemma for every connected graph), as an indication of the effort of a complete proof. All
+fourteen lemmas are formalised and used by the exporter.
+
+            Statement                           Source                      Proofs Lean lines
+        Level 3: research-level
+                            √ results
+         1 R ≥ diam /2√+ 2 − 1                  Yang–Lu [6]                 12,949      3,499
+         2 R ≥ 23 λ2 + 2                        mined, Th. 6                   544        523
+         3 rad ≤ rk(A)/2 + 1                    mined, Th. 9                   478        316
+         4 µ2 ≥ λ2 + 1                          mined, Th. 1                   105        499
+        Level√2: classical results
+         5    n − 1 ≤ R ≤ n/2                   Bollobás–Erdős, Cor. 5      24,731        86
+         6 λ21 ≥ ∆, λ1 ≥ 1                      star subgraph, monotonicity 4,159       401a
+         7 2m/n ≤ λ1 ≤ ∆                        Rayleigh, Perron–Frobenius   4,113      401a
+         8 λ2 = −1 if G = Kn , else λ2 ≥ 0      Smith (F6)                   2,428      401a
+         9 ∆ + 1 ≤ µ1 ≤ min(n, 2∆), µ1 ≥ n−1
+                                           n∆
+                                                Grone–Merris et al.          1,933      358b
+        10 µ2 ≥ max(1, δ) for n ≥ 3             Li–Pan                       1,778      358b
+        11 λ2 ≤ n/2 − 1                         Powers, Hong                 1,700      401a
+        12 λ2 < λ1                              Perron–Frobenius             1,382      401a
+        13 λ21 ≤ 2m − n + 1                     Hong, Th. 3                    919      245c
+        14 R ≥ (λ1 + 1)/2                       mined, Cor. 4                  550       245
+
+a  Lemmas 6, 7, 8, 11 and 12 are proved together in one file of 401 lines (Classical/
+Adjacency.lean). b Lemmas 9 and 10 are proved together in one file of 358 lines (Classical/
+Laplacian.lean). c Same file as Corollary 4.
+    The theorem of Yang and Lu is by far the most useful hard lemma, and also the hardest
+to formalise: its Lean proof is about seven times longer than any other. The three lemmas
+discovered by lemma mining (lines 2 to 4) are less used, but they are the only research-level
+results besides Yang–Lu, and they are the ones that make the 2,906 deep theorems of Section 8
+possible together with it. Among the classical results, the Bollobás–Erdős bound dominates; the
+others (lines 6 to 13) are textbook results. Their formalisation, together with the restatement of
+Hong’s bound for the exporter, made 8,044 further corpus proofs verifiable end to end (7,468 at
+the classical level and 576 at the research level), including the three of the ten hardest theorems
+of Section 8 that use Smith’s fact (F6).
+
+
+7      Proved conjectures of the corpus
+Here is a selection of conjectures of the corpus, identified by their number, that follow from the
+previous results.
+
+Proposition 20. For every connected graph:
+
+    (a) #20832: λ2 ≤ µ2 − 1, attained for stars, (verified in Lean);
+
+    (b) #20821: λ2 ≤ R2 − 2, attained for K2 ;
+
+    (c) #18099: n − 1 ≤ Rλ1 , and #764799: diam ≤ Rλ1 (verified in Lean);
+
+    (d) #127304: µ2 ≤ Rλ1 ;
+
+    (e) #759987: diam ≤ 2R, and #760654: diam ≤ rad +R (verified in Lean);
+
+    (f) #1362170: λ1 + rad ≤ n, attained for Kn and C4 (verified in Lean).
+
+
+
+                                                 18
+Proof. (a) This is Theorem 1.
+                                                      √                √
+    (b) If λ2 ≥ 0, Theorem 6 gives R2 ≥ ( 23 λ2 + 2)2 = 49 λ22 + 4 3 2 λ2 + 2 ≥ λ2 + 2. If λ2 < 0,
+the graph is complete (Smith), so λ2 = −1 and R = n/2 ≥ 1.
+    (c) Use Theorem 2 and diam ≤ n − 1 ≤ m.
+    (d) We have 2µ2 ≤ µ1 + µ2 ≤ i µi = √       2m, so µ2 ≤ m ≤ λ1 R.
+                                       P
+
+    (e) Yang and Lu proved R ≥ 21 diam + 2 − 1, which gives diam ≤ 2R. With diam ≤ 2 rad,
+we get diam ≤ 12 diam + rad ≤ R + rad. The theorem of Yang and Lu is itself formalised in
+Lean (Spectral.L_yang_lu, about 3,500 lines, without sorry). The formal proof keeps the
+minimal counterexample strategy of the paper, but replaces its second half with a different
+argument. A strong induction on the number of edges first shows that a non-essential vertex of
+a minimal counterexample has degree at least 9. It then shows that degrees grow exponentially
+with the distance to the set of essential vertices. Finally, a diametral geodesic is cut into
+pieces, each of weight at least ℓ/2 + 1 thanks to a local version of Lemma 1 of the paper. The
+formalisation uncovered several gaps in the paper: a false equivalence about essential vertices
+(counterexample: C5 plus a pendant vertex), an unproved diameter inequality in Corollary 4,
+hypotheses of Lemma 6 that are never checked, an incomplete block structure, and index errors
+in Claims A and B.
+    (f) First λ1 ≤ ∆: if Ax = λ1 x and u maximises |xu |, then λ1 |xu | = | v∼u xv | ≤ du |xu | ≤
+                                                                                P
+
+∆|xu |. Next, let v be a vertex of degree ∆, w any vertex, k = dist(v, w) and v = p0 , p1 , . . . , pk = w
+a geodesic. The vertices p2 , . . . , pk are pairwise distinct, distinct from v and not adjacent to
+v (since dist(v, pi ) = i ≥ 2). The sets {v}, N (v) and {p2 , . . . , pk } are therefore disjoint, so
+1 + ∆ + (k − 1) ≤ n. Thus rad ≤ ecc(v) ≤ n − ∆, and λ1 + rad ≤ ∆ + (n − ∆) = n.
+
+Remark. (f) remained “open” for the solver only because its library did not contain the lemma
+rad ≤ n − ∆. (c) and (d) were proved only after the theorem of Favaron–Mahéo–Saclé was
+added. This illustrates how enriching the library brings down entire families of conjectures.
+
+
+8    The ten hardest theorems
+Criterion. The internal measures of the prover (number of lemmas, computing time) mostly
+reflect case distinctions on small
+                               √ graphs. The statements that maximise these measures are
+                                    √
+                                        rk(A)
+nested powers such as rad ≤ R2          , which often have a three-line human proof. We therefore
+used two more meaningful criteria.
+   (i) Depth: the theorem does not follow from the elementary and classical lemmas of the
+       library alone (levels 0 to 2). We checked this by rerunning z3 without the research-level
+       lemmas: it then finds a genuine countermodel. Among the 6,651 research-level theorems
+       verified in Lean, 3,679 can in fact be proved without any deep result and 66 are left
+       undecided by the solver. There remain 2,906 that require one of Theorems 1, 6, 9 or the
+       theorem of Yang and Lu.
+  (ii) Optimality: the inequality is attained (with equality) on at least one graph.
+Among the theorems that satisfy (i) and (ii), we chose the following ten, avoiding variants of
+the same statement. All ten are verified end to end in Lean; the first three use Smith’s fact
+(F6), which is now formalised (lemma 8 of Section 6).
+
+
+
+
+                                                   19
+                            Statement                     Deep result   Equality
+                                         √
+                 #118503    λ2 ≤ 2(R − 2) √               Th. 6         P3
+                 #709846    λ2 ≤ rk(A) (R −√ 2)           Th. 6         P3
+                #2630815    λ2 ≤ diam (R − 2)             Th. 6         P3
+                 #721942    λ2 ≤ 2µ2 − √ 1                Th. 1         K2
+                #1935857    diam ≤ R √ 2
+                                      3/                  Yang–Lu       K2
+                #1935639    diam ≤ R ( 2 + log rad)       Yang–Lu       P3
+                 #869836    rad ≤ rk(A) − log(rad /2)     Th. 9         C4
+                #1396267    rad ≤ 2rk(A)−diam /2          Th. 9         C4
+                #1356167    rad ≤ 1 + rk(A)√− rad /2
+                                                  √       Th. 9         C4
+                #1454913    rad ≤ rk(A) − rad + 2         Th. 9         C4
+
+    In the proofs below, we write t = λ2 , k = rk(A), D = diam and r = rad.
+                                                              √
+Theorem 21 (#118503, (verified in Lean)). λ2 ≤ 2(R − 2), with equality for P3 .
+                                             √           √
+Proof. If t ≥ 0, Theorem 6 gives R ≥ 23 t + 2 ≥ 21 t + 2. Otherwise G is complete (F6), t = −1
+                       √                                √
+and R = n/2 ≥ 1 > 2 − 12 . For P3 : t = 0 and R = 2.
+                                                                   √
+Theorem 22 (#709846, (verified in Lean)). λ2 ≤ rk(A) (R − 2), with equality for P3 .
+                                   √            √               √
+Proof. If G = Kn (F6): k(R − 2) = n( n2 − 2) equals 2 − 2 2 > −1 for n = 2 and is positive
+                                                                                    √
+for n ≥ 3; it is therefore at least t = −1. Otherwise t ≥ 0, and Theorem 6 gives R − 2 ≥ 23 t ≥ 0.
+                      √                                   √
+With k ≥ 2: k(R − 2) ≥ 43 t ≥ t. For P3 : k = 2, R = 2, t = 0.
+                                                                    √
+Theorem 23 (#2630815, (verified in Lean)). λ2 ≤ diam (R − 2), with equality for P3 .
+                                                     √          √
+Proof. If √
+          G is complete, D = 1, t = −1   √  and R −    2 ≥ 1  −   2 > −1. Otherwise D ≥ 2, t ≥ 0
+and R − 2 ≥ 23 t ≥ 0, hence D(R − 2) ≥ 43 t ≥ t.
+
+Theorem 24 (#721942, (verified in Lean)). λ2 ≤ 2µ2 − 1, with equality for K2 .
+
+Proof. By Theorem 1 and µ2 ≥ 0: 2µ2 − 1 = (µ2 − 1) + µ2 ≥ t. For K2 : µ2 = 0 and t = −1.
+                                                            √
+Theorem 25 (#1935857, (verified in Lean)). diam ≤ R3/ 2 , with equality for K2 .
+                             √                  √                      √
+Proof. By Corollary 5, R ≥ n − 1 ≥ 1; since 3/ 2 >  √  2, we  have R 3/ 2 ≥ R2 ≥ 1. This settles
+                                                                                  √
+the case D = 1. If D ≥ 2, Yang–Lu gives R2 ≥ ( D2 + 2 − 1) . Now φ(D) = ( 2 + 2 − 1) − D
+                                                             2                D           2
+                                      √
+vanishes at D = 2 and φ (D) = 2 + 2 − 2 > 0 for D ≥ 2, so φ(D) ≥ 0.
+                         ′       D
+
+                                                           √
+Theorem 26 (#1935639, (verified in Lean)). diam ≤ R ( 2 + log rad), with equality for P3 .
+                                                    √                   √
+Proof. We have log r ≥ 0. If D ≤ 2, Yang–Lu gives 2R ≥ √D2 + 2 − 2, and this quantity is
+√ D if and only
+≥             √ if D ≤ 2. If D ≥ 3, then r ≥ D/2 > 1, so r ≥ 2 (lemma √rad_dia). Consequently
+  2 + log r ≥ 2 + log 2√> 2.1, and R > D/2 by Yang–Lu, hence R( 2 + log r) > 1.05 D. For
+P3 : D = 2, r = 1, R = 2.
+
+Theorem 27 (#869836, (verified in Lean)). rad ≤ rk(A) − log(rad /2), with equality for C4 .
+
+Proof. If r ≤ 2, then log(r/2) ≤ 0 and k ≥ 2 ≥ r. If r ≥ 2, Theorem 9 gives k ≥ 2r − 2, and
+log(r/2) ≤ 2r − 1 ≤ r − 2. Hence k − log(r/2) ≥ r. For C4 : r = k = 2.
+
+Theorem 28 (#1396267, (verified in Lean)). rad ≤ 2rk(A)−diam /2 , with equality for C4 .
+
+
+
+                                               20
+Proof. Since D ≤ k (lemma rank_dia), we have k − D      2 ≥ 2 ≥ r − 1 by Theorem 9. Hence
+                                                            k
+
+2 k−D/2 ≥2 r−1 ≥ r for every integer r ≥ 1. For C4 : k = D = r = 2.
+
+Theorem 29 (#1356167, (verified in Lean)). rad ≤ 1 + rk(A) − rad /2, with equality for C4 .
+Proof. This reads 32 r ≤ k + 1. If r = 1, use k ≥ 2. If r ≥ 2, Theorem 9 gives k + 1 ≥ 2r − 1 ≥
+3
+2 r.
+                                                                √       √
+Theorem 30 (#1454913, (verified in Lean)). rad ≤ rk(A) − rad + 2, with equality for C4 .
+                             √                                                 √         √
+Proof. If r = 1, k ≥ 2 > 2 − 2. If r ≥ 2, k ≥ 2r − 2, and it suffices
+                                                               √      that r −   r ≥ 2 −   2. The
+                   √
+function x 7→ x − x is increasing on [1, ∞) and equals 2 − 2 at x = 2.
+
+Remark. Once the deep results are available, these proofs are short. The difficulty lies in those
+results themselves: the formal proof of Yang–Lu has about 3,500 lines, and µ2 ≥ λ2 + 1 needs a
+two-dimensional Courant–Fischer argument. This is also why enriching the library brings down
+entire families of conjectures.
+
+
+9     Simpler proofs of known results
+The formalisation led us to replace some proofs from the literature with arguments that are
+shorter, or easier to make rigorous. We do not know whether these arguments already appear
+in the literature.
+
+9.1   The lower bound of Bollobás and Erdős
+                                           √
+Bollobás and Erdős [4] proved that R ≥ n − 1 for every connected graph, with equality for
+stars. Their proof determines the minimum by an extremal analysis. The proof of Corollary 5
+uses only two classical spectral inequalities and fits in three lines.
+
+Short proof. Set q = 2m − n + 1 > 0. Favaron–Mahéo–Saclé (Theorem 2) and Hong (Theorem 3)
+give m2 ≤ λ21 R2 ≤ qR2 . On the other hand, m2 − (n − 1)q = (m − n + 1)2 ≥ 0. Hence
+(n − 1)q ≤ qR2 .
+
+    The equality case can be read off the proof: it requires m = n − 1 (a tree) and λ21 =
+2m − n + 1 = n − 1, which characterises the star. This proof was not written by a human. The
+agent in charge of formalising the lemma reused the two theorems the library already contained,
+instead of following the original proof. Lemmas formalised earlier thus make later ones almost
+free.
+
+9.2   The theorem of Yang and Lu
+                                          √
+Yang and Lu [6] prove R ≥ diam /2 + 2 − 1 by considering a minimal counterexample. The
+first half of their proof (vertex deletions, “essential” vertices) is kept. The second half, which
+relies on Lemmas 4, 6 and 7, a block structure read off figures, and Claims A and B, is replaced
+                                                                                            √
+with a shorter argument that needs no analysis of figures. Here are its steps; we write c = 2 − 1
+and f (G) = R − diam /2.
+    1. Weak deletion (replaces Lemma 2 and its orientations). Let v be a vertex, and d′ the
+       degrees in G − v. If, for every neighbour u of v of degree du ≥ 2,
+                                                                    √
+                                     x∈N (u)\v 1/ dx ≤ 2(du − 1)/ dv ,
+                                                   ′
+                                   P             p
+
+
+      then R(G − v) ≤ R(G). The √     proof is a simple
+                                                  √     term-by-term
+                                                          √          comparison, using the
+      numerical inequality 2(d − 1)(1/ d − 1 − 1/ d) ≤ 1/ d. This condition is automatically
+      satisfied if dv ≤ 4.
+
+                                               21
+  2. Minimal counterexample. We choose a counterexample G with as few edges as possible,
+     on a fixed vertex set (a deleted vertex stays isolated, which changes neither R nor diam).
+     All reductions are then spanning subgraphs, and a single induction on the number of
+     edges suffices. We show that the essential vertices lie on a diametral geodesic P , that the
+     edges between essential vertices are bridges, that G − e has only two components for an
+     inner essential edge e, and that the inner essential vertices have degree at least 3.
+  3. Degree of the non-essential vertices of G (replaces the five cases of Lemma 3). Every
+     non-essential vertex has degree at least 9. Indeed, a vertex of minimum degree δ ≤ 8
+     would satisfy the weak deletion condition, thanks to three inequalities that are affine in
+     du and checked at their smallest value.
+  4. Exponential growth (replaces Claim A and its layers). By strong induction on the distance
+     r to the set of essential vertices, a vertex at distance ≥ r has degree ≥ g(r), where g(1) = 9,
+     g(2) = 19 and g(r) = 4g(r − 2) − 3, so that g(r) ≥ 2r+2 + 1.
+  5. Cutting into pieces (replaces the block structure and Claim B). The inner essential vertices
+     cut P into segments of lengths ℓi , with ℓi = diam. To each segment we associate the set
+                                                P
+
+     Ii of non-essential vertices joined to it without going through an essential vertex. These
+     sets are disjoint, and two consecutive segments are never both empty. A local version of
+     Lemma 1 of the paper,
+                                                                     |N√
+                                                                       (x)∩I|
+                                             √1        ≥    √1
+                             P                                  P
+                               xy∈E, x,y∈I                 2 ∆I  x∈I     dx
+                                                                              ,
+                                              dx dy
+
+     and step 4 give each nonempty piece a weight of at least ℓi /2 + 1 + c. An elementary
+     count concludes: R ≥ i ℓi /2 + c = diam /2 + c, which contradicts f (G) < c.
+                           P
+
+   The formalisation also uncovered several gaps in the paper.
+  • The equivalence claimed for essential vertices is false (counterexample: C5 plus a pendant
+     vertex). Only the true implication is used.
+  • Corollary 4 assumes diam(G − uv) ≤ diam(G) + 1 without justification. We use instead
+     diam(G − uv) ≥ diam(G) + 1, which directly contradicts minimality.
+  • The hypotheses of Lemma 6 are never checked.
+  • The “pendant” components of G − e are ignored by the block structure. They are handled
+     by an additional deletion lemma.
+  • The indices in Claims A and B are wrong, and the final inequality, “easy to check by
+     computation”, is not proved.
+The complete plan, with all the numerical inequalities, is included in the archive, in the file
+documents/yang_lu_plan_de_preuve.md.
+
+
+10    Open conjectures: interest and resolutions
+All the conjectures below were tested:
+   • on all connected graphs with at most 9 vertices;
+   • on structured families up to n = 2000 (complete k-ary trees, hypercubes, random regular
+      graphs, grids, spiders, dumbbells, i.e. two complete graphs Kk joined by a path. . . );
+   • on closed-form families (paths, cycles, stars, Kn , Ka,b ) up to n = 1015 .
+Statement #643 (now Theorem 31) was also tested on the 11.7 million connected graphs with
+10 vertices, and Conjecture 1 on all connected graphs with 10 or 11 vertices (Section 2).
+    These tests are not superfluous. Among the 16,630 conjectures that the prover left open,
+2,480 turned out to be false on large graphs. For example, R ≤ diam ·µ1 (#799714) is false for
+the complete binary tree with 255 vertices (R ≈ 116.1 whereas diam ·µ1 ≈ 78.6).
+
+Measuring interest by resistance. We call a conjecture interesting when it resists, at
+a given budget, three kinds of attack: (C) counterexample search, (P) proof attempts and
+
+                                                  22
+(R) refutation attempts. For (C), we run simulated annealing with restarts from structured
+families (4 runs of 5 · 105 evaluations, graphs with at most 30 vertices) and count the evaluations
+per counterexample found; a false control statement, rk(A) ≤ 2ν + 2 (ν the matching number),
+is refuted in about 105 evaluations. For (P) and (R), we use a ladder of increasing budgets of
+language-model attempts, stopped at the first success: L1, a mid-size model (Claude Sonnet 5.5)
+without tools; L2, a frontier model (Claude Opus 5.5) without tools; L3, the same model with
+Python and a checker. A counterexample counts only if our own code confirms it; a proof counts
+only if an independent referee (Opus 5.5, instructed to reject any gap) accepts it. Table 4 gives
+the outcome.
+
+                                   Statement               (C)   (P)   (R)
+                       #643        R ≥ λ2 + 1               >    >∗     >
+                       S           2m ≥ λ21 +√(λ2 + 1)2     >    >∗     >
+                       CH          R ≥ rad + 2 − 32         >    >      >
+                       M3          µ21 ≥ 4λ2 + 8            >    L3     >
+                       M2          µ22 ≥ 4λ2 + 1            >    L2     >
+                       #112951     λ1 ≤ R + µ2              >    L1     >
+                       #239534     µ2 + rk(A) ≤ 2m          >    L1     >
+                       #501193     2R ≤ rk(A) · λ1          >    L1     >
+                       M1          R2 ≥ m+1                 >    L1     >
+                                          √2
+                       M4          R ≥ 23 m + 13            >    L1     >
+
+Table 4: Resistance of the open conjectures. (C): no counterexample in 2 · 106 evaluations; (P),
+(R): level of the ladder at which a proof (resp. a counterexample) was found, > if none was
+found at level L3. ∗ Proved after the experiment by R. Maskrey, using a theorem of July 2026
+(Theorem 33).
+
+    Seven of the ten statements fall to the proof ladder, five of them at the cheapest level: they
+were open for the solver, not for a mathematician. Their proofs are given at the end of this
+section. Three statements resisted every attack at the highest budget: #643, its strengthening S
+and Conjecture 1. By this measure, they were the most interesting. The first two have since
+been proved by R. Maskrey [15] (Theorem 33), with an argument obtained with ChatGPT. It
+rests on the negative square-energy theorem of Liu, Tang and Zhang [16], proved in July 2026:
+the proof needed a recent and deep result, which is consistent with the resistance measured.
+Conjecture 1 remains open.
+
+Three other survivors of the first campaign. The first campaign also attacked statements
+produced by our interest metric on 27 invariants, among them the energy E = i |λi |, the
+                                                                             P
+
+Laplacian energy LE = i |µi − 2m/n|, the independence number α and the minimum degree
+                        P
+
+δ. Three of them resisted the three attacks at the highest budget:
+
+(N2) E ≥ 2(n−α),        (N2b) LE ≥ 2(n−α),           (C21s) E ≥ n−1+δ when A is non-singular.
+
+Besides the annealing of attack (C), we found no counterexample to N2 and N2b among the
+connected graphs with at most 9 vertices, on structured families with up to 60 vertices and by
+annealing up to 16 vertices, and none to C21s among the connected graphs with at most 11
+vertices. These invariants are not in the language of the corpus, so these three statements were
+not part of the exhaustive search on graphs with 10 and 11 vertices of Section 2; for C21s, the
+check up to 11 vertices was made separately. N2 is not new: it is Conjecture 20 of the survey
+of Liu and Ning [25], where it is written λi >0 λi ≥ n − α. With the vertex cover number
+                                             P
+
+β = n − α, Wang and Ma [26] proved the weaker bound E ≥ 2β − 2c, where c is the number of
+
+
+                                                23
+odd cycles, and Kumar and Pragada [27] announced a proof of the conjecture in July 2026 (a
+preprint that we have not checked); we therefore no longer count it among the statements that
+resist, and only N2b and C21s appear in Table 1. Like #643, the most resistant statements
+were thus settled only with recent work. C21s strengthens Conjecture 21 of the same survey,
+E ≥ ∆ + δ for non-singular A, with equality only for complete graphs: since ∆ ≤ n − 1, C21s
+implies it. We did not find N2b, the Laplacian analogue of N2, in the literature.
+Theorem 31 (#643, Maskrey [15], (verified in Lean from the theorem of Liu–Tang–Zhang)).
+R > λ2 + 1, and the constant 1 is optimal: inf G (R − λ2 ) = 1, and the infimum is not attained.
+   For two cliques Kk joined by an edge, R − λ2 − 1 → 0 (0.012 for k = 80). Theorems 2
+and 6 are not enough: the relaxation
+                          √          “traces + Hong + m ≥ n” has numerical countermodels
+(m = n = k + 2, λ1 = λ2 = k for k > 4). We first proved the bipartite case (Theorem 32) and
+proposed two strengthenings, with no counterexample up to n = 10:
+
+                 2m ≥ λ21 + (λ2 + 1)2 =⇒ m ≥ λ1 (λ2 + 1) =⇒ R ≥ λ2 + 1,
+
+the second implication following from Theorem 2. The first one, Conjecture S, is now proved
+(Theorem 33); this gives Theorem 31.
+Theorem 32 ((verified in Lean)). If G is connected and bipartite (in particular if G is a tree),
+then R ≥ λ2 + 1.
+Proof. Write L = λ1 and t = λ2 . √
+    If t ≤ 0, Corollary 5 gives R ≥ n − 1 ≥ 1 ≥ t + 1.
+    If t > 0, we argue as in Case 2 of Theorem 6. The spectrum of a bipartite graph is symmetric.
+If x and y are orthogonal unit eigenvectors associated with L and t, and σ is the ±1 signature
+of the two classes, then σx and σy are eigenvectors for −L and −t. The four vectors x, y, σx, σy
+are orthonormal: eigenvectors of eigenvalues of opposite signs are orthogonal, and multiplication
+by σ preserves the inner product. Hence n ≥ 4, so m ≥ 3. Bessel’s inequality with (F3) gives
+2L2 + 2t2 ≤ 2m. We conclude with the identity
+                                                                 2                 2
+       m − Lt − L = 10
+                    7
+                       (m − L2 − t2 ) + 10
+                                        3
+                                           (m − 3) + 10
+                                                     7
+                                                        t − 57 L      + 12     35
+                                                                        35 L − 24        + 240
+                                                                                           41
+                                                                                               ,
+
+all of whose terms are nonnegative. Hence m ≥ L(t + 1), then LR ≥ m ≥ L(t + 1) by Theorem 2,
+and we divide by L > 0.
+
+Theorem 33 (Conjecture S, Maskrey [15], (verified in Lean from the theorem of Liu–Tang–Zhang)).
+2m > λ21 + (λ2 + 1)2 . Consequently m > λ1 (λ2 + 1) and R > λ2 + 1.
+Proof. Write L = λ1 , t = λ2 and s− = λi <0 λ2i (negative square energy). Liu, Tang and
+                                           P
+
+Zhang [16] proved the conjecture of Elphick, Farber, Goldberg and Wocjan: s− ≥ n − 1 for
+every connected graph.
+    If G = Kn , then L = n − 1, t = −1, 2m = n(n − 1) > L2 and R = n/2 > 0. Otherwise t ≥ 0
+by (F6).
+    Sign count. Let x be a t-eigenvector orthogonal to the Perron vector (F2). The sets
+P = {v : xv > 0} and N = {v : xv < 0} are nonempty. At a vertex u ∈ P where x is maximal,
+txu = v∼u xv ≤ (|P | − 1)xu , so t ≤ |P | − 1. Likewise t ≤ |N | − 1, so 2t + 2 ≤ n. If equality
+       P
+
+held, x would have no zero coordinate, every vertex of P would be adjacent to u with xv = xu ,
+so every vertex of P would be maximal, and the equality case at each of them would forbid
+any negative neighbour: there would be no edge between P and N = V \ P , contradicting
+connectivity. Hence 2t + 1 < n − 1.
+    Conclusion. Since L and t are the two largest eigenvalues and are nonnegative, (F3) gives
+
+                2m =       λ2i ≥ L2 + t2 + s− ≥ L2 + t2 + n − 1 > L2 + (t + 1)2 .
+                       X
+
+                       i
+
+
+                                               24
+By AM–GM, 2m > 2L(t + 1), and Theorem 2 gives LR ≥ m > L(t + 1); we divide by L > 0.
+    Optimality. Let Gk be two copies of Kk joined by an edge. The vector equal to +1 on one
+clique and −1 on the other is orthogonal to the Perron vector (exchange the cliques), so by (F1)
+λ2 ≥ 2k(k−1)−2 = k − 1 − k1 . Summing AM–GM over the edges gives R ≤ 12 uv∈E ( d1u + d1v ) =
+                                                                            P
+         2k
+2 = k. Hence 1 < R − λ2 ≤ 1 + k .
+n                                1
+
+
+Remark. The Lean theorem L_conj643 takes the theorem of Liu–Tang–Zhang, s− ≥ n − 1, as
+an explicit hypothesis; everything else (traces, sign count, Favaron–Mahéo–Saclé) is formalised,
+but not the optimality statement. The formal proof avoids (F6) and the Perron vector: it uses
+an eigenvector with both signs for an eigenvalue ≥ λ2 , and treats λ2 < 0 directly through s− .
+Independently, Nullius Labs [19] found the same argument (in non-strict form) and produced a
+Lean proof without this hypothesis, by including the formalisation of Liu–Tang–Zhang; according
+to its authors, it checks against a statement written separately, with only the standard axioms.
+The bipartite case (Theorem 32) keeps the interest of an elementary proof.
+                                                        √
+Conjecture 1 (Caporossi–Hansen form). R ≥ rad + 2 − 32 .
+
+    Equality holds for paths of even order. Caporossi and Hansen proved it for trees. It follows
+from their conjecture R ≥ rad (except for even paths) and implies Fajtlowicz’s conjecture
+R ≥ rad −1. It was rediscovered automatically by lemma mining. It is the most important from
+the point of view of the literature, but also the hardest. On its own, it would unlock more than
+3,000 conditional proofs of the corpus.
+
+A refuted conjecture
+Conjecture #20829, λ2 ≤ µ1 − 2, appeared in previous versions of this list. It is false:
+M. R. Pandya [14] found an 11-vertex counterexample, made of two copies of K4 minus an edge
+whose degree-2 vertices are joined √
+                                   by a path with three internal vertices (graph6 J}?GWWAG?@_).
+There λ2 ≈ 2.6412 and µ1 = (5 + 5)/2 + 1 ≈ 4.6180, so λ2 − µ1 + 2 ≈ 0.023 > 0. We checked
+it by computer, as well as the infinite family derived from it; over all connected graphs with
+10 vertices the maximum of λ2 − µ1 + 2 is −0.037, so 11 vertices is the minimum order. The
+annealing of attack (C) finds 11-vertex counterexamples in about 2 · 105 evaluations, and the
+frontier model without tools (L2) constructs one.
+    J. Wang (V0idream project) [20] found the same counterexample independently, with an
+exact certificate: the vector w = (3, 4, 4, 3, 1, 0, . . . , 0) and its reversal give λ2 ≥ 134
+                                                                                             51 > 8 , and
+                                                                                                   21
+
+the 11 leading principal minors of 37I − 8L are positive, so µ1 < 8 . These data were checked
+                                                                            37
+
+by computer in exact arithmetic. Wang also reports three further results.
+   • Uniqueness. This graph is the only counterexample of minimum order, up to isomorphism.
+      For n ∈ {10, 11} and ∆ ≥ 5, λ2 ≤ ⌊n/2⌋ − 1 ≤ ∆ − 1 ≤ µ1 − 2 (strictness is treated
+      separately); the remaining graphs, of maximum degree at most 4, were enumerated with
+      nauty and certified by two independent programs. We have not redone this enumeration.
+   • Family. Two diamonds (K4 minus an edge) joined at their degree-2 vertices by a path
+      of length ℓ give a counterexample for every ℓ ≥ 4, hence counterexamples of every order
+      n ≥ 11. This was confirmed numerically (λ2 − µ1 + 2 ≈ 0.077 for large ℓ).
+   • Sharpness of the constant 1 in µ1 ≥ λ2 + 1. One has inf G (µ1 − λ2 ) = 1. Let H(r, k) be two
+      copies of Kr , each with k edges removed at a distinguished vertex, the two distinguished
+      vertices being joined to a new vertex. Then 1 < µ1 − λ2 < 1 +√k1 + 2k               r for r ≥ 6 and
+      2 ≤ k ≤ r − 2. For r = 2t2 and k = t, this gives µ1 − λ2 − 1 < 4/ n − 1. These bounds
+      were confirmed numerically for t ≤ 5.
+Z. L. Perkinson [21] also found this counterexample independently (graph6 J|?GWSO?GA_,
+isomorphic to the one above), starting from the arXiv version of this list where #20829 still
+appeared as open. His certificate uses Sylvester’s law of inertia: A − 263          100 I has exactly two
+
+
+
+                                                   25
+positive eigenvalues and L − 463
+                               100 I none, so µ1 − 2 < 2.63 < λ2 . We checked this inertia in exact
+arithmetic. He explains the construction by the limits of λ1 and µ1 when an infinite path is
+attached to a small graph: for a clique these limits satisfy λ1 = µ1 − 2, whereas for the diamond
+attached at a degree-2 vertex the adjacency limit is larger. A. Shaikh [23] also found this
+counterexample independently, again from the arXiv version, and proposed a second infinite
+family: two copies of Ka minus an edge, joined by a path with 3 edges attached at an endpoint
+of each missing edge, violate the inequality for every a ≥ 5 (the diamond case a = 4 requires a
+path with at least 4 edges). We checked the violation numerically for 5 ≤ a ≤ 11: it grows from
+0.075 to 0.249. G. Chen [28] also found this counterexample independently, from the arXiv
+version, and proved Wang’s family for every ℓ ≥ 4 with an exact certificate: λ2 ≥ 134     51 > 8
+                                                                                                 21
+
+by a Rayleigh quotient on the two halves, and 8 I − L is positive definite, since its LDL⊤
+                                                     37
+
+factorisation has rational pivots that are all positive. We checked the characteristic polynomials
+and these bounds in exact arithmetic for ℓ ≤ 30. D. Tuteja [29] also found this counterexample
+independently, from the arXiv version.
+                                                                   √
+Conjecture 2 (unproved mined lemma). R ≥ 32          rk(A) + 1 − 3 2 2 , with equality for K2 .
+                                                     p
+
+
+   This statement has not yet been submitted to the resistance measure.
+
+Settled conjectures
+The following proofs were found by the proof ladder, accepted by the AI referee, then formalised
+in Lean 4 (SpectralLean/Settled, about 3,400 lines written by agents against statements fixed
+in advance, with no sorry and only the standard axioms). For M2 and M3 the formal proofs
+follow shorter or different routes, which we describe.
+
+Theorem 34 (#501193, (verified in Lean)). 2R ≤ E ≤ rk(A) · λ1 , where E =                i |λi | is the
+                                                                                     P
+
+energy.
+
+Proof. Let N = D−1/2 AD−1/2 . By AM–GM, |x⊤ N x| ≤ uv∈E (x2u /du + x2v /dv ) = ∥x∥2 , so
+                                                             P
+
+∥N ∥ ≤ 1. For an orthonormal eigenbasis (ui ) of A, 2R = tr(AN ) = i λi u⊤
+                                                                         i N ui ≤  i |λi | = E
+                                                                  P               P
+
+(this inequality is due to G. Arizmendi and O. Arizmendi [10], Theorem 6). Finally |λi | ≤ λ1
+by Perron–Frobenius, and exactly rk(A) eigenvalues are nonzero.
+
+Remark (equality case, A. Kalchuk [11]). Equality 2R = rk(A) · λ1 holds if and only if G
+is complete bipartite. Indeed, equality forces E = 2R, and Arizmendi and Arizmendi [10]
+(Theorem 11) proved that E = 2R holds exactly for disjoint unions of complete bipartite
+graphs; G being
+              √ connected, it is complete bipartite. Conversely, for Ka,b p one has rk(A) = 2
+and R = λ1 = ab. A. Kalchuk also inserts the intermediate bound E ≤ 2m rk(A) (Cauchy–
+Schwarz with tr A2 = 2m). This equality case is not formalised in Lean: it relies on Theorem 11
+of [10].
+
+Theorem 35 (#112951, (verified in Lean)). λ1 ≤ R + µ2 .
+
+Proof. For K2 , 1 ≤ 1 + 0. Let n ≥ 3, let w be a vertex of degree a = ∆ and b the second
+largest degree. (i) µ2 ≥ b (Li and Pan [12]). A direct certificate: let v ̸= w have degree
+b, S = (N (w) ∪ N (v)) \ {w, v}, s = |S|, f1 = ew − ev and f2 = s(ew + ev ) − 2 · 1S . For
+z = αf1 + βf2 , keeping only the edges at w or v (and ε = 1 if w ∼ v, 0 otherwise), z ⊤ Lz ≥
+4εα2 + (a − ε)(α + β(s + 2))2 + (b − ε)(α − β(s + 2))2 and ∥z∥2 = 2α2 + 2s2 β 2 + 4sβ 2 . With
+d = a − b, one checks that z ⊤ Lz − b∥z∥2 ≥ d(α + (s + 2)β)2 + 4b(s + 2)β 2 if ε = 0, and that
+(2 + d)(z ⊤ Lz − b∥z∥2 ) is a sum !
+                                  of squares if ε = 1, using s ≤ a + b − 2. Courant–Fischer gives
+                            0 s⊤
+µ2 ≥ b. (ii) Write A =              , where B is the adjacency matrix of G − w, and let (xw , y)
+                            s B
+be a unit Perron vector, t = ∥y∥. Since λ1 (B) ≤ ∆(G − w) ≤ b and 2|xw |t ≤ x2w + t2 = 1,
+
+                                                26
+                                 √          √
+λ1 = 2xw s⊤ y + y ⊤ By ≤ 2|xw |t a + bt2 ≤ a + b. (iii) Every edge uv with v ∈ N (w) and u =
+                                                                                           ̸ w
+has weight at least (adv )−1/2 , since du ≤ a, and is counted at most twice when summing over
+v ∈ N (w). Hence
+                                 X 1 + (dv − 1)/2                 1   √
+                                                                 √ = a,
+                                                           X
+                       R ≥                 √           ≥
+                              v∈N (w)
+                                             adv         v∈N (w)
+                                                                   a
+                     √                        √
+since (dv + 1)/2 ≥       dv . Thus λ1 ≤ b +       a ≤ µ2 + R.
+
+Theorem 36 (#239534, (verified in Lean)). µ2 + rk(A) ≤ 2m.
+
+Proof. If m ≥ n, then 2µ2 ≤ µ1 + µ2 ≤ 2m by (F3), and rk(A) ≤ n ≤ m. Otherwise G is a tree.
+For K2 , 0 + 2 = 2; for a star with n ≥ 3, µ2 = 1 ≤ n − 2. Otherwise the middle edge e = uv of
+a longest path (which has at least 4 vertices) splits G − e into two trees, each with between
+2 and n − 2 vertices. Since L(G) = L(G − e) + bb⊤ with b = eu − ev , Courant–Fischer on the
+orthogonal complement of b gives µ2 (G) ≤ µ1 (G − e) ≤ n − 2, since µ1 (H) ≤ |V (H)| for every
+graph H. Hence µ2 + rk(A) ≤ (n − 2) + n = 2m.
+
+Theorem 37 (mined lemma M1, (verified in Lean)). R2 ≥ m+1
+                                                       2 , with equality for K2 .
+
+Proof. By Theorems 2 and 3, R2 ≥ m2 /λ21 ≥ m2 /(2m − n + 1). Since m ≤ n(n − 1)/2, either
+n ≥ 3, or n = 2 and m = 1; in both cases (m + 1)(n − 1) ≥ 2m, which is equivalent to
+m2 /(2m − n + 1) ≥ (m + 1)/2.
+
+    This improves Bollobás–Erdős (R2 ≥ n − 1) as soon as m > 2n − 3.
+                                                          √
+Theorem 38 (mined lemma M4, (verified in Lean)). R ≥ 32 m + 13 , with equality for K2 .
+                                               √
+Proof. By Theorems 2 and 3, R ≥ m/λ1 ≥ m/ 2m − n + 1. Let p > 0 satisfy p2 + p = 2m.
+Since m ≤ n(n − 1)/2, n − 1 ≥ p, so 2m − n + 1 ≤ p2 and R ≥ m/p = (p + 1)/2. Finally
+              √
+3(p + 1)/2 ≥ 2 m + 1 is equivalent to (3p + 1)2 ≥ 16m = 8p2 + 8p, i.e. (p − 1)2 ≥ 0.
+
+     √ (a non-spectral proof, A. Kalchuk [11]). The common intermediate bound R ≥ m/p =
+Remark
+(1 + 8m + 1)/4 of M1 and M4 also has a proof without
+                                                   √      eigenvalues. Sum over the 2m ordered
+pairs (u, v) of adjacent vertices and let T = (u,v) du dv . By Cauchy–Schwarz, (2m)2 ≤ 2R · T
+                                             P
+
+and T 2 ≤ 2m u du v∼u dv . Since v∼u dv ≤ 2m − du − (n − 1 − du ) = 2m − n + 1 ≤ p2 ,
+                P     P                 P
+
+we get T ≤ 2mp, hence R ≥ m/p. A. Kalchuk formalised this proof in Lean, together with
+#501193, M1 and M4, independently of our files. We compiled his two files with our version of
+Mathlib after rejoining the lines broken by e-mail transport: they compile without errors, with
+only the standard axioms.
+
+Theorem 39 (mined lemma M2, (verified in Lean)). µ22 ≥ 4λ2 + 1, with equality for stars.
+
+Proof. By Courant–Fischer and (F4): µ2 (G) ≥ µ2 (H) for every subgraph H; µ2 (G) ≥
+min(µ1 (H1 ), µ1 (H2 )) for two vertex-disjoint subgraphs; and µ1 (H) ≥ ∆(H) + 1 (Grone–
+Merris [13], with the vector zv = ∆, zu = −1 on the neighbours of v).
+    If λ2 ≤ 0: K2 is checked directly, and otherwise P3 ⊆ G gives µ2 ≥ 1.
+    If λ = λ2 > 0, let x be an eigenvector. It is orthogonal to the Perron vector, so P = {x > 0}
+and N = {x < 0} are nonempty. For v ∈ P , λxv ≤ u∼v, u∈P xu , so λ1 (G[P ]) ≥ λ, and likewise
+                                                      P
+
+for N . Let k = min(∆(G[P ]), ∆(G[N ])) ≥ 1. Then λ ≤ k by (F5) and µ2 ≥ k + 1, which
+suffices if k ≥ 2 since (k + 1)2 −√ 4k − 1 = k(k − 2). If k = 1, then µ2 ≥ 2, which suffices√if
+λ ≤ 4 . Otherwise suppose µ2 < 5. Since K3 , P5 and the spider with legs 1, 1, 2 have µ2 ≥ 5
+     3
+                      √
+(respectively 3, (3 + 5)/2 and 2.311, the largest root below 3 of µ3 − 7µ2 + 13µ − 5), G contains
+none of them. Without triangles or P5 , a cycle of G is a C4 containing all vertices;
+                                                                                 √ a tree without
+P5 and without the spider is a star or P4 . But λ2 is 0 for stars and C4 , and ( 5 − 1)/2 < 43 for
+P4 : a contradiction.
+
+                                                      27
+Remark. The Lean proof avoids the forbidden-subgraph classification. If λ2 ≤ 0, Theorem 1
+suffices. If k = 1 and λ > 43 , it shows directly µ2 ≥ 94 : a positive vertex u has a positive
+neighbour u′ , and an edge leaves {u, u′ }. If a negative vertex c has two negative neighbours a, b,
+the span of eu − eu′ and 2ec − ea − eb gives a Rayleigh quotient at least 94 (likewise for a positive
+vertex). Otherwise every vertex has at most one neighbour of its sign; with a negative edge
+ww′ , an edge between {u, u′ } and {w, w′ } would force λ ≤ 1 − λ2 , so both edges have outside
+exits and the span of eu − eu′ , ew − ew′ gives a quotient at least 52 .
+Remark (later work). A. M. Kramer [17] independently proved this inequality and characterised
+the equality case. Q. Zhu and J. Wang [18] determined exactly the envelope F (t) = inf{µ2 (G) :
+λ2 (G) ≥ t} for 0 ≤ t ≤ 2, with all its minimisers. They deduce the optimal constant:          √
+µ22 ≥ √83 λ2 + 1, with equality exactly for stars and for two triangles joined by an edge (λ2 = 3,
+                                                                                  √
+µ2 = 3). For graphs other than stars, they also show µ22 − 4λ2 − 1 ≥ 5 − 2 5, with equality
+only for P4 . Both bounds agree with our database of 281,672 graphs, where the two minima
+are attained by these graphs. They also show that Theorem 1 is strict except for stars and
+asymptotically tight for two cliques Kr joined by an edge (µ2 = r, µ2 − λ2 − 1 → 0). These
+results are not formalised.
+
+Theorem 40 (mined lemma M3, (verified in Lean)). µ21 ≥ 4λ2 + 8, with equality for K2 .
+
+Proof. Tools: µ1 ≥ z ⊤ Lz/z ⊤ z for every z =
+                                            ̸ 0, where one may keep only the edges of a subgraph;
+µ1 ≥ ∆ + 1; the Collatz–Wielandt bound λ1 ≤ c as soon as some p > 0 satisfies Ap ≤ cp;
+interlacing λ2 (G) ≤ λ1 (G − v).
+    ∆ ≥ 4: µ21 ≥ (∆ + 1)2 ≥ 4∆ + 8 ≥ 4λ2 + 8 since ∆2 − 2∆ − 7 > 0. ∆ = 1: G = K2 ,
+equality. ∆ = 2: G = Pn or Cn , and 4λ2 + 8 = 16 cos2 θ with θ = π/(n + 1) or π/n; it suffices
+that µ1 ≥ 4 cos θ. For Cn , µ1 = 4 (n even) or 2 + 2 cos(π/n)
+                                                         √       ≥ 4 cos(π/n) (n odd). For Pn ,
+µ1 = 2 + 2 cos(π/n) and the inequality is equivalent to 2 sin 2(n+1)
+                                                                  π
+                                                                      ≥ sin 2n
+                                                                             π
+                                                                               , true since sin t/t
+                           √
+decreases and n ≤ 3 < 2.
+                n+1   4
+
+    ∆ = 3. Then µ1 ≥ 4, and we may assume λ2 > 2. The following integer vectors, zero outside
+the subgraph, give (in exact arithmetic):
+
+       Subgraph                                  Vector                                    µ21 >
+       F1 : edge uv, u ∼ a, b, v ∼ c, d          u = −10, v = 10, a = b = 3, c = d = −3    20.78
+       F3 : C4 w1 w2 w3 w4 and w1 ∼ e            w1 = −10, w2 = w4 = 6, w3 = −5, e = 3     20.07
+       F4 : triangle uva, u ∼ b, v ∼ c, b ∼ b′   −10, 9, 1, 5, −3, −1                      19.20
+       F5 : spider u–a–a′ , u–b–b′ , u–c         u = −10, a = b = 5, c = 3, a′ = b′ = −2   18.43
+       F6 : triangle uab and path u–t1 –t2       u = 10, a = b = −3, t1 = −5, t2 = 2       17.33
+
+(A) If G contains a C4 : either G ⊇ F3 and µ21 > 20 ≥ 4λ1 +8, or n = 4 and G ∈ {C4 , K4 −e, K4 },
+where λ2 ≤ 0. So assume G has no C4 . (B) An edge uv with du = dv = 3 and no common
+neighbour gives F1 ; so such an edge lies in exactly one triangle, and triangles are pairwise
+disjoint. Hence the neighbours outside  √ a triangle of a degree-3 vertex
+                                                                        √ have degree at most 2.
+(C) With pv = 1 if dv = 3 and pv = 3 − 1 otherwise, Ap ≤ (1 + 3)p, so 4λ2 + 8 < 18.93
+and F4 can be excluded. (D) Without F4 , a triangle containing two degree-3 vertices forces G
+to be a triangle with two or three pendant leaves, where λ1 (G − u) < 2 for a vertex u of the
+triangle, a contradiction by interlacing. So each triangle has a single degree-3 vertex, and p
+                                                                                             every
+neighbour of a degree-3
+                   √      vertex has degree at most  2. (E) With  p v = 1 if dv = 3 and pv =   2/3
+otherwise, Ap ≤ 6 p, so 4λ2 + 8 < 17.80 and F5 can be excluded. (F) Without F5 , a degree-3
+vertex outside triangles has at least two leaves; we call these two leaves, or else the two other
+vertices of its triangle, a gadget. Removing the gadgets leaves a path v1 . . . vk whose degree-3
+vertices are endpoints. If an endpoint v1 carries a gadget and the other endpoint has degree at
+most 2 or carries two leaves, then λ1 (G − v1 ) ≤ 2 (weight 2 on the path, 1 on the leaves), so
+λ2 ≤ 2 by interlacing, a contradiction; likewise if v1 carries two leaves and vk a triangle. There
+
+
+                                                    28
+remains the dumbbell, a triangle at each end: then k ≥ 3, F6 ⊆ G gives µ21 > 17.33, and the
+weights 1 at v1 , 45 on its two triangle neighbours, ( 35 )j on vj+1 , and 1 on the remaining K2 give
+λ1 (G − vk ) ≤ 2.3, so 4λ2 + 8 ≤ 17.2 < µ21 .
+
+Remark. The Lean proof replaces step (F) by a sixth certificate: a triangle√uxy extended by a
+path ut1 t2 t3 t4 , with the vector (−10, 3, 3, 6, −4, 2, −1), gives µ21 > 17.83 > 4 6 + 8; otherwise all
+degree-3 vertices but one carry two leaves and λ2 ≤ 2 by interlacing. For ∆ = 2 it does not use
+explicit spectra: a trigonometric test vector along a Hamiltonian path gives µ1 ≥ 2 + 2 cos πn , and
+Collatz–Wielandt weights sin πd(v) s+1 on the smaller sign class (s ≤ n/2 vertices) of an eigenvector
+give λ2 ≤ 2 cos s+1 .π
+
+
+
+Refutations by F. Fuad
+After the first version of this report, F. Fuad [22] refuted 174 of the 14,127 open conjectures
+with three infinite families of graphs that our database did not contain (it contains large graphs,
+up to n = 2000, but no blow-ups with large twin classes):
+   • uniform blow-ups Pr [Kk ] of paths (96 conjectures): each vertex of Pr becomes an inde-
+                                                                                           jπ
+      pendent set of k twins, so A = A(Pr ) ⊗ Jk , the nonzero eigenvalues are 2k cos r+1      and
+      rk(A) ≤ r stays bounded while λ1 , λ2 grow linearly in k; for instance λ2 ≤ (rk(A) + λ1 )/2
+      (#722460) fails on P7 [K7 ] (n = 49);
+   • the graphs K1 + 2Km , two cliques joined to a universal vertex (57 conjectures): rad = 1,
+      diam = 2 and λ2 = m − 1 is unbounded;
+                                          √       for instance λ2 ≤ λ1 log diam (#1053896) fails
+      for m = 5 (n = 11, λ2 = 4 > (2 + 14) log 2);
+   • uniform blow-ups Cr [Kk ] of even cycles with 4 | r (15 conjectures): R = rk/2 grows while
+      rk(A) = r − 2 is fixed; for instance R ≤ rk(A) + rk(L)/ rad (#2303726) fails on C8 [K3 ]
+      (n = 24, margin 0.25);
+and barbells joined by a bridge (6 conjectures). We checked the 174 counterexamples with our
+own code (the formula of our index, our computation of the invariants, ranks computed exactly
+over Q): all 174 graphs are connected and refute the conjecture, with the same margins as
+the catalogue of F. Fuad up to 5 · 10−14 . Twenty of these conjectures were also refuted by the
+language models of our campaign (Section 3); none of the conjectures that resist AI (Section 2)
+is among them. In the archive, the 174 conjectures have the status réfutée (F. Fuad), with
+the counterexample in graph6 format.
+
+Refutations by G. Sappal
+G. Sappal [24] reported counterexamples to 19 conjectures still marked open in the archive, found
+by an exhaustive search over the connected graphs with at most 10 vertices and by evaluation on
+structured families. Three of them had already been refuted by F. Fuad (#1053551, #2631650,
+#2634943) and three others by our campaign (#2579773, #2595011, #2637100). The other 13
+are new, with four witness graphs:
+   • the complete tripartite graph K20,20,20 (#112893, #2588315, #2588340): λ1 = 40, R = 30
+      and rk(A) = 3, so λ1 ≤ R + rk(A)2 fails (40 > 39); more generally, on Kk,k,k λ1 = 2k and
+      R = 3k/2, and the inequality fails for every k > 18;
+   • the cocktail party graph on 120 vertices (K120 minus a perfect matching; #1439249,
+      #1439729, #1440062, #1446525, #1446865): rad = 2, while the right-hand sides are
+      powers with exponent 2/τv = 2/59 and stay below 1.18;
+   • a graph on 10 vertices (graph6 I?ouPzMLo) for four equivalent forms of λ2 ≤ rk(A)R/8
+      (#720695, #732667, #736731, #738071): λ2 = 3, rk(A) = 6 and the right-hand side
+      is 2.9954; we checked that every connected graph with at most 9 vertices satisfies the
+      inequality, so this witness has minimum order;
+
+
+
+                                                   29
+   • the rook graph K2 □K12 for #2652766, a rewriting of #2637100, refuted by our campaign
+      on the same graph (λ2 = 10).
+We rechecked the 13 counterexamples with our own code (ranks computed exactly over Q);
+none of the conjectures that resist AI is among them. In the archive, these conjectures have
+the status réfutée (G. Sappal), and the conjectures refuted by our campaign, until now left
+open in the index, have the status réfutée (campagne IA).
+
+Cross-check of the published counterexamples
+V. Bakeas [30] pointed out that conjectures still marked open in the archive were violated
+by graphs that we had published ourselves. The cause was our update of the statuses: each
+counterexample found by the campaign had been evaluated only on the conjecture for which it
+was found, never on the other open conjectures. We therefore evaluated every conjecture still
+marked open on all the published witness graphs (91 graphs: those of the campaign, and those
+of F. Fuad and G. Sappal recorded in the index). The graphs of the campaign violate 574 of
+them: one is #20829 (Section 10), and the other 573 now have the status réfutée (graphe
+de la campagne IA). The witnesses of F. Fuad and G. Sappal refute no further conjecture.
+    V. Bakeas also sent four new counterexamples, all blow-ups in which the vertices of a small
+graph become independent sets of twins: K54,54,55 for #670087 (λ1 ≤ R + rk(A)rk(A) ), the
+                                                                  1/4
+path P5 with sets of sizes 72, 6, 1, 213, 1 for #710471 (λ2 ≤ rk(A)λ1 ), and a dominating vertex
+joined to a blow-up of the house graph for #2641169 (λ2 ≤ (rk(A) rad)diam ) and #2641433
+(λ2 ≤ (rad diam)rk(A) ). As for the families of F. Fuad, the rank stays bounded while λ1 and
+λ2 grow. These four graphs violate 523 open conjectures, 379 of which are violated by no
+graph of the campaign; these 379 have the status réfutée (V. Bakeas). We checked the
+four counterexamples with our own code and at 60 digits, with exact ranks. The smallest
+margin among all these refutations is 0.0086 (#710471). None of the conjectures that resist AI
+(Section 2) and none of those settled by the campaign is among them; 22 of the 152 candidates
+whose attacks were left unfinished are.
+
+
+11     Formal statements for human review
+A Lean proof only certifies its formal statement. The statements and definitions below were
+written by AI agents; to trust the results labelled (verified in Lean), a reader must check that
+they say what the mathematical statements say. This appendix gathers what has to be read. All
+the files are in the archive (SpectralLean/Invariants.lean and SpectralLean/Settled/).
+
+Definitions (SpectralLean/Invariants.lean). Graphs are G : SimpleGraph (Fin n).
+  • adjEig G i := (adj_isHermitian G).eigenvalues0 i, the eigenvalues of G.adjMatrix
+     R, in decreasing order (Mathlib lemma eigenvalues0 _antitone) and with multiplicity:
+     index 0 is λ1 , index 1 is λ2 . lapEig is the same for G.lapMatrix R (µ1 , µ2 ).
+  • randic G :=          e ∈ G.edgeFinset, Sym2.lift (fun u v => 1 / Real.sqrt (degree
+                     P
+
+     u * degree v)) e.
+  • rad, dia: minimum and maximum over vertices of the eccentricity ecc v := supw
+     G.dist v w.
+  • rk(A) is (G.adjMatrix R).rank and m is G.edgeFinset.card.
+
+Settled conjectures. Every theorem below has the hypotheses (h2 : 2 ≤ n) (hc :
+G.Connected); #643 and S also take the theorem of Liu–Tang–Zhang as the explicit hy-
+pothesis s− ≥ n − 1. In the table, adjEig G 0 abbreviates adjEig G ⟨0, _⟩ and m abbreviates
+(G.edgeFinset.card : R).
+
+
+                                              30
+   Statement                 Lean theorem            Formal conclusion
+   M1: R ≥ m+1
+         2
+             √2              L_randic_sq_m           ((m : R) + 1) / 2 ≤ randic G ˆ 2
+   M4: R ≥ 23 m + 31         L_randic_sqrt_m         2 / 3 * Real.sqrt m + 1 / 3 ≤ randic G
+   #501193:       2R    ≤    L_randic_rank_l1        2 * randic G ≤ (adjMatrix R).rank *
+   rk(A) λ1                                          adjEig G 0
+   #239534: µ2 + rk(A) ≤     L_mu2_rank              lapEig G 1 + (adjMatrix R).rank ≤ 2 *
+   2m                                                m
+   #112951: λ1 ≤ R + µ2      L_l1_R_mu2              adjEig G 0 ≤ randic G + lapEig G 1
+   M2: µ22 ≥ 4λ2 + 1         L_mu2_sq_l2             4 * adjEig G 1 + 1 ≤ lapEig G 1 ˆ 2
+   M3: µ21 ≥ 4λ2 + 8         L_mu1_sq_l2             4 * adjEig G 1 + 8 ≤ lapEig G 0 ˆ 2
+   S: 2m > λ21 + (λ2 + 1)2   L_conjS                 adjEig G 0 ˆ 2 + (adjEig G 1 + 1) ˆ 2 <
+                                                     2 * m
+   #643: R > λ2 + 1          L_conj643               adjEig G 1 + 1 < randic G
+   bipartite case of #643    L_randic_l2_bip         (ofGraph G h2).l2 + 1 ≤ (ofGraph G
+                                                     h2).R   (with G.Colorable 2)
+
+
+
+
+Conjectures of the corpus. Of the 87,550 theorems gi, 87,549 are produced by a translation
+program from the prefix formula of conjecture #i; the last one, g1362170, was written by
+hand after this conjecture was proved separately. Their statement has the form let I :=
+Invariants.ofGraph G h2; P(I), where ofGraph packages the invariants above. When the
+formula contains a logarithm, a square root, a division or a real power, the translation adds
+the definedness conditions to the conclusion (for instance, g42942 proves both 0 < 2 + log R
+and rk(A) ≤ (2 + log R)rk(A) ), so the theorem covers every connected graph. Statements with
+maxv or maxuv∈E are not translated. The translation replaces tr L by 2m, tr A by 0 and rk(L)
+by n − 1; these identities are proved in Lean in SpectralLean/Settled/Identities.lean
+(L_trace_lap, L_sum_lapEig, L_trace_adj, L_sum_adjEig, and L_rank_lap for connected
+graphs). The translation program itself is not verified: a reader can compare, for any conjecture,
+the formula of index_conjectures.csv with the statement of its theorem gi.
+
+
+12     Archive of the proofs
+All the proofs are collected in the archive preuves_spectrales.zip, which contains:
+   • index_conjectures.csv: one line per conjecture of the corpus (305,755), with its status,
+      its statement, the lemmas of its proof, the counterexample if any and, for the 87,550
+      verified proofs, the corresponding Lean file and theorem;
+   • lemmes.csv: the library of lemmas, with statement, reference, Lean theorem and number
+      of proofs that use each lemma;
+   • lean/: the complete Lean 4 project (the SpectralLean library, including the proof of
+      Yang–Lu) and the 3,913 proof files, with a script that recompiles them all;
+   • documents/: this report, the detailed plan of the proof of Yang–Lu, and the companion
+      document campagne_preuves_en.pdf (in French: campagne_preuves_fr.pdf) with the
+      proofs and counterexamples of the campaign (Section 3);
+   • contre_exemples_campagne.txt: the counterexamples of the campaign, recomputed by
+      our code (order, size, margin, graph6 string), and contre_exemples_bakeas.txt: the
+      four counterexamples of V. Bakeas;
+   • prouveur/: the code of the pipeline (refutation, proof by z3, lemma mining, Lean export).
+The file names and column headers of the archive are in French (LISEZMOI.md is the README).
+For each verified conjecture #i, the theorem gi states the inequality for every connected
+simple graph on Fin n. To trust it, it suffices to read the definitions of the invariants
+(SpectralLean/Invariants.lean) and its statement.
+
+                                                31
+Summary in figures
+
+ Conjectures in the corpus                                                                 305,755
+ Refuted                                                                                   162,964
+ Proved without any unproved hypothesis                                                    117,413
+   of which verified end to end in Lean                                                     87,550
+   of which proved after the tests on large graphs, through Theorem 2 or λ1 + rad ≤ n           23
+ Proved under an empirical lemma or an open conjecture                                       3,798
+ Undefined on some graphs                                                                    7,453
+ Open and unrefuted (after tests on large graphs)                                           14,127
+   of which settled since (Section 10): 4 proved, 1 refuted                                      5
+   of which refuted since by F. Fuad [22]                                                      174
+   of which refuted since by G. Sappal [24]                                                     13
+   of which refuted since by our AI campaign (Section 3)                                        48
+   of which refuted since by graphs of our AI campaign (cross-check)                           573
+   of which refuted since by V. Bakeas [30]                                                    379
+
+
+References
+[1] E. Duhamel, T. Cazenave, Spectral Graph Theory Conjecture Generation, AAAI 2026 Work-
+    shop AI for Research; corpus: https://www.lamsade.dauphine.fr/~cazenave/papers/
+    Conjectures.zip.
+
+[2] O. Favaron, M. Mahéo, J.-F. Saclé, Some eigenvalue properties in graphs (conjectures of
+    Graffiti II), Discrete Math. 111 (1993) 197–220.
+
+[3] Y. Hong, A bound on the spectral radius of graphs, Linear Algebra Appl. 108 (1988) 135–139.
+
+[4] B. Bollobás, P. Erdős, Graphs of extremal weights, Ars Combin. 50 (1998) 225–233.
+
+[5] P. Erdős, M. Saks, V. T. Sós, Maximum induced trees in graphs, J. Combin. Theory Ser. B
+    41 (1986) 61–79.
+
+[6] Y. Yang, L. Lu, The Randić index and the diameter of graphs, Discrete Math. 311 (2011)
+    1333–1343, arXiv:1104.0426.
+
+[7] W. Haemers, A. Mohammadian, B. Tayfeh-Rezaie, On the sum of Laplacian eigenvalues of
+    graphs, Linear Algebra Appl. 432 (2010) 2214–2221.
+
+[8] J. H. Smith, Some properties of the spectrum of a graph, in R. Guy, H. Hanani, N. Sauer,
+    J. Schönheim (eds.), Combinatorial Structures and their Applications, Gordon and Breach,
+    New York (1970) 403–406.
+
+[9] H. Deng, Z. Tang, J. Zhang, On a conjecture of Randić index and graph radius, Filomat 29
+    (2015) 1369–1375, arXiv:1210.2543.
+
+[10] G. Arizmendi, O. Arizmendi, Energy of a graph and Randić index, Linear Algebra Appl.
+    609 (2021) 332–338.
+
+[11] A. Kalchuk (A.K/79), a proof of conjecture #501193 with its equality case, and Lean proofs
+    of #501193, M1 and M4, personal communications, 2026.
+
+[12] J.-S. Li, Y.-L. Pan, A note on the second largest eigenvalue of the Laplacian matrix of a
+    graph, Linear Multilinear Algebra 48 (2000) 117–121.
+
+                                              32
+[13] R. Grone, R. Merris, The Laplacian spectrum of a graph II, SIAM J. Discrete Math. 7
+    (1994) 221–229.
+
+[14] M. R. Pandya, counterexample to conjecture #20829, personal communication, 2026.
+
+[15] R. Maskrey, A sharp bound for the Randić index and the second adjacency eigenvalue,
+    note, 21 November 2026 (personal communication).
+
+[16] Y. Liu, Q. Tang, S. Zhang, The positive and negative square-energy conjecture,
+    arXiv:2607.18031, 2026.
+
+[17] A. M. Kramer, A proof of a conjecture of Cazenave on graph eigenvalues, Hexagon preprint
+    hexagon:2611.00232v1, 2026, https://hexagonmath.org/2611.00232.
+
+[18] Q. Zhu, J. Wang, The exact joint spectral envelope of the second-largest adjacency and
+    Laplacian eigenvalues, preprint, 2026.
+
+[19] Nullius Labs, Proved: Randić index is at least second adjacency eigenvalue plus one
+    (conjecture #643), Lean-verified result, 26 November 2026, https://nulliuslabs.com/
+    results/randic-lambda2-plus-one/.
+
+[20] J. Wang (V0idream project), counterexample to conjecture #20829, uniqueness and
+    sharpness of µ1 ≥ λ2 + 1, personal communication, 26 November 2026.
+
+[21] Z. L. Perkinson, A counterexample to Conjecture 2 of Cazenave, Lemmas and Conjectures
+    in Spectral Graph Theory, personal communication, November 2026.
+
+[22] F. Fuad, Infinite counterexample families to automated spectral and Randić graph conjec-
+    tures via adversarial structural search, note and catalogue of counterexamples, November
+    2026, https://github.com/farfuad/cazenave-spectral-refutations.
+
+[23] A. Shaikh, a counterexample to Conjecture 2 (#20829) and an infinite family of counterex-
+    amples, personal communication, November 2026.
+
+[24] G. Sappal, Counterexamples to 19 open conjectures in the Duhamel–Cazenave cor-
+    pus, catalogue of counterexamples, November 2026, https://github.com/gurarmaan123/
+    cazenave-counterexamples.
+
+[25] L. Liu, B. Ning, Unsolved problems in spectral graph theory, Oper. Res. Trans. 27 (2023),
+    no. 4, 33–60; arXiv:2305.10290.
+
+[26] L. Wang, X. Ma, Bounds of graph energy in terms of vertex cover number, Linear Algebra
+    Appl. 517 (2017) 207–216, https://doi.org/10.1016/j.laa.2016.12.015.
+
+[27] H. Kumar, S. Pragada, Energy and independence number, preprint, arXiv:2607.19817,
+    2026.
+
+[28] G. Chen, Two diamonds and a path: a disproof of the conjecture λ2 ≤ µ1 − 2 of Cazenave’s
+    Lemmas and Conjectures in Spectral Graph Theory, note, personal communication, 2 De-
+    cember 2026.
+
+[29] D. Tuteja, counterexample to Conjecture 2 (#20829), personal communication, 5 December
+    2026.
+
+[30] V. Bakeas, counterexamples to open conjectures of the corpus and list of open conjectures
+    violated by published graphs, personal communication, 5 December 2026.
+
+
+
+                                             33
+

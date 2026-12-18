@@ -1,0 +1,1005 @@
+                                                                             Perfecting the Line Graph
+                                                                                       Hartosh Singh Bal
+
+
+
+                                                                                              Abstract
+arXiv:2507.23231v3 [math.CO] 17 Apr 2026
+
+
+
+
+                                                     We study the doubled edge-stage lift
+
+                                                                                       HL′2 (G) = L(G ⊗ K2 ),
+
+                                                 the line graph of the canonical bipartite double cover of a graph G. The natural involution
+                                                 (u, v) ↔ (v, u) has quotient isomorphic to L(G), and induces a sector decomposition
+
+                                                                            Spec(HL′2 (G)) = Spec(L(G)) ∪ Spec(A(G)),
+
+                                                 where A(G) is a canonical signed refinement of the line graph. Thus the construction retains
+                                                 substantial edge-space information through its quotient and antisymmetric sector.
+                                                     For every input graph, HL′2 (G) is perfect, claw-free, and box-perfect. In the regular case
+                                                 we give an explicit spectral formula, together with quantitative control of the second eigenvalue
+                                                 and spectral gap for non-bipartite input. Explicit families, including the complete-graph lifts
+                                                 and the Paley lifts, illustrate the theory; in particular, the Paley lifts furnish an explicit family
+                                                 of regular perfect graphs with controlled adjacency spectrum and spectral gap.
+                                                     The construction may be viewed both intrinsically, via ordered-edge adjacency by one-
+                                                 coordinate agreement, and extrinsically, as the line graph of the canonical double cover. The first
+                                                 viewpoint emphasizes the edge-stage nature of the lift, while the second supplies the structural
+                                                 proofs used here.
+
+
+                                           1    Introduction
+                                           The ordinary line graph L(G) is one of the most classical graph constructions, but it loses infor-
+                                           mation: distinct graphs may have the same line graph, most famously K3 and K1,3 . The aim of
+                                           this paper is to place the line graph inside a larger canonical edge-space object that both recovers
+                                           L(G) and carries additional structure.
+                                               The central object is the symmetric lift
+
+                                                                                      HL′2 (G) = L(G ⊗ K2 ),
+
+                                           the line graph of the canonical bipartite double cover of G. This may be viewed as a doubled
+                                           edge-stage representation of the base graph. It comes equipped with a natural involution
+
+                                                                                          (u, v) ↔ (v, u),
+
+                                           and the quotient by this involution is exactly the ordinary line graph:
+
+                                                                                        HL′2 (G)/ι ∼
+                                                                                                   = L(G).
+                                               2020 Mathematics Subject Classification. 05C75, 05C50, 05C69, 68Q17, 68R10.
+
+
+                                                                                                  1
+Thus L(G) appears as the symmetric shadow of a larger doubled construction.
+    This doubled edge-stage object admits a natural sector decomposition. The symmetric sector
+recovers L(G), while the antisymmetric sector yields a canonical signed graph A(G), the antisym-
+metric line graph. Accordingly,
+                            Spec(HL′2 (G)) = Spec(L(G)) ∪ Spec(A(G)).
+     The ingredients entering this construction are individually classical, but their assembly in the
+canonical doubled edge-stage HL′2 (G) = L(G ⊗ K2 ) leads to a sharper package of consequences: the
+quotient recovery of L(G), the symmetric/antisymmetric sector decomposition with antisymmetric
+companion A(G), explicit spectral formulas in the regular case, and quantitative control of the
+lifted spectral gap. The point is not merely to combine classical facts about double covers and line
+graphs, but to isolate a canonical doubled edge-space object together with its symmetric quotient
+and its antisymmetric signed companion. This gives a new way to construct perfect graphs from
+arbitrary input graphs without collapsing the line-graph shadow of the original object. One clean
+consequence is a Whitney-type refinement: the pair consisting of the ordinary line graph and the
+antisymmetric signed sector distinguishes the classical K3 /K1,3 ambiguity.
+     A guiding point of view in this paper is that the construction has two equivalent descriptions.
+One is intrinsic: vertices are ordered edges, and adjacency is given by a one-coordinate agreement
+rule. The other is extrinsic: the same graph is realized as the line graph of the canonical double cover
+G ⊗ K2 . The second description makes the structural properties and quotient theorem transparent,
+while the first emphasizes that the construction is a genuine edge-space refinement rather than
+merely a derived consequence of the tensor model.
+     Related spectral questions involving line graphs and Kronecker products have also been studied
+by Chauhan and Reddy [5], though in a different order of operations: their focus is on Kronecker
+products of line graphs, whereas here the central object is the line graph of the canonical Kronecker
+double cover.
+     We also study the ordered lift HL2 (G), but only as a secondary, label-dependent object. Its
+role here is to exhibit how a choice of acyclic orientation selects one sheet inside the canonical
+symmetric lift.
+     Beyond the basic doubled lift and its sector decomposition, we record explicit regular examples,
+including the complete-graph lifts and the Paley lifts, and we note that the symmetric lift can be
+iterated, producing a canonical tower within the edge-stage itself.
+     The antisymmetric sector introduced here is developed intrinsically in separate work [1]. In the
+present paper, its role is to complete the sector decomposition of the symmetric lift. The Paley
+examples, together with the regular spectral formula and its gap consequences, already show that
+the construction behaves naturally on structured pseudorandom families and suggest a broader
+random-regular direction that we do not pursue here.
+
+
+2    The Edge-Stage Lift: Two Viewpoints
+We begin with the edge-stage construction that underlies the whole paper. It admits two equivalent
+descriptions. The intrinsic one is in terms of ordered edges with Hamming-type adjacency; the
+extrinsic one realizes the same graph as the line graph of the canonical bipartite double cover.
+The second viewpoint is particularly useful for proving structural properties such as perfectness,
+box-perfectness, and the quotient relationship to the line graph.
+Definition 1 (Ordered Lift HL2 (G)). Let G = (V, E) be a finite simple graph with an injective
+labeling ϕ : V → N. Construct a bipartite graph BHL (G) as follows:
+
+                                                   2
+   • The vertex set of BHL (G) is V ′ ⊔ V ′′ , where V ′ = {v ′ : v ∈ V } and V ′′ = {v ′′ : v ∈ V } are
+     two disjoint copies of the vertex set.
+
+   • For each edge {u, v} ∈ E with ϕ(u) < ϕ(v), include an edge from u′ ∈ V ′ to v ′′ ∈ V ′′ .
+
+The ordered lift HL2 (G) is the line graph L(BHL (G)) of this bipartite graph.
+
+    This construction may also be viewed intrinsically. Its vertices are ordered edges (u, v), and two
+such vertices are adjacent when they agree in exactly one coordinate, i.e. when they have the same
+tail or the same head. Thus the ordered lift is naturally governed by a Hamming-type adjacency
+rule on ordered edges.
+
+Lemma 1. Each vertex of HL2 (G) corresponds to a directed edge (u, v) with ϕ(u) < ϕ(v). Two
+such vertices (u, v) and (x, y) are adjacent in HL2 (G) if and only if the corresponding bipartite
+edges u′ −v ′′ and x′ −y ′′ share an endpoint in BHL (G). Equivalently, (u, v) is adjacent to (x, y) if
+and only if either u = x (shared tail) or v = y (shared head). In particular, adjacency is exactly
+“agreeing in one coordinate”, i.e. Hamming distance 1 on ordered pairs.
+
+Proof. By definition, HL2 (G) is the line graph of BHL (G). Thus two vertices of HL2 (G) are adjacent
+if and only if the corresponding edges of BHL (G) share a common endpoint. Writing those edges as
+u′ v ′′ and x′ y ′′ , they share an endpoint if and only if either u′ = x′ (equivalently u = x) or v ′′ = y ′′
+(equivalently v = y). This is exactly the condition that (u, v) and (x, y) agree in one coordinate
+and differ in the other, i.e. have Hamming distance one in V × V .
+
+Definition 2 (Symmetric Lift HL′2 (G)). Let G = (V, E) be a finite simple undirected graph. Con-
+struct a bipartite graph BHL′ (G) as follows:
+
+   • The vertex set is again V ′ ⊔ V ′′ , two disjoint copies of V .
+
+   • For each edge {u, v} ∈ E, include two edges: one from u′ ∈ V ′ to v ′′ ∈ V ′′ , and one from
+     v ′ ∈ V ′ to u′′ ∈ V ′′ .
+
+The symmetric lift HL′2 (G) is the line graph L(BHL′ (G)) of this bipartite graph.
+
+Remark 1 (Canonical double cover / tensor product viewpoint). The bipartite graph BHL′ (G) is
+the canonical (Kronecker) double cover of G, which can be realized as the categorical/tensor product
+G ⊗ K2 (some authors write G × K2 ); see [7]. Equivalently, A(G ⊗ K2 ) = A(G) ⊗ A(K2 ), so if
+Spec(A(G)) = {λ1 , . . . , λn } then Spec(A(G ⊗ K2 )) = {±λ1 , . . . , ±λn }. This classical ±-doubling
+explains the appearance of the ±λi (G) terms in the regular-spectrum formula for HL′2 (G) = L(G ⊗
+K2 ), while our main spectral decomposition Theorem 8 is proved intrinsically via the involution ι
+and the associated symmetric/antisymmetric eigenspace splitting.
+
+   The ordered lift HL2 (G) is direction-sensitive and depends on the chosen labeling. In the
+present paper, it plays only a secondary role, chiefly as a label-dependent induced subgraph of the
+symmetric lift. It is a rich structure in its own right and is developed separately; it is mentioned
+here to highlight the close connection between the two lifts.
+
+2.1    Graph-Theoretic Properties of the Ordered Lift
+Theorem 1 (Line-graph connectivity). Let H be a finite graph and let H ∗ be the graph obtained
+from H by deleting isolated vertices. Then the line graph L(H) is connected if and only if H ∗ is
+connected.
+
+                                                      3
+Proof. Let H ∗ denote the graph obtained from H by deleting all isolated vertices.
+   We prove that L(H) is connected if and only if H ∗ is connected.
+(⇒) Assume L(H) is connected. Let x, y ∈ V (H ∗ ). Choose edges e, f ∈ E(H) incident to x
+and y, respectively. Since L(H) is connected, there is a path e = e0 , e1 , . . . , et = f in L(H). By
+definition of the line graph, consecutive edges ei , ei+1 share an endpoint in H. Thus e0 , e1 , . . . , et
+is an edge-walk in H, and following shared endpoints produces a vertex-walk in H ∗ from x to y.
+Hence H ∗ is connected.
+(⇐) Assume H ∗ is connected. Let e, f ∈ E(H) be any two edges. Pick endpoints u ∈ e and v ∈ f ;
+then u, v ∈ V (H ∗ ). Since H ∗ is connected, there is a vertex-path u = x0 , x1 , . . . , xm = v in H ∗ .
+For each i choose an edge gi ∈ E(H) with endpoints {xi , xi+1 }. Then g0 , g1 , . . . , gm−1 is a path in
+L(H), because gi and gi+1 share the vertex xi+1 in H. Finally, since e is incident to x0 = u, we
+have e ∼ g0 in L(H), and since f is incident to xm = v, we have gm−1 ∼ f . Concatenating gives a
+path from e to f in L(H). Therefore L(H) is connected.
+
+Corollary 1 (Connectivity criterion for the ordered lift). Let G be a finite graph with injective
+labeling ϕ, and let BHL (G) be the bipartite graph from Definition 1. Let BHL (G)∗ denote the graph
+obtained from BHL (G) by deleting isolated vertices. Then HL2 (G) = L(BHL (G)) is connected if and
+only if BHL (G)∗ is connected.
+
+Proof. Apply Theorem 1 with H = BHL (G).
+
+   In particular, HL2 (G) may be disconnected even when G is connected, since BHL (G) depends
+on the labeling ϕ; see the path example below.
+
+2.2    Structure of the Symmetric Lift HL′2 (G)
+Theorem 2. Let G be a connected undirected graph with at least one edge. Then:
+
+  1. If G is not bipartite, then HL′2 (G) is connected.
+
+   2. If G is bipartite, then HL′2 (G) has exactly two connected components.
+
+Proof. Recall that HL′2 (G) = L BHL′ (G) , where BHL′ (G) is the bipartite (Kronecker) double cover
+                                          
+
+of G.
+Fact A (line-graph connectivity). This is exactly Theorem 1.
+Fact B (connectivity of the bipartite double cover). If G is connected, then BHL′ (G) is
+connected if and only if G is not bipartite; if G is bipartite, then BHL′ (G) has exactly two connected
+components.
+   We prove Fact B. Write V (BHL′ (G)) = V ′ ⊔ V ′′ , and for each {u, v} ∈ E(G) the cover contains
+the two edges u′ v ′′ and v ′ u′′ .
+   (Bipartite ⇒ two components). Assume G is bipartite with bipartition V (G) = A ⊔ B. Then
+every edge of BHL′ (G) goes either from A′ to B ′′ or from B ′ to A′′ . Hence
+
+                    H1 := BHL′ (G)[A′ ∪ B ′′ ]     and      H2 := BHL′ (G)[B ′ ∪ A′′ ]
+
+are spanning subgraphs whose edge sets partition E(BHL′ (G)), and there are no edges between H1
+and H2 . Since G is connected and has an edge, each Hi contains at least one edge. Moreover, any
+path in G lifts to a path inside each Hi , so each Hi is connected. Therefore BHL′ (G) has exactly
+two connected components.
+
+
+                                                    4
+   (Non-bipartite ⇒ connected). Assume G is connected and not bipartite. Then G contains an
+odd cycle u0 u1 · · · u2t u0 . In BHL′ (G) the lifted edges u′0 u′′1 , u′2 u′′1 , u′2 u′′3 , u′4 u′′3 , . . . , u′2t u′′0 give a
+path
+                                   u′0 ∼ u′′1 ∼ u′2 ∼ u′′3 ∼ · · · ∼ u′2t ∼ u′′0 ,
+so u′0 and u′′0 lie in the same connected component.
+     Now fix any vertex x ∈ V (G). Since G is connected, choose a path u0 = x0 , x1 , . . . , xm = x in
+G. Lifting it starting at u′0 yields a path in BHL′ (G) from u′0 to x′ if m is even and to x′′ if m is
+odd. Composing with the established path between u′0 and u′′0 toggles the sheet, so both x′ and x′′
+lie in the same component as u′0 . Hence BHL′ (G) is connected. This proves Fact B.
+   Now apply Facts A and B with H = BHL′ (G). Since G is connected and has an edge, the cover
+BHL′ (G) has no isolated vertices, so H ∗ = H. If G is not bipartite, then BHL′ (G) is connected by
+Fact B, hence HL′2 (G) = L(BHL′ (G)) is connected by Fact A. If G is bipartite, then BHL′ (G) has
+exactly two connected components each containing edges, so L(BHL′ (G)) has exactly two connected
+components by Fact A.
+
+Theorem 3. If G is d-regular, then HL′2 (G) is (2d − 2)-regular.
+
+Proof. Let G be d-regular. A vertex of HL′2 (G) = L(BHL′ (G)) corresponds to an edge of BHL′ (G),
+say u′ v ′′ arising from {u, v} ∈ E(G). In the line graph, its neighbors are exactly the other edges of
+BHL′ (G) incident to u′ together with the other edges incident to v ′′ .
+    Since G is d-regular, u has exactly d neighbors in G, so u′ is incident in BHL′ (G) to exactly d
+edges u′ w′′ (one for each neighbor w of u). Excluding u′ v ′′ leaves d − 1 neighbors in the line graph.
+Similarly, v ′′ is incident to exactly d edges x′ v ′′ (one for each neighbor x of v), and excluding u′ v ′′
+leaves another d − 1 neighbors. These two sets are disjoint, so
+
+                                  degHL′2 (G) (u′ v ′′ ) = (d − 1) + (d − 1) = 2d − 2.
+
+
+
+2.2.1     Example: A Path on Three Vertices
+Let G be the path graph on three vertices a, b, c, with edges e1 = {a, b} and e2 = {b, c}.
+                                                         e1         e2
+                                                   a          /b          /c
+
+
+Case A We consider a labeling where a is assigned 0, b is assigned 1, and c is assigned 2.
+     In the ordered lift HL2 (G), the double cover consists of vertices 0′ , 1′ , 2′ and 0′′ , 1′′ , 2′′ . The
+edges go from the top to the bottom cover following the labeling order in the graph and include
+0′ 1′′ and 1′ 2′′ . Taking the line graph, these correspond to two vertices in the lift with no shared
+vertex in the bipartite cover, and hence are not adjacent.
+
+                                                    0′ 1′′            1′ 2′′
+HL2 (G) is therefore disconnected.
+
+
+
+
+                                                               5
+Case B We consider a labeling where a is assigned 1, b is assigned 0, and c is assigned 2.
+    In the ordered lift HL2 (G), the double cover consists of 0′ , 1′ , 2′ and 0′′ , 1′′ , 2′′ . The edges are
+0 1 and 0′ 2′′ , which share the top vertex 0′ , so their corresponding vertices in the lift are adjacent.
+ ′ ′′
+
+
+
+                                                0′ 1′′              0′ 2′′
+HL2 (G) is therefore connected.
+
+Symmetric Lift HL′2 (G) We construct the symmetric lift HL′2 (G) explicitly as follows.
+   Step 1: Bipartite double cover.
+   Form two disjoint copies of the vertex set: V ′ = {a′ , b′ , c′ } and V ′′ = {a′′ , b′′ , c′′ }. For each edge
+in G, we add edges between these copies in both directions:
+
+      • Edge e1 = {a, b} becomes: (a′ , b′′ ) and (b′ , a′′ )
+
+      • Edge e2 = {b, c} becomes: (b′ , c′′ ) and (c′ , b′′ )
+
+    This bipartite double cover is the canonical/Kronecker double cover of G, G ⊗ K2 : it has vertex
+set V (G) × {0, 1} and edges (u, 0) ∼ (v, 1) iff u ∼ v in G.
+    Step 2: Forming HL′2 (G) (line graph). The vertices of HL′2 (G) correspond to the edges
+above. Adjacency is determined by shared vertices in the bipartite double cover:
+
+      • (a′ , b′′ ) and (c′ , b′′ ) share b′′ — they are adjacent.
+
+      • (b′ , a′′ ) and (b′ , c′′ ) share b′ — they are adjacent.
+
+      There are no other adjacencies, giving two disconnected edges. Thus, the symmetric lift HL′2 (G)
+is:
+
+              (a′ , b′′ )         (c′ , b′′ )                                (b′ , a′′ )     (b′ , c′′ )
+    Note that this result does not depend on how vertices a, b, or c are labeled. Any labeling yields
+exactly the same structure for HL′2 (G). This illustrates the general fact established in Theorem 2
+that since the original path graph G is bipartite, its symmetric lift HL′2 (G) consists of exactly two
+disconnected components.
+
+Quotient Structure. A natural automorphism of order two exists on HL′2 (G), exchanging the
+directed pairs (u, v) ↔ (v, u). Taking the quotient by this involution identifies each vertex with its
+twin, yielding a graph isomorphic to the classical line graph L(G). The symmetric lift thus serves as
+a canonical doubled cover of the line graph, retaining perfection and box-perfectness while encoding
+L(G) through this quotient.
+
+2.3      Recoverability and quotient structure
+We now explain how the base graph structure is recovered from the symmetric lift and its quotient.
+The key point is that the symmetric lift carries a canonical involution
+
+                                                  (u, v) ↔ (v, u),
+
+whose quotient recovers the ordinary line graph. Thus the doubled edge-stage lift should be viewed
+as a canonical enlargement of L(G), rather than as a separate unrelated construction.
+
+                                                          6
+    The ordered lift plays a secondary role here: it should be viewed as a label-dependent sheet
+selection inside the canonical symmetric lift. The symmetric lift is the primary object because
+it is independent of any orientation choice, admits the involution (u, v) ↔ (v, u), and naturally
+decomposes into symmetric and antisymmetric sectors. The ordered lift survives chiefly as an
+induced subgraph obtained by selecting one orientation from each involution pair.
+    The symmetric lift HL′2 (G) canonically encodes the line graph L(G): the involution interchang-
+ing the two sheets of G ⊗ K2 induces a natural 2-cover
+
+                                          HL′2 (G) → L(G).
+
+In particular, for connected simple graphs, HL′2 (G) determines G up to the classical Whitney
+ambiguity: if HL′2 (G) ∼
+                       = HL′2 (H), then L(G) ∼
+                                             = L(H), hence either G ∼
+                                                                    = H or {G, H} = {K3 , K1,3 }.
+The antisymmetric sector resolves this remaining ambiguity.
+
+Lemma 2. Let G be a graph. The ordered lift HL2 (G) depends only on the acyclic orientation of
+E(G) induced by the labeling ϕ (orient each edge from smaller label to larger label). Consequently,
+the number of distinct ordered lifts obtainable from G is at most the number of acyclic orientations
+of G.
+
+Proof. By the definition of HL2 (G) and the adjacency criterion above, adjacency in HL2 (G) is
+determined entirely by which endpoint of each edge is the tail and which is the head; that is,
+by the induced orientation of E(G). Any injective labeling produces an acyclic orientation, and
+two labelings that induce the same oriented edges yield the same bipartite graph BHL (G) up to
+relabeling of the copies, hence the same line graph. The final claim follows.
+
+2.4   Structural Properties: Perfectness and Claw-Freeness
+Both the ordered lift HL2 (G) and the symmetric lift HL′2 (G) are constructed as line graphs of
+bipartite graphs. This guarantees that they inherit several strong structural properties, regardless
+of the base graph G or the choice of labeling.
+
+Theorem 4. For any finite graph G, both HL2 (G) and HL′2 (G) are perfect, claw-free, and odd-
+hole-free graphs.
+
+Proof. Both HL2 (G) and HL′2 (G) are line graphs of bipartite graphs by construction. Such graphs
+are perfect; see [4, 9]. They are also odd-hole-free, since line graphs of bipartite graphs contain
+no induced odd cycle of length at least five. Finally, every line graph is claw-free by Beineke’s
+characterization [2]. Therefore both lifts are perfect, claw-free, and odd-hole-free.
+
+Theorem 5 (Box-perfectness of the lifts). For any finite graph G, both HL2 (G) and HL′2 (G) are
+box-perfect graphs.
+
+Proof. Both lifts are line graphs of bipartite graphs, and this class is box-perfect; see [9]. Therefore
+both HL2 (G) and HL′2 (G) are box-perfect.
+
+   Box-perfect graphs form a distinguished subclass of perfect graphs whose stable set polytopes
+admit particularly strong linear descriptions under box constraints. The stable set polytope of a
+graph G = (V, E) is
+
+                       STAB(G) = conv 1S ∈ RV : S ⊆ V is a stable set .
+                                         
+
+For line graphs of bipartite graphs, this polyhedral structure is especially well behaved.
+
+                                                   7
+Theorem 6 (Clique Number of Symmetric Lifts). Let G be a d-regular graph. Then:
+
+                                            ω(HL′2 (G)) = d.
+
+Proof. Let G be d-regular. Fix a vertex v ∈ V (G). In the bipartite double cover BHL′ (G), the
+vertex v ′ is incident to exactly d edges, namely the edges v ′ u′′ for u ∼ v in G. These d edges
+correspond to d vertices of the line graph HL′2 (G), and because they are all incident to the common
+vertex v ′ , they form a clique of size d.
+    To see that no larger clique exists, recall that HL′2 (G) is the line graph of the bipartite graph
+BHL′ (G). In a bipartite graph, every clique in the line graph comes from a family of edges all
+incident to a single vertex of the underlying graph, since a bipartite graph contains no triangles.
+Thus the largest clique in HL′2 (G) has size equal to the maximum degree of BHL′ (G), which is d.
+Therefore ω(HL′2 (G)) = d.
+
+   The perfection of the symmetric lift yields:
+
+Corollary 2 (Chromatic Number of Symmetric Lifts). Let G be a d-regular graph. Then the
+symmetric lift HL′2 (G) satisfies
+                                   χ(HL′2 (G)) = d.
+
+Proof. By Theorem 6, ω(HL′2 (G)) = d. By Theorem 4, HL′2 (G) is perfect. Hence for the perfect
+graph HL′2 (G), the chromatic number equals the clique number:
+
+                                    χ(HL′2 (G)) = ω(HL′2 (G)) = d.
+
+
+
+    The symmetric lift is the canonical object in the present paper; the ordered lift should be viewed
+as a label-dependent sheet selection inside it.
+
+Proposition 1. For every graph G, the symmetric lift HL′2 (G) is the line graph of the bipartite
+double cover BHL′ (G). Equivalently, HL′2 (G) has vertex set
+
+                               V (HL′2 (G)) = {(u, v) : {u, v} ∈ E(G)},
+
+and two vertices (u, v) and (x, y) are adjacent in HL′2 (G) if and only if either u = x or v = y when
+interpreted as bipartite edges u′ v ′′ and x′ y ′′ .
+
+Proof. By definition, BHL′ (G) has bipartition V ′ ⊔ V ′′ and for each {u, v} ∈ E(G) contains the
+two edges u′ v ′′ and v ′ u′′ . The line graph L(BHL′ (G)) therefore has a vertex for each such bipartite
+edge, which we identify with the ordered pair (u, v) corresponding to u′ v ′′ . Two vertices of the line
+graph are adjacent exactly when the corresponding bipartite edges share an endpoint, i.e. share
+u′ (so u = x) or share v ′′ (so v = y). This is precisely the stated adjacency rule, and yields
+HL′2 (G) = L(BHL′ (G)).
+
+2.5   The symmetric lift and the line graph
+Proposition 2. Let G be a graph with an injective labeling ϕ : V (G) → N, and let
+
+                  Sϕ := {(u, v) ∈ V (HL′2 (G)) : {u, v} ∈ E(G) and ϕ(u) < ϕ(v)}.
+
+Then the ordered lift HL2 (G) is isomorphic to the induced subgraph HL′2 (G)[Sϕ ].
+
+                                                   8
+Proof. By Definition 1, the vertices of HL2 (G) are exactly the oriented edges (u, v) for which
+{u, v} ∈ E(G) and ϕ(u) < ϕ(v). These are precisely the vertices in the set Sϕ ⊆ V (HL′2 (G)).
+    Now let (u, v), (x, y) ∈ Sϕ . In the symmetric lift, they are adjacent exactly when they agree
+in one coordinate, equivalently when the corresponding bipartite edges u′ v ′′ and x′ y ′′ share an
+endpoint. But this is exactly the adjacency rule defining the ordered lift. Therefore the adjacency
+relation on the induced subgraph HL′2 (G)[Sϕ ] is exactly the adjacency relation of HL2 (G).
+    Hence HL2 (G) ∼ = HL′2 (G)[Sϕ ].
+
+    Thus the symmetric lift is the canonical object, while the ordered lift is a label-dependent sheet
+selection inside it. The examples K3 and K1,3 illustrate the point: although their line graphs are
+isomorphic, the antisymmetric sector distinguishes them.
+
+
+3     Spectral Decomposition of the Symmetric Lift
+We begin with the structural fact underlying the whole theory: the symmetric lift admits a canonical
+involution (u, v) ↔ (v, u), and the quotient by this involution is the ordinary line graph. This
+identifies L(G) as the symmetric shadow of the doubled edge-stage construction.
+
+Theorem 7. Let ι be the involution on HL′2 (G) given by ι(u, v) = (v, u). Let HL′2 (G)/ι be the
+quotient graph whose vertices are the ι-orbits. Then HL′2 (G)/ι ∼
+                                                                = L(G).
+
+Proof. A vertex of HL′2 (G) is an ordered pair (u, v) with {u, v} ∈ E(G), and ι identifies (u, v) with
+(v, u). Thus the vertices of the quotient are in bijection with unordered edges {u, v} ∈ E(G), i.e.
+with V (L(G)).
+     It remains to check adjacency. Two distinct orbits [(u, v)] and [(x, y)] are adjacent in the quotient
+if and only if there exist representatives from each orbit that are adjacent in HL′2 (G). But adjacency
+in HL′2 (G) = L(BHL′ (G)) means the corresponding bipartite edges share an endpoint, i.e. for
+representatives (a, b) and (c, d) we have a = c or b = d.
+     Now suppose the underlying unordered edges {u, v} and {x, y} share a vertex in G, say v = x
+with u ̸= y. Consider the representatives (u, v) and (y, v) = (v, y) under ι. In BHL′ (G) these
+correspond to bipartite edges u′ v ′′ and y ′ v ′′ , which share the endpoint v ′′ , hence are adjacent in
+HL′2 (G). Therefore the orbits are adjacent in the quotient.
+     Conversely, if two orbits are adjacent in the quotient, pick adjacent representatives (a, b) and
+(c, d). If a = c, then the base edges {a, b} and {a, d} share the vertex a; if b = d, then {a, b} and
+{c, b} share the vertex b. Hence the corresponding vertices of L(G) are adjacent.
+     Thus orbit adjacency is exactly “share an endpoint in G”, which is the adjacency relation of
+L(G).
+
+    This quotient relationship is the structural bridge between the doubled lift and the ordinary
+line graph. The next step is to identify the full sector decomposition induced by the involution.
+
+3.1   Symmetric and antisymmetric spectral sectors
+Theorem 8 (Spectral decomposition via symmetric and antisymmetric sectors). Let G be a finite
+simple undirected graph. Then the adjacency spectrum of the symmetric lift HL′2 (G) is the multiset
+union of the adjacency spectrum of the ordinary line graph L(G) and the spectrum of the anti-
+symmetric sector A(G), represented in any oriented-edge basis as a signed graph well-defined up to
+switching. That is,
+                          Spec(HL′2 (G)) = Spec(L(G)) ∪ Spec(A(G)),
+
+
+                                                    9
+with multiplicities.
+                        ′
+Proof. Let V = RV (HL2 (G)) , with basis vectors indexed by ordered edges (u, v) of G. The involution
+
+                                           ι : (u, v) 7−→ (v, u)
+
+acts linearly on V and commutes with the adjacency operator of HL′2 (G), since the adjacency rule
+“agree in one coordinate” is preserved by reversing both ordered edges. Hence V decomposes as a
+direct sum of ι-invariant subspaces
+                                          V = V+ ⊕ V− ,
+where
+                 V+ = {f : f (u, v) = f (v, u)},           V− = {f : f (u, v) = −f (v, u)}.
+   Fix once and for all an orientation of each undirected edge e = {u, v}, writing it as u → v. For
+each such oriented edge e, define
+
+                        se = δ(u,v) + δ(v,u) ∈ V+ ,        ae = δ(u,v) − δ(v,u) ∈ V− .
+
+Then {se }e∈E(G) is a basis of V+ , and {ae }e∈E(G) is a basis of V− .
+   On the symmetric basis, two basis vectors se and sf interact exactly when the underlying edges
+e and f share a vertex in G. Thus the matrix of the restricted operator on V+ is precisely the
+adjacency matrix of the ordinary line graph L(G).
+   On the antisymmetric basis, the matrix entry between ae and af is:
+
+                       +1 if e, f meet at the same end (tail–tail or head–head),
+
+                       −1 if e, f meet at opposite ends (tail–head or head–tail),
+and 0 otherwise. This is exactly the signed overlap matrix defining the antisymmetric sector A(G).
+    If one changes the chosen orientation of a single edge e, then ae is replaced by −ae , while the
+other basis vectors remain unchanged. Thus the antisymmetric block changes by conjugation with
+a diagonal ±1-matrix, so the resulting signed graph is well-defined up to switching.
+    Therefore the adjacency operator of HL′2 (G) is block diagonal with one block equal to the
+adjacency matrix of L(G) and the other equal to a switching representative of A(G). Consequently,
+
+                             Spec(HL′2 (G)) = Spec(L(G)) ∪ Spec(A(G)),
+
+with multiplicities.
+
+Lemma 3 (Switching well-definedness of A(G)). Let G be a finite simple graph and fix any choice
+of orientation of its edges, so that each undirected edge {u, v} is represented by exactly one oriented
+edge e = (u, v). Let M be the signed adjacency matrix on the set of oriented edges defined by
+the overlap rules: Me,f = +1 for same-end overlaps (tail–tail or head–head), Me,f = −1 for
+crossed overlaps (tail–head or head–tail), and Me,f = 0 otherwise. If the orientation is changed by
+reorienting an arbitrary subset of edges, producing a new matrix M ′ , then there exists a diagonal
+matrix D with ±1 entries such that
+                                             M ′ = DM D.
+Equivalently, the signed graph defined by M is well-defined up to switching.
+
+
+
+
+                                                      10
+Proof. Reorienting a single edge e replaces its oriented representative by the opposite orientation.
+Let s(e) ∈ {±1} be −1 if e is reoriented and +1 otherwise, and let D = diag(s(e)). We claim that
+for every pair of oriented edges e, f ,
+                                             ′
+                                            Me,f = s(e) s(f ) Me,f .
+
+This implies M ′ = DM D.
+                                            ′ =M
+    If neither e nor f is reoriented, then Me,f     e,f and the formula holds. If exactly one of e, f is
+reoriented, say e, then the overlap type between e and f flips from “same-end” to “crossed” or vice
+versa, because reversing e swaps its head and tail. Thus the sign of the interaction changes: Me,f′ =
+
+−Me,f , which equals s(e)s(f )Me,f since s(e) = −1 and s(f ) = +1. If both e and f are reoriented,
+then both heads/tails swap and the overlap type is preserved, so Me,f    ′  = Me,f = s(e)s(f )Me,f .
+              ′
+Therefore M = DM D, proving switching equivalence.
+
+3.2    The Regular Case
+Theorem 9 (Explicit Spectrum of the Symmetric Lift for Regular Graphs). Let G be a finite,
+simple, d-regular graph on n vertices, with adjacency eigenvalues λ1 = d ≥ λ2 ≥ · · · ≥ λn . Then
+
+      Spec(HL′2 (G)) = { d − 2 + λi | i = 1, . . . , n } ∪ { d − 2 − λi | i = 1, . . . , n } ∪ {−2}× n(d−2) .
+
+In particular, this accounts for all nd = 2|E(G)| eigenvalues of HL′2 (G).
+
+Proof. By Theorem 8, the adjacency spectrum of HL′2 (G) is the multiset union of the spectra of
+L(G) and A(G).
+   For a d-regular graph G on n vertices, with m = |E(G)| = nd/2, the ordinary line graph has
+spectrum
+                     Spec(L(G)) = { λi + d − 2 : 1 ≤ i ≤ n } ∪ {−2}×(m−n) ,
+a standard formula for line graphs of regular graphs; see, for example, [6].
+    To compute the antisymmetric-sector spectrum, fix an orientation of the edges of G and let
+D ∈ Rn×m be the corresponding oriented incidence matrix. For distinct edges e, f , the (e, f )-entry
+of D⊤ D is
+                
+                +1, if e, f meet with the same local orientation (tail–tail or head–head),
+                
+       ⊤
+     (D D)e,f = −1, if e, f meet with opposite local orientation (tail–head or head–tail),
+                
+                  0,     otherwise,
+                
+
+while the diagonal entries are 2. Hence
+                                                   D⊤ D − 2I
+is exactly the signed adjacency matrix of A(G) in the chosen oriented-edge basis. Therefore
+
+                                      Spec(A(G)) = Spec(D⊤ D − 2I).
+
+   Now DD⊤ is the combinatorial Laplacian of G, so
+
+                                              DD⊤ = dI − A(G),
+
+where A(G) is the adjacency matrix of G. The nonzero eigenvalues of D⊤ D and DD⊤ coincide, so
+
+                             Spec(D⊤ D) = { d − λi : 1 ≤ i ≤ n } ∪ {0}×(m−n) .
+
+                                                        11
+Subtracting 2I gives
+                        Spec(A(G)) = { d − 2 − λi : 1 ≤ i ≤ n } ∪ {−2}×(m−n) .
+   Taking the multiset union of the two sector spectra gives
+       Spec(HL′2 (G)) = { d − 2 + λi : 1 ≤ i ≤ n } ∪ { d − 2 − λi : 1 ≤ i ≤ n } ∪ {−2}×2(m−n) .
+Since 2(m − n) = nd − 2n = n(d − 2), this is exactly
+              { d − 2 + λi | i = 1, . . . , n } ∪ { d − 2 − λi | i = 1, . . . , n } ∪ {−2}× n(d−2) .
+This accounts for all 2m = nd eigenvalues of HL′2 (G).
+Theorem 10 (Second eigenvalue and spectral gap of the symmetric lift). Let G be a connected,
+non-bipartite, d-regular graph, with adjacency eigenvalues
+                                          λ1 = d > λ2 ≥ · · · ≥ λn .
+Then HL′2 (G) is a connected (2d − 2)-regular graph, and its second-largest adjacency eigenvalue is
+                          λ2 HL′2 (G) = max{ d − 2 + λ2 , d − 2 − λn }.
+                                     
+
+Equivalently, its adjacency spectral gap is
+                  Gap HL′2 (G) = (2d − 2) − λ2 HL′2 (G) = min{ d − λ2 , d + λn }.
+                                                      
+
+Proof. By Theorem 9, the adjacency spectrum of HL′2 (G) consists of
+                                            d − 2 + λ1 = 2d − 2,
+the values d − 2 + λi for i ≥ 2, the values d − 2 − λi for all i, and the flat band −2.
+   Since G is connected and non-bipartite, Theorem 2 implies that HL′2 (G) is connected, hence its
+top eigenvalue 2d − 2 has multiplicity one. Therefore the second-largest eigenvalue is the largest
+element of the remaining spectrum. Among the values d − 2 + λi , the largest is d − 2 + λ2 . Among
+the values d − 2 − λi , the largest is d − 2 − λn . Since G is non-bipartite, we have λn > −d, so
+d − 2 − λn > −2. Hence the flat band at −2 does not contribute the second-largest eigenvalue.
+                            λ2 HL′2 (G) = max{ d − 2 + λ2 , d − 2 − λn }.
+                                       
+
+Subtracting from the degree 2d − 2 gives
+                                 Gap HL′2 (G) = min{ d − λ2 , d + λn }.
+                                             
+
+
+
+Corollary 3 (Ramanujan-type input). Let G be a connected, non-bipartite, d-regular graph such
+that
+                                |λi | ≤ θ   for all i ≥ 2.
+Then
+                         λ2 HL′2 (G) ≤ d − 2 + θ,            Gap HL′2 (G) ≥ d − θ.
+                                                                        
+
+Equivalently, the normalized adjacency spectral gap satisfies
+                                          Gap(HL′2 (G))    d−θ
+                                                        ≥        .
+                                             2d − 2       2d − 2
+                                                                    √
+   In particular, if G is Ramanujan and non-bipartite, so that θ = 2 d − 1, then
+                                       √                                 √
+                λ2 HL′2 (G) ≤ d − 2 + 2 d − 1,     Gap HL′2 (G) ≥ d − 2 d − 1.
+                                                                
+
+
+                                                       12
+Proof. Under the hypothesis |λi | ≤ θ for i ≥ 2, we have
+
+                                      λ2 ≤ θ      and       − λn ≤ θ.
+
+Applying Theorem 10 gives
+
+                      λ2 HL′2 (G) = max{ d − 2 + λ2 , d − 2 − λn } ≤ d − 2 + θ.
+                                 
+
+
+Subtracting from 2d − 2 yields
+                                         Gap HL′2 (G) ≥ d − θ.
+                                                     
+
+The
+ √ normalized estimate is immediate, and the Ramanujan case follows by substituting θ =
+2 d − 1.
+
+
+4    Detailed structure of the antisymmetric sector
+The antisymmetric sector of the symmetric lift gives rise to a canonical signed graph associated to
+G. While the symmetric sector recovers the ordinary line graph L(G), the antisymmetric sector
+records whether two incident edges meet with compatible or crossed orientation.
+    This signed graph, denoted A(G), is switching-well-defined and should be viewed as the anti-
+symmetric companion to the line graph. In the present paper we record only its most immediate
+structural consequences; its intrinsic theory is developed separately.
+    Let G = (V, E) be a finite simple undirected graph with a total ordering on V . For each edge
+{u, v} ∈ E with u < v, define the oriented edge (u, v), and let E → denote the set of such oriented
+edges. Define a symmetric matrix M ∈ R|E|×|E| , indexed by E → , by
+
+    • M(u,v),(x,y) = +1 for same-end overlaps (shared tail or shared head),
+
+    • M(u,v),(x,y) = −1 for crossed overlaps,
+
+    • M(u,v),(x,y) = 0 otherwise.
+
+This is the signed adjacency matrix of A(G).
+
+Theorem 11 (Rule-Based Matrix for the Antisymmetric Subspace). Let G be a finite simple
+undirected graph with a fixed total ordering on V (G). Let M be the matrix defined above. Then
+M represents the action of the adjacency operator A of HL′2 (G) restricted to the antisymmetric
+subspace
+                        A = f : V (HL′2 (G)) → R | f (u, v) = −f (v, u) .
+                              
+
+Remark 2. The matrix identification also follows abstractly from Theorem 8 via the antisymmetric
+basis {ae }. We include the direct computation below for explicitness.
+
+Proof. Let G = (V, E) be a finite undirected graph with a fixed total ordering on V , inducing
+oriented edges {(u, v) | u < v, {u, v} ∈ E}, which index the rows and columns of M . The
+symmetric lift HL′2 (G) is the line graph of the bipartite double cover B of G, where B has vertex
+sets V ′ ⊔ V ′′ and, for each {u, v} ∈ E, edges u′ v ′′ and v ′ u′′ . Vertices of HL′2 (G) are these directed
+edges, with adjacency when they share a vertex in B, equivalently when they have the same tail or
+the same head.
+    The antisymmetric subspace under σ : (u, v) 7→ (v, u) consists of functions f on V (HL′2 (G))
+satisfying f ((u, v)) = −f ((v, u)). A basis is {ek }, where for the k-th oriented edge (u, v) with u < v,
+
+
+                                                     13
+one sets ek = δ(u,v) − δ(v,u) . The matrix representation of the adjacency operator A of HL′2 (G) on
+this subspace has entries
+                                                   eT Aej
+                                            Mi,j = i 2 ,
+                                                    ∥ei ∥
+with ∥ei ∥2 = 2. We compute eTi Aej .
+    For the i-th edge (u, v) (u < v), ei = δ(u,v) − δ(v,u) ; for the j-th edge (x, y) (x < y), ej =
+δ(x,y) − δ(y,x) . Thus,
+
+eTi Aej = [δ(u,v) − δ(v,u) ]T A[δ(x,y) − δ(y,x) ] = δ(u,v)
+                                                     T                T
+                                                           Aδ(x,y) − δ(u,v)            T
+                                                                            Aδ(y,x) − δ(v,u)            T
+                                                                                             Aδ(x,y) + δ(v,u) Aδ(y,x) .
+
+Each term δpT Aδq is 1 if directed edges p and q are adjacent in HL′2 (G), else 0. Adjacency occurs
+if they share a tail (first coordinates equal, seconds differ) or head (seconds equal, firsts differ).
+Assume {u, v} and {x, y} share exactly one vertex (else Mi,j = 0, matching the rules for no share).
+    Case 1: Shared tail (u = x, v ̸= y). - δ(u,v)    T                T
+                                                         Aδ(x,y) = δ(u,v) Aδ(u,y) = 1 (tails u = u, heads
+                     T
+v ̸= y in B). - δ(u,v)   Aδ(y,u) = 0 (tail u vs head u, head v vs tail y, no adjacency unless v = y,
+                   T                T
+but v ̸= y). - δ(v,u) Aδ(x,y) = δ(v,u)  Aδ(u,y) = 0 (head u vs head y, tail v vs tail u, no match). -
+  T               T
+δ(v,u) Aδ(y,x) = δ(v,u) Aδ(y,u) = 1 (heads u = u, tails v ̸= y). - Total: 1 − 0 − 0 + 1 = 2. Normalized:
+2/∥ei ∥2 = 2/2 = 1, matching the rule (+1 for shared tail).
+    Case 2: Shared head (v = y, u ̸= x). - δ(u,v)        T                T
+                                                              Aδ(x,y) = δ(u,v) Aδ(x,v) = 1 (heads v = v,
+                    T                T
+tails u ̸= x). - δ(u,v) Aδ(y,x) = δ(u,v) Aδ(v,x) = 0 (tail u vs head x, head v vs tail v, no match). -
+  T
+δ(v,u)             T
+       Aδ(x,y) = δ(v,u) Aδ(x,v) = 0 (head u vs head v, tail v vs tail x, no match). - δ(v,u) T   Aδ(y,x) =
+  T
+δ(v,u) Aδ(v,x) = 1 (tails v = v, heads u ̸= x). - Total: 1 − 0 − 0 + 1 = 2. Normalized: 1, matching
+the rule (+1 for shared head).
+    Case 3: Crossed share (u = y, v ̸= x). - δ(u,v)        T               T
+                                                               Aδ(x,y) = δ(u,v) Aδ(x,u) = 0 (tail u vs tail
+                                                                     T
+x, head v vs head u, no match unless v = u, impossible). - δ(u,v) Aδ(y,x) = δ(u,v)   T   Aδ(u,x) = 1 (tails
+                             T              T                                                T
+u = u, heads v ̸= x). - δ(v,u) Aδ(x,y) = δ(v,u) Aδ(x,u) = 1 (heads u = u, tails v ̸= x). - δ(v,u) Aδ(y,x) =
+  T
+δ(v,u) Aδ(u,x) = 0 (head u vs head x, tail v vs tail u, no match). - Total: 0 − 1 − 1 + 0 = −2.
+Normalized: −2/2 = −1, matching the rule (-1 for crossed share).
+    Case 4: Crossed share (v = x, u ̸= y). Symmetric to Case 3, yields −1.
+    Case 5: No share or same edge. All terms are 0 (no adjacencies), so Mi,j = 0, matching
+the rule.
+    Since the matrix entries of M agree with the action of the adjacency operator on every basis
+vector of the antisymmetric subspace, M is exactly the matrix of the adjacency operator restricted
+to that subspace. In particular, the antisymmetric sector is canonically encoded by the signed
+graph A(G) up to switching equivalence.
+
+4.1    Relation to the ordinary line graph
+The ordinary line graph L(G) and the antisymmetric signed graph A(G) should be viewed as the
+two sector-level shadows of the symmetric lift. The former captures the symmetric overlap structure
+of incident edges, while the latter captures the antisymmetric overlap structure.
+    Taken together, these two sector objects recover more information than either one alone. In
+particular, they refine the usual Whitney theory by resolving the K3 /K1,3 ambiguity.
+    The matrix M is symmetric with all eigenvalues bounded below by −2. Indeed,
+
+                                         M + 2I = (T − H)⊤ (T − H),
+
+                                                          14
+where T and H are the tail and head incidence matrices for oriented edges of G. Thus M + 2I is
+a Gram matrix and is therefore positive semidefinite, so M ⪰ −2I. This places the antisymmetric
+sector in the classical −2-bounded line-graph/Gram-matrix setting, while the new feature here is
+the sign pattern arising from the symmetric/antisymmetric decomposition.
+Theorem 12 (Whitney refinement via the antisymmetric sector). Let G and H be connected simple
+graphs. If
+                          L(G) ∼
+                               = L(H) and [A(G)] = [A(H)],
+       ∼ H.
+then G =
+Proof. Suppose first that L(G) ∼  = L(H). By Whitney’s classical theorem for connected simple
+graphs, either G ∼
+                 = H, or {G, H} = {K3 , K1,3 }.
+   Thus the only remaining ambiguity is the exceptional pair K3 and K1,3 . For K3 , the anti-
+symmetric signed graph A(K3 ) is a nontrivial signed triangle; for K1,3 , the antisymmetric signed
+graph consists of three isolated vertices. In particular, these two signed graphs are not switching-
+equivalent.
+   Hence if both L(G) ∼  = L(H) and [A(G)] = [A(H)], then the Whitney exceptional case cannot
+occur, so necessarily G ∼
+                        = H.
+
+
+5     Regular Graphs and Explicit Examples
+5.1   Symmetric Lifts of Complete Graphs: A Perfect Refinement of Johnson
+      Graphs
+Let Kn denote the complete graph on n vertices. Its symmetric lift HL′2 (Kn ) provides a clean
+explicit family illustrating the general theory developed above. In particular, it gives a regular
+perfect graph with a transparent quotient map to J(n, 2) and an explicit four-eigenvalue spectrum.
+Theorem 13. For every n ≥ 4, the symmetric lift HL′2 (Kn ) is a connected, regular, vertex-
+transitive, and edge-transitive graph with n(n − 1) vertices and degree 2(n − 2). It is perfect and
+box-perfect, and admits a canonical 2-to-1 projection onto the Johnson graph J(n, 2). Its adjacency
+spectrum has exactly four distinct eigenvalues,
+
+                          Spec(HL′2 (Kn )) = {2(n − 2), n − 2, n − 4, −2},
+
+with multiplicities determined by Theorem 9.
+Proof. By construction, each vertex of HL′2 (Kn ) corresponds to an ordered pair (u, v) with u ̸= v
+in Kn , equivalently an oriented edge u → v. Hence the total number of vertices is n(n − 1). The
+bipartite graph BHL′ (Kn ) underlying the lift is formed by taking two disjoint copies of the vertex
+set of Kn and connecting u′ ∈ V ′ to v ′′ ∈ V ′′ and v ′ ∈ V ′ to u′′ ∈ V ′′ for each edge {u, v} in Kn .
+This bipartite graph is connected, regular of degree n − 1, and its line graph HL′2 (Kn ) is therefore
+regular of degree 2(n − 2).
+    The map (u, v) 7→ {u, v} defines a canonical 2-to-1 graph homomorphism HL′2 (Kn ) → J(n, 2),
+identifying the two orientations of each unordered pair.
+    Since Kn is vertex- and edge-transitive under the symmetric group Sn , these symmetries lift
+naturally to HL′2 (Kn ), which inherits both vertex- and edge-transitivity. Furthermore, because
+HL′2 (Kn ) is the line graph of a bipartite graph, it is perfect and box-perfect by Theorems 4 and 5.
+    To compute the spectrum, we apply the general spectral result for symmetric lifts of d-regular
+graphs. The complete graph Kn is (n−1)-regular, with adjacency spectrum consisting of λ1 = n−1
+
+                                                   15
+(with multiplicity 1) and λi = −1 (with multiplicity n − 1). From Theorem 9, the eigenvalues of
+the lift are:
+                             {d + λi − 2, d − λi − 2} = {n − 3 ± λi },
+for each eigenvalue λi of Kn . Substituting, we obtain:
+
+           {n − 3 ± (n − 1)} = {2n − 4, −2},      and     {n − 3 ± (−1)} = {n − 4, n − 2}.
+
+Thus, the full spectrum is:
+                                   {2(n − 2), n − 2, n − 4, −2},
+with multiplicities 1, n − 1, n − 1, and n(n − 1) − 2n + 1 = n2 − 3n + 1 respectively.
+   Finally, the bipartite graph BHL′ (Kn ) is simply the graph on V ′ ⊔ V ′′ with u′ ∼ v ′′ iff u ̸= v.
+Equivalently, it is Kn,n with the perfect matching {u′ u′′ : u ∈ [n]} removed, hence it is (n − 1)-
+regular and connected. Viewing V ′ as points and V ′′ as blocks, each block v ′′ is incident with all
+points except v ′ , so each block has size n − 1, and any two distinct points u′ , w′ lie together in
+exactly n − 2 blocks (all blocks except u′′ and w′′ ). Thus BHL′ (Kn ) is the incidence graph of the
+symmetric 2-design 2–(n, n − 1, n − 2).
+
+
+6     A Further Regular Family: Paley Graphs
+6.1    Symmetric lifts of Paley graphs
+We record one further regular family illustrating the general spectral formula, namely the symmetric
+lifts of Paley graphs. Let Gp denote the Paley graph on Fp , where p ≡ 1 (mod 4) is prime: two
+vertices x, y ∈ Fp are adjacent iff x − y is a nonzero quadratic residue modulo p. Then Gp is
+undirected and d-regular with d = p−12 , and it has adjacency spectrum
+                                   (             √                √  )
+                                            −1 + p ×d         −1 − p ×d
+                                                            
+                       Spec(Gp ) = d,                     ,                   ;
+                                                2                 2
+
+see, for example, [6, 8, 3].
+    Applying the symmetric lift HL′2 (Gp ) gives a graph with
+
+                                             p(p − 1)
+      |V (HL′2 (Gp ))| = 2|E(Gp )| = pd =             ,     deg(HL′2 (Gp )) = 2(d − 1) = p − 3,
+                                                2
+and its adjacency spectrum is obtained directly from Theorem 9. This family is included as an
+explicit regular example in which all numerical parameters of the lift can be written down in closed
+form.
+
+Theorem 14 (Spectrum of HL′2 (Gp )). Let Gp be the Paley graph on p ≡ 1 (mod 4) vertices, with
+degree d = p−1
+            2 . Then
+                                                                             
+Spec HL′2 (Gp ) = { d − 2 + λ : λ ∈ Spec(Gp ) } ∪ { d − 2 − λ : λ ∈ Spec(Gp ) } ∪ {−2}× p(d−2) .
+
+Proof. Apply Theorem 9 with G = Gp , n = |V (Gp )| = p, and d = (p − 1)/2. The −2 multiplicity
+is n(d − 2) = p(d − 2).
+
+
+
+
+                                                  16
+                                                                                               √
+                                                                                           −1± p
+   In particular, writing the two nontrivial Paley eigenvalues as λ± =                       2   , the second-largest
+adjacency eigenvalue of the lift is
+                                                                                                       √
+                                                                                      p−5+              p
+            λ2 HL′2 (Gp )
+                                   
+                            = max d − 2 + λ+ , d − 2 − λ−              = d − 2 + λ+ =                       .
+                                                                                         2
+Thus the adjacency spectral gap of the (p − 3)-regular lift is
+                                                                                           √
+                                                                               p−1−            p
+                       Gap HL′2 (Gp )        = (p − 3) − λ2 HL′2 (Gp )
+                                                                       
+                                                                             =                     .
+                                                                                  2
+This gives an explicit pseudorandom regular family illustrating the general spectral formula together
+with the clique-number statement ω(HL′2 (Gp )) = (p − 1)/2. In particular, the Paley lifts furnish a
+concrete infinite family of regular perfect graphs with explicitly controlled adjacency spectrum and
+spectral gap, making them a natural first model for pseudorandom behavior within the symmetric-
+lift construction.
+
+
+7     Iteration of the Symmetric Lift
+We record one further structural feature of the symmetric lift: the construction may be iterated.
+Starting from a graph G0 = G, define
+
+                                        Gk+1 := HL′2 (Gk )         (k ≥ 0).
+
+In the regular case, both the degree sequence and the spectrum of this tower admit explicit recursion.
+
+7.1     Regular recursion
+Suppose G0 is d0 -regular, and write dk for the degree of Gk . Since the symmetric lift of a dk -regular
+graph is (2dk − 2)-regular, we obtain
+
+                                                    dk+1 = 2dk − 2.
+
+Equivalently, if d0 = d, then
+                                                dk = 2k (d − 2) + 2.
+    If nk := |V (Gk )|, then
+                                             nk+1 = 2|E(Gk )| = nk dk .
+Thus the number of vertices grows multiplicatively according to the degree sequence of the tower.
+
+7.2     Spectral recursion in the regular case
+Let Gk be dk -regular with adjacency eigenvalues
+                                              (k)          (k)
+                                             λ1 = dk , λ2 , . . . , λ(k)
+                                                                     nk .
+
+By Theorem 9, the adjacency spectrum of Gk+1 = HL′2 (Gk ) is
+                                 (k)                                        (k)
+      Spec(Gk+1 ) = { dk − 2 + λi       : 1 ≤ i ≤ nk } ∪ { dk − 2 − λi            : 1 ≤ i ≤ nk } ∪ {−2} nk (dk −2) .
+
+    Thus each non-flat eigenvalue at stage k produces two affine descendants at stage k + 1, while
+a large flat band at −2 is created with multiplicity nk (dk − 2).
+
+                                                          17
+8    Conclusion
+We have studied the canonical doubled edge-stage lift
+
+                                        HL′2 (G) = L(G ⊗ K2 ),
+
+viewed as a structural enlargement of the line graph together with a natural involution (u, v) ↔
+(v, u). The central structural fact is that the quotient by this involution recovers the ordinary line
+graph:
+                                          HL′2 (G)/ι ∼
+                                                     = L(G).
+Thus the symmetric lift provides a canonical doubled representation of edge-adjacency in which
+the line graph appears as the symmetric sector.
+     This doubled representation admits a natural sector decomposition. The symmetric sector
+recovers L(G), while the antisymmetric sector yields the signed graph A(G), giving a refined
+edge-space object that records whether overlaps are same-end or crossed. Thus the symmetric
+lift naturally combines a canonical replacement construction with a nontrivial decomposition into
+symmetric and antisymmetric sectors.
+     We have also recorded explicit consequences in the regular case, including closed spectral for-
+mulas and concrete families such as the complete-graph lifts and the Paley lifts. These examples
+show that the doubled edge-stage construction is both structurally rigid and computationally acces-
+sible, and that it interacts naturally with dense deterministic families as well as highly structured
+pseudorandom ones.
+     The Paley family is especially useful here: it gives an explicit infinite family of regular perfect
+graphs obtained canonically from pseudorandom input, with degree, spectrum, and spectral gap
+all available in closed form. In this sense, the Paley lifts provide a first concrete source of what one
+may reasonably view as pseudorandom or expander-type perfect graphs arising from the present
+construction.
+     More broadly, the same mechanism suggests a natural program for random regular input fami-
+lies. Whenever the base graph is a regular graph with strong spectral expansion, the symmetric lift
+produces a regular perfect graph with explicitly controlled second eigenvalue and spectral gap; see
+Theorem 10 and Corollary 3. We do not pursue that probabilistic direction here, but it suggests
+that random regular graphs may yield a corresponding source of canonical perfect graphs with
+strong inherited spectral expansion.
+     The antisymmetric sector introduced here is developed intrinsically in separate work on the
+antisymmetric line graph. The present paper isolates the symmetric lift itself as the canonical dou-
+bled edge-stage object: it contains the ordinary line graph as quotient, carries a natural involution,
+and supports the sector decomposition developed above.
+
+
+Acknowledgements
+The author would like to thank Gaurav Bhatnagar, Amitabha Bagchi, and Nishad Kothari for
+discussions and insights related to this work.
+
+
+References
+ [1] H. S. Bal, The Antisymmetric Line Graph, arXiv:2603.03087 [math.CO], 2026.
+
+
+
+                                                  18
+ [2] L. W. Beineke, Characterizations of derived graphs, Journal of Combinatorial Theory 9 (1970),
+     129–135.
+
+ [3] A. E. Brouwer and W. H. Haemers, Spectra of Graphs, Springer, 2011.
+
+ [4] M. Chudnovsky, N. Robertson, P. Seymour, and R. Thomas, The strong perfect graph theorem,
+     Annals of Mathematics, 164(1):51–229, 2006.
+
+ [5] S. Chauhan and A. S. Reddy, Algebraic connectivity of Kronecker products of line graphs,
+     Discrete Mathematics, Algorithms and Applications, 2025. doi:10.1142/S179383092350081X
+
+ [6] C. Godsil and G. Royle, Algebraic Graph Theory, Springer, 2001.
+
+ [7] W. Imrich and S. Klavžar, Product Graphs: Structure and Recognition, Wiley-Interscience,
+     2000.
+
+ [8] R. E. A. C. Paley, On orthogonal matrices, Journal of Mathematics and Physics, 12 (1933),
+     311–320.
+
+ [9] A. Schrijver, Combinatorial Optimization: Polyhedra and Efficiency, Algorithms and Combi-
+     natorics, vol. 24, Springer, 2003.
+
+
+
+Author address:
+Hartosh Singh Bal
+The Caravan, Jhandewalan Extn., New Delhi 110055, India
+hartoshbal@gmail.com
+
+
+
+
+                                               19
+

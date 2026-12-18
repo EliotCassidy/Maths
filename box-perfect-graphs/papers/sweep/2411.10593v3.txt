@@ -1,0 +1,2570 @@
+                                                Characterizing unimodular laminar hypergraphs via
+                                                            forbidden subhypergraphs ∗
+                                                        Marco Caoduro†                Meike Neuwohner‡                 Joseph Paat§
+arXiv:2411.10593v3 [math.CO] 13 Sep 2026
+
+
+
+
+                                                                                           Abstract
+                                                     The incidence matrix of a graph is totally unimodular if and only if the graph
+                                                 is bipartite, i.e., it contains no odd cycles. We extend the characterization of total
+                                                 unimodularity to hypergraphs whose hyperedges of size at least four form a laminar
+                                                 family. Such hypergraphs have been used to model problems with fairness constraints
+                                                 that ensure balanced representation, among other applications. Our main result shows
+                                                 that total unimodularity for laminar hypergraphs is equivalent to forbidding odd cycles
+                                                 and structures that we call avocados and tree houses. As a corollary, we resolve a
+                                                 special case of a conjecture on almost totally unimodular matrices, originally posed
+                                                 by Padberg and later modified by Cornuéjols and Zuluaga. We discuss applications
+                                                 of laminar hypergraphs and connect our results to integer programming with bounded
+                                                 subdeterminants.
+
+
+                                           1     Introduction
+                                           A matrix A ∈ Zm×n is totally unimodular (TU) if every square submatrix has an absolute
+                                           determinant of at most 1. For decades, TU matrices have found applications in integer
+                                           optimization, including the bipartite matching problem. Indeed, it is well-known that a
+                                           graph has a TU incidence matrix if and only if the graph contains no odd cycles, i.e., it is
+                                           bipartite; see, e.g., [35, Theorem 18.2]. The motivation for our work is to extend this well-
+                                           known result to hypergraphs, that is, we aim to identify forbidden subhypergraphs that
+                                           characterize when a hypergraph has a TU incidence matrix.
+                                               A hypergraph G = (V, E) is a pair of a finite set V =: V (G) of vertices and a finite
+                                           multiset E =: E(G) ⊆ 2V of non-empty hyperedges. We consider graphs as a special type
+                                           of hypergraph and, as such, use the same notation for both. The incidence matrix M (G) ∈
+                                           {0, 1}V ×E of G is defined as M (G)v,e = 1 if and only if v ∈ e. With subdeterminants
+                                           in mind, our notion of ‘subhypergraph’ should correspond to taking a submatrix of an
+                                           incidence matrix of a larger hypergraph. For this purpose, we use the notion of ‘partial
+                                           subhypergraph’ from Schrijver [36, §77.1]. A partial subhypergraph is a hypergraph of the
+                                           form G[U, F ] := (U, F [U ]), where U ⊆ V , F ⊆ E, and
+
+                                                                        F [U ] := {f ∩ U : f ∈ F and f ∩ U ̸= ∅}.
+
+                                           We say that a hypergraph G contains a hypergraph H if G has a partial subhypergraph
+                                           isomorphic to H.1
+                                              ∗ M. Caoduro and J. Paat were supported by an NSERC Grant [RGPIN-2021-02475]. Part of the research
+
+                                           for this project was done while M. Neuwohner was affiliated with the London School of Economics and
+                                           Political Science. During that time, M. Neuwohner was supported by the Engineering and Physical Sciences
+                                           Research Council, which is part of UK Research and Innovation, grant ref. EP/X030989/1.
+                                              † Laboratoire d’Informatique de Paris Nord, Université Sorbonne Paris Nord, Paris, France
+
+                                           (caoduro@lipn.univ-paris13.fr)
+                                              ‡ CNRS & DIENS, ENS Paris - PSL Research University, Paris, France. (meike.neuwohner@ens.fr)
+                                              § Sauder    School of Business,          University of British Columbia,            Vancouver,    Canada
+                                           (joseph.paat@sauder.ubc.ca)
+                                              1 For technical reasons, we will later work with a slightly broader notion of partial subhypergraphs.
+
+
+
+
+                                                                                               1
+    Hypergraphs with TU incidence matrices are called unimodular. Our goal is to identify a
+family of forbidden hypergraphs such that the following holds: a hypergraph G is unimodular
+if and only if it contains no hypergraph H in the family as a partial subhypergraph. For
+graphs, this family consists precisely of the odd cycles. Looking to general hypergraphs, a
+characterization of unimodular hypergraphs based on partial subhypergraphs would provide
+a complete list of almost TU (i.e., minimally non-TU) matrices with {0, 1}-entries. Finding a
+complete list of almost TU matrices seems unlikely, as indicated by Truemper’s [37] involved
+recursive characterization of almost TU matrices. Thus, we focus on structured families of
+hypergraphs.
+    For hypergraphs with no hyperedge larger than size 3, Berge shows that forbidding odd
+cycles also suffices for unimodularity.
+Theorem 1.1 (Berge [5, §5.3]). Let G be a hypergraph such that each hyperedge has size at
+most 3. Then G is unimodular if and only if G contains no odd cycles.
+    Forbidding odd cycles as partial subhypergraphs is no longer sufficient for unimodularity
+when there are hyperedges with more than 3 vertices. Berge [5, §5.3] gives a counterexample
+that we reproduce in Fig. 1. Note that the odd cycle r, {r, ℓ1 }, ℓ1 , {ℓ1 , ℓ2 }, ℓ2 , {r, ℓ2 }, r is not
+a partial subhypergraph because r appears as a vertex in the cycle, yet it has been removed
+from the hyperedge {r, ℓ1 , ℓ2 , ℓ3 } to create the edge {ℓ1 , ℓ2 }. We use the term tree house to
+refer to hypergraphs that arise from the one shown in Fig. 1 by replacing the edges {r, ℓi }
+by odd paths.
+Definition 1.2. A tree house is a hypergraph T = (V, E ∪ {h}) such that
+(T1) h =: {r, ℓ1 , ℓ2 , ℓ3 } has size 4.
+(T2) (V, E) is a tree consisting of three odd paths P1 , P2 , P3 .
+(T3) The endpoints of Pi are r and ℓi , and the vertex sets V (Pi ) \ {r}, i ∈ {1, 2, 3}, are
+     pairwise disjoint.
+
+
+                 ℓ3           ℓ2              r
+                                                  {r,1ℓ1 } {r,1ℓ2 } {r,1ℓ3 } {r, ℓ1 ,1ℓ2 , ℓ3 }
+                                             ℓ1      1         0         0            1       
+                                             ℓ2       0         1         0            1
+                  r           ℓ1             ℓ3       0         0         1            1
+
+                         Figure 1: A tree house and its incidence matrix.
+
+   Our first result shows that forbidding odd cycles and tree houses characterizes unimod-
+ular disjoint hypergraphs.
+Definition 1.3. A hypergraph is disjoint if its hyperedges of size at least 4 are pairwise
+disjoint.
+   While we could define disjoint hypergraphs based on the hyperedges of size at least 3,
+our results also hold for the weaker notion in Definition 1.3.
+Theorem 1.4. Let G be a disjoint hypergraph. Then G is unimodular if and only if it
+neither contains an odd cycle nor a tree house.
+    We prove Theorem 1.4 in Section 4 through Section 8. After the initial submission of
+this work, Grappe and Nicolas-Thouvenin [17] gave a simple proof characterizing total uni-
+modularity for incidence matrices of graphs, plus one additional row or column; their work
+recovers a special case of Berge’s work and of our work, respectively. Theorem 1.4 generalizes
+naturally to the setting of disjoint mixed hypergraphs, where we allow for {0, ±1}-entries in
+the incidence matrix. We state our second main result, Theorem 1.5, but defer the details,
+including definitions, to Section 10.
+
+
+                                                       2
+Theorem 1.5. For a disjoint mixed hypergraph D, M (D) is unimodular if and only if there
+is no mixed odd cycle or mixed tree house in D.
+    We remark that a generalization of Theorem 1.9 to mixed graphs has been shown by
+Zaslavsky [40].
+    After studying disjoint hypergraphs, an extension would involve overlapping hyperedges
+of size at least 4. Laminar hypergraphs form a natural first extension because the overlaps
+occur in a nested way.
+Definition 1.6. A laminar hypergraph is a hypergraph G = (V, E), where the set of
+hyperedges of size at least 4 forms a laminar family.
+
+    If the multiset of all hyperedges (of any size) forms a laminar family, then the incidence
+matrix is TU; see, e.g. [10]. In contrast, laminar hypergraphs according to Definition 1.6,
+which allow for overlap in size-2 and size-3 hyperedges, are not always TU. Laminar (and
+disjoint) hypergraphs have applications in scheduling and group fairness, and can be used
+to model problems such as the partial independent transversal problem. We discuss this in
+more detail in Section 1.1.
+    After applying elementary column operations, the incidence matrix of a laminar hyper-
+graph can be transformed into the incidence matrix of a disjoint hypergraph. Nevertheless,
+the family of laminar hypergraphs introduces one new forbidden substructure preventing
+unimodularity that we call an avocado. We use ∪˙ to denote the disjoint union.
+Definition 1.7. An avocado is a hypergraph A = (V ∪ {t}, E ∪ {s, f }) such that
+
+(A1) We have t ∈ s ⊆ f , |s| ≥ 4, and t ̸∈ e for each e ∈ E.
+(A2) The hypergraph C := (V, E ∪˙ {f \ s}) is an odd cycle.
+(A3) For every pair of vertices v, w ∈ f ∩ V , if the v-w-subpath C[v, w] of (V, E) only
+     intersects f at v and w, then C[v, w] is odd.
+
+
+
+                                         t
+
+
+
+Figure 2: An avocado, where the ‘seed’ s is drawn in brown and the ‘flesh’ f is drawn in
+green. The vertex t is the ‘tip of the avocado’.
+
+
+Theorem 1.8. Let G be a laminar hypergraph. Then G is unimodular if and only if it does
+not contain an odd cycle, a tree house, or an avocado.
+
+    We prove Theorem 1.8 in Section 9.
+    Theorems 1.4 and 1.8 characterize a family of unimodular laminar hypergraphs using
+forbidden partial subhypergraphs. As a consequence, we provide a complete list of al-
+most TU incidence matrices for these families. Our proof introduces the notion of quasi-
+subhypergraph, which, loosely speaking, generalizes partial subhypergraphs by allowing for
+more types of containment relationships. We believe that quasi-subhypergraphs may help
+characterize other families of unimodular hypergraphs using subhypergraphs.
+    The remainder of the introduction serves as motivation of our work: Section 1.1 discusses
+laminar hypergraphs, Section 1.2 connects to integer programs with bounded subdetermi-
+nants, and Section 1.3 discusses how our work partially resolves a conjecture by Cornuéjols
+and Zuluaga. We provide preliminaries in Section 2 and introduce quasi-subhypergraphs in
+Section 3. Following this, we prove our main results. Finally, future directions are given
+in Section 12.
+
+
+                                              3
+1.1    Disjoint and laminar hypergraphs
+A variety of problems can be modeled using disjoint or laminar hypergraphs. Since this
+paper focuses on incidence matrices, we highlight examples that use the incidence matrix of
+a disjoint or laminar hypergraph.
+    Disjoint hypergraphs find applications in problems that consider vertex-colored graphs;
+here, the disjoint hyperedges are the color classes. Examples can be found in job interval
+selection [38, §4.1], (partial) independent transversals [20, 21], train scheduling [41], and
+group fairness [1,22]. Loosely speaking, these applications are ‘colorful’ stable set problems,
+where each color class has lower and upper bounds on the number of representatives in the
+stable set. Moreover, recall that our definitions of disjoint and laminar hypergraphs place no
+restrictions on the hyperedges of size 3. Thus, there are also applications in vertex-colored
+stable set problems on hypergraphs where each hyperedge has size 3; see, e.g., [2, Conjecture
+12.3].
+    Incidence matrices of disjoint hypergraphs also appear in a classic integer programming
+problem: the uncapacitated facility location problem, specifically the disaggregated model;
+see, e.g., (2.19) in [10]. While this constraint matrix contains {0, −1}-valued columns,
+multiplying these by −1 yields a {0, 1}-valued matrix, preserving whether or not the matrix
+is TU.
+    As laminar hypergraphs are generalizations of disjoint hypergraphs, applications of the
+corresponding incidence matrices generalize applications from the previous paragraphs. The
+authors in [39] consider the fair stable set problem in the context of group fairness; this
+problem imposes a global capacity constraint on all variables, along with quotas on disjoint
+subsets of variables. The corresponding IP formulation features the incidence matrix of a
+laminar, but non-disjoint hypergraph.
+
+1.2    Connections to integer programs with bounded subdetermi-
+       nants
+TU matrices play an important role in integer programming for the following reason: An
+integer program with a TU constraint matrix can be solved in polynomial time using the
+linear programming relaxation; see, e.g., [35, Chapter 5]. Applications of TU matrices
+include problems in network flow, scheduling, and bipartite matching.
+    Recently, there has been a significant amount of research on bounded subdeterminants
+beyond the TU case [3, 4, 6, 11, 14–16, 18, 23, 26–28, 30]. A matrix A ∈ Zm×n is called totally
+∆-modular if ∆(A) ≤ ∆, where
+
+                 ∆(A) := max {| det B| : B is a square submatrix of A} .
+
+The value of ∆(A) is known for problems whose constraint matrix is the incidence matrix
+of a general graph. The following known result generalizes the classic result that graph
+incidence matrices are TU if and only if the graph is bipartite.
+Theorem 1.9 (Grossman et al. [19]). For a graph G = (V, E), ∆(M (G)) = 2ocp(G) , where
+ocp(G) is the odd cycle packing number of G, i.e., the maximum number of vertex-disjoint
+odd cycles in G.
+    Now, it is conjectured that for fixed ∆, integer programs with totally ∆-modular con-
+straint matrices can be solved in polynomial time. If ∆ = 1, then the matrix at hand is
+TU, and the conjecture is true. While this conjecture remains open in general, affirmative
+results exist in special cases, namely if ∆ = 2 [3] or if one restricts the structure of the
+matrix. A seminal result by Fiorini et al. [15] confirms the conjecture if the matrix has at
+most two non-zero entries per row or per column, respectively. The authors use Theorem 1.9
+to reduce the problem to the independent set (or matching) problem in graphs of bounded
+odd cycle packing number. Tackling the independent set problem in graphs of bounded odd
+
+
+                                              4
+cycle packing number requires deep structural results from the graph minors series (specif-
+ically [33]). This approach highlights the intricate connection between understanding the
+structural properties of (certain classes of) totally ∆-modular matrices and being able to
+solve the corresponding integer programs.
+    Kober [24] extends [15] by showing that totally ∆-modular IPs with at most two non-
+zeros in all but a constant number of rows or columns can be solved in polynomial time. To
+obtain this result, Kober establishes a class of forbidden substructures called r-decorated
+trees and then uses structural results for graphs avoiding these to solve the independent set
+problem.
+    Instead of adding a constant number of arbitrary rows/columns, another natural direc-
+tion to extend the result in [15] is to allow for an arbitrary number of additional rows/columns
+with restricted interaction. This motivates our study on forbidden submatrices. Indeed, in
+order to pursue a similar approach as in [15, 24], we find it important to understand the
+structure of ∆-modular hypergraphs with bounded subdeterminants, and leverage it in order
+to obtain a (combinatorial) algorithm for the independent set and matching problem in these
+hypergraphs. Besides Theorem 1.9, previous work on forbidden submatrices has resulted
+in partial lists of forbidden submatrices in the context of bounded determinants [9, 29, 31].
+In this paper, we take a step forward by characterizing the structure of TU disjoint and
+laminar hypergraphs.
+
+1.3    Partially resolving a conjecture by Cornuéjols and Zuluaga
+Padberg [32] discusses different structural characterizations of TU matrices. In his work, he
+writes ‘To characterize TU matrices in terms of forbidden structures it will be convenient to
+characterize those matrices which are in a minimal sense non TU.’ Such minimally non-TU
+matrices are called almost TU.
+Definition 1.10. A matrix A is almost TU if it is not TU, but every proper submatrix
+of A is TU.
+
+    Padberg observed that many almost TU matrices, including the one in Fig. 1, can be
+brought into a ‘normalized’ form by multiplying with a TU matrix; this normalized form is
+referred to as an unbalanced hole.
+Definition 1.11. A {0, ±1}-matrix is a hole if it has exactly two nonzero entries in each
+row and column, and no proper submatrix has this property. A hole is unbalanced if its
+entries sum to 2 mod 4.
+    Note that a matrix is a hole if and only if switching all −1s to 1s yields the incidence
+matrix of a cycle.
+    Padberg initially conjectured that every almost TU matrix can be normalized by a
+transformation preserving the TU property. However, Cornuéjols and Zuluaga demonstrated
+this was false, and updated the conjecture as follows:
+Conjecture 1.12 (Padberg [32], Cornuéjols and Zuluaga [12]). Given an almost TU matrix
+A, there exists a TU matrix L such that LA is an unbalanced hole.
+    In Section 11 we prove that odd cycles, tree houses, and avocados are almost TU. We
+also show that all three satisfy Conjecture 1.12. Thus, as a consequence of Theorems 1.5
+and 1.8, we obtain the following corollary.
+Corollary 1.13. Conjecture 1.12 holds if A or A⊤ is the incidence matrix of a mixed
+disjoint or a laminar hypergraph.
+
+
+
+
+                                               5
+2     Preliminaries
+Let G = (V, E) be a hypergraph. For k ∈ Z≥1 , we use Ek (G) and E≥k (G) to denote the sub-
+multisets of E consisting of hyperedges with exactly and at least k vertices, respectively. The
+multiset E≥3 (G) contains the proper hyperedges of G. If E = E2 (G), then G is a graph. For
+v ∈ V , the multiset δG (v) ⊆ E denotes the hyperedges containing v, and dG (v) := |δG (v)|
+is its degree.
+     We use common graph terminology like walks, paths, and cycles; see, e.g., [25]. Follow-
+ing [25], a walk in a graph may contain distinct parallel copies of an edge, however, it is not
+allowed to use the same copy repeatedly. A path has no repeated vertices. A path, walk, or
+cycle is odd (respectively, even) if it has an odd (respectively, even) number of edges. Given
+a path P and vertices v, w ∈ V (P ), we use P [v, w] to denote the v-w-subpath of P . We use
+Vin (P ) to denote the set of internal vertices of P . A walk, path, or cycle in G is a partial
+subhypergraph H of G such that H is a graph that is a walk, path, or cycle, respectively.
+     The union of G and another hypergraph H is
+
+                           G + H := (V (G) ∪ V (H), E(G) ∪˙ E(H)) .
+
+For e ⊆ V (G), we write G + e := G + (e, {e}). The deletion of a multiset F ⊆ E(G) is
+
+                                 G − F := (V (G), E(G) \ F ).
+
+For e ∈ E(G), we write G − e := G − {e}.
+    We say G is Eulerian if each hyperedge has even size and each vertex has even degree.
+Equivalently, G is Eulerian if each row and column of M (G) contains an even number of
+1s. The support of M (G) is
+
+                      supp M (G) := {(v, e) ∈ V × E : M (G)v,e = 1}.
+
+Our proof of Theorem 1.4 uses a TU characterization due to Camion.
+Theorem 2.1 (Corollary of [7, Theorem 2]). Let G be a hypergraph. The following are
+equivalent:
+    (i) G is unimodular.
+ (ii) | supp M (H)| ≡ 0 mod 4 for each Eulerian partial subhypergraph H of G with |V (H)| =
+      |E(H)|.
+ (iii) | supp M (H)| ≡ 0 mod 4 for each Eulerian partial subhypergraph H of G.
+
+    Camion’s original result only asserts the equivalence of (i) and (ii). Necessity of the
+(stronger) ‘rectangular’ version in (iii) can be obtained by appending |V (H)| and |E(H)|
+many all-zero rows and columns, respectively: The enlarged matrix A is TU if and only
+if M (G) is, and for every Eulerian partial subhypergraph H of G, we obtain an Eulerian
+square submatrix of A with the same number of 1s by adding zero rows or columns.
+    We set [k] := {1, . . . , k} for k ∈ Z≥1 .
+
+
+3     Quasi-subhypergraphs
+Our main result shows that a non-unimodular laminar hypergraph G must contain an odd
+cycle, a tree house, or an avocado. In order to prove this containment, we use induction
+on the size of the support of M (G). As containment of submatrices is transitive, we can
+assume that M (G) is almost TU, so every proper partial subhypergraph of G is unimod-
+ular. As such, we cannot use partial subhypergraphs to apply the induction hypothesis
+(that non-TU matrices of smaller support contain an odd cycle, a tree house, or an avo-
+cado). To work around this, we introduce a broader notion of subhypergraph, which we
+
+
+                                              6
+call a quasi-subhypergraph, and apply the induction hypothesis to a non-unimodular quasi-
+subhypergraph of smaller support.
+    Quasi-subhypergraphs are obtained by removing a vertex from a single hyperedge, or
+splitting a hyperedge into a hypermatching; see Definition 3.3. The vertex removal allows
+us to reduce the support, while the splitting allows us to redistribute support. Neither of
+these operations yields a partial subhypergraph. As such, there are ‘conflicts’ that prevent
+a quasi-subhypergraph from being a partial subhypergraph. Important for our purposes
+is that if these conflicts are resolved, then the quasi-subhypergraph can be turned into a
+partial subhypergraph. See Section 3.2 for more.
+    This inductive proof technique, based on quasi-subhypergraphs, is applied in Section 4
+for disjoint hypergraphs and Section 9 for laminar hypergraphs. We believe that quasi-
+subhypergraphs may be of independent interest, so we highlight them in this section.
+
+3.1    A formal definition of quasi-subhypergraphs
+We recall the notion of a partial subhypergraph that was informally introduced in Section 1.
+Definition 3.1. Let G be a hypergraph. We call a hypergraph H with V (H) ⊆ V (G) a
+partial subhypergraph of G if there is an injection ι : E(H) ,→ E(G) with f = ι(f )∩V (H)
+for every f ∈ E(H).
+We write H ⊆P G to denote that H is a partial subhypergraph of G, and (H, ι) ⊆P G to
+express that ι witnesses that H is a partial subhypergraph of G.
+   Schrijver’s definition [36, §77.1] of partial subhypergraph considers G[U, F ]. Using a
+simple embedding, we observe that Definition 3.1 generalizes Schrijver’s definition.
+Observation 3.2. Let G = (V, E) be a hypergraph and let U ⊆ V and F ⊆ E. Define
+ι : F [U ] ,→ E, f ∩ U 7→ f . Then (H, ι) ⊆P G.
+    Recall that we say that a hypergraph G contains a hypergraph H or that H is in G if
+H is isomorphic to a partial subhypergraph of G.
+    Next, we consider maps Φ that relax the properties of ι in Definition 3.1, and, as such,
+induce quasi-subhypergraphs of G. First, rather than having f = Φ(f ) ∩ V (H) for each
+f ∈ E(H), we only require f ⊆ Φ(f ) ∩ V (H); this can be rewritten as f ⊆ Φ(f ) because
+f ⊆ V (H). This relaxation allows quasi-subhypergraphs to be formed from G by removing
+vertices from a hyperedge. Second, rather than requiring Φ to be injective, we allow Φ−1 (e)
+to contain disjoint hyperedges for each e ∈ E(G). This allows quasi-subhypergraphs to be
+formed from G by partitioning a hyperedge e into a hypermatching. We are now ready to
+define quasi-subhypergraphs:
+Definition 3.3. A quasi-subhypergraph of G is a pair (H, Φ), where H is a hypergraph
+with V (H) ⊆ V (G) and Φ : E(H) → E(G) satisfies
+
+(Q1) For each f ∈ E(H), we have f ⊆ Φ(f ).
+(Q2) For each e ∈ E(G), the hyperedges in Φ−1 (e) are pairwise disjoint.
+
+We write (H, Φ) ⊆Q G to denote that (H, Φ) is a quasi-subhypergraph of G.
+
+
+3.2    Conflicts preventing a quasi- from being a partial-subhypergraph
+Every partial subhypergraph of G constitutes a quasi-subhypergraph of G. However, not
+every quasi-subhypergraph corresponds to a partial subhypergraph. Two examples of quasi-
+subhypergraphs are in Fig. 3: G′ does not contain a 5-cycle as a partial subhypergraph, but
+a 5-cycle quasi-subhypergraph H ′ can be obtained by removing u0 from e′ . Similarly, there
+is no 6-cycle in G′′ , but a 6-cycle quasi-subhypergraph H ′′ can be constructed by splitting
+
+
+                                             7
+              u0                            u0                   v5 v 0                   v5 v0
+
+      u4            u1               u4     e′     u1       v4            v1         v4    e′′     v1
+                              Φ′                                               Φ′′
+        u3         u2                  u3        u2          v3          v2           v3         v2
+              H′                            G′                    H ′′                   G′′
+
+                                                                          e if f = {v2 , v3 }
+                                                                          ′′
+                            e′ if f = {u2 , u3 }
+                        
+           Φ′ (f ) :=                                        Φ′′ (f ) :=   e′′ if f = {v0 , v5 }
+                            f otherwise
+                                                                           f otherwise
+                                                                         
+
+    Figure 3: Quasi-subhypergraphs (H ′ , Φ′ ) ⊆Q G′ (left) and (H ′′ , Φ′′ ) ⊆Q G′′ (right).
+
+
+e′′ into edges {v0 , v5 } and {v2 , v3 }. The removal of vertices from a hyperedge or the splitting
+into a hypermatching conflicts with the definition of a partial subhypergraph. Such conflicts
+are the difference between a quasi-subhypergraph and a partial subhypergraph.
+Definition 3.4. Let (H, Φ) ⊆Q G. We say e ∈ E(G) is a conflict for (H, Φ) if there exists
+f ∈ E(H) with Φ(f ) = e and f ⊊ e ∩ V (H). We say e is a conflict when (H, Φ) is clear
+from the context. If there is no conflict, then (H, Φ) is conflict-free.
+  Hyperedges are non-empty and, by (Q2), Φ−1 (e) is a hypermatching for each e ∈ E(G).
+Thus, we have the following characterization of a conflict:
+Observation 3.5. Let (H, Φ) ⊆Q G. A hyperedge e ∈ E(G) is a conflict if and only if
+Φ−1 (e) ̸= ∅ and f ⊊ e ∩ V (H) for each f ∈ Φ−1 (e).
+
+   Conflict-free quasi-subhypergraphs are precisely partial subhypergraphs:
+Lemma 3.6. A quasi-subhypergraph (H, Φ) of G is conflict-free if and only if (H, Φ) ⊆P G.
+Proof. Assume (H, Φ) ⊆Q G is conflict-free. By Definition 3.4, we have f = Φ(f ) ∩ V (H)
+for each f ∈ E(H). It remains to show that Φ is injective. Assume for a contradiction
+that Φ(f ) = Φ(f ′ ) for some distinct f, f ′ ∈ E(H). Then f ′ ⊆ Φ(f ) ∩ V (H) \ f = ∅ by
+Properties (Q1) and (Q2). However, ∅ ̸= f ′ because hyperedges are non-empty. This is a
+contradiction.
+    Conversely, if (H, Φ) ⊆P G, then Φ(f )∩V (H) = f for every f ∈ E(H). Thus, (H, Φ) ⊆Q
+G is conflict-free by Definition 3.4.
+   The relationship (H, Φ) ⊆Q G is inherited by partial subhypergraphs of H by restricting
+the function Φ.
+Definition 3.7. Let (H, Φ) ⊆Q G and H[U, F ] ⊆P H. The restriction of Φ to H[U, F ] is
+Φ ↾H[U,F ] : E(H[U, F ]) → E(G), where U ∩ f 7→ Φ(f ).
+   Properties (Q1) and (Q2) for Φ carry over to its restriction Φ ↾H[U,F ] . Moreover, if
+e ∈ E(G) is a conflict for (H[U, F ], Φ ↾H[U,F ] ), then there exists f ∈ E(H) with Φ(f ) = e
+such that f ∩ U ⊊ e ∩ U . As U ⊆ V (H), we have f ⊊ e ∩ V (H). Hence, e is a conflict for
+(H, Φ). Therefore, we have the following:
+Observation 3.8. Let (H, Φ) ⊆Q G and H[U, F ] ⊆P H. Then we have
+(H[U, F ], Φ ↾H[U,F ] ) ⊆Q G. Also, if e ∈ E(G) is a conflict for (H[U, F ], Φ ↾H[U,F ] ), then e
+is a conflict for (H, Φ).
+
+   Observation 3.8 implies that a partial subhypergraph avoiding conflicts is conflict-free.
+Corollary 3.9. Let EC ⊆ E(G) be the set of conflicts for (H, Φ) ⊆Q G. If U ⊆ V (H) and
+F ⊆ E(H) satisfies F ∩ Φ−1 (EC ) = ∅, then H[U, F ] ⊆P G.
+
+
+                                                        8
+   As a partial inverse of the restriction operation, which removes vertices and hyperedges,
+we introduce an operation that introduces new hyperedges but not vertices.
+Definition 3.10. Let (H, Φ) ⊆Q G and e ∈ E(G) \ Φ(E(H)) with e ∩ V (H) ̸= ∅. The
+addition of e to H is the pair (H ⊕ e, Φ ⊕ e), where
+
+                            H ⊕ e := (V (H), E(H) ∪˙ {e ∩ V (H)}),
+
+and Φ ⊕ e : E(H ⊕ e) → E(G) with (Φ ⊕ e) ↾E(H) = Φ and (Φ ⊕ e)(e ∩ V (H)) = e.
+   By Definition 3.10, the hyperedge e added to H is not a conflict in H ⊕ e. Hence, any
+conflict in H ⊕ e originates from H.
+Observation 3.11. Let (H, Φ) ⊆Q G and e ∈ E(G) \ Φ(E(H)) with e ∩ V (H) ̸= ∅. Then
+(H ⊕ e, Φ ⊕ e) ⊆Q G. Moreover, g ∈ E(G) is a conflict for (H ⊕ e, Φ ⊕ e) if and only if g is
+a conflict for (H, Φ).
+    If G has no odd cycles, then we can use the addition operation to infer structure within
+a conflict-free quasi-subhypergraph. We see this, for instance, in the next lemma, which we
+often use in arguments to determine the parity of paths and cycles.
+Lemma 3.12. Assume G does not contain an odd cycle, and let (H, Φ) ⊆P G.
+    (i) Assume H is an a-b-walk with a ̸= b. If there exists e ∈ E(G) \ Φ(E(H)) such that
+        e ∩ V (H) = {a, b}, then |E(H)| is odd.
+ (ii) Assume H is the edge-disjoint union of an a-b-walk P and a c-d-walk Q, where a, b, c, d
+      are distinct. If there exist e, f ∈ E(G) \ Φ(E(H)) such that e ∩ V (H) = {a, c} and
+      f ∩ V (H) = {b, d}, then |E(H)| = |E(P )| + |E(Q)| is even.
+Proof. (i): H ⊕ e ⊆P G by Observation 3.11 and Lemma 3.6. Moreover, H ⊕ e is a closed
+walk. As G contains no odd cycle, |E(H ⊕ e)| = |E(H)| + 1 is even.
+(ii): H ⊕ e ⊕ f ⊆P G by Observation 3.11 and Lemma 3.6. Also, H ⊕ e ⊕ f is a closed walk.
+As G contains no odd cycle, |E(H ⊕ e ⊕ f )| = |E(P )| + |E(Q)| + 2 is even.
+
+
+4     A proof of Theorem 1.4
+We repeat the theorem statement for convenience.
+Theorem 1.4. Let G be a disjoint hypergraph. Then G is unimodular if and only if it
+neither contains an odd cycle nor a tree house.
+    The necessary condition for unimodularity in Theorem 1.4 is easy to prove. Indeed, if
+H is an odd cycle of length 2k + 1 for k ∈ Z≥1 , then | supp M (H)| = 4k + 2 ≡ 2 mod 4.
+Similarly, if H is a tree house with hyperedge {r, ℓ1 , ℓ2 , ℓ3 } of size 4 and odd paths P1 , P2 ,
+and P3 , then | supp M (H)| = 4 + 2 · (|E(P1 )| + |E(P2 )| + |E(P3 )|) ≡ 2 mod 4. In both
+cases, H is Eulerian. Thus, if G is a unimodular hypergraph, then it can neither contain an
+odd cycle nor a tree house by Theorem 2.1.
+    It remains to prove the sufficient condition, that is, if G is a non-unimodular disjoint
+hypergraph, then it contains an odd cycle or a tree house. Proving this direction is more
+involved than proving the necessary condition. The remainder of this section gives an
+overview, with technical details deferred to Sections 5 to 8.
+    We prove the sufficient condition by induction on the support size | supp M (G)|. The re-
+sult holds vacuously if | supp M (G)| = 0 because E(G) contains only non-empty hyperedges
+by our definition of a hypergraph. Therefore, assume that for t ≥ 0, any non-unimodular
+disjoint hypergraph G with | supp M (G)| ≤ t contains an odd cycle or a tree house.
+    Let G∗ be a non-unimodular disjoint hypergraph satisfying | supp M (G∗ )| = t + 1. As
+G is non-unimodular, Theorem 2.1(ii) guarantees an Eulerian partial subhypergraph H of
+  ∗
+
+
+
+                                                9
+G∗ with |V (H)| = |E(H)| and | supp M (H)| ≡ 2 mod 4. By choosing H to be minimal with
+this property, we may assume that H contains no isolated vertices. If | supp M (H)| ≤ t,
+then the induction hypothesis applied to H implies that H contains an odd cycle or a tree
+house. The partial subhypergraph relation is transitive, so this substructure is also a partial
+subhypergraph of G∗ , giving the result. Otherwise, H is a partial subhypergraph of G∗ with
+| supp M (H)| = t + 1 = | supp M (G∗ )|, so we may replace G∗ by H and assume
+
+            G∗ is Eulerian with |V (G∗ )| = |E(G∗ )|, | supp M (G∗ )| ≡ 2     mod 4,
+                                                                                              (1)
+            and G∗ does not have isolated vertices.
+
+The inductive step is complete if G∗ contains an odd cycle. Thus, we assume that
+
+                              G∗ does not contain an odd cycle.                               (2)
+
+    To use the induction hypothesis, we need to reduce | supp M (G∗ )| while preserving
+disjointness and non-unimodularity. The latter can be achieved by preserving Camion’s
+conditions in (1); a natural way of doing this is by removing an even cycle. Indeed, consider
+the following. Suppose
+                                     C ∗ := G∗ [UC ∗ , FC ∗ ]
+is an even cycle in G∗ . Let H ∗ be the hypergraph whose incidence matrix M (H ∗ ) is obtained
+by deleting the support of M (C ∗ ) from M (G∗ ), and removing all-zero rows and columns:
+
+               V (H ∗ ) := V (G∗ ) \ {v ∈ UC ∗ : δG∗ (v) ⊆ FC ∗ }
+                                                                                              (3)
+               E(H ∗ ) := (E(G∗ ) \ FC ∗ ) ∪˙ {e \ UC ∗ : e ∈ FC ∗ ∩ E≥4 (G∗ )}.
+   For each row and column of M (G∗ ), we change either zero or two 1s to 0s in order to
+obtain M (H ∗ ). Hence, H ∗ is Eulerian and disjoint. Also, as | supp M (C ∗ )| ≡ 0 mod 4, we
+have | supp M (H ∗ )| ≡ | supp M (G∗ )| ≡ 2 mod 4. Moreover,
+
+          | supp M (H ∗ )| = | supp M (G∗ )| − | supp M (C ∗ )| ≤ | supp M (G∗ )| − 4.
+
+   Hence, H ∗ is non-unimodular and | supp M (H ∗ )| < | supp M (G∗ )|. If we can find C ∗
+such that H ∗ is a partial subhypergraph of G∗ , then we can apply the induction hypothesis
+to conclude that H ∗ , and, hence, G∗ , contains an odd cycle or a tree house; this would
+complete the induction step.
+   We observe that
+               if δG∗ (v) ⊆ FC ∗ for each e ∈ FC ∗ ∩ E≥4 (G∗ ) and v ∈ e ∩ UC ∗ ,
+                                                                                              (4)
+               then H ∗ is a partial subhypergraph of G∗ .
+
+If the prerequisite of (4) holds, then M (H ∗ ) is obtained by deleting the rows and columns
+of M (G∗ ) corresponding to ∪e∈FC ∗ ∩E≥4 (G∗ ) e ∩ UC ∗ and FC ∗ ∩ E2 (G∗ ), respectively. The
+prerequisite of (4) holds, e.g., when C ∗ only uses edges from G∗ , i.e., if FC ∗ ∩ E≥4 (G∗ ) = ∅.
+Thus, we assume
+                            the graph (V (G∗ ), E2 (G∗ )) is a forest.                         (5)
+    Although G∗ may not satisfy the prerequisite of (4) for each e ∈ FC ∗ ∩ E≥4 (G∗ ), e.g., if
+G is a tree house, we can choose C ∗ such that at most one hyperedge g ∗ ∈ FC ∗ ∩ E≥4 (G∗ )
+ ∗
+
+violates this condition. We prove the following result in Section 5. The additional property
+(N2) disallows shortcutting the cycle using proper hyperedges.
+Lemma 4.1. G∗ contains an even cycle G∗ [U, F ] satisfying:
+(N1) There exists g ∗ ∈ F such that for each e ∈ F ∩ E≥4 (G∗ ) \ {g ∗ } and each v ∈ e ∩ U ,
+     we have δG∗ (v) ⊆ F .
+
+(N2) For each e ∈ E≥4 (G∗ ) \ F , we have |e ∩ U | ≤ 1.
+
+
+                                               10
+   We now assume the cycle C ∗ = G∗ [UC ∗ , FC ∗ ] meets Condition (N1), with a hyperedge
+g ∈ FC ∗ , and Condition (N2). If either g ∗ ∈ FC ∗ ∩ E2 (G∗ ) or if δG∗ (v) ⊆ FC ∗ for all
+ ∗
+
+v ∈ g ∗ ∩ UC ∗ , then the prerequisite of (4) is met and H ∗ is a partial subhypergraph of G∗ ,
+which completes the proof by induction. Thus, assume
+
+              g ∗ ∈ FC ∗ ∩ E≥4 (G∗ ) and δG∗ (v ∗ ) ̸⊆ FC ∗ for some v ∗ ∈ g ∗ ∩ UC ∗ .          (6)
+
+Then M (H ∗ )v∗ ,g∗ = 0 but M (G∗ )v∗ ,g∗ = 1, so M (H ∗ ) is not a submatrix of M (G∗ )
+because v ∗ has been removed from g ∗ . In Section 6, we show H ∗ is a quasi-subhypergraph
+of G∗ with a unique conflict, namely g ∗ .
+    As | supp M (H ∗ )| < | supp M (G∗ )|, we can apply induction on H ∗ to conclude it con-
+tains an odd cycle or a tree house. By (2), G∗ does not contain an odd cycle. Thus, our
+final step is to prove the following lemmas:
+Lemma 4.2. If H ∗ contains a tree house, then G∗ contains a tree house.
+
+Lemma 4.3. If H ∗ contains an odd cycle, then G∗ contains a tree house.
+  Proving Lemmas 4.2 and 4.3 completes the inductive step, and thus finishes the proof of
+Theorem 1.4. Lemmas 4.2 and 4.3 are proved in Sections 7 and 8, respectively.
+
+
+5     A proof of Lemma 4.1
+The hypergraph G∗ is Eulerian and |V (G∗ )| = |E(G∗ )| by (1). Moreover, G∗ does not
+contain empty hyperedges. Thus,
+
+                  |E2 (G∗ )| = |E(G∗ )| − |E≥4 (G∗ )| = |V (G∗ )| − |E≥4 (G∗ )|.                 (7)
+
+    Set V≥4∗    := ∪e∈E≥4 (G∗ ) e. As G∗ is Eulerian and disjoint, each vertex in V≥4        ∗
+                                                                                                has
+odd degree in (V (G ), E2 (G )), whereas each vertex in V (G ) \ V≥4 has even degree in
+                         ∗        ∗                                  ∗       ∗
+
+(V (G∗ ), E2 (G∗ )). The graph (V (G∗ ), E2 (G∗ )) is a forest by (5). Let L∗ ⊆ V≥4        ∗
+                                                                                             be the
+set of leaves (i.e., vertices of degree 1) in (V (G ), E2 (G )). Each vertex in V≥4 \ L∗ has
+                                                         ∗     ∗                         ∗
+
+degree at least 3 in (V (G∗ ), E2 (G∗ )). Each vertex in V (G∗ ) \ V≥4 ∗
+                                                                            has degree at least 2 in
+(V (G ), E2 (G )) because G is Eulerian and M (G ) has no all-zero rows by (1). Thus,
+      ∗          ∗              ∗                          ∗
+
+                                                             X
+          2 · (|V (G∗ )| − |E≥4 (G∗ )|) = 2 · |E2 (G∗ )| =       d(V (G∗ ),E2 (G∗ )) (v)
+                                                        v∈V (G∗ )
+
+                                     ≥ |L∗ | + 3 · (|V≥4
+                                                      ∗
+                                                         | − |L∗ |) + 2 · (|V (G∗ )| − |V≥4
+                                                                                         ∗
+                                                                                            |)
+                                     = 2 · (|V (G∗ )| − |L∗ |) + |V≥4
+                                                                   ∗
+                                                                      |.
+
+   Hence, 2 · (|L∗ | − |E≥4 (G∗ )|) ≥ |V≥4
+                                        ∗
+                                           |. The hyperedges in E≥4 (G∗ ) are pairwise disjoint
+and contain at least 4 vertices each, so
+                                                    ∗
+                            |L∗ | − |E≥4 (G∗ )|   |V≥4 |
+                                                ≥        ≥ |E≥4 (G∗ )|.                          (8)
+                                     2              4
+    We now construct an auxiliary graph G with vertex set V (G) = V (G∗ ) as follows: Add
+E2 (G∗ ) to E(G); refer to these edges as forest edges. For each e ∈ E≥4 (G∗ ), add to E(G)
+a perfect matching (respectively, a near-perfect matching) on the leaves L∗ ∩ e if |L∗ ∩ e| is
+even (respectively, odd). Refer to these edges as matching edges. Define Φ : E(G) → E(G∗ )
+as follows:
+                          e, if f is a matching edge and f ⊆ e ∈ E≥4 (G∗ )
+                       
+              Φ(f ) :=                                                        .
+                          f, if f is a forest edge
+
+For each e ∈ E(G∗ ), the set Φ−1 (e) is a matching in G. Thus, (G, Φ) ⊆Q G∗ .
+
+
+                                                 11
+   The matching edges cover all but at most |E≥4 (G∗ )| leaves. Thus, there are at least
+(|L | − |E≥4 (G∗ )|)/2 matching edges. Hence,
+   ∗
+
+
+                          |L∗ | − |E≥4 (G∗ )| Eq. (7)                       |L∗ | − |E≥4 (G∗ )|
+  |E(G)| ≥ |E2 (G∗ )| +                         = |V (G∗ )| − |E≥4 (G∗ )| +
+                                   2                                                 2
+                                            Eq. (8)
+                                               ≥      |V (G∗ )| = |V (G)|.
+    The previous inequalities imply there exists a cycle C ⊆P G. We now show how to
+turn C into an even cycle C ∗ ⊆P G∗ satisfying Properties (N1) and (N2). To this end, we
+say that distinct vertices v, w ∈ V (C) are crossable if there exists e ∈ E≥4 (G∗ ) such that
+v, w ∈ e, but {v, w} is not a matching edge contained in C. If there is a crossable pair, let
+v and w be two crossable vertices with a shortest v-w-path in C, and let P be a shortest
+v-w-path in C. If there is no pair of crossable vertices in V (C), then select an arbitrary pair
+v, w of vertices that are connected in C by a matching edge e0 (such a pair exists because
+(V (G∗ ), E2 (G∗ )) is a forest), and let P := C − e0 . In both cases, let g ∗ ∈ E≥4 (G∗ ) be the
+proper hyperedge containing v and w, which is unique by disjointness of E≥4 (G∗ ). Whether
+a crossable pair exists or not, P is a v-w-subpath of C satisfying
+          V (P ) contains no pair of crossable vertices other than possibly {v, w}.           (9)
+   Statement (9) implies that
+                  |e ∩ V (P )| ≤ 2 for each e ∈ E≥4 (G∗ ) and g ∗ ∈
+                                                                  / Φ(E(P )).                (10)
+Indeed, if e∩V (P ) were to contain three vertices, then the middle one can only be contained
+in a matching edge with one of the outer two, i.e., we would get a crossable pair other than
+{v, w}. Applying this bound to g ∗ , together with v, w ∈ g ∗ ∩V (P ), gives g ∗ ∩V (P ) = {v, w}.
+Any matching edge f ∈ E(P ) with Φ(f ) = g ∗ would therefore satisfy f ⊆ {v, w}, forcing
+f = {v, w}. However, {v, w} ∈ / E(P ) because in the crossable case {v, w} is not a matching
+edge of C by definition, and in the other case {v, w} = e0 ∈     / E(P ) and e0 is the unique
+matching edge connecting v to w. Hence, g ∗ ∈  / Φ(E(P )).
+    In fact, we claim that the following holds for all e ∈ E≥4 (G∗ ):
+                      |e ∩ V (P )| = 2 if and only if e ∈ Φ(E(P )) ∪ {g ∗ }.                 (11)
+    To prove (11), let e ∈ E≥4 (G ). By (10), we have |e∩V (P )| ≤ 2. If e = Φ(f ) ∈ Φ(E(P̄ )),
+                                  ∗
+
+then f ⊆ e∩V (P̄ ), so |e∩V (P )| = 2. Moreover, {v, w} ⊆ g ∗ ∩V (P̄ ), so also |g ∗ ∩V (P )| = 2.
+If |e ∩ V (P )| ≤ 1, then e ∩ V (P ) does not form an edge of P (as it does not contain
+enough vertices) nor is it equal to g ∗ (as g ∗ contains the two end vertices of P ). Hence,
+e ̸∈ Φ(E(P )) ∪ {g ∗ }. Conversely, suppose e ∩ V (P ) = {x, y} has size 2 and e ̸= g ∗ . The
+vertices x and y must form a matching edge in C, otherwise we have a crossable pair
+contradicting (9). As G∗ is disjoint, e is the only proper hyperedge containing x and y;
+thus, e = Φ({x, y}). Moreover, the assumption e ̸= g ∗ implies {x, y} ∩ {v, w} = ∅ because
+G∗ is disjoint. Hence, x, y ∈ Vin (P ), so {x, y} ∈ E(P ), implying e = Φ({x, y}) ∈ Φ(E(P )).
+This completes the proof of (11).
+    We use P to construct the even cycle C ∗ satisfying Properties (N1) and (N2). We start
+by showing (P , Φ ↾P ) is conflict-free. Assume to the contrary that e ∈ E(G∗ ) is a conflict.
+Let f ∈ E(P ) be such that Φ ↾P (f ) = e and f ⊊ e ∩ V (P ). As f is an edge, we have
+|e ∩ V (P )| ≥ 3 and e ∈ E≥4 (G∗ ), which contradicts (10).
+    Finally, using that g ∗ ∈
+                            / Φ(E(P )) by (10), define the cycle C ∗ := P ⊕g ∗ . As P is conflict-
+free, Observation 3.11 and Lemma 3.6 imply that C ∗ ⊆P G∗ . Moreover, C ∗ is isomorphic
+to G∗ [U, F ] with U := V (P ) and F := Φ(E(P )) ∪ {g ∗ }. The cycle C ∗ is even by (2). For
+Property (N1), observe that each e ∈ F ∩ E≥4 (G∗ ) \ {g ∗ } is of the form Φ(f ) for a matching
+edge f ∈ E(P ). Each endpoint u of f lies in L∗ ∩ e, so u has degree 1 in (V (G∗ ), E2 (G∗ ))
+and belongs to exactly one proper hyperedge. This implies that u has degree 2 in G∗ . Thus,
+δG∗ (u) ⊆ F because C ∗ is a cycle, establishing Property (N1). Property (N2) is satisfied
+by (10) and (11).
+
+
+                                               12
+6     Showing H ∗ is a quasi-subhypergraph of G∗
+Recall G∗ , H ∗ , and C ∗ = G∗ [UC ∗ , FC ∗ ] from Eq. (3). Let g ∗ ∈ FC ∗ be as in Lemma 4.1.
+Define Φ∗ : E(H ∗ ) → E(G∗ ) by
+
+                              f if f ∈ E(G∗ ) \ FC ∗
+                            
+                 Φ∗ (f ) :=                                                              (12)
+                              e if f = e \ UC ∗ for some e ∈ FC ∗ ∩ E≥4 (G∗ ).
+
+By the definitions in Eq. (3) and Eq. (12), we have, for each e ∈ E(G∗ ):
+
+                                                if e ∈ E(G∗ ) \ FC ∗
+                                 
+                                       {e}
+                     (Φ ) (e) =
+                       ∗ −1
+                                    {e \ UC ∗ } if e ∈ FC ∗ ∩ E≥4 (G∗ )                      (13)
+                                         ∅      if e ∈ FC ∗ ∩ E2 (G∗ ).
+                                 
+
+Equations Eqs. (12) and (13) imply Properties (Q1) and (Q2) for (H ∗ , Φ∗ ), respectively.
+Observation 6.1. We have (H ∗ , Φ∗ ) ⊆Q G∗ .
+Lemma 6.2. For each e ∈ E(G∗ ) \ {g ∗ }, we have
+
+                                                if e ∈ FC ∗ ∩ E2 (G∗ )
+                              
+                                       ∅
+                (Φ∗ )−1 (e) =                                                                (14)
+                                {e ∩ V (H )} otherwise.
+                                           ∗
+
+
+In particular, g ∗ is the only conflict for (H ∗ , Φ∗ ).
+Proof. Let e ∈ E(G∗ ) \ {g ∗ }. First, consider the case e ∈ E(G∗ ) \ FC ∗ . Then e ∈ E(H ∗ ) by
+(3). Hence, Eq. (13) implies that (Φ∗ )−1 (e) = {e} = {e ∩ V (H ∗ )}.
+    Next, assume e ∈ FC ∗ . As C ∗ is a cycle, |e ∩ UC ∗ | = 2. Note that E(G∗ ) = E2 (G∗ ) ∪
+E≥4 (G∗ ) because G∗ is Eulerian. If e ∈ E2 (G∗ ), then (Φ∗ )−1 (e) = ∅ by Eq. (13). If
+e ∈ E≥4 (G∗ ), then e \ UC ∗ ̸= ∅. Also, (Φ∗ )−1 (e) = {e \ UC ∗ } by Eq. (13). By Eq. (3),
+we have e \ UC ∗ ⊆ e ∩ V (H ∗ ). By Property (N1), we further know δG∗ (v) ⊆ FC ∗ for
+every v ∈ e ∩ UC ∗ , so v ∈   / V (H ∗ ) by Eq. (3). Thus, e ∩ V (H ∗ ) ⊆ e \ UC ∗ . Hence,
+(Φ ) (e) = {e \ UC ∗ } = {e ∩ V (H ∗ )}.
+   ∗ −1
+
+    As outlined in Section 4, H ∗ ̸⊆P G∗ because we removed non-zero entries from M (G∗ )·,g∗ .
+Thus, g ∗ is a conflict for (H ∗ , Φ∗ ), and it is the only conflict by (14).
+
+
+7     A proof of Lemma 4.2
+We repeat the statement for convenience.
+Lemma 4.2. If H ∗ contains a tree house, then G∗ contains a tree house.
+    Let G∗ and H ∗ be as in (1) and (3), and let Φ∗ be as in Eq. (12). By the assumption
+in Lemma 4.2, there is a tree house T ∗ ⊆P H ∗ . By Lemma 6.2 and Observation 3.8,
+(T ∗ , Φ∗ ↾T ∗ ) ⊆Q G∗ has at most one conflict. We may assume that g ∗ actually constitutes a
+conflict for (T ∗ , Φ∗ ↾T ∗ ) as T ∗ ⊆P G∗ otherwise. Moreover, Φ∗ ↾T ∗ is injective by Eq. (13).
+Using (2), Lemma 4.2 follows from Lemma 7.1, which applies to the more general laminar
+setting and will be reused in the proof of Theorem 1.8. We remark that (TQ3) holds in
+the setting of Lemma 4.2 by our assumption that g ∗ ∈ E≥4 (G∗ ) is the (unique) conflict
+and because E≥4 (G∗ ) is a disjoint set family, so every set is maximal. For (TQ4), we note
+that since Φ∗ is injective, fc ̸= h implies g ∗ = ec = Φ∗ (fc ) ̸= Φ(h). As |h| = 4, we have
+Φ(h) ∈ E≥4 (G∗ ). As g ∗ ∈ E≥4 (G∗ ) \ {Φ(h)}, we have that Φ(h) and g ∗ are disjoint. In
+particular, fc ∩ h ⊆ g ∗ ∩ Φ(h) = ∅.
+Lemma 7.1. Let G be an Eulerian laminar hypergraph and let L := E≥4 (G). Suppose that
+there is a quasi-subhypergraph (T, Φ) ⊆Q G with the following properties:
+(TQ1) T is a tree house with paths (Pi )i∈[3] and proper hyperedge h = {r, ℓ1 , ℓ2 , ℓ3 }.
+
+
+                                                  13
+(TQ2) Φ is injective.
+(TQ3) There is a unique conflict ec ∈ E(G), which constitutes a maximal set in L.
+(TQ4) Let fc ∈ E(T ) with Φ(fc ) = ec . If fc ̸= h, then fc ∩ h = ∅.
+Then G contains an odd cycle or a tree house.
+
+Proof. We may assume without loss of generality that
+
+                                   G does not contain an odd cycle                                       (15)
+as we are done otherwise.
+    We distinguish two cases, depending on the interaction between ec and Φ(h). Note that
+Φ(h) ∈ E≥4 (G) = L because h ⊆ Φ(h) and |h| = 4. As ec is a maximal set in L, Φ(h) can
+either be equal to or a descendant of ec , or we have Φ(h) ∩ ec = ∅.
+
+Case 1: Φ(h) ∈ {ec } ∪ descendantsL (ec )
+In this case, we have h ⊆ Φ(h) ⊆ ec . For i ∈ [3], let vi be the first vertex on Pi after r
+that is contained in ec . Note that vi exists because ℓi is contained in ec . For i ∈ [3], let
+Pi′ := Pi [r, vi ].
+Claim 7.2. For i ∈ [3], we have fc ∈
+                                   / E(Pi′ ). In particular, ec ∈
+                                                                / Φ(E(Pi′ )).
+
+Proof of Claim. If fc = h, then clearly fc ∈
+                                           / E(Pi′ ). Otherwise, (TQ4) tells us that fc ∩h = ∅,
+so, in particular, r ∈
+                     / fc . As r and vi are the only two vertices in V (Pi′ ) ∩ ec , fc cannot
+appear on Pi . By injectivity of Φ, ec ∈
+             ′
+                                        / Φ(E(Pi′ )) for i ∈ [3].                             ⋄
+Let J := P1′ + P2′ + P3′ ⊆P T . As the unique conflict ec is not contained in Φ(E(J)), we
+know that (J, Φ ↾ J) ⊆P G by Corollary 3.9. Analogously, we know that (Pi′ , Φ ↾ Pi′ ) ⊆P G
+for every i ∈ [3] and ec ∈
+                         / Φ(E(Pi′ )). Finally, ec ∩ V (Pi′ ) = {r, vi }. By (15), we can apply
+Lemma 3.12 (i) to conclude that Pi′ is odd for i ∈ [3]. As V (J) ∩ ec = {r, v1 , v2 , v3 }, by
+Observation 3.11, we can conclude that J ⊕ ec ⊆P G is a tree house.
+
+Case 2: Φ(h) ∩ ec = ∅
+In this case, fc ̸= h, so fc is an edge appearing on one of the three paths (Pi )i∈[3] . Without
+loss of generality, we may assume that fc ∈ E(P1 ). Let s and t be the first and the last
+vertex of P1 contained in ec when traversing it from r to ℓ1 . Note that fc ∈ E(P1 [s, t])
+because both endpoints of fc are contained in ec . In particular, s ̸= t. Further note that
+r ̸= s and t ̸= ℓ1 because Φ(h) ∩ ec = ∅.
+    As Φ is injective, we know that ec , Φ(h) ∈           / Φ(E(P1 [r, s]) ∪ E(P1 [t, ℓ1 ])). In particular,
+(P1 [r, s] + P1 [t, ℓ1 ], Φ ↾ (P1 [r, s] + P1 [t, ℓ1 ])) ⊆P G by Corollary 3.9. Finally, we have ec ∩
+(V (P1 [r, s]) ∪ V (P1 [t, ℓ1 ])) = {s, t} and Φ(h) ∩ (V (P1 [r, s]) ∪ V (P1 [t, ℓ1 ])) = h ∩ (V (P1 [r, s]) ∪
+V (P1 [t, ℓ1 ])) = {r, ℓ1 } because Φ(h) is not a conflict. By (15), we can apply Lemma 3.12 (ii)
+to derive
+                                 |E(P1 [r, s])| + |E(P1 [t, ℓ1 ])| ≡ 0 mod 2.                            (16)
+
+
+Claim 7.3. We have V (Pi ) ∩ ec = ∅ for i ∈ {2, 3}.
+Proof of Claim. Assume towards a contradiction that V (Pi ) ∩ ec ̸= ∅ for some i ∈ {2, 3}.
+Let v be the first vertex on Pi contained in ec when traversing it from r to ℓi . We note that
+v ̸= r because ec ∩ Φ(h) = ∅.
+     By injectivity of Φ, we have ec , Φ(h) ∈   / Φ(E(P1 [r, s])∪P1 [t, ℓ1 ]∪E(Pi [r, v])). In particular,
+(P1 [r, s] + Pi [r, v], Φ ↾ (P1 [r, s] + Pi [r, v])) ⊆P G and (P1 [t, ℓ1 ] + Pi [r, v], Φ ↾ (P1 [t, ℓ1 ] +
+Pi [r, v])) ⊆P G by Corollary 3.9. Moreover, we have ec ∩ (V (P1 [r, s]) ∪ V (Pi [r, v])) = {s, v},
+
+
+                                                     14
+ec ∩ (V (P1 [t, ℓ1 ]) ∪ V (Pi [r, v])) = {t, v} and Φ(h) ∩ (V (P1 [t, ℓ1 ]) ∪ V (Pi [r, v])) = {ℓ1 , r}
+because Φ(h) is not a conflict. By (15) and Lemma 3.12, we have
+
+    |E(P1 [r, s])| + |E(Pi [r, v])| ≡ 1   mod 2 and |E(P1 [t, ℓ1 ])| + |E(Pi [r, v])| ≡ 0   mod 2.
+
+However, adding these two identities contradicts (16).                                               ⋄
+
+   Let J := P1 [r, s] + P1 [t, ℓ1 ] + P2 + P3 + h ⊆P T . We have fc ∈
+                                                                    / E(J), so ec ∈
+                                                                                  / Φ(E(J))
+by injectivity of Φ. Hence, (J, Φ ↾ J) ⊆P G by Corollary 3.9. By definition of s and t and
+the previous claim, we have s ̸= t and V (J) ∩ ec = {s, t}. By (16) and Observation 3.11,
+J ⊕ ec ⊆P G is a tree house.
+
+
+8     A proof of Lemma 4.3
+We repeat the statement for convenience.
+Lemma 4.3. If H ∗ contains an odd cycle, then G∗ contains a tree house.
+    We prove Lemma 4.3, deferring some technical details to later subsections. Our goal is to
+find a tree house in G∗ . A tree house consists of three odd paths and one size-4 hyperedge.
+Our proof starts by identifying paths P1′ , P2′ , P3′ , and a hyperedge h′ to form a candidate for
+a tree house in G∗ . To this end, recall the hypergraph H ∗ defined in (3) and the map Φ∗
+from (12). Further recall the even cycle C ∗ = G∗ [UC ∗ , FC ∗ ] satisfying (N1) and (N2), and
+the hyperedge g ∗ defined in (6).
+    The first candidate path is the partial subhypergraph of G∗ induced by the vertices in
+UC ∗ and the hyperedges in FC ∗ \ {g ∗ }. The hyperedge g ∗ induces an edge in FC ∗ , say
+g ∗ ∩ UC ∗ =: {r′ , ℓ′1 }, so the first candidate path is the r′ -ℓ′1 -path C ∗ − {r′ , ℓ′1 }:
+
+                            P1′ := C ∗ − {r′ , ℓ′1 } = G∗ [UC ∗ , FC ∗ \ {g ∗ }].                 (17)
+
+    In order to define the remaining two paths, we use the assumption of Lemma 4.3 that
+H ∗ contains an odd cycle. Among the minimum length odd cycles in H ∗ , let K ∗ :=
+H ∗ [UK ∗ , FK ∗ ] be one that maximizes |E≥4 (G∗ ) ∩ Φ∗ (FK ∗ )|, i.e., K ∗ is an optimal solu-
+tion to the following problem:
+
+                 max |E≥4 (G∗ ) ∩ Φ∗ (FK )|
+           such that K = H ∗ [UK , FK ] is an odd cycle minimizing |E(K)| = |FK |.
+
+     If (K ∗ , Φ∗ ↾K ∗ ) were conflict-free, then K ∗ ⊆P G∗ by Lemma 3.6, contradicting Eq. (2).
+Thus, (K ∗ , Φ∗ ↾K ∗ ) ⊆Q G∗ has a conflict. By Observation 3.8, every conflict for (K ∗ , Φ∗ ↾K ∗
+) is also a conflict for (H ∗ , Φ∗ ). Thus, by Lemma 6.2, g ∗ is the unique conflict for (K ∗ , Φ∗ ↾K ∗
+). By the definition of a conflict,
+
+          there exists f ∗ ∈ E(K ∗ ) such that Φ∗ ↾K ∗ (f ∗ ) = g ∗ and f ∗ ⊊ g ∗ ∩ UK ∗ .        (18)
+
+   In Section 8.1, we prove the following result, which states that g ∗ ∩ UK ∗ consists of the
+vertices in f ∗ and one additional vertex in UC ∗ :
+
+Lemma 8.1. We have f ∗ = (g ∗ \ UC ∗ ) ∩ UK ∗ and |g ∗ ∩ UC ∗ ∩ UK ∗ | = 1.
+   We also prove the following result, which describes the interaction of K ∗ with other
+hyperedges.
+Lemma 8.2. For each e ∈ E≥4 (G∗ )\{g ∗ }, we have |e∩UK ∗ | ≤ 2. Moreover, if |e∩UK ∗ | = 2,
+then there is f ∈ FK ∗ with Φ∗ (f ) = e.
+
+
+
+                                                     15
+                              ℓ′1                                                             ℓ′1
+       r′               P1′            r′                 P2′                 r′
+
+                                                                      ℓ′2                     ℓ′2
+                                                   P3′        ℓ′3                       ℓ′3
+                  C∗                                     K∗                        W′
+
+
+Figure 4: The left figure illustrates the cycle C ∗ ⊆P G∗ . The red vertices are in g ∗ . The
+red line denotes that g ∗ connects r′ and ℓ′1 in C ∗ . The middle figure illustrates the cycle
+K ∗ ⊆P H ∗ . The right figure illustrates P1′ + P2′ + P3′ + h′ . For simplicity, we do not draw
+h′ in the right figure.
+
+
+   Using Lemma 8.1, we know {ℓ′2 , ℓ′3 } := f ∗ is disjoint from g ∗ ∩ UC ∗ = {r′ , ℓ′1 }. After
+possibly relabeling r′ and ℓ′1 , we assume that
+
+                                       g ∗ ∩ UC ∗ ∩ UK ∗ = {r′ }.                                   (19)
+
+We now define our second and third candidate paths:
+
+                                    P2′ := (K ∗ − {ℓ′2 , ℓ′3 })[r′ , ℓ′2 ]                          (20)
+                                    P3′ := (K ∗ − {ℓ′2 , ℓ′3 })[r′ , ℓ′3 ],                         (21)
+
+and our candidate hyperedge
+
+                                     h′ := {r′ , ℓ′1 , ℓ′2 , ℓ′3 }.                                 (22)
+
+When our candidates are added together, they yield the candidate hypergraph
+
+                                    W ′ := P1′ + P2′ + P3′ + h′ .                                   (23)
+
+    The candidate hypergraph W ′ is defined by three paths that start and end at the same
+proper hyperedge; see Fig. 4. In order for W ′ to be a tree house, the three paths must be
+odd and not share any vertex other than r′ . Next, we show that to meet these conditions,
+it suffices that Vin (Pi′ ) ∩ h′ = ∅ for each i ∈ [3] and that W ′ ⊆P G∗ . We prove Lemma 8.3
+in Section 8.3.
+Lemma 8.3. Let W := P1 + P2 + P3 + h be a hypergraph, where P1 , P2 , and P3 are paths
+and h := {r, ℓ1 , ℓ2 , ℓ3 } has size 4. Suppose W satisfies the following property:
+
+(R1) For each i ∈ [3], the path Pi is an r-ℓi -path with Vin (Pi ) ∩ h = ∅.
+
+If W ⊆P G∗ , then W is a tree house.
+    It may be the case that W ′ ̸⊆P G∗ . For instance, there may be some hyperedge e ∈
+E≥4 (G∗ ) that forms an edge f := e∩V (P1′ ) in P1′ and that contains vertices of P2′ that are not
+on P1′ . However, we can choose a function Φ′ such that (W ′ , Φ′ ) ⊆Q G∗ and conflicts exhibit
+the following structure: each conflict cannot intersect both P2′ and P3′ , and, moreover, it
+intersects each path at an edge, at a vertex, or not at all.
+Lemma 8.4. There exists a hypergraph W := P1 + P2 + P3 + h, where P1 , P2 , and P3 are
+paths and h := {r, ℓ1 , ℓ2 , ℓ3 } has size 4, and a function Φ : E(W ) → E(G∗ ) such that W
+satisfies (R1) and (W, Φ) satisfies the following properties:
+
+(R2) (W, Φ) ⊆Q G∗ .
+
+
+                                                         16
+(R3) Each conflict e ∈ E≥4 (G∗ ) for (W, Φ) satisfies e ∩ V (P2 ) = ∅ or e ∩ V (P3 ) = ∅.
+(R4) For each i ∈ [3] and conflict e ∈ E≥4 (G∗ ) for (W, Φ), we have |e ∩ V (Pi )| ≤ 2.
+     Moreover, if |e∩V (Pi )| = 2, then the two vertices in e∩V (Pi ) form an edge f ∈ E(Pi )
+     such that Φ(f ) = e.
+
+   In Section 8.3, we use W ′ to prove Lemma 8.4. However, as it may be the case that
+W ̸⊆P G∗ , we choose another hypergraph satisfying the properties in the lemma. More
+     ′
+
+precisely, among the pairs (W, Φ) that satisfy the properties in Lemma 8.4, let (W , Φ) be
+one minimizing |E(W )|. We use (R1)-(R4) to prove Lemma 8.5; see Section 8.5.
+Lemma 8.5. We have (W , Φ) ⊆P G∗ .
+    Our proofs of Lemmas 8.1 to 8.5 use arguments involving the parities of the paths defining
+W ′ and W . In our proof of Lemma 8.5, we additionally introduce a ‘crossover’ operation
+between two paths defining W . Special attention is needed to define this operation so that
+it preserves Properties (R1)-(R4). Hence, the proof of Lemma 8.5 requires the most detail
+among the proofs of Lemmas 8.1 to 8.5.
+    By Lemmas 8.3 and 8.5, W is a tree house in G∗ . This completes the proof of Lemma 4.3.
+In the remainder of the section, we prove Lemmas 8.1 to 8.5.
+
+8.1      A proof of Lemma 8.1
+We repeat the statement for convenience.
+Lemma 8.1. We have f ∗ = (g ∗ \ UC ∗ ) ∩ UK ∗ and |g ∗ ∩ UC ∗ ∩ UK ∗ | = 1.
+  As g ∗ ∈ FC ∗ ∩ E≥4 (G∗ ), Equation (13) implies that (Φ∗ )−1 (g ∗ ) = {g ∗ \ UC ∗ }. Thus,
+f = (g ∗ \ UC ∗ ) ∩ UK ∗ . It remains to prove that |g ∗ ∩ UC ∗ ∩ UK ∗ | = 1. We have
+ ∗
+
+
+          |g ∗ ∩ UC ∗ ∩ UK ∗ | = |g ∗ ∩ UK ∗ | − |(g ∗ \ UC ∗ ) ∩ UK ∗ | = |g ∗ ∩ UK ∗ | − |f ∗ |.
+
+As g ∗ is a conflict for (K ∗ , Φ∗ ↾K ∗ ), Observation 3.5 implies |g ∗ ∩ UK ∗ | − |f ∗ | ≥ 1. Further-
+more, as C ∗ is a cycle and g ∗ ∈ FC ∗ , we have |g ∗ ∩ UC ∗ ∩ UK ∗ | ≤ |g ∗ ∩ UC ∗ | = 2. Hence,
+|g ∗ ∩ UC ∗ ∩ UK ∗ | ∈ {1, 2}.
+     Assume to the contrary that |g ∗ ∩ UC ∗ ∩ UK ∗ | = 2. Thus, |g ∗ ∩ UK ∗ | = 4. Denote the
+vertices in g ∗ ∩ UK ∗ by v0 , v1 , v2 , and v3 in such a way that {v2 , v3 } = f ∗ and v0 , v1 , v2 ,
+and v3 appear in this order along K ∗ . The path P := K ∗ − {v2 , v3 } is even, so one of the
+subpaths P [v2 , v1 ], P [v1 , v0 ], or P [v0 , v3 ] in K ∗ must be even; denote this subpath by S and
+its endpoints by x and y. We have removed f ∗ from K ∗ to create S, so g ∗ is not in the image
+of Φ∗ ↾S because Φ∗ is injective. As g ∗ is the unique conflict in K ∗ , we have (S, Φ∗ ↾S ) ⊆P G∗
+by Corollary 3.9. We apply Lemma 3.12 (i) with (G, H, a, b, e) = (G∗ , S, x, y, g ∗ ) to conclude
+S is odd, contradicting that S is even.
+
+8.2      A proof of Lemma 8.2
+We repeat the statement for convenience.
+Lemma 8.2. For each e ∈ E≥4 (G∗ )\{g ∗ }, we have |e∩UK ∗ | ≤ 2. Moreover, if |e∩UK ∗ | = 2,
+then there is f ∈ FK ∗ with Φ∗ (f ) = e.
+   Let e ∈ E≥4 (G∗ ) \ {g ∗ }. By Lemma 6.2, we have e ∩ V (H ∗ ) ∈ E(H ∗ ). If |e ∩ UK ∗ | ≤ 1,
+there is nothing to show. Next, assume that |e ∩ UK ∗ | ≥ 2. By Lemma 8.1, let f ∗ = {v, w}
+and let UK ∗ ∩ g ∗ = {v, w, x}. Let P := K ∗ − f ∗ . As Φ∗ is injective and g ∗ = Φ∗ (f ∗ ) is the
+unique conflict with respect to (H ∗ , Φ∗ ), Corollary 3.9 tells us that P ⊆P G∗ . In particular,
+Lemma 3.12 (i) implies
+
+                             |E(P [x, v])| ≡ |E(P [x, w])| ≡ 1       mod 2.                          (24)
+
+                                                    17
+We further observe that
+
+             any subpath Q of P with endpoints in e and Vin (Q) ∩ e = ∅ is odd.                 (25)
+
+This is because either |E(Q)| = 1, or no edge of Q has both endpoints in e, so e ∈     / Φ∗ (E(Q))
+and Lemma 3.12 (i) applies.
+    In particular, if |e ∩ UK ∗ | = 2, then we know that P [u1 , u2 ] has odd length, where
+{u1 , u2 } := e∩UK ∗ . Let Q be the u1 -u2 -path in K ∗ containing f ∗ . Then Q = H ∗ [UQ , FQ ] ⊆P
+H ∗ is even and intersects e exactly in its endpoints. In particular, e ∩ V (H ∗ ) ∈/ FQ . Hence,
+K ∗∗ := H ∗ [UK ∗∗ , FK ∗∗ ] := Q ⊕ (e ∩ V (H ∗ )) ⊆P H ∗ is an odd cycle by Observation 3.11.
+This odd cycle is shorter than K ∗ unless {u1 , u2 } = f forms an edge of K ∗ . As e is the
+unique proper hyperedge of G∗ containing both u1 and u2 , |Φ∗ (FK ∗∗ ) ∩ E≥4 (G∗ )| is larger
+than |Φ∗ (FK ∗ ) ∩ E≥4 (G∗ )| unless e ∩ V (H ∗ ) ∈ FK ∗ , i.e., the edge {u1 , u2 } ∈ E(K ∗ ) is
+induced by e ∩ V (H ∗ ) (rather than by a proper edge). This implies Φ∗ (f ) = e.
+    It remains to handle the case where |e∩UK ∗ | ≥ 3. Let P1 := P [x, v] and let P2 := P [x, w].
+Then at least one of P1 or P2 contains at least two vertices from e, assume without loss of
+generality that this is P1 . Let u1 and u2 be the vertices in e ∩ V (P1 ) closest to x and v,
+respectively. Then {u1 , u2 } ∩ {x, y} = ∅ because G∗ is disjoint. Note that neither g ∗ nor
+e can appear in Φ∗ (E(P [u1 , x]) ∪ E(P [u2 , v])) because each of the paths has at most one
+vertex in the respective hyperedge. By Lemma 3.12 (ii), we have
+
+                           |E(P [u1 , x])| + |E(P [u2 , v])| ≡ 0   mod 2.                       (26)
+
+By (24) and (26), P [u1 , u2 ] must be odd. If e ∩ V (P2 ) = ∅, then we can proceed as in the
+case |e ∩ UK ∗ | = 2. Hence, we may assume that e ∩ V (P2 ) ̸= ∅. Let u3 ∈ e ∩ V (P2 ) be closest
+to x. By (25), we have
+
+                  |E(P [u1 , x])| + |E(P [x, u3 ])| = |E(P [u1 , u3 ])| ≡ 1   mod 2.            (27)
+
+Again, as no edge of P [x, u3 ] and P [u2 , v] has both endpoints in e or g ∗ , respectively, neither
+g ∗ nor e can appear in Φ∗ (E(P [x, u3 ]) ∪ E(P [u2 , v])). Hence, Lemma 3.12 (ii) tells us that
+
+                           |E(P [u2 , v])| + |E(P [x, u3 ])| ≡ 0   mod 2.                       (28)
+
+Adding (26), (27), and (28) results in a contradiction as the left-hand side is even, but the
+right-hand side is odd.
+
+8.3    A proof of Lemma 8.3
+We repeat the statement for convenience.
+Lemma 8.3. Let W := P1 + P2 + P3 + h be a hypergraph, where P1 , P2 , and P3 are paths
+and h := {r, ℓ1 , ℓ2 , ℓ3 } has size 4. Suppose W satisfies the following property:
+
+(R1) For each i ∈ [3], the path Pi is an r-ℓi -path with Vin (Pi ) ∩ h = ∅.
+
+If W ⊆P G∗ , then W is a tree house.
+     As W ⊆P G∗ , there is an injection Φ such that (W, Φ) ⊆Q G∗ is conflict-free by
+Lemma 3.6. Moreover, W cannot contain an odd cycle by transitivity of ⊆P and (2).
+Next, we prove that W is a tree house.
+     Let i ∈ [3]. The fact that Pi is an r-ℓi -path follows from Property (R1). As h ∈ / E(Pi ),
+the injectivity of Φ implies that Φ(h) ∈      / Φ(E(Pi )). Moreover, V (Pi ) ∩ Φ(h) = {r, ℓi } by
+Property (R1) and because (W, Φ) is conflict-free. Lemma 3.12 (i) with (G, H, a, b, e) =
+(G∗ , Pi , r, ℓi , Φ(h)) implies that Pi is odd.
+     It is left to show that the sets V (Pi ) \ {r} and V (Pj ) \ {r} are disjoint for distinct
+i, j ∈ [3]. Assume to the contrary that this is false. Without loss of generality, assume there
+exists a vertex v ∈ V (P1 ) ∩ V (P2 ) \ {r}.
+
+
+                                                  18
+    The hypergraph H ′ := P1 [r, v] + P2 [r, v] is a closed walk in W . As W does not contain
+an odd cycle, |E(H ′ )| = |E(P1 [r, v])| + |E(P2 [r, v])| is even.
+    The hypergraph H ′′ := P1 [v, ℓ1 ]+P2 [v, ℓ2 ] is an ℓ1 -ℓ2 -walk in W . Also, Φ(h) ∈ / Φ(E(H ′′ ))
+because Φ(h) ∈     / Φ(E(Pi )) for each i ∈ [1, 2]. Moreover, Φ(h) ∩ V (H ) = h ∩ V (H ′′ ) =
+                                                                                  ′′
+
+{ℓ1 , ℓ2 } because (W, Φ) is conflict-free and by Property (R1). Hence, Lemma 3.12 (i) with
+(G, H, a, b, e) = (G∗ , H ′′ , ℓ1 , ℓ2 , Φ(h)) allows us to conclude that |E(H ′′ )| = |E(P1 [v, ℓ1 ])| +
+|E(P2 [v, ℓ2 ])| is odd.
+    In summary, |E(P1 )| + |E(P2 )| = |E(H ′ )| + |E(H ′′ )| is odd, contradicting that P1 and
+P2 are both odd.
+
+8.4     A proof of Lemma 8.4
+We repeat the statement for convenience.
+Lemma 8.4. There exists a hypergraph W := P1 + P2 + P3 + h, where P1 , P2 , and P3 are
+paths and h := {r, ℓ1 , ℓ2 , ℓ3 } has size 4, and a function Φ : E(W ) → E(G∗ ) such that W
+satisfies (R1) and (W, Φ) satisfies the following properties:
+
+(R2) (W, Φ) ⊆Q G∗ .
+(R3) Each conflict e ∈ E≥4 (G∗ ) for (W, Φ) satisfies e ∩ V (P2 ) = ∅ or e ∩ V (P3 ) = ∅.
+(R4) For each i ∈ [3] and conflict e ∈ E≥4 (G∗ ) for (W, Φ), we have |e ∩ V (Pi )| ≤ 2.
+     Moreover, if |e∩V (Pi )| = 2, then the two vertices in e∩V (Pi ) form an edge f ∈ E(Pi )
+     such that Φ(f ) = e.
+
+   We show that W ′ defined in (23), along with P1′ , P2′ , P3′ , and h′ = {ℓ′1 , ℓ′2 , ℓ′3 , r′ }, satisfies
+Property (R1). Afterwards, we construct a function Φ′ such that (W ′ , Φ′ ) satisfies Properties
+(R2)-(R4).
+Claim 8.6. The hypergraph W ′ satisfies Property (R1).
+
+Proof of Claim. For each i ∈ [3], the path Pi′ is an r′ -ℓ′i -path by (17), (20), and (21). It
+remains to check Vin (Pi′ ) ∩ h′ = ∅ for each i ∈ [3]. The vertices r′ and ℓ′i do not appear as
+internal vertices of Pi′ by the definition of a path. The vertices ℓ′2 and ℓ′3 do not appear as
+internal vertices of P2′ and P3′ because P2′ + P3′ forms the path P = K ∗ − {ℓ′2 , ℓ′3 }. Moreover,
+ℓ′1 does not appear as an internal vertex of P2′ or P3′ by (19). As g ∗ ∩ UC ∗ = {r′ , ℓ′1 } and
+P1′ = C ∗ − {r′ , ℓ′1 }, neither ℓ′2 nor ℓ′3 appears as an internal vertex of P1′ .              ⋄
+
+    Using Φ∗ from (12), we define the function Φ′ : E(W ′ ) → E(G∗ ) by
+
+                               if f = e ∩ UC ∗ ∈ E(P1′ ) for some e ∈ FC ∗ \ {g ∗ }
+                
+                 e
+      Φ (f ) :=
+        ′
+                  Φ ↾K ∗ (f ) if f ∈ E(P2′ ) ∪ E(P3′ )
+                    ∗
+                                                                                    .                   (29)
+                               if f = h′
+                 ∗
+                  g
+
+We have P1′ ⊆P C ∗ ⊆P G∗ and Φ′ ↾ P1′ equals the corresponding inclusion map. Moreover,
+we have P2′ + P3′ ⊆P K ∗ and Φ′ ↾ (P2′ + P3′ ) = Φ∗ ↾ (P2′ + P3′ ). This implies
+
+                   (P1′ , Φ′ ↾ P1′ ) ⊆P G∗ and (P2′ + P3′ , Φ′ ↾ (P2′ + P3′ )) ⊆Q G∗ .                  (30)
+
+The following claim is used to prove Properties (R2)-(R4) for (W ′ , Φ′ ).
+Claim 8.7. We have (Φ′ )−1 (g ∗ ) = {h′ } = {g ∗ ∩ V (W ′ )}.
+
+Proof of Claim. By (23), we have E(W ′ ) = E(P1′ ) ∪˙ E(P2′ ) ∪˙ E(P3′ ) ∪˙ {h′ }. Each f ∈ E(P1′ )
+is of the form f = e ∩ UC ∗ for some e ∈ FC ∗ \ {g ∗ } by the definition of P1′ ; see (17). Hence,
+by (29), Φ′ (f ) ̸= g ∗ for f ∈ E(P1′ ). Furthermore, Φ∗ ↾K ∗ is injective because Φ∗ is injective
+
+
+                                                     19
+by (13). Thus, Φ∗ ↾K ∗ (f ) ̸= g ∗ for f ∈ E(P2′ ) ∪ E(P3′ ) because Φ∗ ↾K ∗ (f ∗ ) = g ∗ and
+   / E(P2′ ) ∪ E(P3′ ), where f ∗ is from (18). Hence, (Φ′ )−1 (g ∗ ) = {h′ }.
+f∗ ∈
+   We have g ∗ ∩ V (W ′ ) = g ∗ ∩ (UC ∗ ∪ UK ∗ ) = (g ∗ ∩ UC ∗ ) ∪ ((g ∗ \ UC ∗ ) ∩ UK ∗ ). Note
+g ∩ UC ∗ = {r′ , ℓ′1 } by the definitions of r′ and ℓ′1 . Also, (g ∗ \ UC ∗ ) ∩ UK ∗ = {ℓ′2 , ℓ′3 } by
+ ∗
+
+Lemma 8.1. Thus, g ∗ ∩ V (W ′ ) = {r′ , ℓ′1 , ℓ′2 , ℓ′3 } = h′ .                                     ⋄
+
+   We now prove that (W ′ , Φ′ ) satisfies Properties (R2)-(R4).
+Claim 8.8. The pair (W ′ , Φ′ ) satisfies Property (R2).
+
+Proof of Claim. By Claim 8.7 and (30), Property (Q1) holds for (W ′ , Φ′ ).
+    Next, we establish Property (Q2). According to Claim 8.7, h′ is the only hyperedge that
+maps to g ∗ under Φ′ . Thus, Property (Q2) holds for g ∗ . It remains to check Property (Q2)
+for e ∈ E(G∗ ) \ {g ∗ }. Assume that there are two distinct edges e1 , e2 ∈ E(W ′ ) \ {h′ } with
+Φ′ (e1 ) = Φ′ (e2 ) = e and e1 ∩ e2 ̸= ∅. By (30) and because Φ′ ↾ (P2′ + P3′ ) = Φ∗ ↾ (P2′ + P3′ )
+is injective, exactly one of e1 and e2 , say e1 , is contained in E(P1′ ), and the other, say e2 , is
+contained in E(P2′ ) ∪ E(P3′ ).
+    As e1 ∈ E(P1′ ), we have e ∈ FC ∗ and e1 = e ∩ UC ∗ . As e2 ∈ E(P2′ ) ∪ E(P3′ ), we apply
+(29) to conclude that e = Φ′ (e2 ) = Φ∗ ↾K ∗ (e2 ) = Φ∗ (g) for some g ∈ FK ∗ ⊆ E(H ∗ ) such
+that e2 = g ∩ V (K ∗ ). As e ∈ FC ∗ and g ∈ (Φ∗ )−1 (e), it follows from (13) that g = e \ UC ∗ .
+In conclusion, we have e1 = e ∩ UC ∗ and e2 ⊆ e \ UC ∗ , which establishes that e1 ∩ e2 = ∅. ⋄
+
+Claim 8.9. The pair (W ′ , Φ′ ) satisfies Property (R3).
+
+Proof of Claim. Let e ∈ E≥4 (G∗ ) be a conflict for (W ′ , Φ′ ). Claim 8.7 implies that g ∗ is not
+a conflict, so e ̸= g ∗ = Φ′ (h′ ). By Lemma 8.2, we know that e intersects K ∗ in at most two
+vertices, and if it intersects K ∗ in two vertices, these are connected by an edge. As P2′ and
+P3′ form edge-disjoint subpaths of K ∗ that only share the vertex r′ ∈ g ∗ , and g ∗ ∩ e = ∅, it
+follows that e can intersect only one of P2′ or P3′ .                                            ⋄
+
+   Property (R4) for i = 2, 3 follows immediately from Lemma 8.2 and our choice of P2′ ,
+P3′ , and Φ′ . Hence, it remains to establish the following claim.
+Claim 8.10. The pair (W ′ , Φ′ ) satisfies Property (R4) for i = 1.
+
+Proof of Claim. Let e ∈ E≥4 (G∗ ) be a conflict for (W ′ , Φ′ ). If e ∈ E≥4 (G∗ ) \ FC ∗ , then
+|e ∩ V (P1′ )| = |e ∩ UC ∗ | ≤ 1 by Property (N2) of C ∗ . Thus, e satisfies (R4). If e ∈
+E≥4 (G∗ ) ∩ FC ∗ , then e ̸= g ∗ because Claim 8.7 implies that g ∗ is not a conflict. We
+have P1′ = G∗ [UC ∗ , FC ∗ \ {g ∗ }] by Eq. (17). As P1′ is a path and e ∈ FC ∗ \ {g ∗ }, we have
+|e∩V (P1′ )| = 2. Moreover, e∩V (P1′ ) ∈ E(P1′ ). Hence, Eq. (29) implies that Φ′ (e∩V (P1′ )) = e.
+Again, e satisfies (R4).                                                                          ⋄
+
+8.5    A proof of Lemma 8.5
+We repeat the statement for convenience.
+Lemma 8.5. We have (W , Φ) ⊆P G∗ .
+   Denote the paths defining W by P 1 , P 2 , P 3 , and the proper hyperedge by h = {r, ℓ1 , ℓ2 , ℓ3 }.
+For i ∈ [3], suppose P i is given by the vertex-edge sequence
+
+                                 v0i := r, ei1 , v1i , . . . , eini , vni i := ℓi .
+
+   Assume to the contrary that (W , Φ) ̸⊆P G∗ . By Lemma 3.6, there exists a conflict for
+(W , Φ). We will use this conflict in order to obtain a shorter tree house (W × , Φ× ) ⊆Q G∗
+subject to (R1)-(R4), contradicting our choice of (W , Φ). The high-level strategy can be
+described as follows: Using that each path P i is ‘conflict-free on its own’ (by (R4)), we
+
+
+                                                        20
+argue that each conflict has to interact with at least two different paths. Using Lemma 3.12
+and the fact that G∗ does not contain an odd cycle, we argue that there must be a pair of
+interleaving conflicts on two paths (see Fig. 5). We use these to ‘cross over’ the two paths
+in order to eliminate the conflicts and shorten the tree house. We begin with some claims
+illustrating how a conflict interacts with W .
+
+Claim 8.11. If e ∈ E(G∗ ) is a conflict for (W , Φ), then it satisfies the following:
+(CF1) e ∈ E≥4 (G∗ ) \ {Φ(h)} and e ∩ h = ∅.
+(CF2) (P i , Φ ↾P i ) ⊆P G∗ for each i ∈ [3]. Thus, e is not a conflict for (P i , Φ ↾P i ).
+
+(CF3) e intersects V (P 1 ) and exactly one of V (P 2 ) or V (P 3 ).
+
+(CF4) e ∩ V (P i ) ∩ V (P j ) = ∅ for all i, j ∈ [3] with i ̸= j.
+
+Proof of Claim. Let e ∈ E(G∗ ) be a conflict. The hyperedge h intersects both P 2 and P 3
+by definition. As (W , Φ) ⊆Q G∗ by Property (R2), Property (Q1) implies that h ⊆ Φ(h).
+Therefore, Φ(h) is not a conflict by Property (R3). Hence, e ̸= Φ(h). Moreover, by the
+definition of a conflict, e ⊋ f for some f ∈ E(W ) = E≥2 (W ). Hence, e ∈ E≥4 (G∗ ). The
+disjointness of G∗ implies that e ∩ h ⊆ e ∩ Φ(h) = ∅. This proves (CF1).
+    Let i ∈ [3]. Assume to the contrary that there exists a conflict g ∈ E(G∗ ) for (P i , Φ ↾P i ).
+As g is a conflict, there exists an edge f ∈ E(P i ) such that Φ(f ) = g and f ⊊ g ∩ V (P i ).
+Hence, |g ∩ V (P i )| ≥ 3, and g ∈ E≥4 (G∗ ). We have that g is a conflict for (W , Φ) by
+Observation 3.8. By Property (R4), it follows that |g ∩ V (P i )| ≤ 2, which is a contradiction.
+This proves (CF2).
+    Each pair (P i , Φ ↾P i ) is conflict-free by (CF2), so e intersects two distinct paths. By
+Property (R3), e does not intersect both V (P 2 ) and V (P 3 ). This proves (CF3).
+    Finally, we prove (CF4). As e is a conflict and e ̸= Φ(h) by (CF1), there exists an edge
+f ∈ E(W ) \ {h} such that Φ(f ) = e. Furthermore, by (CF3), e intersects V (P 1 ) and exactly
+one of V (P 2 ) or V (P 3 ). Without loss of generality, suppose e intersects V (P 2 ) and is disjoint
+from V (P 3 ). Hence, f ∈ E(P 1 ) ∪ E(P 2 ). Without loss of generality, suppose f ∈ E(P 1 ).
+As e is not a conflict for (P 1 , Φ ↾P 1 ) by Property (CF2), we know that e ∩ V (P 1 ) = f .
+    Assume by contradiction that there exists u ∈ e ∩ V (P 1 ) ∩ V (P 2 ). As e ∩ V (P 1 ) = f , we
+have u ∈ f . Moreover, as e is a conflict for (W , Φ), we know that there exists some vertex
+v ∈ V (P 2 ) ∩ e \ f . In particular, v ̸= u. By Property (R4), there is an edge f ′ ∈ E(P 2 ) such
+that f ′ = {v, u} and Φ(f ′ ) = e. Hence, (Φ−1 )(e) contains f and f ′ , which both contain u
+yet are distinct because v ∈ f ′ \ f . However, this contradicts Property (Q2), proving (CF4).
+                                                                                                     ⋄
+
+    We now take a step towards defining a crossover operation that uses two conflicts that
+cross over between two paths in W . This crossover will be used to create (W × , Φ× ) satisfy-
+ing (R1) - (R4) with |E(W × )| < |E(W )|, contradicting the minimality of (W , Φ). We start
+by identifying the two conflicts.
+    Let s1 ∈ [n1 − 1] be the smallest index such that vs11 is in a conflict. Such an index
+exists because every conflict is disjoint from h by Property (CF1), and intersects V (P 1 ) by
+Property (CF3). There is a unique conflict g1 ∈ E(G∗ ) containing vs11 because G∗ is disjoint
+and every conflict is in E≥4 (G∗ ) by Property (CF1). Moreover, g1 intersects exactly one of
+V (P 2 ) or V (P 3 ) by Property (CF3). Without loss of generality, suppose g1 ∩ V (P 2 ) ̸= ∅.
+Let t1 ∈ [n2 − 1] be the largest index such that vt21 ∈ g1 .
+    Let s2 ∈ [n2 − 1] be the smallest index such that vs22 is in a conflict; as vt11 ∈ g1 , we have
+s2 ≤ t1 . As is the case with vs11 , there is a unique conflict g2 ∈ E(G∗ ) such that vs22 ∈ g2 . We
+have g2 ∩h = ∅ by Property (CF1), and g2 ∩V (P 1 ) ̸= ∅ by Property (CF3). Let t2 ∈ [n1 −1]
+be the largest index such that vt12 ∈ g2 . See Fig. 5.
+
+
+
+                                                  21
+    vs11   vs11 +1                    ℓ1       vs11                         ℓ1        vs11                    ℓ1
+           vt12                                         vt12
+                     vs22 +1
+    r                                 ℓ2       r                            ℓ2        r                       ℓ2
+           vx22 vs22           vt21                    vx22 vs22     vt21                    vx22      vt21
+                                      ℓ3                                    ℓ3                                ℓ3
+
+
+Figure 5: The left figure shows W before the crossover operation. The green vertices are
+in g1 , and the orange vertices are in g2 . The middle figure shows the walks Ω1 and Ω2 ; see
+(37). The right figure shows W × , the result of the crossover operation. For simplicity, we
+do not draw the hyperedge h in the figures.
+
+
+    The conflicts g1 and g2 interact with the paths P 1 , P 2 , and P 3 in particular ways. For
+instance, Property (CF3) implies
+                                               gi ∩ V (P 3 ) = ∅ for i ∈ [2].                                      (31)
+Furthermore, we have the following:
+Claim 8.12. Let i ∈ [2]. We have
+                       gi ∩ V (P i ) ⊆ {vsi i , vsi i +1 } and gi ∩ V (P 3−i ) ⊆ {vt3−i
+                                                                                     i −1
+                                                                                          , vt3−i
+                                                                                               i
+                                                                                                  }.
+Moreover, there exists fi ∈ E(P 1 ) ∪ E(P 2 ) with Φ(fi ) = gi , where
+                              (
+                                 {vsi i , vsi i +1 },  if fi ∈ E(P i )
+                         fi =                                            .
+                                 {vt3−i
+                                     i −1
+                                            , v 3−i
+                                                ti  }, if fi ∈ E(P 3−i )
+Proof of Claim. We prove the result only for i = 1 as the proof for i = 2 is analogous.
+By the definition of a conflict, there exists f1 ∈ E(W ) such that Φ(f1 ) = g1 . Property
+(CF1) implies that f1 ̸= h. Furthermore, Property (Q1) for (W , Φ) and (31) imply that
+f1 ∈ E(P 1 ) ∪ E(P 2 ).
+    If f1 ∈ E(P 1 ), then Property (R4) for (W , Φ) implies f1 = g1 ∩ V (P 1 ). Moreover, the
+minimality of s1 implies that f1 = {vs11 , vs11 +1 }. Similarly, Property (R4) and the maximality
+of t1 imply that g1 ∩ V (P 2 ) ⊆ {vt21 −1 , vt21 }.
+    If f1 ∈ E(P 2 ), then Property (R4) for (W , Φ) implies that f1 = g1 ∩ V (P 2 ). Moreover,
+the maximality of t1 implies that f1 = {vt21 −1 , vt21 }. Similarly, Property (R4) and the
+minimality of s1 imply that g1 ∩ V (P 1 ) ⊆ {vs11 , vs11 +1 }.                                  ⋄
+
+   We can now show that the conflicts g1 and g2 are distinct.
+Claim 8.13. We have g1 ̸= g2 .
+Proof of Claim. Assume by contradiction that g1 = g2 =: g. By Claim 8.12, there exists
+f ∈ E(P 1 ) ∪ E(P 2 ) such that Φ(f ) = g. Without loss of generality, assume f ∈ E(P 1 ).
+Claim 8.12 states f = g ∩ V (P 1 ) = {vs11 , vs11 +1 } and implies that g ∩ V (P 2 [r, vs22 ]) = {vs22 }.
+By Property (CF4), vs22 is distinct from vs11 and vs11 +1 .
+   Consider the even number
+                  2 |E(P 1 [r, vs11 ])| + |E(P 1 [vs11 +1 , ℓ1 ])| + |E(P 2 [r, vs22 ])| .         (32)
+                                                                                        
+
+We arrive at a contradiction by showing that (32) is also odd. To this end, it suffices to
+prove the following relations because the sum of the left hand sides is (32) while the sum of
+the right hand sides is odd:
+                                 |E(P 1 [r, vs11 ])| + |E(P 1 [vs11 +1 , ℓ1 ])| ≡ 0   mod 2                        (33)
+                                    |E(P 1 [r, vs11 ])| + |E(P 2 [r, vs22 ])| ≡ 1     mod 2                        (34)
+                                 |E(P 1 [vs11 +1 , ℓ1 ])| + |E(P 2 [r, vs22 ])| ≡ 0   mod 2.                       (35)
+
+
+                                                               22
+    By Property (R1), we have V (P 1 ) ∩ Φ(h) = {r, ℓ1 }. Property (CF2) tell us that
+(P 1 , Φ ↾P1 ) ⊆P G∗ . We have (Φ−1 )(Φ(h)) = {h} because Φ(h) is not a conflict by Property
+(CF1). Lemma 3.12 (i) with (G, H, a, b, e) = (G∗ , P 1 , r, ℓ1 , Φ(h)) implies that P 1 is odd.
+This proves (33).
+    In order to prove (34) and (35), consider
+
+              J1 := P 1 [r, vs11 ] + P 2 [r, vs22 ]   and     J2 := P 1 [vs11 +1 , ℓ1 ] + P 2 [r, vs22 ].
+
+We will apply Lemma 3.12 to (J1 , Φ ↾J1 ) and (J2 , Φ ↾J2 ). To this end, we show (Ji , Φ ↾Ji
+) ⊆P G∗ for each i ∈ [2].
+   For each i ∈ [2], note that V (Ji ) ∩ g ⊆ {vs11 , vs11 +1 , vs22 } and each of the subpaths of P 1
+and P 2 forming Ji contains at most one of these vertices. Thus, there is no f ∈ E(Ji ) with
+f ⊆ g. Hence, by Property (Q1) we have
+
+                                                  / Φ(E(Ji )).
+                                                 g∈                                                         (36)
+
+    For each i ∈ [2], we have Ji ⊆P W , so (Ji , Φ ↾J ) ⊆Q G∗ by Observation 3.8. Assume
+towards a contradiction that e ∈ E(G∗ ) is a conflict for (Ji , Φ ↾Ji ) for some i ∈ [2]. We have
+e ̸= g by (36). By Observation 3.8, e is a conflict for (W , Φ). As (P 1 , Φ ↾P 1 ) is conflict-free,
+we have e ∩ V (P 2 ) ̸= ∅. The minimality of s2 implies that vs22 ∈ e. Hence, e = g because
+G∗ is disjoint and e ∈ E≥4 (G∗ ) by Property (CF1). However, this contradicts that e ̸= g.
+Thus, (Ji , Φ ↾Ji ) ⊆P G∗ .
+    We have g ∈   / Φ(E(Ji )) for each i ∈ [2] by (36). Furthermore, we have Φ(h) ∈     / Φ(E(J2 )).
+Indeed, V (J2 ) ∩ h = {r, ℓ1 } by Property (R1). As E(J2 ) does not contain an edge from r
+to ℓ1 , Property (Q1) implies that Φ(h) ∈             / Φ(E(J2 )).
+    We can apply Lemma 3.12 (i) with (G, H, a, b, e) = (G∗ , J1 , vs11 , vs22 , g) to conclude (34).
+We conclude (35) by applying Lemma 3.12 (ii) with
+(G, H, a, b, c, d, e, f ) = (G∗ , J2 , vs11 +1 , ℓ1 , vs22 , r, g, Φ(h)).                          ⋄
+
+      Now, we describe the aforementioned crossover operation: we walk along P 2 from r to
+vs22 , then cross to P 1 using the edge {vs22 , vt12 } ⊆ g2 , then continue to ℓ1 along P 1 ; see Fig. 5.
+Crossing over in this way creates a walk
+
+                               Ω1 := P 2 [r, vs22 ] + {vs22 , vt12 } + P 1 [vt12 , ℓ1 ].                    (37)
+
+    By Property (CF4), we have vs22 ̸= vt12 . This, together with the fact that P 1 and P 2
+are paths, implies the walk Ω1 is a path if and only if P 2 [r, vs22 ] and P 1 [vt12 , ℓ1 ] are vertex-
+disjoint. In the case that P 2 [r, vs22 ] and P 1 [vt12 , ℓ1 ] are not vertex-disjoint, we can identify a
+path in Ω1 by walking from r along P 2 to the first vertex shared by P 2 [r, vs22 ] and P 1 [vt12 , ℓ1 ],
+and then continuing to ℓ1 in P 1 . Formally, our crossover operation is:
+                
+                
+                            Ω1 ,               if V (P 2 [r, vs22 ]) ∩ V (P 1 [vt12 , ℓ1 ]) = ∅
+         P1 := P 2 [r, vx2 ] + P 1 [vx2 , ℓ1 ], otherwise, where x2 ∈ [s2 ] is the smallest
+           ×
+                                                                                                     (38)
+                          2              2
+                                                index such that vx2 ∈ V (P 1 [vt2 , ℓ1 ]).
+                                                                        2                 1
+                
+                
+
+   The cases defining P1× ensure that it is an r-ℓ1 -path. Also, the edge {vs22 , vt12 } ∈ E(Ω1 )
+appears in E(P1× ) if and only if Ω1 = P1× . We can similarly define an r-ℓ2 -walk by crossing
+over from P 1 to P 2 using the edge {vs11 , vt21 } ⊆ g1 :
+
+                               Ω2 := P 1 [r, vs11 ] + {vs11 , vt21 } + P 2 [vt21 , ℓ2 ].
+
+We define the analogous r-ℓ2 -path in Ω2 :
+               
+               
+                            Ω2 ,                if V (P 1 [r, vs11 ]) ∩ V (P 2 [vt21 , ℓ2 ]) = ∅
+        P2 := P 1 [r, vy11 ] + P 2 [vy11 , ℓ2 ], otherwise, where y1 ∈ [s1 ] is the smallest
+          ×
+                                                                                                            (39)
+                                                 index such that vy11 ∈ V (P 2 [vt21 , ℓ2 ]).
+               
+               
+
+
+                                                         23
+The edge {vs11 , vt21 } ∈ E(Ω2 ) appears in E(P2× ) if and only if Ω2 = P2× .
+  Given the tuple (P1× , P2× , P 3 , h), we define a new hypergraph
+
+                                    W × := P1× + P2× + P 3 + h                                     (40)
+
+and a function Φ× : E(W × ) → E(G∗ ) by
+
+                         Φ ↾E(W )∩E(W × ) (f ),        if f ∈ E(W ) ∩ E(W × )
+                        
+
+             Φ× (f ) :=           g1 ,                  if f = {vs11 , vt21 } ∈ E(W × )            (41)
+                                  g2 ,                  if f = {vs22 , vt12 } ∈ E(W × ).
+                        
+
+   We will show that W × is smaller than W . To this end, note that we remove (at least)
+the subpaths P 1 [vs11 , vt12 ] and P 2 [vs22 , vt21 ] when creating W × . The next result bounds how
+many edges are contained in these subpaths.
+Claim 8.14. We have s1 < t2 and s2 < t1 . Moreover, s1 + 1 < t2 or s2 + 1 < t1 .
+
+Proof of Claim. The vertices vs11 and vt12 are distinct because g1 ̸= g2 by Claim 8.13 and
+because G∗ is disjoint. Thus, s1 ̸= t2 . The minimality of s1 implies s1 < t2 . Similarly, we
+can show that s2 < t1 .
+    Now, consider the conflict g1 . By Claim 8.12, there exists f1 ∈ E(P 1 ) ∪ E(P 2 ) such that
+Φ(f1 ) = g1 . If f1 ∈ E(P 1 ), then f1 = {vs11 , vs11 +1 } by Claim 8.12. Hence, as g1 ̸= g2 , the
+disjointness of G∗ yields that vs11 +1 ̸= vt12 . Consequently, s1 + 1 < t2 . If f1 ∈ E(P 2 ), then
+f1 = {vt21 −1 , vt21 } by Claim 8.12. Hence, vt21 −1 ̸= vs22 because g1 ̸= g2 and G∗ is disjoint.
+Consequently, s2 < t1 − 1.                                                                       ⋄
+
+Claim 8.15. We have |E(W × )| < |E(W )|.
+
+Proof of Claim. By the definition of W × , the set E(W × )\{{vs11 , vt21 }, {vs22 , vt12 }} is contained
+in E(W ). Hence, there are at most two hyperedges in W × that do not appear in W .
+Conversely, as s1 < t2 and s2 < t1 by Claim 8.14, the edges {vs11 , vs11 +1 }, {vs22 , vs22 +1 } ∈ E(W )
+are not in E(W × ). Moreover, by Claim 8.14, we have s1 + 1 < t2 or s2 + 1 < t1 . In the
+former case, the edge {vs11 +1 , vs11 +2 } ∈ E(P 1 ) is not in E(W × ). In the latter case, the edge
+{vs22 +1 , vs22 +2 } ∈ E(P 2 ) is not in E(W × ). Hence, there are at least three hyperedges in W
+that do not appear in W × . Thus, |E(W × )| < |E(W )|.                                                 ⋄
+
+   In the remainder of this section, we will show that (W × , Φ× ) ⊆Q G∗ satisfies Properties
+(R1) - (R4). Together with Claim 8.15, this will contradict the minimality of (W , Φ) and
+complete the proof of Lemma 8.5.
+
+Claim 8.16. The hypergraph W × satisfies Property (R1).
+
+Proof of Claim. For i ∈ [2], the definitions of Pi× and Ωi imply that Vin (Pi× ) ⊆ Vin (Ωi ) ⊆
+Vin (P 1 ) ∪ Vin (P 2 ). Moreover, Vin (P i ) ∩ h = ∅ for each i ∈ [3] by Property (R1) for W . By
+construction, Pi× is an r-ℓi -path for each i ∈ [2]. Hence, Property (R1) holds for W × .        ⋄
+
+    We chose s1 and t1 (respectively, s2 and t2 ) so that crossing over with {vs11 , vt21 } (respec-
+tively, {vs22 , vt12 }) ensures W × contains at most two vertices from g1 (respectively, g2 ). We
+prove this and then use it to show (W × , Φ× ) satisfies Property (R2).
+Claim 8.17. For each i ∈ [2], we have
+                    (
+                       {{vsi i , vt3−i }} = {gi ∩ V (W × )}, if {vsi i , vt3−i } ∈ E(W × )
+      (Φ ) (gi ) =
+         × −1                       i                                       i
+
+                                           ∅,                otherwise.
+
+
+
+                                                  24
+Proof of Claim. We only show the statement for i = 1 as the proof for i = 2 is analogous.
+By the definition of W × , we have
+
+                          g1 ∩ V (W × ) ⊆      g1 ∩ V (P 1 [r, vs11 ] + P 1 [vt12 , ℓ1 ])                (42)
+                                            ∪ g1 ∩ V (P 2 [r, vs22 ] + P 2 [vt21 , ℓ2 ])                 (43)
+                                            ∪ g1 ∩ V (P 3 ).                                             (44)
+
+    By Claim 8.14, we have s1 + 1 ≤ t2 . By Claim 8.13 and because G∗ is disjoint, we have
+vt12/ g1 . Hence, Claim 8.12 yields that the intersection in (42) is {vs11 }. By (CF3), we
+    ∈
+further have vs11 ∈ V (W × ) if and only if P2× = Ω2 . Moreover, for f ∈ E(W × ) ∩ E(P 1 ), we
+have Φ× (f ) ̸= g1 by Property (Q1) for Φ ↾E(W )∩E(W × ) .
+    Similarly, the intersection in (43) is {vt21 } and we have vt21 ∈ V (W × ) if and only if
+  ×
+P2 = Ω2 . Moreover, for f ∈ E(W × ) ∩ E(P 2 ), we have Φ× (f ) ̸= g1 by Property (Q1) for
+Φ ↾E(W )∩E(W × ) .
+    The intersection in (44) is empty by (31). In particular, for f ∈ E(P 3 ), we have Φ× (f ) ̸=
+g1 by Property (Q1) for Φ ↾E(W )∩E(W × ) .
+    Hence, {vs11 , vt21 } = g1 ∩ V (W × ) if {vs11 , vt21 } ∈ E(W × ). The definition of Φ× in (41)
+concludes the proof.                                                                              ⋄
+
+Claim 8.18. The pair (W × , Φ× ) satisfies Property (R2).
+
+Proof of Claim. By Property (R2) for (W , Φ), we have (W , Φ) ⊆Q G∗ . Thus, we only need
+to check Property (Q1) for {vs11 , vt22 } and {vs22 , vt11 }, provided they exist in E(W × ), and
+Property (Q2) for g1 , g2 ∈ E(G∗ ). This all follows from Claim 8.17.                           ⋄
+
+   We prove Properties (R3) and (R4) for (W × , Φ× ) by leveraging the same properties for
+(W , Φ). To this end, we use the following claim:
+Claim 8.19. If e ∈ E(G∗ ) is a conflict for (W × , Φ× ), then e is a conflict for (W , Φ).
+            / {g1 , g2 } and e ∩ {vs11 , vs22 , vt12 , vt21 } = ∅.
+Moreover, e ∈
+
+Proof of Claim. As e is a conflict for (W × , Φ× ), there exists f ∈ E(W × ) such that Φ× (f ) = e
+and f ⊊ Φ× (f ) ∩ V (W × ). It follows from Claim 8.17 that e ∈        / {g1 , g2 } because for g1 or
+g2 , no edge f with the mentioned properties can exist. Hence, f ∈         / {{vs11 , vt21 }, {vs22 , vt12 }}.
+Thus, f ∈ E(W ) ∩ E(W × ). By the definition of Φ× in (41), we have Φ× (f ) = Φ(f ). As
+V (W × ) ⊆ V (W ), we have f ⊊ Φ× (f ) ∩ V (W × ) ⊆ Φ(f ) ∩ V (W ). Thus, e is a conflict for
+(W , Φ).
+     By Property (CF1), we have e ∈ E≥4 (G∗ ). As e ∈      / {g1 , g2 } and G∗ is disjoint, we have
+e ∩ {vs1 , vs2 , vt2 , vt1 } = ∅.
+       1    2     1     2
+                                                                                                             ⋄
+
+Claim 8.20. The pair (W × , Φ× ) satisfies Property (R3).
+
+Proof of Claim. Let e ∈ E≥4 (G∗ ) be a conflict for (W × , Φ× ). By Claim 8.19, e is a conflict
+for (W , Φ). We assume e ∩ V (P2× ) ̸= ∅ and show e ∩ V (P 3 ) = ∅.
+    We have V (P2× ) ⊆ V (Ω2 ) = V (P 1 [r, vs11 ]) ∪ V (P 2 [vt21 , ℓ2 ]) by the definition of P2× in
+(39). Thus, e intersects V (P 1 [r, vs11 ]) or V (P 2 [vt21 , ℓ2 ]).
+    If e ∩ V (P 1 [r, vs11 ]) ̸= ∅, then the minimality of s1 implies that vs11 ∈ e, which contradicts
+Claim 8.19. If e ∩ V (P 2 [vt21 , ℓ2 ]) ̸= ∅, then e ∩ V (P 3 ) = ∅ by Property (R3) for (W , Φ). ⋄
+
+Claim 8.21. The pair (W × , Φ× ) ⊆Q G∗ satisfies Property (R4).
+
+Proof of Claim. Let e ∈ E≥4 (G∗ ) be a conflict for (W × , Φ× ) and let i ∈ [3]. By Claim 8.19,
+e is also a conflict for (W , Φ). If i = 3, then Property (R4) holds because it holds for W
+and because Φ× ↾E(P 3 ) = Φ ↾E(P 3 ) . The proofs of Property (R4) are analogous for i = 1
+and i = 2, so we prove the statement only for i = 1.
+
+
+                                                      25
+   If e ∩ V (P 2 [r, vs22 ]) ̸= ∅, then the minimality of s2 implies that vs22 ∈ e, which contradicts
+Claim 8.19. Hence, e ∩ V (P 2 [r, vs22 ]) = ∅. By definition of P1× , we have e ∩ V (P1× ) ⊆
+e ∩ V (P 1 [vt12 , ℓ1 ]). The desired statement then follows from (R4) for (W , Φ) and because
+Φ× (f ) = Φ(f ) for all f ∈ E(P 1 [vt12 , ℓ1 ]).                                                    ⋄
+
+
+9     Proof of Theorem 1.8
+We repeat the statement for convenience.
+Theorem 1.8. Let G be a laminar hypergraph. Then G is unimodular if and only if it does
+not contain an odd cycle, a tree house, or an avocado.
+   For the proof of Theorem 1.8, we need to recap and introduce some notation related to
+laminar set families.
+Definition 9.1. A set family L is laminar if for any e, f ∈ L, e ∩ f = ∅, e ⊆ f or f ⊆ e.
+For e ∈ L, we denote by childrenL (e) the inclusion-wise maximal proper subsets of e in L.
+We call f ∈ L \ {e} a descendant of e if f ⊆ e and an ancestor of e if e ⊆ f . We denote
+the set of descendants of e by descendantsL (e). We call e ∈ L with childrenL (e) = ∅ a leaf
+of L and denote the set of leaves of L by leaves(L).
+    The laminar set families we work with always contain pairwise distinct sets (as they
+will form part of the edge set of a hypergraph whose incidence matrix has a non-zero
+determinant). However, it is more convenient to allow for multisets rather than having
+to establish the distinctness of the sets explicitly. For multisets, we define the parent-
+child relationship on equal sets in such a way they form a chain and all strict subsets are
+descendants of the lowest set in the chain.
+Definition 9.2. Given S   a laminar set family L and e ∈ L, we define the disjointification
+of e to be disL (e) := e \ childrenL (e).
+    In case the family L is clear from context, we may omit the subscript L and simply write
+children(e), descendants(e) or dis(e). We observe that the union of the children of e ∈ L
+is equal to the union of all of its descendants, which we will use implicitly in some of the
+subsequent arguments.
+Observation 9.3.S Let L be a laminar set family and let e ∈ L.
+Then dis(e) = e \ descendants(e).
+    In this section, we prove Theorem 1.8 by induction on |V | + |E|. To this end, let
+G = (V, E) be a non-unimodular laminar hypergraph and assume that the statement is true
+for all non-unimodular laminar hypergraphs G′ = (V ′ , E ′ ) with |V ′ | + |E ′ | < |V | + |E|. By
+Theorem 2.1, G contains a non-unimodular Eulerian hypergraph G′ with | supp M (G′ )| ≡ 2
+mod 4. We may assume that G = G′ as we can apply the induction hypothesis to G′
+otherwise. Hence,
+                       G is Eulerian and | supp M (G)| ≡ 2 mod 4.                              (45)
+    If G is disjoint, then Theorem 1.4 tells us that G contains a tree house or an odd cycle.
+Hence, we may assume that G is not disjoint in the following. Let L := E≥4 (G) and
+let e◦ ∈ L be a ⊆-maximal hyperedge that is not a leaf of L. Define a new hyperedge
+f◦ := disL (e◦ ) and obtain a new laminar hypergraph H from G by deleting childrenL (e◦ )
+and replacing e◦ by f◦ . More precisely, we let
+                                                                             ˙ ′ ).
+              L′ := L \ (childrenL (e◦ ) ∪ {e◦ }) ∪ {f◦ } and H := (V, E2 (G)∪L                 (46)
+
+Note that E(G) = E2 (G) ∪ E≥4 (G) because G is Eulerian. Further observe that E≥4 (H) ⊆
+L′ . The set family L′ is laminar because L is laminar and maximality of e◦ implies f◦ ∩e = ∅
+for every e ∈ L′ \ {f◦ }. Hence, H is a laminar hypergraph.
+
+
+                                                 26
+Lemma 9.4. H is Eulerian and | supp(M (H))| ≡ 2 mod 4.
+Proof. As G is Eulerian, all hyperedges of G have even size. Using that f◦ = e◦ \ children(e◦ )
+                                                                                 S
+must have even size as well, all hyperedges of H have even size.
+    Again using that S G is Eulerian, we know that all vertices of G have even degree. The
+degree of a vertex in childrenL (e◦ ) decreases by 2 when passing from G to H, the degree
+of all other vertices remains the same. Hence, H is Eulerian.
+    Finally, we calculate
+                                 X           X
+             | supp(M (H))| =          |e| +    |e|
+                                 e∈E2 (G)           e∈L′
+                                   X                X                           X
+                             =              |e| +         |e| − |e◦ | −                       |e| + |f◦ |
+                                 e∈E2 (G)           e∈L                   e∈childrenL (e◦ )
+                                                                    X
+                             = | supp(M (G))| − 2 ·                               |e|
+                                                              e∈childrenL (e◦ )
+
+                             ≡ | supp(M (G))| ≡ 2              mod 4,
+
+where the last identity follows from the fact that all hyperedges of G have even size.
+    As |V (H)| = |V | = |V (G)| and |E(G)| − |E(H)| = |childrenL (e◦ )| > 0 (because e◦ is not
+a leaf), our induction hypothesis implies that there is J = H[U, F ] ⊆P H which constitutes
+an odd cycle, a tree house, or an avocado. Our goal is to transform J into one of the
+respective structures in G.
+    We first observe that H constitutes a quasi-subhypergraph of G.
+
+               Define Φ : E(H) → E(G) by Φ(e) = e if e ̸= f◦ and Φ(f◦ ) = e◦ .                              (47)
+
+
+
+Proposition 9.5. We have (H, Φ) ⊆Q G, Φ is injective, and Φ(E(H)) = E(G)\childrenL (e◦ ).
+Moreover, e◦ is the unique conflict and we have f◦ = disL (e◦ ).
+Proof. Injectivity of Φ, as well as Φ(E(H)) = E(G) \ childrenL (e◦ ) follow immediately from
+(46) and (47). The latter further implies (Q1) for (H, Φ), while (Q2) follows by injectivity
+of Φ. Using that e = Φ(e) = Φ(e) ∩ V (H) for e ̸= f◦ and
+
+                  f◦ = disL (e◦ ) = e◦ \ childrenL (e◦ ) ⊊ e◦ = Φ(f◦ ) ∩ V (H)
+
+tells us that e◦ is the unique conflict.
+
+
+    By Proposition 9.5 and Observation 3.8, we also have (J, Φ ↾ J) ⊆Q G. Moreover,
+if e◦ ∈
+      / Φ(E(J)), then Corollary 3.9 implies (J, Φ ↾ J) ⊆P G and we are done. Hence,
+we may assume in the following that e◦ constitutes the unique conflict for (J, Φ ↾ J). In
+particular, by injectivity of Φ, we must
+                                       S have f◦ ∩ V (J) ∈ E(J). We further know that
+f◦ ∩ V (J) = disL (e◦ ) ∩ V (J) = (e◦ \ childrenL (e◦ )) ∩ V (J), where childrenL (e◦ ) forms a
+disjoint set family. Finally, we know that e◦ ∈ L is a maximal set. Lemmas 7.1, 9.6, and 9.7
+conclude the proof of Theorem 1.8. While Lemma 7.1 has been proven in Section 7, we
+prove Lemmas 9.6 and 9.7 in the following subsections.
+Lemma 9.6. Let G be an Eulerian laminar hypergraph and let L := E≥4 (G). Suppose that
+there is a quasi-subhypergraph (C, Φ) ⊆Q G with the following properties:
+
+(OQ1) C is an odd cycle.
+(OQ2) Φ is injective.
+
+
+                                                      27
+(OQ3) There is a unique conflict ec ∈ E(G), which further satisfies ec ∈ L.
+(OQ4) Let fc ∈ E(C) with SΦ(fc ) = ec . There exists a disjoint set family D ⊆ descendantsL (ec )
+      such that fc = (ec \ D)∩V (C). Moreover, for every e ∈ E(C)\{fc } with Φ(e) ∈ L,
+      we have descendantsL (Φ(e)) ∩ D = ∅.
+Then G contains an odd cycle, a tree house, or an avocado.
+
+    We point out that if J is an odd cycle, then (J, Φ ↾ J) satisfies (OQ4). To this end,
+we choose D := childrenL (e◦ ). By maximality of e◦ , e◦ is the unique ancestor of one of its
+children. As Φ is injective, the last part of (OQ4) is satisfied.
+    For completeness, we restate Lemma 7.1.
+
+Lemma 7.1. Let G be an Eulerian laminar hypergraph and let L := E≥4 (G). Suppose that
+there is a quasi-subhypergraph (T, Φ) ⊆Q G with the following properties:
+(TQ1) T is a tree house with paths (Pi )i∈[3] and proper hyperedge h = {r, ℓ1 , ℓ2 , ℓ3 }.
+(TQ2) Φ is injective.
+
+(TQ3) There is a unique conflict ec ∈ E(G), which constitutes a maximal set in L.
+(TQ4) Let fc ∈ E(T ) with Φ(fc ) = ec . If fc ̸= h, then fc ∩ h = ∅.
+Then G contains an odd cycle or a tree house.
+    We point out that if J is a tree house, then (J, Φ ↾ J) satisfies (TQ4), so Lemma 7.1
+is indeed applicable. To see this, note that fc = f◦ ∩ V (J) and suppose that fc ̸= h. As
+|h| ≥ 4 and Φ is injective, we have Φ(h) ∈ L \ {e◦ }. As e◦ ∈ L is maximal, f◦ = disL (e◦ )
+must be disjoint from Φ(h). In particular, also fc ∩ h = ∅.
+Lemma 9.7. Let G be an Eulerian laminar hypergraph and let L := E≥4 (G). Suppose that
+there is a quasi-subhypergraph (A, Φ) ⊆Q G with the following properties:
+
+(AQ1) A is an avocado.
+(AQ2) Φ is injective.
+(AQ3) There is a unique conflict ec ∈ E(G), which constitutes a maximal set in L.
+
+(AQ4) Let fc ∈ E(A) with Φ(fc ) = ec . We have fc = disL (ec ) ∩ V (A).
+Then G contains an odd cycle, a tree house, or an avocado.
+
+9.1    The odd cycle case (proof of Lemma 9.6)
+This section is dedicated to the proof of Lemma 9.6. We will assume in the following that
+
+      among all (C ′ , Φ′ ) ⊆Q G satisfying (OQ1)-(OQ4), C is of minimum length.             (48)
+
+We will further assume that
+
+                              G does not contain an odd cycle.                               (49)
+
+We can make this assumption without loss of generality as we are done otherwise. Let
+P := C − fc and denote the endpoints of P by v and w.
+                            / Φ(E(P )) and (P Φ ↾P ) ⊆P G.
+Proposition 9.8. We have ec ∈
+Proof. As Φ is injective and fc ∈
+                                / E(P ), we have ec ∈
+                                                    / Φ(E(C)). As ec is the unique conflict,
+(P, Φ ↾P ) ⊆P G by Corollary 3.9.
+
+
+                                               28
+Lemma 9.9. Let e ∈ E(G) and let Q be a subpath of P with endpoints x, y ∈ e such that
+no inner vertex of Q is contained in e. Then Q is odd.
+Proof. As Q ⊆P P , Proposition 9.8 implies (Q, Φ ↾Q ) ⊆P G. If Q has length 1, we are
+done. Otherwise, no edge of Q has both endpoints in e, implying e ∈/ Φ(E(Q)). Now,
+Lemma 3.12 (i) and (49) conclude the proof.
+
+Corollary 9.10. |ec ∩ V (C)| is odd.
+Proof. Let u0 = v, u1 , . . . , um , um+1 = w be the sequence of vertices in ec ∩ V (C) in the
+order in which they appear on P = C − fc . By Lemma 9.9, P [ui , ui+1 ] is odd for every
+i ∈ {0, . . . , m}. As P has even length, m must be odd.
+
+Lemma 9.11. There is a unique g ∈ D with V (C) ∩ g ̸= ∅.
+Proof. By (OQ3), we know that ec constitutes a conflict, i.e., fc ⊊ ec ∩ V (C). By (OQ4),
+we can hence infer that there is at least one g ∈ D with V (C) ∩ g ̸= ∅. Let {g1 , . . . , gk } :=
+{g ∈ D : g ∩ V (C) ̸= ∅} and assume towards a contradiction that k ≥ 2. By definition of D,
+g1 , . . . , gk are pairwise disjoint. Let v = u0 , u1 , . . . , um+1 = w be the sequence of vertices in
+V (C) ∩ ec in the order in which they appear on P . By (OQ4) and since the gi are disjoint,
+for j ∈ [m], there exists a unique α(j) ∈ [k] such that uj ∈ gα(j) . We partition the index
+set [m] into intervals J1 , . . . , Jℓ such that for each interval Jh = [ah , bh ], there is i ∈ [k]
+with α(j) = i for every j ∈ Jh , but uah −1 , ubh +1 ∈        / gi . This is possible because u0 = v and
+um+1 = w are not contained in any gi .
+Claim 9.12. For every h ∈ [ℓ], bh − ah is odd, i.e., Jh contains an even number of indices.
+Proof of Claim. Suppose towards a contradiction that bh − ah is even for some h ∈ [ℓ]. Let
+i := α(ah ), let jmin := ah − 1 and jmax := bh + 1. By our assumption that k ≥ 2, there are at
+least two distinct intervals, i.e., ℓ ≥ 2. In particular, [jmin , jmax ] ⊊ [0, m+1]. By Lemma 9.9,
+P [uj , uj+1 ] has odd length for every j ∈ [jmin , jmax − 1] ∩ Z. Hence, Q := P [ujmin , ujmax ]
+has even length because jmax − jmin = bh − ah + 2 is even. Let C ′ := Q + {ujmin , ujmax }
+and define Φ′ : E(C ′ ) → E(G) via Φ′ ↾ E(Q) = Φ ↾ E(Q) and Φ′ ({ujmin , ujmax }) = ec .
+    By construction, C ′ is an odd cycle that is strictly shorter than C. In particular,
+(OQ1) holds for C ′ . By Proposition 9.8, ec ∈       / Φ(E(P )), so Φ′ is injective. As further
+{ujmin , ujmax } ⊆ ec , (C , Φ ) ⊆Q G, so (OQ2) holds for (C ′ , Φ′ ).
+                           ′  ′
+
+    As Q ⊆P P , Proposition 9.8 tells us that (Q, Φ′ ↾ Q) = (Q, Φ ↾ Q) ⊆P G. On the other
+hand, G does not contain an odd cycle by (49), so ec must constitute the (unique) conflict
+of (C ′ , Φ′ ). Hence, property (OQ3) holds for (C ′ , Φ′ ).
+    Finally, for (OQ4), define D′ := {gi }. As D′ ⊆ D and E(C ′ )\{{ujmin , ujmax }} = E(Q) ⊆
+E(P ) = E(C) \ {fc }, we have
+
+   descendantsL (Φ′ (e)) ∩ D′ = descendantsL (Φ(e)) ∩ D′ ⊆ descendantsL (Φ(e)) ∩ D = ∅
+
+for e ∈ (E(C ′ ) \ {{ujmin , ujmax }}) ∩ L. We further have
+
+              (ec \ gi ) ∩ V (C ′ ) = {uj : j ∈ [jmin , jmax ] ∩ Z} \ gi = {ujmin , ujmax }
+
+as required. Hence, (C ′ , Φ′ ) contradicts our assumption (48).                       ⋄
+                                                              Pℓ
+As a consequence, we know that |ec ∩ V (C)| = m + 2 = 2 + h=1 (bh − ah + 1) is even. But
+this contradicts Corollary 9.10.
+   Hence, let g ∈ D be unique with the property that g ∩ V (C) ̸= ∅.
+Lemma 9.13. If |g ∩ V (C)| = 1, then G contains a tree house.
+
+
+
+
+                                                   29
+Proof. Let V (C) ∩ g = {r}. By (OQ4), we have
+                              [ 
+    {v, w} = fc = V (C) ∩ ec \   D = (V (C) ∩ ec ) \ (V (C) ∩ g) = (V (C) ∩ ec ) \ {r}.
+
+In particular, r is not an endpoint of fc = {v, w}. Hence, r is an inner vertex of P and
+ec ∩ V (C) = {v, w, r}. By Lemma 9.9, both P [r, v] and P [r, w] are odd. As G is Eulerian
+and g ∩ V (C) = g ∩ V (P ) = {r} has odd size, there is ℓ3 ∈ g \ V (C).
+    Let J := P + ℓ3 arise from P by adding the isolated vertex ℓ3 .
+Claim 9.14. We also have (J, Φ ↾P ) ⊆P G.
+   We remark that E(P ) = E(J), so Φ ↾P is indeed a function with domain E(J).
+Proof of Claim. By Proposition 9.8, we have (P, Φ ↾ P ) ⊆P G. We need to show that for
+e ∈ E(P ) = E(C) \ {fc }, we have ℓ3 ∈
+                                     / Φ(e) because then, e = Φ(e) ∩ V (P ) = Φ(e) ∩ V (J).
+Suppose towards a contradiction that e ∈ E(P ) and ℓ3 ∈ Φ(e). As ℓ3 ∈        / V (P ) = V (C),
+|Φ(e)| ≥ |e| + 1 = 3, so Φ(e) ∈ L. Moreover, ℓ3 ∈ Φ(e) ∩ g ̸= ∅, so g is a descendant, equal
+to, or an ancestor of Φ(e). We have |Φ(e) ∩ V (P )| = |e| = 2, but |g ∩ V (P )| = 1. Hence, we
+must have g ∈ descendantsL (Φ(e)) ∩ D, contradicting (OQ4).                                  ⋄
+We have g ∈ / Φ(E(P )) because g ∩ V (P ) = {r}, and ec ∈/ Φ(E(P )) by Proposition 9.8.
+Hence, J ⊕ g ⊕ ec ⊆P G by Observation 3.11 (applied twice). As g ∩ V (J) = {ℓ3 , r} and
+ec ∩ V (J) = {r, v, w, ℓ3 }, J ⊕ g ⊕ ec is a tree house.
+Lemma 9.15. If |g ∩ V (C)| ≥ 2, then G contains an avocado.
+Proof. By (OQ4), we have V (P ) ∩ ec = {v, w} ∪ (V (C) ∩ g). By Lemma 9.9, using that v
+and w are the endpoints of P and that P = C − fc is even, we know that P contains an
+odd number of vertices from ec , and, hence, from g. By the assumption of the lemma, P
+contains at least 3 vertices from g. Using V (P ) = V (C), we get
+
+                 |V (C) ∩ ec | ≡ |V (C) ∩ g| ≡ 1    mod 2 and |V (C) ∩ g| ≥ 3.            (50)
+
+   Let E◦ := {e ∈ E(P ) : Φ(e) ∈ descendantsL (g)}. As for e ∈ E◦ , Φ(e) ∩ V (C) =
+Φ(e) ∩ V (P ) = e by Proposition 9.8, and no two edges of P contain each other, no two of
+the sets (Φ(e))e∈E◦ contain each other. As L is a laminar family, the sets (Φ(e))e∈E◦ are
+pairwise disjoint. By (50),
+                                !
+                         [                         X
+          V (C) ∩ g \       Φ(e) = |V (C) ∩ g| −       |e| = |V (C) ∩ g| − 2 · |E◦ |
+                        e∈E◦                           e∈E◦
+
+is odd.
+    S As G is Eulerian, |(g \        e∈E◦ Φ(e))| is even.   Hence, there must be a vertex x ∈
+                                 S
+(g \ e∈E◦ Φ(e)) \ V (C).
+
+
+Let A := G[V (C) ∪ {x}, Φ(E(P )) ∪ {g, ec }].
+   We claim that A is an avocado (with V = V (C), t = x, E = Φ(E(P ))[V (C) ∪ {x}],
+s = g ∩ (V (C) ∪ {x}) and f = ec ∩ (V (C) ∪ {x}).
+   We recall that by Proposition 9.8, we have, for every e ∈ E(P ), e = Φ(e) ∩ V (P ) =
+Φ(e) ∩ V (C). If we had x ∈ Φ(e), then as x ∈ / V (C), |Φ(e)| ≥ |e| + 1 ≥ 3, so Φ(e) ∈ L. As
+x ∈ g, Φ(e) must be a descendant, equal to, or an ancestor of g. As |Φ(e) ∩ V (C)| = |e| = 2,
+but |g ∩ V (C)| ≥ 3 by (50), Φ(e) must be a descendant of g, so e ∈ E◦ . But this implies
+x∈/ Φ(e), a contradiction. Hence, we have
+
+                        e = Φ(e) ∩ (V (C) ∪ {x}) for every e ∈ E(P ).                     (51)
+
+   We check the properties (A1)-(A3) from Definition 1.7 one by one.
+
+
+                                               30
+    (A1): By construction, x ∈ g ⊆ ec . We have argued that |g ∩ V (C)| ≥ 3, so as
+x ∈ g \ V (C), |s| = |g ∩ (V (C) ∪ {x})| ≥ 4. Finally, as E = E(P ) and x ∈  / V (P ) = V (C), x
+is not incident to any edge in E.
+    (A2): By (51), we have (V, E) = P . Moreover, as g is the unique hyperedgeS in D
+intersecting V (C) and x ∈ g, we have (ec \ g) ∩ (V (C) ∪ {x}) = (ec \ g) ∩ V (C) = (ec \ D) ∩
+V (C) = fc by (OQ4). Hence, we recover the odd cycle C.
+    (A3): This follows from Lemma 9.9.
+
+9.2    The avocado case (proof of Lemma 9.7)
+This section is dedicated to the proof of Lemma 9.7, which we restate here for convenience.
+
+
+Lemma 9.7. Let G be an Eulerian laminar hypergraph and let L := E≥4 (G). Suppose that
+there is a quasi-subhypergraph (A, Φ) ⊆Q G with the following properties:
+(AQ1) A is an avocado.
+(AQ2) Φ is injective.
+(AQ3) There is a unique conflict ec ∈ E(G), which constitutes a maximal set in L.
+(AQ4) Let fc ∈ E(A) with Φ(fc ) = ec . We have fc = disL (ec ) ∩ V (A).
+Then G contains an odd cycle, a tree house, or an avocado.
+   Let A = (V ∪ {t}, E ∪ {s, f }) as in Definition 1.7. We first prove some useful statements
+about (the interactions between) different hyperedges in Propositions 9.16, 9.18, and 9.19
+and Lemma 9.17. We then use them to derive the existence of an odd cycle, a tree house or
+an avocado in G in Lemmas 9.20, 9.21, and 9.23.
+Proposition 9.16. We have Φ(s) ∈ L and Φ(f ) ∈ L.
+Proof. This follows from 4 ≤ |s| ≤ |Φ(s)| and 4 ≤ |s| ≤ |f | ≤ |Φ(f )|.
+                                              / {Φ(s), Φ(f )}.
+Lemma 9.17. We have fc ∈ E. In particular, ec ∈
+Proof. We need to show that fc ∈/ {s, f }, the second part of the statement then follows from
+injectivity of Φ. Suppose towards a contradiction that fc ∈ {s, f } and let g ∈ {s, f } \ {fc }.
+Using s ⊆ f , (AQ4) and g ⊆ Φ(g), we have
+
+              ∅ ̸= s = s ∩ f = fc ∩ g = disL (ec ) ∩ V (A) ∩ g ⊆ disL (ec ) ∩ Φ(g).
+
+By Proposition 9.16, we have Φ(g) ∈ L, and injectivity of Φ implies that ec = Φ(fc ) ̸= Φ(g).
+Thus, ∅ ̸= disL (ec ) ∩ Φ(g) tells us that Φ(g) is an ancestor of ec in L. But this contradicts
+the fact that ec is a maximal set in L by (AQ3).
+Proposition 9.18. We have s = V (A) ∩ Φ(s), f = V (A) ∩ Φ(f ) and f \ s = (Φ(f ) \ Φ(s)) ∩
+V (A). In particular, Φ(s) ∈ descendantsL (Φ(f )).
+Proof. The first three statements follow from Lemma 9.17 and the fact that ec is the unique
+conflict by (AQ3). By Proposition 9.16, Φ(s), Φ(f ) ∈ L. As ∅ ̸= s ⊆ Φ(s) and s ⊆ f ⊆ Φ(f ),
+and Φ is injective, one of Φ(s) and Φ(f ) is a descendant of the other. As ∅ ̸= f \ s ⊆
+Φ(f ) \ Φ(s), Φ(s) must be a descendant of Φ(f ).
+Proposition 9.19. Let e ∈ E \ {fc }. Then Φ(e) is not an ancestor of Φ(s) or Φ(f ) in L.
+Proof. As e ̸= fc , Φ is injective and ec is the unique conflict by (AQ3), we know that Φ(e)
+is not a conflict. In particular, |Φ(e) ∩ V (A)| = |e| = 2, whereas |Φ(s) ∩ V (A)| ≥ |s| ≥ 4 and
+|Φ(f ) ∩ V (A)| ≥ |f | ≥ 4. Hence, Φ(e) cannot be an ancestor of Φ(f ) or Φ(s).
+
+
+                                               31
+                  ˙
+   Let C = (V, E ∪{f  \ s}) be the odd cycle from Definition 1.7. Let fc =: {v, w} and let
+P := C − fc . Let v = u0 , u1 , . . . , um , um+1 = w be the sequence of vertices from ec ∩ V in
+the order in which they appear on P .
+Lemma 9.20. If there exists i ∈ {0, . . . , m} such that P [ui , ui+1 ] has even length, then G
+contains an odd cycle, a tree house, or an avocado.
+Proof. Let Q := P [ui , ui+1 ], C ′ := Q + {ui , ui+1 } and define Φ′ : E(C ′ ) → E(G) via Φ′ (e) =
+Φ(e) for every e ∈ E(Q) ∩ E, Φ′ (f \ s) = Φ(f ) (if f \ s ∈ E(Q)) and Φ′ ({ui , ui+1 }) = ec .
+By construction, C ′ is an odd cycle. As Φ is injective, f ̸= fc by Lemma 9.17, and neither
+fc nor f are contained in E(Q) ∩ E, Φ′ is injective. As (A, Φ) ⊆Q G, f \ s ⊆ f ⊆ Φ(f ) and
+{ui , ui+1 } ⊆ ec , we have (C ′ , Φ′ ) ⊆Q G.
+    For e ∈ E(Q) ∩ E, we have e = Φ(e) ∩ V (A) because ec = Φ(fc ) is the unique conflict
+for (A, Φ), and Φ is injective. As e ⊆ V (C ′ ) ⊆ V (A) and Φ′ (e) = Φ(e), we also have
+e = Φ′ (e) ∩ V (C ′ ), i.e., Φ′ (e) is not a conflict for (C ′ , Φ′ ).
+    By construction, we have {ui , ui+1 } = ec ∩ V (C ′ ), so ec is not a conflict for (C ′ , Φ′ ),
+either.
+    If f \ s ∈
+             / E(Q) or Φ(f ) does not constitute a conflict for (C ′ , Φ′ ), then C ′ ⊆P G and G
+contains an odd cycle.
+    In case f \ s ∈ E(Q) and Φ(f ) constitutes a conflict for (C ′ , Φ′ ), it is the unique one.
+Our goal is to show that (C ′ , Φ′ ) ⊆Q G meets the requirements of Lemma 9.6. We have
+already verified (OQ1) and (OQ2), and (OQ3) follows from the above and Proposition 9.16.
+We are left with verifying (OQ4). By Proposition 9.18, we get f \ s = V (A) ∩ (Φ(f ) \ Φ(s)).
+Using f \ s ⊆ V (C ′ ) ⊆ V (A), we obtain f \ s = (Φ(f ) \ Φ(s)) ∩ V (C ′ ). By Proposition 9.18,
+we get Φ(s) ∈ descendantsL (Φ(f )), so we can choose the family D for (OQ4) to be {Φ(s)}.
+    It remains to show that Φ(s) is not a descendant of Φ′ (e) for e ∈ E(Q) \ {f \ s} ∪
+{{ui , ui+1 }} with Φ′ (e) ∈ L. By Proposition 9.19, we know that Φ(s) cannot be a descendant
+of Φ(e) for e ∈ E(Q) \ {f \ s} ⊆ E \ {fc }. Finally, suppose Φ(s) were a descendant of
+ec = Φ′ ({ui , ui+1 }). By Proposition 9.18 and Lemma 9.17 and because ec is maximal in L
+by (AQ3), this implies that Φ(f ) is a descendant of ec as well. But this contradicts the fact
+that |Φ(f ) ∩ V (C ′ )| ≥ |f \ s| + 1 ≥ 3 (as Φ(f ) = Φ′ (f \ s) is a conflict), but |ec ∩ V (C ′ )| = 2.
+    All in all, (C ′ , Φ′ ) ⊆Q G satisfies all requirements of Lemma 9.6, which yields the exis-
+tence of an odd cycle, a tree house, or an avocado in G.
+   Hence, we may assume in the following that
+
+                      P [ui , ui+1 ] has odd length for every i ∈ {0, . . . , m}.                   (52)
+
+Using that P = C − fc has even length, this implies that |V ∩ ec | is odd. Finally, as v and
+w, the endpoints of fc ⊆ ec , are neighboring vertices on C, we know:
+
+              Let Q be a subpath of C such that both endpoints of Q are in ec ,
+              but no inner vertex of Q is. Then Q has odd length.
+
+As ec is the unique conflict by (AQ3) and as Φ(f ) ̸= ec by Proposition 9.18, we have
+Φ(f ) ∩ V (A) = f . By (A3), and the above, we conclude the following:
+
+         Let e ∈ {ec , Φ(f )} and let Q be a subpath of C such that both endpoints                  (53)
+         of Q are in e, but no inner vertex of Q is. Then Q has odd length.
+         Both |V ∩ ec | and |V ∩ Φ(f )| are odd.                                                    (54)
+
+
+
+Lemma 9.21. If ec ∩ Φ(f ) = ∅, then G contains an odd cycle.
+Proof. We first prove the following claim, and then explain how to use it to construct an
+odd cycle.
+
+
+                                                   32
+Claim 9.22. There exist vertex-disjoint subpaths Q1 and Q2 of P such that:
+   • Each of Q1 and Q2 has one endpoint in ec and one endpoint in Φ(f ).
+   • No internal vertex of Q1 or Q2 is contained in ec or Φ(f ).
+   • |E(Q1 )| + |E(Q2 )| is odd.
+Proof of Claim. Recall that Φ(f ) and ec are disjoint by the assumption of the lemma. Let
+v = v0 , v1 , . . . , vk , vk+1 = w be the sequence of vertices in Φ(f ) ∪ ec in which they appear
+on P . By (54), k is even. Let
+
+                       I1 := {i ∈ {0, . . . , k} : vi ∈ ec and vi+1 ∈ Φ(f )} and
+                       I2 := {i ∈ {0, . . . , k} : vi ∈ Φ(f ) and vi+1 ∈ ec }.
+
+Note that as both v and w are contained in ec , |I1 | = |I2 | equals the number of ‘blocks’ of
+consecutive indices i with vi ∈ Φ(f ). For i ∈ {0, . . . , k} \ (I1 ∪ I2 ), we know that P [vi , vi+1 ]
+is odd by (53). As k is even, we have
+                                 X                                     X
+           0 ≡ |E(P )| ≡                       |E(P [vi , vi+1 ])| +          |E(P [vi , vi+1 ])|
+                                               |      {z         }
+                         i∈{0,...,k}\(I1 ∪I2 )   ≡1 mod 2            i∈I1 ∪I2
+                                                 X
+             ≡ (k + 1) − (|I1 | + |I2 |) +            |E(P [vi , vi+1 ])|
+                | {z }      |     {z     }
+                 ≡1   mod 2                        i∈I1 ∪I2
+                                     =2·|I1 |
+                        X
+               ≡1+               |E(P [vi , vi+1 ])|   mod 2.
+                      i∈I1 ∪I2
+
+As |I1 | + |I2 | = 2 · |I1 | is even, the paths P [vi , vi+1 ] with i ∈ I1 ∪ I2 cannot be all even or
+all odd. Hence, there exist i ̸= j ∈ I1 ∪ I2 such that P [vi , vi+1 ] is even and P [vj , vj+1 ] is
+odd. We are done unless we have i + 1 = j or j + 1 = i. Hence, assume that we have three
+consecutive indices i, i + 1 and i + 2 such that one of the paths P [vi , vi+1 ] and P [vi+1 , vi+2 ]
+is even and the other one is odd, and such that vi and vi+2 are contained in the same one
+among the two hyperedges ec and Φ(f ), whereas vi+1 is contained in the other one.
+    As |V ∩ Φ(f )| = |f | − 1 = |s| + 1 ≥ 5 by (A1) and (A2), we know that there exists
+j ∈ {1, . . . , k} \ {i, i + 1, i + 2} with vj ∈ Φ(f ). If j ≤ i − 1, then since v0 ∈ ec , there is
+ℓ ≤ j − 1 ≤ i − 2 such that vℓ ∈ ec and vℓ+1 ∈ Φ(f ). As P [vi , vi+1 ] and P [vi+1 , vi+2 ] have
+different parities, on of the pairs P [vℓ , vℓ+1 ] and P [vi , vi+1 ] or P [vℓ , vℓ+1 ] and P [vi+1 , vi+2 ]
+has the desired properties. The case j ≥ i + 2 can be handled analogously, using vk+1 ∈ ec .
+                                                                                                          ⋄
+Let Q1 and Q2 be the two paths promised by the claim and let J := Q1 + Q2 . Note that no
+edge of J has both endpoints in Φ(f ) or in ec . In particular, J ⊆P (V, E \ {fc }) ⊆P A and
+ec , Φ(f ) ∈
+           / Φ(E(J)). As ec is the unique conflict of (A, Φ), this implies (J, Φ ↾ J) ⊆P G by
+Corollary 3.9. By Observation 3.11, (J, Φ ↾ J) ⊕ ec ⊕ Φ(f ) ⊆P G is an odd cycle.
+Lemma 9.23. If ec ∩ Φ(f ) ̸= ∅, then G contains an odd cycle, a tree house, or an avocado.
+Proof. By Propositions 9.16 and 9.18 and since ec ∈ L is maximal by (AQ3), we know that
+
+                                        Φ(f ) is a descendant of ec .                                  (55)
+
+By (54), |(ec \ Φ(f )) ∩ V | is even. Moreover, (ec \ Φ(f )) ∩ V ⊇ disL (ec ) ∩ V = fc ̸= ∅ by
+(AQ4). Thus, the vertices in (ec \ Φ(f )) ∩ V subdivide the odd cycle C into a positive even
+number of paths. Not all of them can be odd. Hence, there exists a subpath Q of C of
+positive even length such that both endpoints of Q are contained in ec \ Φ(f ), but no inner
+vertex of Q is contained in ec \ Φ(f ). We distinguish two cases:
+   Case 1: Q contains the edge f \ s ∈ E(C). The path Q splits into two paths when
+deleting the edge f \s and as Q is even, exactly one of these two paths is even, call it Q′ . Then
+
+
+                                                       33
+Q′ has one endpoint x ∈ ec \ Φ(f ) and its other endpoint y ∈ f \ s = (Φ(f ) \ Φ(s)) ∩ V (A)
+by Proposition 9.18. In particular, x ̸= y. By our choice of Q, no inner vertex of Q′ is
+contained in ec \ Φ(f ). Moreover, by definition of Q′ , no inner vertex of Q′ is contained in
+f \ s = (Φ(f ) \ Φ(s)) ∩ V (A). Hence, all inner vertices of Q′ that are contained in ec are
+contained in Φ(s), so
+                                {x, y} = V (Q′ ) ∩ (ec \ Φ(s))                            (56)
+Let C ′ := Q′ + {x, y} and define Φ′ : E(C ′ ) → E(G) via Φ′ ↾ E(Q′ ) = Φ ↾ E(Q′ ) and
+Φ′ ({x, y}) = ec . Note that E(Q′ ) ⊆ E. Our goal is to show that (C ′ , Φ′ ) satisfies the
+requirements of Lemma 9.6. As Q′ is an even path with distinct endpoints, C ′ is an odd
+cycle, i.e., (OQ1) holds.
+     As fc ⊆ disL (ec ) ⊆ ec \ Φ(f ) by (AQ4) and (55), we have fc ∈    / E(Q′ ) because no edge of
+the even path Q has both endpoints in ec \Φ(f ). As Φ is injective, ec ∈
+                   ′
+                                                                             / Φ(E(Q′ )). Moreover,
+we get that Φ is injective, i.e., (OQ2) holds. As {x, y} ⊆ ec , we have (C ′ , Φ′ ) ⊆Q G.
+                ′
+
+     By Corollary 3.9 and (AQ3), we have (Q′ , Φ′ ↾ Q′ ) = (Q′ , Φ ↾ Q′ ) ⊆P G. Hence, ec is
+the only potential conflict of (C ′ , Φ′ ). If ec is not a conflict, then C ′ ⊆P G is an odd cycle.
+Otherwise, ec is the unique conflict and ec ∈ L by (AQ3). So (OQ3) holds.
+     For (OQ4), we set D := {Φ(s)}. Note that Φ(s) is a descendant of ec by Proposition 9.18
+and (55). By (56), we have {x, y} = (ec \ Φ(s)) ∩ V (Q′ ) = (ec \ Φ(s)) ∩ V (C ′ ). By
+Proposition 9.19, there is no e ∈ E(Q′ ) ⊆ E \ {fc } such that Φ(e) is an ancestor of Φ(s).
+This concludes the proof of (OQ4). By Lemma 9.6, G contains an odd cycle, a tree house,
+or an avocado.
+     Case 2: Q does not contains the edge f \ s ∈ E(C). Then E(Q) ⊆ E. Moreover, as
+fc ⊆ disL (ec ) ⊆ ec \ Φ(f ) by (AQ4) and (55) and only the endpoints of the even path Q are
+contained in ec \Φ(f ), we have fc ∈  / E(Q). By injectivity of Φ, ec ∈  / Φ(E(Q)). By (AQ3) and
+Corollary 3.9, (Q, Φ ↾ Q) ⊆P G. Denote the endpoints of Q by x and y. Let C ′ := Q+{x, y}
+and define Φ′ : E(C ′ ) → E(G) via Φ′ ↾ E(Q) = Φ ↾ E(Q) and Φ′ ({x, y}) = ec . Again, our
+goal is to show that (C ′ , Φ′ ) meets the requirements of Lemma 9.6. By definition, C ′ is an
+odd cycle, so (OQ1) holds.
+     As Φ is injective and ec ∈ / Φ(E(Q)), Φ′ is injective, so (OQ2) holds. As {x, y} ⊆ ec , we
+have (C , Φ ) ⊆Q G.
+          ′   ′
+
+     As (Q, Φ′ ↾ Q) = (Q′ , Φ ↾ Q) ⊆P G is conflict-free, ec is the only potential conflict for
+(C , Φ′ ). If ec is not a conflict, then C ′ ⊆P G is an odd cycle. Otherwise, ec is the unique
+   ′
+
+conflict and we have ec ∈ L by (AQ3). So (OQ3) holds.
+     For (OQ4), we let D := {Φ(f )}. By (55), Φ(f ) is a descendant of ec . By construction
+of Q, {x, y} = (ec \ Φ(f )) ∩ V (Q) = (ec \ Φ(f )) ∩ V (C ′ ). By Proposition 9.19, there is no
+e ∈ E(Q) ⊆ E \ {fc } such that Φ(e) is an ancestor of Φ(f ). This concludes the proof of
+(OQ4). By Lemma 9.6, G contains an odd cycle, a tree house, or an avocado.
+
+
+10      Generalization to mixed hypergraphs
+In this section, we generalize Theorem 1.4 to disjoint mixed hypergraphs, which generalize
+mixed graphs from [35]. A mixed graph has undirected edges, each consisting of two tail
+vertices, and directed edges, each consisting of one head and one tail vertex. Our general-
+ization to mixed hypergraphs allows a hyperarc to have a set of tails and a set of heads.
+We remark that a more general notion has been studied in [34] under the name oriented
+hypergraphs.
+Definition 10.1. A mixed hypergraph is a pair D = (V, A), where V =: V (D) is a
+finite vertex set and A =: A(D) ⊆ (2V × 2V ) \ {(∅, ∅)} is a finite hyperarc multiset. Each
+a ∈ A has the form a = (S(a), T (a)) for disjoint sets S(a), T (a) ⊆ V (H). The underlying
+hypergraph of D is (V, E), where E := {S(a) ∪ T (a) : a ∈ A}.
+   The definition of a partial subhypergraph (Definition 3.1) generalizes naturally to the
+mixed setting. We write H ⊆P D if there exists a function ι such that (H, ι) is a partial
+
+
+                                                34
+subhypergraph of D.
+    For n ∈ Z≥1 , we denote the set of hyperarcs of size at least n by A≥n (D) := {a ∈ A(D) :
+|S(a) ∪ T (a)| ≥ n}. We say that D is disjoint if the sets (S(a) ∪ T (a))a∈A≥4 (D) are pairwise
+disjoint. The incidence matrix M (D) ∈ {0, ±1}V (D)×A(D) of D is defined component-wise
+by
+                                        1 if v ∈ S(a)
+                                       
+
+                         M (D)v,a :=      −1 if v ∈ T (a)            .
+                                           0 if v ̸∈ S(a) ∪ T (a)
+                                       
+
+We say that D is unimodular if M (D) is TU.
+    In order to generalize Theorem 1.4, we must generalize the notions of odd cycle and
+tree house to the mixed setting. This relies on the observation that each hyperarc a with
+|S(a)| = |T (a)| = 1 can be split into two hyperarcs a′ , a′′ having T (a′ ) = T (a′′ ) = ∅; see
+Figure 6. This splitting operation has also been considered in [34].
+
+Definition 10.2. Let D = (V, A) be a mixed hypergraph, and let a ∈ A with S(a) = {u′ }
+and T (a) = {u′′ }. Splitting a is the operation that creates a mixed hypergraph with vertex
+set V ∪˙ {w} and hyperarc set A \ {a} ∪˙ {a′ , a′′ }, where S(a′ ) = {u′ , w}, S(a′′ ) = {u′′ , w},
+and T (a′ ) = T (a′′ ) = ∅.
+
+                                                                                           
+                                                               v0 1     0   0   0   0   0   1
+          v3     v2                              v3 v2,3 v2   v0,1 1   1   0   0   0   0   0
+                      v0   1    0    0   1
+                                         
+                                                               v1 0    1   1   0   0   0   0
+                      v1 −1    1    0   0
+                                                     v1,2     v1,2 0   0   1   1   0   0   0
+                                                                                            
+                      v2   0   −1   −1   0
+                                                               v2 0    0   0   1   1   0   0
+                      v3   0    0    1   1
+                                                              v2,3 0    0   0   0   1   1   0
+                                                                                            
+          v0     v1                              v0 v0,1 v1
+                                                               v3 0     0   0   0   0   1   1
+
+Figure 6: A mixed hypergraph is on the left. The mixed hypergraph obtained by splitting
+the directed arcs is on the right.
+
+    The splitting operation treats a hyperarc a with |S(a)| = |T (a)| = 1 as an undirected
+path of length 2. In contrast, a hyperarc a with |S(a)| = 2 and T (a) = ∅, or S(a) = ∅ and
+|T (a)| = 2, behaves like one edge. We capture this idea with the notion of parity:
+
+Definition 10.3. Let a be a hyperarc with |S(a) ∪ T (a)| = 2. The parity of a is
+
+                                 0 if |S(a)| = |T (a)| = 1
+                               
+                     par(a) :=                                   .
+                                 1 if |S(a)| = 2 or |T (a)| = 2
+
+    Definition 10.3 motivates our generalization of odd cycle. We say D is a mixed path
+(respectively, a mixed cycle) if its underlying hypergraph is a path (respectively, a cycle).
+If splitting all hyperarcs of a mixed cycle D yields an odd cycle, then D should be a mixed
+odd cycle.
+
+Definition 10.4. For a mixed path or cycle P , the parity of P is a∈A(P ) par(a) mod 2.
+                                                                     P
+
+We call P odd (respectively, even) if its parity is odd (respectively, even).
+    We remark that a hypergraph D is a mixed odd cycle if and only if its incidence matrix
+is an unbalanced hole.
+    In a tree house, each of the three odd paths creates an even cycle with the proper
+hyperedge. We use this to extend the definition to the mixed setting:
+Definition 10.5. A mixed tree house is a mixed hypergraph D consisting of a hyperarc
+h with S(h) ∪ T (h) = {r, ℓ1 , ℓ2 , ℓ3 } of size 4 and, for each i ∈ [3], a mixed r-ℓi -path Pi such
+that the vertex sets V (Pi ) \ {r}, i ∈ [3] are pairwise disjoint. For each i ∈ [3], the mixed
+cycle D[V (Pi ), A(Pi ) ∪ {h}] ⊆P D is even.
+
+
+                                                35
+                                                           a1   a2   a3   a4    h
+                            +       +                 r   1      −1    0   −1    1
+                       ℓ3               ℓ2           ℓ1 −1       0    0    0   −1
+                                v                     v 0        1    1    0    0
+                                                     ℓ2
+                                                         0       0    1    0    1
+                                                                                   
+                        r               ℓ1           ℓ3   0       0    0   −1    1
+                            +       −
+
+Figure 7: A mixed tree house D′ and its incidence matrix M (D′ ). For the proper hyperarc
+h, the signs are indicated in red above and below the vertices.
+
+
+   See Figure 7 for an example of a mixed tree house.
+   Theorem 2.1 is a special case of Camion’s characterization of TU matrices. We state
+the full version now. A mixed hypergraph D is Eulerian if every row and column of M (D)
+contains an even number of non-zero entries.
+
+Theorem P10.6 (Camion [7, Theorem 2]). A mixed hypergraph D is unimodular if and only if
+          v∈V (H) M (H)v,a ≡ 0 mod 4 for each Eulerian H ⊆P D with |V (H)| = |A(H)|.
+P
+ a∈A(H)
+
+
+
+   We now prove Theorem 1.5.
+
+Proof of Theorem 1.5. By definition, a mixed odd        P cycle C has an odd number of odd-parity
+arcs. If an arc a ∈ A(C) has odd parity, then v∈V (C) M (C)v,a ≡ 2 mod 4. Otherwise,
+   v∈V (C) M (C)v,a = 0. Hence, C is non-unimodular by Theorem 10.6. Consider a mixed
+P
+
+tree house W defined by paths P1 , P2 , and P3 , and proper hyperarc h with S(h) ∪ T (h) =
+{r, ℓ1 , ℓ2 , ℓ3 }. The cycle W [V (Pi ), A(Pi ) ∪ {h}] is even for each i ∈ [3]. Thus,
+                                               X       X
+         αi := M (W )r,h + M (W )ℓi ,h +                     M (W )v,a ≡ 0 mod 4,       and
+                                             a∈A(Pi ) v∈V (W )
+
+                  X         X                     3
+                                                  X
+                                   M (W )v,a =           αi − 2M (W )r,h ≡ 2      mod 4.
+                a∈A(W ) v∈V (W )                   i=1
+
+
+Hence, W is non-unimodular by Theorem 10.6. Thus, if D is unimodular, then it does not
+contain a mixed odd cycle or mixed tree house.
+    Assume that D is non-unimodular. As ⊆P is transitive, we may assume that D is disjoint,
+Eulerian, |V (D)| = |A(D)|, and | det M (D)| ≥ 2. We reduce D to a non-unimodular
+hypergraph G with T (a) = ∅ for all a ∈ A(G), while preserving the existence of mixed odd
+cycles and mixed tree houses (or the lack thereof), and the absolute value of the determinant.
+    First, multiply rows of M (D) by −1 so that T (a) = ∅ for all a ∈ A≥4 (D), which
+is possible because D is disjoint. For a mixed cycle C ⊆P D and a vertex v ∈ V (C),
+multiplying row M (D)v,· by −1 swaps the parities of the two arcs in A(C) incident to v,
+thus preserving the parity of C. If D contained a mixed odd cycle (respectively, a mixed
+tree house) before this reduction, then it also contains a mixed odd cycle (respectively, a
+mixed tree house) after this reduction, and vice versa.
+    Second, multiply column M (D)·,a by −1 for each a ∈ A(D) such that S(a) = ∅ and
+|T (a)| = 2. This operation preserves the parity of a, thus preserving the parity of any cycle
+that contains a. After this reduction, each hyperarc a ∈ A(D) satisfies either T (a) = ∅ or
+|S(a)| = |T (a)| = 1.
+    Third, split any hyperarc a ∈ A(D) satisfying |S(a)| = |T (a)| = 1. To help discuss the
+effects of the splitting operation, let u′ , u′′ , a′ , a′′ , and w be as in Definition 10.2, and let
+D′ be the mixed hypergraph obtained after splitting a. The splitting operation induces a
+1-1 correspondence between cycles C ⊆P D and C ′ ⊆P D′ that preserves cycle parity. To
+see this correspondence, observe that because w has degree 2, C ′ must contain either both
+a′ and a′′ or neither of them. If C ′ contains both a′ and a′′ , then C can be obtained by
+
+
+                                                     36
+replacing a′ and a′′ by a. Otherwise, C corresponds to C ′ . By definition, the parity of a
+equals the sum of the parities of a′ and a′′ . Thus, C and C ′ have the same parity.
+    The first two reductions preserve | det M (D)| as they multiply a row or column by −1.
+Similarly, the splitting operation preserves | det M (D)|. To see why, let B be the matrix
+obtained from M (D′ ) by replacing column M (D′ )·,a′ with M (D′ )·,a′ − M (D′ )·,a′′ . The
+matrices M (D′ ) and B differ by an elementary column operation, so | det M (D′ )| = | det B|.
+The only non-zero entry in row B w,· is in column a′′ , and deleting row B w,· and column
+B ·,a′′ gives M (D). Using Laplace expansion along B w,· gives | det M (D)| = | det B| =
+| det M (D′ )|.
+    After the third reduction, T (a) = ∅ for all a ∈ A(D). Hence, it suffices to show that
+every non-unimodular disjoint mixed hypergraph in which every hyperarc a has T (a) = ∅,
+contains a mixed odd cycle or a mixed tree house. The incidence matrices of such mixed
+hypergraphs are incidence matrices of non-mixed hypergraphs. Thus, the result follows
+directly from Theorem 1.4.
+   As incidence matrices of odd cycles have a determinant of 2, the previous proof reveals
+the following, which has already been shown in [40].
+Observation 10.7 ( [40]). If D is a mixed odd cycle, then | det M (D)| = 2.
+
+
+11     On the Cornuéjols-Zuluaga Conjecture
+11.1    A list of almost TU incidence matrices of mixed disjoint and
+        laminar hypergraphs
+(Mixed) odd cycles, (mixed) tree houses, and avocados are the forbidden substructures that
+prevent a mixed disjoint or (non-mixed) laminar hypergraph from being unimodular. In
+this section, we show that their incidence matrices are almost TU. We first prove that they
+cannot contain each other.
+Proposition 11.1. Let C be a mixed odd cycle. Then, C does not contain a mixed odd
+cycle, mixed tree house, or avocado as a proper partial subhypergraph.
+Proof. Neither C nor any partial subhypergraph of C contain a hyperedge of size at least 4.
+As a mixed tree house and an avocado each have a hyperedge of size at least 4, C cannot
+contain either. It remains to show that C does not properly contain a mixed odd cycle,
+which is immediate, as removing any vertex or edge from C leaves a disjoint union of mixed
+paths.
+Proposition 11.2. Let T be a mixed tree house with mixed paths (Pi )i∈[3] and hyperarc h
+with S(h) ∪ T (h) = {r, ℓ1 , ℓ2 , ℓ3 }. Then, T does not contain an mixed odd cycle, mixed tree
+house, or avocado as a proper partial subhypergraph.
+Proof. Note that the only Eulerian proper partial subhypergraphs of T are the mixed even
+cycles of the form Ci := T [V (Pi ), E(Pi ) ∪ {h}]. As mixed odd cycles, mixed tree houses,
+and avocados are Eulerian, T cannot contain any of them.
+Lemma 11.3. Let A = (V ∪ {t}, E ∪ {s, f }) be an avocado. Then, A does not contain a
+mixed odd cycle, mixed tree house, or avocado as a proper partial subhypergraph.
+Proof. As M (A) is a {0, 1}-matrix, if A contains a mixed odd cycle or mixed tree house,
+then the respective hypergraph also forms a non-mixed odd cycle/ tree house.
+   Suppose, towards a contradiction, that H = A[U, F ] is a proper partial subhypergraph
+of A that is an odd cycle, a tree house, or an avocado. Then every vertex of U has even
+degree at least 2 in H, and every hyperedge of F [U ] has even size at least 2. We may further
+assume that
+                                  e ∩ U ̸= ∅ for every e ∈ F                              (57)
+
+
+                                              37
+because we can replace F by F ′ := {e ∈ F : e ∩ U ̸= ∅} otherwise.
+    First, we assume that F contains at most one of s or f . In particular, H contains at
+most one proper hyperedge, so it is either an odd cycle or a tree house. As the maximum
+degree of a vertex in A[V ∪ {t}, E ∪ {s}], as well as A[V ∪ {t}, E ∪ {f }], is at most 3 and
+H is a partial subhypergraph of one of the two, H cannot be a tree house (since a tree
+house has a vertex of degree 4). Hence, H is an odd cycle. As A[V ∪ {t}, E] is acyclic (it
+is a path together with an isolated vertex), we must have {s, f } ∩ F ̸= ∅. Thus, H consists
+of a subpath Q of (V, E) closed to a cycle by the hyperedge e ∈ {s, f }. Moreover, V (Q)
+intersects e precisely in its endpoints. However, by (A3), consecutive vertices from s and f ,
+respectively, have an odd distance on the path (V, E). Hence, H cannot be an odd cycle.
+    Second, assume that F contains both s and f . As odd cycles, tree houses, and avocados
+do not contain parallel hyperedges, we have s[U ] ̸= f [U ]. Thus, U ∩ (f \ s) is non-empty.
+Let f \ s = {v, w} with v ∈ U ∩ (f \ s), and P = (V, E) be the even v-w-path in A; see (A2).
+
+
+Claim 11.4. We have V ⊆ U and E ⊆ F .
+Proof of Claim. It suffices to show that E ⊆ F . Indeed, as every hyperedge of H has size
+at least 2, (57) implies that both endpoints of every e ∈ E ∩ F must be contained in U .
+    Assume, towards a contradiction, that E ̸⊆ F and let e = {x, y} ∈ E be the first edge
+of P not contained in F when traversing it from v to w and suppose that x is closer to v
+on P than y. Then x ∈ U because either x = v or the predecessor edge of e is contained
+in F and contains x. If x = v, then it has degree 1 because f ∈ F but the first edge of P
+is not. If x is an inner vertex of P , then it is contained in the predecessor edge of e. As
+x∈ / {v, w} = f \ s, either both or none of the hyperedges s and f contain x. Hence, x has
+odd degree in H, contradicting that every vertex in H has even degree.                     ⋄
+
+By (A2) and (A3), we have that |f ∩ V | is odd. As H is Eulerian, |f ∩ U | is even, so we
+must have t ∈ U . Hence, V (A) = V ∪ {t} ⊆ U and E(A) = E ∪ {s, f } ⊆ F , contradicting
+that H is a proper partial subhypergraph of A.
+   Since mixed odd cycles, mixed tree houses, and avocados do not properly contain one
+another, Theorems 1.5 and 1.8 directly implies that they are exactly the mixed disjoint or
+laminar hypergraphs with almost TU incidence matrices.
+
+Proposition 11.5. Let G be a mixed disjoint or laminar hypergraph. Then M (G) is almost
+TU if and only if G is a mixed odd cycle, a mixed tree house, or an avocado.
+Proof. First, assume that G is an mixed odd cycle, a mixed tree house, or an avocado. Then
+M (G) is non-TU by Theorems 1.5 and 1.8. By Propositions 11.1 and 11.2 and Lemma 11.3,
+G does not contain a mixed odd cycle, a mixed tree house, or an avocado as a proper partial
+subhypergraph. Hence, again by Theorems 1.5 and 1.8, every partial subhypergraph of G
+is unimodular. Thus, M (G) is almost TU.
+    Next, assume M (G) is almost TU. As G is not unimodular, Theorems 1.5 and 1.8 state
+there exists some H ⊆P G that is a mixed odd cycle, a mixed tree house, or an avocado.
+Every proper submatrix of M (G) is TU, so H = G.
+
+11.2    The conjecture holds for incidence matrices of mixed disjoint
+        and laminar hypergraphs
+By Proposition 11.5, the only mixed disjoint or laminar hypergraphs with an almost TU
+incidence matrix are mixed odd cycles, mixed tree houses, and avocados. In this section,
+we establish Corollary 1.13 for the incidence matrix A of each such (mixed) hypergraph,
+together with its transpose A⊤ .
+    For each of the three families, we exhibit a TU matrix L such that LA is an unbalanced
+hole. This directly establishes Corollary 1.13 for A. To handle A⊤ , we exhibit a TU matrix
+
+
+                                             38
+R such that AR is an unbalanced hole. Using that (AR)⊤ = R⊤ A⊤ , that R⊤ is TU
+whenever R is, and that the transpose of an unbalanced hole is again an unbalanced hole,
+the existence of R⊤ establishes Corollary 1.13 for A⊤ .
+   The three families call for different techniques. For mixed odd cycles, A is itself an
+unbalanced hole, so L = R = I suffices for both directions at once. For mixed tree
+houses, we construct R directly and obtain L from it by transposing, using the fact that
+the transpose of a mixed tree house’s incidence matrix is again the incidence matrix of a
+mixed tree house. For avocados, no such shortcut is available. Indeed, it is easy to see that
+the transpose of an avocado’s incidence matrix is not even the incidence matrix of a laminar
+hypergraph. Thus, we construct L and R separately.
+
+Mixed odd cycles       Incidence matrices of odd cycles are known to be unbalanced holes.
+Observation 11.6. Let C be a mixed odd cycle. Then M (C) is an unbalanced hole.
+Proof. M (C) is a hole and the entries of M (C) sum to 2 mod 4 by definition of the parity
+of a mixed cycle.
+
+
+Mixed tree houses The following property of mixed even cycles is used when prov-
+ing Conjecture 1.12 for mixed tree houses. It generalizes the idea that the edges of a
+(non-mixed) even cycle can be signed so that no two adjacent edges have the same sign and
+follows from [40] (Theorem 5.1 (g)).
+Observation 11.7 ( [40]). If C is a mixed even cycle, then there exists a vector u ∈
+{±1}A(C) such that M (C)u = 0. Consequently, det M (C) = 0.
+Lemma 11.8. Let D be a mixed tree house. Then there exists a TU matrix R such that
+M (D) · R is an unbalanced hole.
+Proof. Let h ∈ A(D) with S(h) ∪ T (h) = {r, ℓ1 , ℓ2 , ℓ3 } be the hyperarc of size 4 defin-
+ing D. For i ∈ [3], let Pi be the mixed r-ℓi -path defining D. By Definition 10.5, C :=
+D[V (P1 ), A(P1 ) ∪ {h}] ⊆P D is a mixed even cycle. Thus, by Observation 11.7, there exists
+u ∈ {±1}A(C) such that (M (P1 )u)v = −M (D)v,h for v ∈ {r, ℓ1 }, and (M (P1 )u)v = 0
+otherwise.
+    Define x ∈ {0, ±1}A(D) to be xf := uf if f ∈ A(P1 ), xh := 1, and xf := 0 otherwise.
+The vector x encodes column operations that zeros the entries M (D)r,h and M (D)ℓ1 ,h . Let
+a be the arc on P2 with r ∈ S(a)∪T (a), and let σ ∈ {±1} satisfy σ(M (P1 )u)r = −M (D)r,a .
+Define y ∈ {0, ±1}A(D) to be y f := σuf if f ∈ A(P1 ), y a := 1, and y f := 0 otherwise. The
+vector y encodes column operations that zeros the entry M (D)r,a while changing M (D)ℓ1 ,a
+from 0 to ±1.
+    Consider R ∈ {0, ±1}A(D)×A(D) , where Rh,· := x, Ra,· := y, and Rf,· is the standard
+unit vector for all f ∈ A(D) \ {h, a}. In terms of the mixed hypergraph D, the vector x
+removes r and ℓ1 from h, and y replaces the first arc (connecting r and v12 ) in the mixed path
+P2 with an arc between ℓ1 and v12 . Hence, R encodes column operations, so | det R| = 1.
+Moreover, M (D)R is the incidence matrix of a mixed cycle. This mixed cycle is odd because
+| det M (D)R| = | det M (D)| · | det R| = | det M (D)| = 2, where the final equality follows
+from Observation 10.7.
+    Finally, we check that R is TU. Remove all unit columns or rows from R as they do not
+affect the TU property of a matrix. After removing them, we are left with the 2-column
+matrix [u σu], which is TU because u ∈ {±1}A(P1 ) and σ ∈ {±1}.
+    To obtain L, it remains to show that tree houses are closed under transposing their
+incidence matrix.
+Lemma 11.9. For a mixed tree house D with incidence matrix M := M (D), M ⊤ is also
+the incidence matrix of a mixed tree house.
+
+
+                                              39
+Proof. Let D⊤ be the hypergraph having M ⊤ as its incidence matrix. By Proposition 11.5,
+M is almost TU, so M ⊤ is almost TU. Also, M ⊤ only has one column with more than two
+non-zero entries. Thus, D⊤ is disjoint, and it is not a mixed cycle. By Proposition 11.5, we
+can infer that D⊤ is a mixed tree house.
+
+
+Avocados
+Lemma 11.10. Let A be an avocado. Then there exists a TU matrix L such that L · M (A)
+is an unbalanced hole.
+
+Proof. Let A = (V ∪ {t}, E ∪ {s, f }) be an avocado, C = (V, E ∪{f   ˙   \ s}) be the odd cycle
+from (A2), and f \ s =: {v, w}. We define the matrix L ∈ {0, ±1}V (A)×V (A) as follows: for
+x ∈ V (A), we define Lx,x = 1, and for x ∈ (s ∪ {w}) \ {t}, we let Lx,t = −1. We set all
+remaining entries to 0. Then, every column of L other than column t is a standard basis
+vector, so L is TU.
+    Let H := L · M (A). For x ∈ V \ f , the row H x,· = M (A)x,· encodes that x is incident
+to its two incident edges in E and nothing else. For x ∈ s \ {t}, H x,· arises by subtracting
+M (A)t,· from M (A)x,· . This means that x remains incident to its two incident edges in
+E, but is removed from the hyperedges s and f . We have H v,· = M (A)v,· , so v remains
+incident to its incident edge in E and the hyperedge f . Similarly, we have H t,· = M (A)t,· ,
+so t remains incident to f and s. Finally, H w,· arises by subtracting M (A)t,· from M (A)w,· .
+In doing so, w is removed from f , but added to s with a negative sign. It remains incident
+to its incident edge in E.
+    By the above, H arises from the incidence matrix of the even cycle C     e := (V ∪ {t}, E ∪
+{{t, v}, {t, w}}) by switching the entry in row w and column {t, w} from 1 to −1. Hence,
+H is a hole. As C  e is even, the sum of entries of M (C)e is divisible by 4, and switching a 1
+to −1 changes this sum by 2. Hence, the entries of H sum to 2 mod 4.
+Lemma 11.11. Let A be an avocado. Then there exists a TU matrix R such that M (A) · R
+is an unbalanced hole.
+Proof. Let A = (V ∪ {t}, E ∪ {s, f }) be an avocado and let C = (V, E ∪{f        ˙      \ s}) be the odd
+cycle from (A2). Let f \ s =: {v, w} and let P = (V, E). Let u0 = v, u1 , . . . , u2k−1 , u2k = w
+be the sequence of vertices from f in the order in which they appear on P ; note that there
+is an odd number of these vertices by (A3). Moreover, (A3) tells us that P [ui , ui+1 ] is odd
+for i ∈ {0, . . . , 2k − 1}. We call an edge e ∈ E odd if there is j ∈ {0, . . . , k − 2} such that e
+is the first, third, fifth, . . . edge on P [u2j+1 , u2j+2 ], and we denote the set of odd edges by
+Eodd . Similarly, we call an edge even if there is j ∈ {0, . . . , k − 2} such that e is the second,
+fourth, sixth, . . . edge on P [u2j+1 , u2j+2 ], and we denote the set of even edges by Eeven .
+Finally, let e∗ be the first edge on P [u2k−1 , u2k ], note that e∗ ∈    / Eodd ∪ Eeven . We are now
+ready to define the matrix R ∈ {0, ±1}E(A)×E(A) . For each e ∈ E(A), we set Re,e = 1.
+Moreover, we set Rs,f = −1, Re,s = −1 for e ∈ Eodd , Re,s = 1 for e ∈ Eeven , Rs,e∗ = −1,
+Re,e∗ = 1 for e ∈ Eodd and Re,e∗ = −1 for e ∈ Eeven . All remaining entries are set to 0.
+See Fig. 8.
+    Let H := M (A) · R. We have H ·,f = M (A)·,f − M (A)·,s , so the column H ·,f encodes
+the edge f \s. For e ∈ E\{e∗ }, P   we have H ·,e = M (A)P ·,e , so the column H ·,e encodes the edge
+e. We have H ·,s = M (A)·,s − e∈Eodd M (A)·,e + e∈Eeven M (A)·,e . For every inner vertex
+of one of the paths P [u2j+1 , u2j+2 ], we get a −1 from the incident edge in Eodd and a +1 from
+the corresponding edge in Eeven , so the respective entry cancels. The endpoints of the path
+P [u2j+1 , u2j+2 ] are contained in s and have one incident edge in Eodd and no incident edge
+in Eeven , so the respective entries cancel. Hence, H ·,s encodes the edge {u2k−1 , t} which
+arises from s by deleting all of P    the vertices u2j+1 , uP 2j+2 with j ∈ {0, . . . , k − 2}. Finally,
+H ·,e∗ = M (A)·,e∗ − M (A)·,s + e∈Eodd M (A)·,e − e∈Eeven M (A)·,e = M (A)·,e∗ − H ·,s .
+Recall that e∗ is the first edge of P [u2k−1 , u2k ], let e∗ =: {u2k−1 , y}. Then H ·,e∗ encodes
+
+
+                                                  40
+                                                       f  s e∗ E \ {e∗ }
+                                                       1  0     0 0 ... 0
+                                                                          
+                                                   f
+                   f \s                                   1 −1 0 . . . 0
+                              e∗
+                                                   s−1
+                                                  e∗  0  0     1 0 . . . 0
+                                                                           
+               v          w
+                                                      0  1 −1
+                                                                          
+                                                                           
+     −                                                ..   ..    ..
+                                                                          
+                                                        .    .     .
+                                                                           
+                                               Eeven                      
+                                                      0  1
+                                                                          
+                                                               −1          
+                                                      0 −1     1
+                                                                          
+     +
+                                                                           
+                                                      .. ..    ..
+                                                                          
+                                                Eodd  .   .     .
+                                                                           
+                                                                    id    
+                                                      0 −1     1
+                                                                           
+                                                                           
+         −                                            0  0     0
+                                                                          
+                                                                           
+                                                      ..  ..    ..
+                                                                          
+                          −
+                                               Erest  .    .     .
+                                                                           
+                                                                           
+                                                       0  0     0
+
+Figure 8: Left: The cycle C with vertices from s indicated in brown and edges in Eodd and
+Eeven drawn in blue and red. Right: The matrix R, where Erest := E \ (Eodd ∪ Eeven ∪ {e∗ })
+.
+
+
+an edge from y to t, with a 1 in row y and a −1 in row t. By the above, H arises from the
+incidence matrix of the even cycle C e obtained from C by replacing the edge e∗ = {u2k−1 , y}
+by the two edges {u2k−1 , t} (encoded by column s) and {t, y} (encoded by column e∗ ) by
+switching the entry in row t and column e∗ from 1 to −1. As in the proof of Lemma 11.10,
+we can infer that H is an unbalanced hole.
+    Finally, we show that R is totally unimodular. For e ∈ E \ {e∗ }, R·,e is a unit column.
+Moreover, Rf,· and Re∗ ,· are unit rows. As adding unit rows or columns does not affect
+total unimodularity, we may restrict our attention to R[E(A) \ {e∗ , f }, {s, f, e∗ }]. In this
+submatrix, the column corresponding to f is a unit column, so we may further restrict
+ourselves to R[E(A) \ {e∗ , f }, {s, e∗ }]. In this matrix, the two columns arise from each
+other by multiplication with −1. As both columns only have {0, ±1} entries, the matrix is
+TU.
+
+
+
+12       Future directions
+Our paper provides a complete description of laminar hypergraphs with almost TU incidence
+matrices. Laminar hypergraphs correspond to {0, 1}-matrices for which the supports of
+columns with at least four 1s form a laminar family. A natural question for future research
+is how to generalize this result to {0, ±1} matrices, corresponding to mixed hypergraphs. In
+Theorem 1.5, we extend our characterization for disjoint hypergraphs to the mixed setting.
+It would be interesting to see whether mixed laminar hypergraphs admit a similar extension.
+     Going beyond the laminar case, a natural next step might be to characterize unimodular-
+ity for {0, 1}-matrices that arise from the incidence matrix of a graph by adding two laminar
+families of hyperedges. This direction is motivated by the fact that given two laminar fam-
+ilies E1 and E2 on the vertex set V , the incidence matrix of the hypergraph (V, E1 ∪E ˙ 2 ) is
+known to be TU [36].
+     Going beyond the unimodular case, in the introduction, we have highlighted the in-
+timate connections between recent advances in ∆-modular optimization and a structural
+understanding of (special classes of) totally ∆-modular matrices.
+     As a first step in this direction, one may try to characterize disjoint hypergraphs with
+bounded subdeterminants. This problem is open even for hypergraphs where all hyperedges
+have size at most 3 (these are disjoint by Definition 1.3). De Loera and Onn [13] show
+that any polytope with constraint matrix A can be represented using the incidence matrix
+
+
+                                              41
+M (G) of such a hypergraph G. However, ∆(M (G)) can be larger than ∆(A), so we find
+that studying disjoint hypergraphs with hyperedges larger than 3 is also an interesting
+question.
+    In order to highlight a challenge in characterizing disjoint hypergraphs with a totally
+2-modular incidence matrix, consider G′ in Fig. 3. Note that G′ does not contain two
+vertex-disjoint odd cycles or tree houses, yet ∆(M (G′ )) > 2. This differs from the graph
+setting, where Theorem 1.9 states that ∆(M (G)) ≤ 2 for a graph G if and only if G does
+not contain two vertex-disjoint odd cycles.
+
+
+Acknowledgements
+The authors thank Matthias Walter for discussions on TU matrices, Jesús De Loera for
+pointing to [13], and Christopher Hojny and Sten Wessel for discussing [22].
+
+
+Data availability statement
+No data are associated with this article. Data sharing is not applicable to this article.
+
+
+References
+ [1] R. Aharoni, N. Alon, E. Berger, M. Chudnovsky, D. Kotlar, M. Loebl, and R. Ziv. Fair
+     representation by independent sets. In A Journey Through Discrete Mathematics: A
+     Tribute to Jiřı́ Matoušek, pages 31–58. Springer International Publishing, 2017.
+ [2] R. Aharoni and J. Briggs. Choice functions. Order, 40(1):217–235, 2023.
+ [3] S. Artmann, R. Weismantel, and R. Zenklusen. A Strongly Polynomial Algorithm
+     for Bimodular Integer Linear Programming. In Proceedings of the 49th Annual ACM
+     SIGACT Symposium on Theory of Computing, STOC 2017, page 1206–1219. Associa-
+     tion for Computing Machinery, 2017.
+ [4] G. Averkov and M. Schymura. On the maximal number of columns of a ∆-modular
+     integer matrix: bounds and computations. Mathematical Programming, 206(1):61–89,
+     Jul 2024.
+ [5] C. Berge. Chapter 5: Hypergraphs generalising bipartite graphs. In Hypergraphs,
+     volume 45 of North-Holland Mathematical Library, pages 155–216. Elsevier, 1989.
+ [6] A. Bock, Y. Faenza, C. Moldenhauer, and A.J. Ruiz-Vargas. Solving the Stable Set
+     Problem in Terms of the Odd Cycle Packing Number. In 34th International Conference
+     on Foundation of Software Technology and Theoretical Computer Science, volume 29,
+     pages 187–198. Schloss Dagstuhl–Leibniz-Zentrum fuer Informatik, 2014.
+ [7] P. Camion. Characterization of totally unimodular matrices. Proceedings of the Amer-
+     ican Mathematical Society, 16(5):1068–1073, 1965.
+
+ [8] M. Caoduro, M. Neuwohner, and J. Paat. A characterization of unimodular hyper-
+     graphs with disjoint hyperedges, 2024. arXiv:2411.10593v2.
+ [9] Marcel Celaya, Stefan Kuhlmann, and Robert Weismantel. On matrices over a polyno-
+     mial ring with restricted subdeterminants. In Integer Programming and Combinatorial
+     Optimization, pages 43–56. Springer, 2024.
+
+[10] M. Conforti, G. Cornuéjols, and G. Zambelli. Integer Programming. Springer, 2014.
+
+
+
+                                             42
+[11] M. Conforti, S. Fiorini, T. Huynh, and S. Weltge. Extended Formulations for Stable Set
+     Polytopes of Graphs Without Two Disjoint Odd Cycles. In Integer Programming and
+     Combinatorial Optimization, pages 104–116. Springer International Publishing, 2020.
+[12] G. Cornuéjols and L.F. Zuluaga. On Padberg’s conjecture about almost totally uni-
+     modular matrices. Operations Research Letters, 27(3):97–99, 2000.
+[13] J. De Loera and S. Onn. All rational polytopes are transportation polytopes and all
+     polytopal integer sets are contingency tables. In Integer Programming and Combinato-
+     rial Optimization, pages 338–351. Springer Berlin Heidelberg, 2004.
+[14] L. Ferrarini, S. Fiorini, S. Kober, and Y. Yuditsky. Total matching and subdetermi-
+     nants. In Combinatorial Optimization, pages 192–204. Springer Nature Switzerland,
+     2024.
+[15] S. Fiorini, G. Joret, S. Weltge, and Y. Yuditsky. Integer programs with bounded
+     subdeterminants and two nonzeros per row. In 2021 IEEE 62nd Annual Symposium
+     on Foundations of Computer Science (FOCS), pages 13–24, 2022.
+[16] C. Glanzer, I. Stallknecht, and R. Weismantel. On the recognition of {a, b, c}-modular
+     matrices. In Integer Programming and Combinatorial Optimization, pages 238–251.
+     Springer International Publishing, 2021.
+[17] Roland Grappe and Jules Nicolas-Thouvenin. Total unimodularity: Adding a row or a
+     column to the incidence matrix of a directed graph. Operations Research Letters, 66,
+     2026.
+[18] D. Gribanov, I. Shumilov, D. Malyshev, and P. Pardalos. On ∆-modular integer linear
+     problems in the canonical form and equivalent problems. Journal of Global Optimiza-
+     tion, pages 1–61, 2022.
+[19] J.W. Grossman, D.M. Kulkarni, and I.E. Schochetman. On the minors of an incidence
+     matrix and its Smith normal form. Linear Algebra and its Applications, 218:213–224,
+     1995.
+[20] P. Haxell. On forming committees. The American Mathematical Monthly, 118(9):pp.
+     777–788, 2011.
+[21] P. Haxell, A. Mittal, and Y. Zhao. Partial independent transversals in multipartite
+     graphs, 2025. arXiv:2506.09515.
+[22] C. Hojny, F. Spieksma, and S. Wessel. Fairness in graph-theoretical optimization prob-
+     lems. In Proceedings of the 3rd European Workshop on Algorithmic Fairness, volume
+     3908, 2024.
+[23] H. Jiang and A. Basu. Enumerating integer points in polytopes with bounded subde-
+     terminants. SIAM Journal on Discrete Mathematics, 36(1):449–460, 2022.
+[24] Stefan Kober. Totally ∆-modular IPs with two non-zeros in most rows. In Integer
+     Programming and Combinatorial Optimization, pages 355–370. Springer, 2025.
+[25] B. Korte and J. Vygen. Combinatorial optimization, volume 1. Springer, 2011.
+[26] J. Lee, J. Paat, I. Stallknecht, and L. Xu. Polynomial Upper Bounds on the Num-
+     ber of Differing Columns of ∆-Modular Integer Programs. Mathematics of Operations
+     Research, 48(4):2267–2286, 2022.
+[27] M. Nägele, C. Nöbel, R. Santiago, and R. Zenklusen. Advances On Strictly ∆-Modular
+     IPs. In Integer Programming and Combinatorial Optimization: 24th International Con-
+     ference, IPCO 2023, page 393–407. Springer-Verlag, 2023.
+
+
+                                            43
+[28] M. Nägele, R. Santiago, and R. Zenklusen. Congruency-Constrained TU Problems
+     Beyond the Bimodular Case. In Proceedings of the 2022 Annual ACM-SIAM Symposium
+     on Discrete Algorithms (SODA), pages 2743–2790. SIAM, 2022.
+[29] James Oxley and Zach Walsh. 2-modular matrices. SIAM Journal on Discrete Mathe-
+     matics, 36(2):1231–1248, 2022.
+
+[30] J. Paat, M. Schlöter, and R. Weismantel. The integrality number of an integer program.
+     Mathematical Programming, 192:271–291, 2022.
+[31] Joseph Paat, Ingo Stallknecht, Zach Walsh, and Luze Xu. On the column number and
+     forbidden submatrices for ∆-modular matrices. SIAM Journal on Discrete Mathemat-
+     ics, 38(1):1–18, 2024.
+[32] M. Padberg. Total unimodularity and the Euler-subgraph problem. Operations Re-
+     search Letters, 7(4):173–179, 1988.
+[33] Neil Robertson and P.D Seymour. Graph minors. xvi. excluding a non-planar graph.
+     Journal of Combinatorial Theory, Series B, 89(1):43–76, 2003.
+
+[34] Lucas J. Rusnak. Oriented hypergraphs: Introduction and balance. The Electronic
+     Journal of Combinatorics, 20(3), Sep. 2013.
+[35] A. Schrijver. Combinatorial Optimization: Polyhedra and Efficiency Volume A.
+     Springer Science & Business Media, 2003.
+
+[36] A. Schrijver. Combinatorial Optimization: Polyhedra and Efficiency Volume C.
+     Springer Science & Business Media, 2003.
+[37] K Truemper. A decomposition theory for matroids. VII. Analysis of minimal violation
+     matrices. Journal of Combinatorial Theory, Series B, 55(2):302–335, 1992.
+
+[38] R. van Bevern, M. Mnich, R. Niedermeier, and M. Weller. Interval scheduling and
+     colorful independent sets. Journal of Scheduling, 18(5):449–469, 2015.
+[39] Y. Wang, M. Mathioudakis, J. Li, and F. Fabbri. Max-min diversification with fairness
+     constraints: Exact and approximation algorithms. In Proceedings of the 2023 SIAM
+     International Conference on Data Mining (SDM), pages 91–99, 2023.
+
+[40] Thomas Zaslavsky. Signed graphs. Discrete Applied Mathematics, 4(1):47–74, 1982.
+[41] P.J. Zwaneveld, L.G. Kroon, H.E. Romeijn, M. Salomon, S. Dauzére-Pèrés, S.P.M.
+     Van Hoesel, and H.W. Ambergen. Routing trains through railway stations: Model
+     formulation and algorithms. Transportation Science, 30(3):181–194, 1996.
+
+
+
+
+                                            44
+

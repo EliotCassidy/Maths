@@ -1,0 +1,2016 @@
+                                        Goemans’s Unsplittable-Flow Conjecture: The Anatomy of AI-Assisted
+                                                                              Counterexample Discovery
+
+                                                                    Jingwei Ge1           Na Xie2          Li Li3     Jiayang Li1 *
+                                                                     1
+                                                                         The University of Hong Kong, Hong Kong SAR, China
+arXiv:2611.23244v1 [cs.LG] 4 Sep 2026
+
+
+
+
+                                                                2
+                                                                    Central University of Finance and Economics, Beijing, China
+                                                                                3
+                                                                                    Tsinghua University, Beijing, China
+
+
+
+
+                                                                                                Abstract
+
+                                               Goemans conjectured that any fractional single-source flow could be converted into an unsplittable
+                                           flow without increasing total cost and while increasing any arc load by at most the largest demand.
+                                           Recently, Dmitry Rybin announced a seven-vertex counterexample found through an interaction with
+                                           ChatGPT, which disproved this long-standing conjecture. However, the interaction did not reveal why this
+                                           particular topology and its demand, fractional-flow, and cost choices work together, whether the example
+                                           belongs to a broader family, or which structural features determine where counterexamples can occur. It
+                                           also left unclear why the AI-assisted search succeeded where earlier human efforts had not. In this paper,
+                                           we develop a forward counterexample construction pipeline. It starts from an arborescence on which
+                                           failure is impossible and adds terminal-entering shortcut arcs. The resulting load constraints define a
+                                           finite set of admissible route choices; their convex hull, the conflict polytope, yields exact conditions for
+                                           demands, fractional flows, and costs. Starting from a simple arborescence, the pipeline selects Rybin’s
+                                           topology and characterizes all counterexamples it supports. Experiments further demonstrate the pipeline’s
+                                           transferability: when instructed to follow it while varying the initial arborescence and shortcut placement,
+                                           ChatGPT produced counterexamples on topologies genuinely different from Rybin’s and found valid
+                                           constructions starting from 93 other rooted arborescence shapes. The theory also explains why the original
+                                           example was difficult to discover through blind enumeration and suggests that Rybin’s interaction lies
+                                           between blind enumeration and a complete theory-guided construction.
+
+
+                                           Keywords: single-source unsplittable flow, Goemans’ conjecture, conflict polytope, counterexample
+                                           construction, AI-assisted mathematical discovery
+
+
+
+                                        * Corresponding author. Email: jiayangl@hku.hk
+
+
+
+
+                                                                                                    1
+1       Introduction
+
+Many freight distribution systems route shipments from a single source to multiple terminals. At the planning
+stage, allowing each demand to be divided among several paths yields a tractable fractional-flow relaxation.
+Operational implementation, however, may require an individual shipment to remain intact and follow a single
+path. This indivisibility requirement gives rise to the single-source unsplittable flow problem, a classic model
+in network optimization for studying whether a divisible flow plan can be converted into implementable
+single-path assignments (Kleinberg, 1996; Dinitz et al., 1999; Kolliopoulos and Stein, 2002; Skutella, 2002).
+
+A fundamental theorem of Dinitz et al. (1999) shows that every fractional flow can be converted into an
+unsplittable flow while increasing the load on each arc by no more than the largest individual demand. This
+guarantee limits the additional arc load caused by enforcing indivisibility. A cost-preserving strengthening
+was subsequently conjectured by Goemans: the conversion should also be achievable without increasing total
+routing cost1 . If true, the conjecture would imply that indivisible implementation requires only a sharply
+controlled additive load increase, with no deterioration in the objective value of the fractional plan. Over
+time, this conjecture has been proved in several restricted settings (e.g., Skutella, 2002; Morell and Skutella,
+2022; Almoghrabi et al., 2026; Traub et al., 2026).
+
+Recently, the long-standing conjecture abruptly fell. In July 2026, Dmitry Rybin publicly announced a
+counterexample produced through an interaction with ChatGPT (Rybin, 2026b). The four prompts that led to
+the announced certificate are reproduced verbatim below:
+
+    Prompt 1: “Construct a counterexample to general (non-planar) case of Dinitz Garg Goemans conjecture.
+    You should do a breakthrough and find astructured counterexample.”
+    Prompt 2: “Please continue research and find a complete unconditional counterexample.”
+    Prompt 3: “Continue the search. Have a clear strategy obtained from deeper understanding of the
+    problem structure.”
+    Prompt 4: “It’s enough of partial results. let’s finish with a complete unconditional counterexample.”
+
+
+The returned counterexample is almost disarmingly small. As shown in Figure 1, it has seven vertices — one
+source s, three intermediate vertices u, v, and w, and three terminals t1 , t2 , and t3 — connected by nine arcs.
+Each terminal has exactly two source–terminal paths, so the complete unsplittable problem contains only
+23 = 8 route selections. The demands and positive unit arc costs are small integers, and the strict cost gap
+follows from three direct load comparisons. The cost structure is equally simple. Only the three solid arcs
+have positive unit costs. Once the topology and numerical data are given, the entire counterexample can be
+easily verified by hand.
+    1
+        Salazar and Skutella (2009) attribute this conjecture to a January 2000 personal communication from Goemans.
+
+
+                                                                  2
+                                                                         𝑡3
+                                                      𝑢
+                                                                    𝑣
+                                         𝑠                                       𝑤
+
+                                                           𝑡1
+                                                                         𝑡2
+
+
+Figure 1: Topology of Rybin’s seven-vertex counterexample. The source is s; u, v, and w are intermediate vertices;
+and t1 , t2 , and t3 are terminals. Dotted arcs have zero unit cost, whereas solid arcs have positive unit cost.
+
+
+The counterexample settled the universal statement, but it did not explain the object that settled it. Its topology,
+terminal demands, fractional path splits, and arc costs arrived as a tightly coupled package. The graph alone
+does not show why it leads to the conflict while a simpler topology cannot. The numerical values do not reveal
+which inequalities are essential or whether other parameter choices also work. The sparse cost vector does
+not establish whether the zero-cost arcs are merely convenient or can be imposed without loss of generality.
+Nor does one example show whether the topology is exceptional, whether the counterexample belongs to a
+broader family, or which features should be transferred to a different network. A single instance is enough to
+disprove a conjecture; understanding why it works requires a more well-developed theory.
+
+More questions extend beyond the provenance of one counterexample, and they concern what leads to the
+success of AI and how an AI-generated mathematical object can be turned into general knowledge. For
+instance, public responses to Rybin’s announcement have already asked whether a deterministic procedure
+could have explored the search more efficiently, what was special about the returned topology, why such a
+small example had not been found earlier, and what construction ideas ChatGPT had used (Rybin, 2026a).
+
+To understand both the counterexample and, equally importantly, what guided the AI toward it, we first work
+backward from Rybin’s example only far enough to identify a simple starting point, and then ask whether
+the remaining construction can be recovered through a forward search with as little blind enumeration as
+possible. Our analysis shows that it can. The pipeline begins with an arborescence, on which every terminal
+has a unique source–terminal path and failure is impossible. It then introduces terminal-entering shortcut arcs
+incrementally, creating interacting route choices while keeping the complete graph-induced path set explicit.
+Finally, it translates the resulting shared-arc load constraints into selection geometry. The feasible binary
+route choices form a finite set, whose convex hull defines the conflict polytope. A topology can support a
+counterexample only if the fractional route-share vector can lie outside this polytope; a separating facet then
+guides the construction of the demands, fractional path flows, and arc costs. Starting from the arborescence
+underlying Rybin’s network, this pipeline singles out Rybin’s topology by adding three terminal-entering
+
+
+                                                             3
+shortcut arcs. We prove that fewer than three shortcuts cannot support a counterexample and that, among the
+three-shortcut ancestor augmentations considered, only Rybin’s placement can do so. Once the topology is
+fixed, however, the numerical parameters are not unique. A simple system of inequalities gives necessary
+and sufficient conditions for the demands and fractional path flows to support a counterexample, after which
+suitable separating costs can be constructed.
+
+This characterization also explains why a counterexample remained difficult to discover through blind
+enumeration. An ex ante search must choose the topology, demands, fractional flow, and costs jointly. The
+topology space is already enormous, and each candidate graph induces its own collection of source–terminal
+paths and unsplittable routings. Even after fixing Rybin’s topology and restricting the cost search, our volume
+calculation shows that the counterexample-supporting region occupies only about one part in 1.2 million of
+the normalized parameter space.
+
+Comparing our pipeline with Rybin’s public interaction further clarifies how the AI-assisted search succeeded.
+In the topology dimension, the search did not follow a comparable forward construction. Indeed, it used
+broad computational exploration to eliminate thousands of candidates and extracted several partial structural
+restrictions from these failures, but the public record does not show how those restrictions directly motivated
+the final seven-vertex graph. After the topology appeared, the model simplified the remaining construction
+by imposing symmetry between two endpoint terminals and derived sufficient conditions for a counterex-
+ample. These conditions coincide with our complete characterization restricted to that symmetric subspace.
+Rybin’s interaction can therefore be interpreted as lying between blind enumeration and a full theory-guided
+construction.
+
+Finally, we test whether the pipeline has forward value by supplying ChatGPT with the established structural
+theory and a concise statement of the resulting search logic, and then asking it to continue the construction.
+On Rybin’s topology, ChatGPT generated six additional integer counterexamples that are not uniform
+scalings of the original instance. We next examined whether the pipeline could move beyond the seven-vertex
+family by allowing both the initial arborescence and the shortcut placement to change. These searches
+produced counterexamples on genuinely different topologies, with separation driven by higher-order conflict-
+polytope facets rather than Rybin’s triangle. Finally, to determine whether these successes depended on a
+few specially chosen starting trees, we removed the topology-novelty requirement and required ChatGPT
+to select and fix each initial arborescence before adding shortcuts and choosing the numerical parameters.
+Among arborescences with three to five terminals and at most twelve vertices, the search found exactly
+verified counterexamples starting from 94 distinct rooted arborescence shapes, showing that the pipeline is
+broadly transferable across starting arborescences. Overall, these experiments reveal AI’s strong capacity for
+mathematical generalization.
+
+The remainder of the paper is organized as follows. Section 2 formulates the problem, reviews the relevant
+
+
+                                                      4
+positive results, and discusses Rybin’s counterexample. Sections 3 and 4 develop the topology, cost, flow, and
+demand characterizations. Section 5 explains the limits of brute-force search, distills the forward pipeline, and
+compares it with Rybin’s public interaction. Section 6 tests the pipeline on the original topology, transfers it
+to new topologies, and maps its breadth across a broad catalog of starting arborescences. Section 7 concludes.
+
+2   Problem formulation and preliminaries
+
+Consider a finite directed graph G = (V, A), where V and A denote the sets of vertices and arcs, respectively.
+We study a single-source routing problem in which one source serves several terminals. Denote the source by
+s ∈ V, and let T = {t1 , . . . , tk } ⊆ V \ {s} be the set of k ≥ 1 terminals. Each terminal ti is associated with
+a positive demand di to be routed from s to ti . We assume that every terminal is reachable from s. For each
+i = 1, . . . , k, let Pi denote the set of directed s–ti paths. For each path p ∈ Pi , let Ai,p ⊆ A denote the set
+of arcs contained in p. For every i = 1, . . . , k, p ∈ Pi , and a ∈ A, define the arc–path incidence indicator
+ a = 1 if a ∈ A
+δi,p                     a
+                i,p and δi,p = 0 otherwise.
+
+To specify the feasible routing plans, we must determine whether the demand associated with each terminal
+may be divided among several paths. We therefore distinguish between fractional flows, which permit such
+division, and unsplittable flows, which require the entire demand of each terminal to follow a single path.
+
+Definition 2.1 (Fractional and unsplittable flows). A fractional flow is a collection of nonnegative path flows
+f = (fi,p )i=1,...,k; p∈Pi satisfying
+                                           X
+                                                  fi,p = di ,       i = 1, . . . , k.                           (1)
+                                           p∈Pi
+
+A fractional flow f is unsplittable if, for each i = 1, . . . , k, there exists a path pi ∈ Pi such that fi,pi = di
+and all other path flows associated with terminal ti are zero.
+
+A path-flow vector f induces an arc-flow vector x = (xa )a∈A , which satisfies
+                                                        k X
+                                                        X
+                                                                     a
+                                                 xa =               δi,p · fi,p .                               (2)
+                                                        i=1 p∈Pi
+
+Suppose that each arc a ∈ A has a fixed nonnegative unit cost la . The total routing cost associated with f
+can then be computed as
+                                           X                 X             k X
+                                                                           X
+                                                                                       a
+                                 c(f ) =         la · xa =          la ·              δi,p · fi,p .             (3)
+                                           a∈A               a∈A           i=1 p∈Pi
+
+
+The literature has long examined how well the arc loads and total cost of a fractional flow can be preserved
+when it is converted into an unsplittable flow. Two foundational statements frame this question: the Dinitz–
+Garg–Goemans theorem (Section 2.1) and Goemans’ conjecture (Section 2.2), which will be introduced in
+the remainder of this section.
+
+                                                                5
+2.1   The Dinitz–Garg–Goemans theorem
+
+Converting a fractional flow into an unsplittable flow may increase the load on some arcs because each
+terminal’s demand must be assigned to a single path. To measure the additive increase uniformly across arcs,
+let
+                                                 D = max di                                                        (4)
+                                                         i=1,...,k
+denote the largest terminal demand. The following definition uses a parameter λ ≥ 0 to specify the additive
+increase relative to D.
+Definition 2.2 (λ-admissibility). Let f be a fractional flow with induced arc-flow vector x = (xa )a∈A . For
+any λ ≥ 0, an unsplittable flow f u with induced arc-flow vector xu = (xua )a∈A is λ-admissible relative to f
+if
+                                          xua ≤ xa + λ · D,           a ∈ A.                                       (5)
+
+Here, f is referred to as the reference flow, and xa is its reference load on arc a. Thus, λ = 0 permits
+no increase in any arc load, whereas λ = 1 permits an increase of at most the largest demand. The
+Dinitz–Garg–Goemans theorem establishes that λ = 1 always suffices.
+Theorem 2.3 (Dinitz–Garg–Goemans theorem). For every fractional flow f , there exists an unsplittable flow
+f u that is 1-admissible relative to f . Equivalently,
+
+                                            xua ≤ xa + D,            a ∈ A.                                        (6)
+
+The theorem shows that indivisibility can always be imposed while limiting the additional flow on every arc
+to at most the largest demand. It does not, however, guarantee that the resulting unsplittable flow has no
+greater cost than the reference flow.
+
+2.2   Goemans’ conjecture
+
+Goemans’ conjecture then asks whether the same arc-flow guarantee can always be achieved without
+increasing total routing cost.
+Conjecture 2.4 (Goemans’ conjecture). Let f be any fractional flow. For every collection of fixed nonnegative
+unit arc costs (la )a∈A , there exists an unsplittable flow f u that is 1-admissible relative to f and satisfies
+c(f u ) ≤ c(f ).
+
+For a fixed nonnegative unit arc-cost vector and a reference flow f , define the minimum cost attainable under
+an additive load allowance λ · D as
+
+            cuλ (f ) = min {c(f u ) : f u is an unsplittable flow that is λ-admissible relative to f } .           (7)
+
+If no such unsplittable flow exists, we set cuλ (f ) = +∞. The Dinitz–Garg–Goemans theorem guarantees that
+cu1 (f ) is always finite, while Goemans’ conjecture asserts that cu1 (f ) ≤ c(f ) for every fractional flow f .
+
+                                                          6
+2.2.1   Positive results
+
+Before the recent counterexample, several studies had established Goemans’ conjecture under additional
+structures. These structures fall into two classes.
+
+The first restricts the terminal demands. Skutella (2002), as an early example, proved Goemans’ conjecture
+when the terminal demands are successively divisible, meaning that they can be ordered as d1 ≥ · · · ≥ dk > 0
+with di /di+1 a positive integer for each i = 1, . . . , k − 1. For the same demand structure, Morell and Skutella
+(2022) additionally bounded decreases in arc flows, showing that a cost-nonincreasing unsplittable flow can
+be chosen such that
+                                        xa − D ≤ xua ≤ xa + D,           a ∈ A.                                     (8)
+
+The second restricts the digraph on which the flows are routed. Almoghrabi et al. (2026), for example, proved
+the conjecture for series–parallel digraphs. Such a digraph has a designated start vertex and end vertex and is
+constructed recursively from a single directed arc. Two smaller series–parallel digraphs can be combined in
+series by identifying the end of the first with the start of the second, or in parallel by identifying their start
+vertices and, separately, their end vertices. Traub et al. (2026) considered the broader class of planar acyclic
+digraphs, which can be drawn without arc crossings and contain no directed cycles. They proved a relaxed
+cost-preserving guarantee: an unsplittable flow with no greater cost always exists if the flow on each arc is
+allowed to differ from the corresponding fractional flow by at most 2D. Goemans’ conjecture requires the
+sharper allowance D, so this result does not prove the conjecture for all planar acyclic digraphs, but it shows
+that doubling the allowance is sufficient.
+
+2.2.2   Rybin’s counterexample
+
+Although the positive results above made the conjecture appear plausible, Rybin’s seven-vertex instance in
+Figure 1 disproves it. The terminal demands are (d1 , d2 , d3 ) = (15, 10, 15), so the largest demand is D = 15.
+Each terminal has exactly two s–ti paths: a path ri ∈ Pi containing a positive-cost arc and a path zi ∈ Pi
+consisting entirely of zero-cost arcs:
+
+                                       r1 = (s, t1 ),      z1 = (s, u, v, t1 ),
+                                       r2 = (s, t2 ),      z2 = (s, u, v, w, t2 ),
+                                       r3 = (s, u, t3 ),   z3 = (s, u, v, w, t3 ).
+
+The only positive-cost arcs are (s, t1 ), (s, t2 ), and (u, t3 ), whose unit costs are 2, 3, and 2, respectively.
+
+Consider the fractional reference flow that assigns
+
+                  (f1,r1 , f1,z1 ) = (10, 5),   (f2,r2 , f2,z2 ) = (6, 4),   (f3,r3 , f3,z3 ) = (10, 5).            (9)
+
+
+
+                                                            7
+The corresponding arc flows are
+
+    (x(s,t1 ) , x(s,t2 ) , x(s,u) , x(u,v) , x(u,t3 ) , x(v,t1 ) , x(v,w) , x(w,t2 ) , x(w,t3 ) ) = (10, 6, 24, 14, 10, 5, 9, 4, 5).   (10)
+
+Consequently, the total cost of the reference flow is c(f ) = 2 · 10 + 3 · 6 + 2 · 10 = 58.
+
+It can be checked that a 1-admissible unsplittable flow can use at most one of z1 , z2 , and z3 . Selecting both
+z1 and z2 places 40 units on arc (s, u), exceeding the permitted load 24 + D = 39. Similarly, selecting
+both z1 and z3 places at least 30 > 14 + D = 29 units on (u, v), while selecting both z2 and z3 places
+25 > 9 + D = 24 units on (v, w). In the first comparison, terminal t3 contributes its entire demand to (s, u)
+because both r3 and z3 contain this arc. Thus, every 1-admissible unsplittable flow must use at least two
+positive-cost paths. Routing the full demand of terminal t1 through r1 costs 2 · 15 = 30, routing the full
+demand of terminal t2 through r2 costs 3 · 10 = 30, and routing the full demand of terminal t3 through r3
+costs 2 · 15 = 30. Accordingly, every 1-admissible unsplittable flow has total cost at least 60. Therefore,
+
+                                                     cu1 (f ) ≥ 60 > 58 = c(f ),                                                       (11)
+
+which disproves Goemans’ conjecture.
+
+3    From an arborescence to Rybin’s topology
+
+Rybin’s counterexample establishes that Goemans’ conjecture can fail, yet the numerical certificate alone
+does not identify which features of its topology are essential. The seven-vertex network may be one of
+many nearby structures that support failure, or its arrangement of path alternatives may be exceptional. In
+this section, we will address this question by tracing the network back to a positive benchmark and then
+introducing path choice through the smallest controlled modifications of that benchmark.
+
+In Rybin’s network, three terminal-entering arcs with positive unit costs create a second path for each terminal.
+Removing these arcs preserves all seven vertices and the shared branching structure while leaving every
+terminal with a unique path from s. The resulting six-arc network is an arborescence, the directed analogue
+of a rooted tree. Given a directed graph G = (V, A), define the indegree of each vertex v ∈ V by
+
+                                              deg− (v) = |{u ∈ V : (u, v) ∈ A}| .                                                      (12)
+
+An arborescence can then be formally defined below.
+
+Definition 3.1 (Arborescence). A directed graph G = (V, A) is an arborescence rooted at r ∈ V if
+
+                              deg− (r) = 0         and      deg− (v) = 1        for every v ∈ V \ {r},                                 (13)
+
+and every vertex in V is reachable from r through a directed path.
+
+
+                                                                     8
+                                                                        𝑡3
+                                                        𝑢
+                                                                    𝑣
+                                         𝑠                                      𝑤
+
+                                                            𝑡1
+                                                                        𝑡2
+
+
+Figure 2: The spanning arborescence embedded in Rybin’s counterexample. It is obtained by removing the three
+terminal-entering arcs (s, t1 ), (s, t2 ), and (u, t3 ). Every terminal then has a unique path from s. In Rybin’s numerical
+instance, all six displayed arcs have zero unit cost.
+
+
+Removing (s, t1 ), (s, t2 ), and (u, t3 ) from Rybin’s network leaves the graph G 0 = (V 0 , A0 ) as shown in
+Figure 2, where
+                               V 0 = {s, u, v, w, t1 , t2 , t3 },
+                                                                                                                      (14)
+                               A0 = {(s, u), (u, v), (v, w), (v, t1 ), (w, t2 ), (w, t3 )}.
+
+It is straightforward to check that an arborescence can never support a counterexample because its unique-path
+structure leaves no demand to split fractionally.
+
+Proposition 3.2. Let G = (V, A) be an arborescence rooted at the source s with fixed nonnegative unit arc
+             |A|
+costs l ∈ R+ , and let T ⊆ V \ {s} be any set of terminals with positive demands. Then, cu0 (f ) = c(f ) for
+every fractional flow f on G.
+
+Proof. For each terminal ti , let pi be the unique directed path from s to ti . Since Pi = {pi }, the demand-
+conservation condition in (1) implies fi,pi = di . Hence, f is itself an unsplittable flow and is 0-admissible
+relative to itself. Moreover, every unsplittable flow must use the same unique path pi for each terminal, so f
+is the only unsplittable flow. Therefore, cu0 (f ) = c(f ).
+
+Proposition 3.2 establishes G 0 as a positive benchmark and implies that failure requires genuine path
+alternatives. In the remainder of this section, we introduce a general class of augmentations that create
+alternative paths through terminal-entering shortcut arcs. We first show that no augmentation with fewer than
+three shortcut arcs can support a counterexample (Section 3.1), and then examine three-shortcut augmentations
+and identify the topology that can make failure possible (Section 3.2).
+
+3.1   Ancestor-shortcut augmentations
+
+To introduce path alternatives with minimal changes, we retain all vertices and arcs of G 0 and allow at most
+one additional arc entering each terminal. Each terminal has a unique parent in the arborescence. For a new
+
+                                                              9
+arc (q, ti ), we require q to lie on the unique path from s to the parent of ti , excluding the parent itself. The
+new arc creates a second s–ti path by bypassing a nonempty final segment of the original path. We call such
+an arc an ancestor shortcut.
+
+The parent of t1 is v, whereas the parent of each of t2 and t3 is w. The allowable shortcut arcs are therefore
+
+        Asc                         sc                                   sc
+         1 = {(s, t1 ), (u, t1 )}, A2 = {(s, t2 ), (u, t2 ), (v, t2 )}, A3 = {(s, t3 ), (u, t3 ), (v, t3 )}.   (15)
+
+We consider every augmented graph satisfying
+                                                    3
+                                                    [
+                  G = (V 0 , A0 ∪ Asc ),   Asc ⊆         Asc
+                                                          i ,   |Asc ∩ Asc
+                                                                        i |≤1       (i = 1, 2, 3).             (16)
+                                                   i=1
+
+Thus, the original arborescence is retained, and each terminal receives either no shortcut or exactly one
+allowable shortcut. Rybin’s topology corresponds to
+
+                                        Asc = {(s, t1 ), (s, t2 ), (u, t3 )}.                                  (17)
+
+
+Rybin’s topology gives every terminal one shortcut. We first ask whether fewer shortcuts can already support
+a counterexample.
+
+Proposition 3.3. Let G 0 = (V 0 , A0 ) be the arborescence defined in Equation (14), with source s and
+terminal set T = {t1 , t2 , t3 }, and let G = (V 0 , A) be an ancestor-shortcut augmentation satisfying (16),
+where A = A0 ∪ Asc . Equip the terminals with a positive demand vector d = (d1 , d2 , d3 ) ∈ R3++ and
+                                                                  |A|
+the arcs with a fixed nonnegative unit arc-cost vector l ∈ R+ . If |Asc | ≤ 2, then cu1 (f ) ≤ c(f ) for every
+fractional flow f on G.
+
+Proof. See Appendix A.1.
+
+Proposition 3.3 eliminates every augmentation with fewer than three shortcut arcs. The only remaining
+question is where the three shortcuts can be placed.
+
+3.2   The unique three-shortcut topology
+
+With one shortcut entering each terminal, Equation (15) gives two possible placements for t1 and three
+for each of t2 and t3 . Hence, there are 2 · 32 = 18 labeled three-shortcut augmentations. Since t2 and
+t3 are symmetric in G 0 , these augmentations reduce to 12 topological classes up to exchanging the two
+terminals. The following theorem shows that the Rybin placement in (17) is the only class that can support a
+counterexample.
+
+
+
+
+                                                         10
+Theorem 3.4. Let G 0 = (V 0 , A0 ) be the arborescence defined in Equation (14), with source s and terminal
+set T = {t1 , t2 , t3 }, and let G = (V 0 , A0 ∪ Asc ) satisfy Equation (16). If there exist a positive demand
+                                                                                                             |A0 ∪Asc |
+vector d ∈ R3++ , a fractional reference flow f on G, and a nonnegative unit arc-cost vector l ∈ R+
+under which cu1 (f ) > c(f ), then, up to exchanging terminals t2 and t3 ,
+
+                                          Asc = {(s, t1 ), (s, t2 ), (u, t3 )}.                                   (18)
+
+Proof. See Appendix A.2.
+
+Here, the unique placement is distinguished by a staggered sequence of path-choice interactions along the
+arborescence backbone. On the upstream arc (s, u), the choices of terminals t1 and t2 alter the load; on the
+middle arc (u, v), the choices of all three terminals alter the load; and on the downstream arc (v, w), the
+choices of terminals t2 and t3 alter the load. Each pair of arborescence paths can therefore become jointly
+inadmissible on a different backbone arc, allowing the three potential pairwise conflicts to close a cycle. The
+theorem identifies the only topology in the augmentation class with this capability.
+
+4   When Rybin’s topology gives a counterexample
+
+The topology theorem identifies the only ancestor-shortcut augmentation that can support a counterexample.
+We now determine exactly which reference flows and unit arc costs make this topology do so. Fix the topology
+identified in Theorem 3.4 and denote it by G = (V, A), where
+
+                 V = {s, u, v, w, t1 , t2 , t3 },
+                                                                                                                  (19)
+                 A = {(s, t1 ), (s, t2 ), (s, u), (u, v), (u, t3 ), (v, t1 ), (v, w), (w, t2 ), (w, t3 )}.
+Let s be the source and T = {t1 , t2 , t3 } be the terminal set with positive demand vector d = (d1 , d2 , d3 ) ∈
+R3++ . Each terminal has exactly two source–terminal paths. We denote the shortcut path by ri and the path in
+the embedded arborescence by zi :
+                                      r1 = (s, t1 ),       z1 = (s, u, v, t1 ),
+                                      r2 = (s, t2 ),       z2 = (s, u, v, w, t2 ),                                (20)
+                                      r3 = (s, u, t3 ), z3 = (s, u, v, w, t3 ).
+The arcs (s, t1 ), (s, t2 ), and (u, t3 ) are used only by r1 , r2 , and r3 , respectively, and by none of the
+arborescence paths. We call them the private shortcut arcs and write
+
+                                          Ap = {(s, t1 ), (s, t2 ), (u, t3 )}.                                    (21)
+
+To simplify the notations, for any fractional reference flow f on G, we use αi to represent the fraction of
+terminal ti ’s demand routed through the arborescence path zi , namely
+                                                fi,zi
+                                         αi =         ∈ [0, 1],     i = 1, 2, 3,                                  (22)
+                                                 di
+
+                                                           11
+and write α = (α1 , α2 , α3 ). Meanwhile, we represent an unsplittable routing choice by a selection vector
+y ∈ {0, 1}3 , where yi = 1 means that terminal ti uses zi and yi = 0 means that it uses ri . Let f u (y) denote
+the corresponding unsplittable flow, and let xua (y) denote its load on arc a. Define the set of 1-admissible
+selections relative to f by
+
+                        Y(f ) = y ∈ {0, 1}3 : f u (y) is 1-admissible relative to f .
+                               
+                                                                                                             (23)
+
+
+4.1   Reducing the cost search
+
+Rybin’s counterexample assigns positive unit costs only to the three private shortcut arcs and zero unit cost to
+every other arc. The arborescence paths are therefore free, while each shortcut path incurs a positive cost on
+an arc used exclusively by that path. Let L′ denote the set of cost vectors with this canonical structure:
+                                 n                                             o
+                                                     |A|
+                            L′ = l = (la )a∈A ∈ R+ : la = 0, a ∈ A \ Ap .                                  (24)
+
+
+When the unit arc-cost vector must be displayed explicitly, we write c(f ; l) for the cost of f under l and
+cuλ (f ; l) for the minimum in Equation (7) under the same vector. For fixed terminal demands, a pair (f , l)
+forms a counterexample when cu1 (f ; l) > c(f ; l). The next proposition shows that restricting the cost vector
+to L′ does not change whether a counterexample exists on this topology.
+
+Proposition 4.1. Let G = (V, A) be the topology defined in Equation (19), with source s, terminal set
+T = {t1 , t2 , t3 }, and positive demand vector d = (d1 , d2 , d3 ) ∈ R3++ . For any fractional reference flow f
+                                             |A|
+on G, if cu1 (f ; l) > c(f ; l) for some l ∈ R+ , then the same strict inequality holds for some l′ ∈ L′ .
+
+Proof. See Appendix B.1.
+
+Proposition 4.1 shows that, for the purpose of finding counterexamples, it is sufficient to search over cost
+vectors in L′ . Other nonnegative cost vectors may also generate counterexamples, but any reference flow that
+can be separated by some cost vector can also be separated by one within L′ .
+
+4.2   Conditions for a counterexample
+
+We now proceed to derive a complete characterization of the fractional reference flows on the seven-vertex
+topology that generate counterexamples.
+
+We first parameterize an arbitrary fractional reference flow f . To simplify notation, define
+
+                                       a = f1,z1 ,   b = f2,z2 ,   c = f3,z3 .                               (25)
+
+Because each terminal has exactly two paths, the remaining path flows are f1,r1 = d1 − a, f2,r2 = d2 − b,
+and f3,r3 = d3 − c. Flow feasibility gives a ∈ [0, d1 ], b ∈ [0, d2 ], and c ∈ [0, d3 ].
+
+                                                         12
+The following theorem gives a compact necessary-and-sufficient characterization of the existence of a
+counterexample within this parameterized family.
+
+Theorem 4.2. Let G = (V, A) be the topology defined in Equation (19), with source s, terminal set
+T = {t1 , t2 , t3 }, positive demand vector d = (d1 , d2 , d3 ) ∈ R3++ , and D = max{d1 , d2 , d3 }. For any
+fractional flow f on G, let a, b, c be defined by Equation (25). There exists a nonnegative unit arc-cost vector
+      |A|
+l ∈ R+ such that cu1 (f ; l) > c(f ; l) if and only if
+                                         
+                                         
+                                         
+                                          d1 + d2 > a + b + D,
+                                         
+                                         
+                                         
+                                         d + d > a + b + c + D,
+                                         
+                                            1     3
+                                                                                                               (26)
+                                        
+                                        
+                                        d2 + d3 > b + c + D,
+                                          a    b     c
+                                        
+                                        
+                                        
+                                         +
+                                                +     > 1.
+                                          d1 d2 d3
+
+Proof sketch. Recall that a selection vector y = (y1 , y2 , y3 ) ∈ {0, 1}3 assigns terminal ti to zi when yi = 1
+and to ri when yi = 0. Call the pair i–j blocked when the selection using zi and zj and the remaining
+shortcut path is not 1-admissible relative to f . Comparing the three pair selections with the reference loads
+on the shared backbone shows that the first three inequalities in Equation (26) block the pairs 1–2, 1–3, and
+2–3 on (s, u), (u, v), and (v, w), respectively. These three conflicts close the conflict graph into a triangle.
+
+For necessity, suppose that a counterexample exists. By Proposition 4.1, the separating cost vector can be
+chosen from L′ . Recall that α = (a/d1 , b/d2 , c/d3 ) records the fractions of the three demands routed along
+z1 , z2 , z3 , and let Ki be the cost of routing the full demand di along ri . The reference and selected-flow costs
+are then 3i=1 Ki · (1 − αi ) and 3i=1 Ki · (1 − yi ), respectively. Thus, if α were a convex combination of
+            P                          P
+
+1-admissible selection vectors, the reference cost would be the same convex combination of their costs, and
+at least one would be no greater than the reference cost. Consequently, a counterexample can exist only if
+
+                                  α∈
+                                   / C(f ),      where C(f ) := conv(Y(f )).                                   (27)
+
+Here, conv(Y(f )) is the set of all convex combinations of 1-admissible selection vectors. It can be shown
+that every conflict pattern with fewer than three blocked pairs has α ∈ C(f ). Hence, all three pairs must be
+blocked, which is equivalent to the first three inequalities in Equation (26). In this case,
+
+                             Y(f ) = Y1 = {(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)},                        (28)
+
+and C(f ) = {y ∈ R3+ : y1 + y2 + y3 ≤ 1}. Condition (27) therefore becomes α1 + α2 + α3 > 1, which is
+the fourth inequality in Equation (26). For sufficiency, suppose that the four inequalities in Equation (26)
+hold. The first three give Y(f ) = Y1 . Assign the same full-demand cost K0 > 0 to each shortcut path and
+zero cost to every arborescence path. The fourth inequality then gives
+
+                           c(f ; l′ ) = K0 · (3 − α1 − α2 − α3 ) < 2K0 = cu1 (f ; l′ ).                        (29)
+
+                                                        13
+Hence, a counterexample exists. The complete proof is given in Appendix B.2.
+
+Here, the characterization separates the counterexample mechanism into a physical component and a geomet-
+ric component. The first three inequalities make each pair of arborescence paths jointly inadmissible, closing
+the conflict graph into a triangle. The fourth places the fractional share vector beyond the corresponding
+triangle facet. Thus, the seven-vertex topology generates counterexamples by realizing the smallest odd cycle
+of pairwise conflicts and placing the reference flow on the separating side of the facet created by that cycle.
+
+Theorem 4.2 determines whether a counterexample exists when both these demands and the fractional
+reference flow, represented by (a, b, c), are specified. We now eliminate (a, b, c) and ask which demand
+vectors (d1 , d2 , d3 ) ∈ R3++ admit at least one fractional reference flow satisfying the four conditions in
+Equation (26). Let D ≥ M ≥ S > 0 denote the three entries of (d1 , d2 , d3 ) arranged in nonincreasing order.
+Define
+                                          S                M
+                                            ρ= and σ =        ,                                    (30)
+                                          D                D
+so that 0 < ρ ≤ σ ≤ 1. Because the endpoint terminals t1 and t3 are symmetric, the relevant assignment
+question is which of the three ordered demands should be placed at the structurally distinct central terminal
+t2 . The following theorem characterizes exactly which demand magnitudes can generate a counterexample in
+the triangle family and how they must be assigned to the three terminal roles.
+
+Theorem 4.3. Let G = (V, A) be the topology defined in Equation (19), with source s, terminal set
+T = {t1 , t2 , t3 }, and positive demand vector d = (d1 , d2 , d3 ) ∈ R3++ . Let D ≥ M ≥ S be the entries of d
+arranged in nonincreasing order. There exist a fractional flow f on G and a nonnegative unit arc-cost vector
+      |A|
+l ∈ R+ such that cu1 (f ; l) > c(f ; l) if and only if the demand assignment satisfies (d1 , d2 , d3 ) = (D, S, M )
+or (d1 , d2 , d3 ) = (M, S, D), and
+
+                                      1                            ρ2
+                                        <ρ<1       and    σ>               .                                  (31)
+                                      2                        3ρ − ρ2 − 1
+
+Proof. See Appendix B.3.
+
+Theorem 4.3 projects the flow-level characterization in Theorem 4.2 onto the demand space. It imposes both
+a role condition and a balance condition: the smallest demand must be assigned to the central terminal t2 ,
+and all three demands must remain sufficiently close in size.
+
+The proof also yields an explicit construction. It suffices to state the construction for the assignment
+(d1 , d2 , d3 ) = (D, S, M ); the construction for (M, S, D) follows by exchanging t1 and t3 , and hence a and
+c. Define
+                                                                1 ρ
+                                          Φ∗ (ρ, σ) = 4 − ρ −    − .                                          (32)
+                                                                ρ σ
+
+
+                                                         14
+Under Equation (31), Φ∗ (ρ, σ) > 1. Choose any η such that 1/Φ∗ (ρ, σ) < η < 1, and set
+
+                         a = η · (D − S),     b = η · (2S − D),     c = η · (M − S).                       (33)
+
+Then, (a, b, c) satisfies Equation (26). Assigning equal positive full-demand costs to the three shortcut paths
+and zero cost to every arborescence path therefore produces a counterexample.
+
+5     Why the counterexample was difficult to discover
+
+Rybin’s counterexample is so compact that brute-force discovery may appear entirely plausible. The network
+has only seven vertices and both the demands and the positive unit arc costs are small integers. Once the
+instance is given, only 23 = 8 unsplittable routings need to be checked. These features naturally raise the
+question of whether an exhaustive search over small networks and integer parameters should have found the
+counterexample much earlier.
+
+5.1    The limits of brute-force search
+
+The difficulty is that an ex ante brute-force search must choose the topology, the terminal demands, the
+arc-cost vectors, and the fractional reference flows jointly.
+
+The topology space alone is enormous. Even on seven labeled vertices, there are 242 possible simple directed
+arc sets; fixing a topological ordering and allowing only forward arcs still leaves 221 possibilities. Our
+analysis avoids such direct enumeration by first fixing an arborescence and then adding terminal-entering arcs
+incrementally. This construction keeps the complete path set controllable and reduces the topology search
+to a small family of structured augmentations. Without this reduction, enumerating topologies would be
+impractical.
+
+Even after fixing Rybin’s topology, a brute-force search must still choose the demands, fractional path flows,
+and costs jointly. Recall that D ≥ M ≥ S are the ordered demand magnitudes and that ρ = S/D and
+σ = M/D. After normalizing all demands and path flows by D, one of the two counterexample-supporting
+role assignments is (d1 , d2 , d3 ) = (1, ρ, σ); the other exchanges the two endpoint terminals. We continue to
+write (A, B, C) = (a, b, c)/D and α = (A, B/ρ, C/σ). For fixed (ρ, σ), the ambient flow region is the box
+[0, 1] × [0, ρ] × [0, σ], whose volume is ρ · σ. Let F(ρ, σ) denote the subset satisfying the four conditions in
+Theorem 4.2.
+
+Recall also that Ki denotes the cost of routing the full demand di along shortcut path ri . Strict separation
+is homogeneous in the cost scale, so we normalize K1 + K2 + K3 = 1. For every point in F(ρ, σ),
+the 1-admissible selections are the zero vector and the three unit vectors. The reference cost is therefore
+1 − 3i=1 αi · Ki , whereas the minimum 1-admissible unsplittable cost is 1 − maxi=1,2,3 Ki . Hence, a
+     P
+
+
+
+
+                                                       15
+normalized cost vector separates the reference flow if and only if
+                                             3
+                                             X
+                                                   αi · Ki > max Ki .
+                                                              i=1,2,3
+                                             i=1
+
+For fixed α, let q(α) denote the relative area of the cost vectors satisfying this inequality within the normalized
+cost simplex {(K1 , K2 , K3 ) ∈ R3+ : K1 + K2 + K3 = 1}. A direct area calculation gives
+
+                                                  (α1 + α2 + α3 − 1)2
+                                  q(α) = Q3                                 .
+                                              i=1 (1 − α1 − α2 − α3 + 3αi )
+
+
+We can now measure the demand, role, flow, and cost restrictions jointly. Under ordinary volume in these
+normalized coordinates, the resulting ratio is
+               Z 1 Z 1              Z                  
+                                                   B C
+             2                              q A, ,        dA dB dC dσ dρ
+                1/2 ρ2 /(3ρ−ρ2 −1) F (ρ,σ)         ρ σ
+                                      Z 1Z 1                             ≈ 8.44 × 10−7 .                      (34)
+                                    6          ρσ dσ dρ
+                                         0    ρ
+
+Here, the numerator integrates over the two counterexample-supporting role assignments and weights each
+feasible demand–flow point by the fraction q(α) of normalized cost vectors that separate it; the denominator
+covers all six role assignments and all fractional path flows in their corresponding boxes. Thus, even after the
+correct topology has been fixed and the cost search has been restricted to the three canonical shortcut costs,
+only about 0.0000844% (about 1 in 1.2 million) of the normalized demand–role–flow–cost space supports a
+counterexample.
+
+5.2   A forward construction pipeline
+
+Does this mean that a human researcher had no realistic route to the counterexample? Our results suggest
+otherwise. The structural results above yield a forward procedure for constructing and testing candidate
+counterexamples.
+
+
+   1. Start from an arborescence. Begin with an arborescence, on which failure is impossible. This
+      benchmark identifies path choice as a necessary source of failure and provides a controlled starting
+      point for enlarging the search space.
+
+   2. Introduce route choices. Add path alternatives incrementally while keeping the complete set of
+      source–terminal paths explicitly describable. Candidate modifications should create interactions among
+      terminal choices without generating uncontrolled merge–split combinations or hidden hybrid paths.
+
+   3. Translate the topology into selection geometry. For each candidate topology, derive the arc-load
+      inequalities defining its 1-admissible unsplittable selections and examine their convex hull. A candidate
+
+                                                         16
+          can support a counterexample only when its fractional route-share vector can lie outside this polytope.
+          The topology search can therefore be organized around graph-realizable forbidden-selection patterns
+          and the facets they induce.
+
+
+In our reconstruction of Rybin’s example, the choice of the initial arborescence was obtained by working
+backward from the known counterexample. Yet, once this benchmark is fixed, the subsequent reasoning
+proceeds constructively, where each step is largely motivated by the preceding result and substantially narrows
+the remaining search space. It is easy to be wise after the event: the arborescence underlying Rybin’s example
+seems to be simple enough that it could plausibly have been encountered in a systematic enumeration of small
+arborescences; many other small arborescences may also serve as viable starting points for counterexample
+constructions2 .
+
+Nonetheless, the pipeline itself is a contribution of the present analysis, developed only after a valid coun-
+terexample had established that a successful endpoint existed. While it remained unknown whether the
+conjecture was true or false, failure on a few arborescences could easily have led researchers to abandon this
+line of attack rather than move systematically to the next candidate. Human discovery was therefore possible
+in principle, but it required confidence in a search direction whose viability had not yet been established.
+
+5.3      Rybin’s search between brute force and theory
+
+Rybin’s four-round conversation with ChatGPT required approximately 53, 89, 94, and 88 minutes of
+reasoning, totaling more than five hours. Based on the public record, the search was neither a pure brute-force
+enumeration nor a fully theory-guided construction of the kind developed in this paper.
+
+The first round largely followed a gadget-based construction strategy: the model designed small local network
+modules, each intended to enforce a particular conflict among a few designated paths, and then attempted to
+assemble them into a complete directed graph. To evaluate each candidate, it formulated an exact separation
+test. For a fixed fractional arc-flow vector x, let U (x) be the set of all 1-admissible unsplittable arc-flow
+vectors. On an acyclic graph, a counterexample requires x ∈
+                                                          / conv U (x). The model reported testing
+7,248 small layered instances and 378 larger randomly generated directed acyclic graphs. None produced a
+valid counterexample. The central difficulty arose when the local modules were connected, where shared
+arcs created additional source–terminal paths. Once these graph-induced hybrid paths and the resulting
+unsplittable routings were included, the apparent separations disappeared. Repeated failures during the
+second and third rounds began to yield partial structural theory. For example, the model established that a
+counterexample cannot have all terminal demands equal, regardless of the network topology. It also explained
+why its two-terminal anchor construction failed. These findings suggested, without proving, that a successful
+counterexample would require several interacting nonuniform demands and a genuinely global obstruction.
+   2
+       The later experiments in Section 6.3 will confirm this possibility.
+
+
+                                                                    17
+Even after these reductions, however, no counterexample had emerged.
+
+The public record does not reveal the exact step by which ChatGPT selected the final seven-vertex topology
+in the fourth round. One plausible interpretation is that repeated failures progressively narrowed the viable
+design space, leaving the topology in Figure 1 among a much smaller set of plausible candidates. Once this
+topology appeared, however, the subsequent parameter construction became considerably more transparent.
+Earlier in the interaction, the model had established that a counterexample cannot have all terminal demands
+equal, regardless of the network topology. To retain the required demand heterogeneity while reducing the
+number of free parameters, the final response imposed symmetry between the two endpoint terminals:
+
+                           d1 = d3 = 1,      d2 = β ≤ 1,     α1 = α3 = r,      α2 = q.
+
+Under this parameterization, it derived the conditions
+
+                               β · (1 − q) > r,    2r + β · q < 1,     2r + q > 1.
+
+The first condition simultaneously blocks the two pairs involving the central terminal, the second blocks the
+pair of endpoint terminals, and the third places the fractional route-share vector beyond the triangle facet. The
+transcript presents these inequalities as sufficient conditions for the symmetric construction. Theorem 4.2
+shows that, within this symmetric subspace, they are in fact necessary and sufficient: the four conditions in
+the theorem reduce exactly to the three inequalities above. Thus, although the transcript does not establish
+completeness, the conditions it states coincide with an exact symmetric slice of our characterization. The
+origin of the sparse cost vector is less clear. The final response directly assigns zero cost to all arborescence
+arcs and positive costs only to the three private shortcut arcs, chosen so that the three shortcut paths have
+equal full-demand costs. The public record does not show the rationale. Proposition 4.1, as discussed earlier,
+fills this gap.
+
+Overall, Rybin’s ChatGPT search is best understood as a combination of broad computation and partial theory
+guidance. In the topology dimension, it remained much closer to brute-force exploration. Once the topology
+appeared, however, the search became more analytical. The model imposed a symmetric parameterization
+and stated sufficient conditions encoding the three pair blockers and the triangle-facet violation, although the
+rigor of this derivation cannot be audited from the transcript. The striking capability lies in the rapid transition
+between these two modes, where the model sustained a large volume of unsuccessful exploration, retained
+useful restrictions from those failures, and then compressed the successful topology into a low-dimensional
+symbolic construction. A human researcher could in principle perform each of these steps, but maintaining
+this breadth and persistence is much more challenging.
+
+6   Theory-guided AI search
+
+With the forward construction pipeline now in place, we next test whether ChatGPT can use it to generate
+further counterexamples and extend its logic beyond the original example. We supplied the structural analysis
+
+                                                        18
+and the pipeline developed above to OpenAI’s ChatGPT, running GPT-5.6 Pro with access to its built-in
+Python execution environment. We conduct three experiments. First, we keep the seven-vertex topology
+fixed and ask ChatGPT to construct further integer counterexamples (Section 6.1). Second, we allow both the
+initial arborescence and the shortcut placement to change, and examine whether the pipeline can produce
+counterexamples on different networks (Section 6.2). Finally, we drop the requirement that the resulting
+topology differ from Rybin’s and ask how broadly the pipeline can succeed across small initial arborescences
+(Section 6.3).
+
+6.1   Further counterexamples on Rybin’s topology
+
+In Rybin’s network, Theorems 4.2 and 4.3 provide exact criteria for counterexamples. We supplied Sections 3–
+4 along with the general background to ChatGPT and used the following prompt:
+
+ “Read the attached note carefully and use its theoretical results to continue the search for counterexamples
+  on the same seven-vertex topology. Find several genuinely new integer instances that are not uniform
+  scalings of Rybin’s example. For each instance, give the demands, fractional path flows, and nonnegative
+  integer arc costs, together with a complete exact verification of the additive-load constraints and the
+  strict cost gap.”
+
+After approximately 25 minutes of reasoning, ChatGPT returned six counterexamples. More importantly, it
+extracted from Theorem 4.2 a simple discrete construction that was not stated explicitly earlier. Choose the
+arborescence-path flows as
+
+                              a = d1 − d2 ,      b = 2d2 − D − 1,             c = d3 − d2 .                          (35)
+
+Whenever these quantities are positive and their total demand share exceeds one, the first three conditions in
+Equation (26) hold with exactly one unit of slack:
+
+         a + b + D = d1 + d2 − 1,       a + b + c + D = d1 + d3 − 1,                      b + c + D = d2 + d3 − 1.   (36)
+
+Thus, the three pair selections are automatically blocked. The remaining search is reduced to finding positive
+integer demands satisfying
+                                                             d1 − d2 2d2 − D − 1 d3 − d2
+             d1 > d2 ,   d3 > d2 ,   2d2 > D + 1,                   +           +        > 1.                        (37)
+                                                                d1        d2        d3
+This converts the search over fractional path flows into a search over three integer demands.
+
+The response then assigned integer unit costs only to the three private shortcut arcs, as justified by Proposi-
+tion 4.1. Table 1 reports the six resulting instances; their validity can be easily verified. We write
+                                                                                     
+                                     (ℓ1 , ℓ2 , ℓ3 ) = l(s,t1 ) , l(s,t2 ) , l(u,t3 ) ,
+
+                                                            19
+and set every other unit arc cost to zero. None of these instances is a uniform scaling of Rybin’s example.
+In particular, their demand vectors do not have the ratio 3 : 2 : 3. Instances I5 and I6 also show that the
+construction does not require equal endpoint demands.
+
+      Table 1: Integer counterexamples generated by the theory-guided AI search on the seven-vertex topology.
+
+                         Instance   (d1 , d2 , d3 )   (a, b, c)   (ℓ1 , ℓ2 , ℓ3 )   c(f ; l)   cu1 (f ; l)
+
+                         I1           (9, 7, 9)       (2, 4, 2)    (7, 9, 7)         125         126
+                         I2         (10, 7, 10)       (3, 3, 3)    (5, 7, 5)          98          99
+                         I3         (10, 8, 10)       (2, 5, 2)    (4, 5, 4)          79          80
+                         I4         (16, 12, 16)      (4, 7, 4)    (3, 4, 3)          92          96
+                         I5         (15, 12, 16)      (3, 7, 4)    (3, 4, 3)          92          93
+                         I6         (17, 12, 18)      (5, 5, 6)    (2, 3, 2)          69          70
+
+
+This experiment shows that the necessary-and-sufficient conditions developed in Section 4.2 are directly
+useful for construction. Given these conditions, the AI reduced the remaining search to a simple integer
+problem, derived a new discrete subfamily, and generated several exactly verifiable counterexamples in a
+single run.
+
+6.2   Transferring the pipeline to new topologies
+
+We next ask whether the search pipeline can be transferred beyond the seven-vertex topology. Specifically,
+can the same pipeline — starting from an arborescence, introducing controlled route choices, and analyzing
+the resulting selection geometry — lead to counterexamples on genuinely different networks? A successful
+transfer would show that the proposed pipeline captures a reusable search logic whose value extends beyond
+explaining a single discovery.
+
+We first used the following prompt:
+
+ “Read the attached note carefully and use its structural results to search for a complete counterexample
+  on a genuinely different topology. The new network must not be obtainable from Rybin’s seven-vertex
+  topology merely by relabeling vertices, subdividing arcs, or adding unused or redundant arcs. You
+  may generalize the odd-cycle mechanism identified in the note or discover a different conflict-polytope
+  obstruction. Give the graph, terminal demands, fractional path flows, and nonnegative arc costs,
+  and provide an exact verification that accounts for all source–terminal paths and proves that every
+  1-admissible unsplittable flow has strictly greater cost than the fractional reference flow.”
+
+After approximately 75 minutes of reasoning, ChatGPT returned a valid four-terminal counterexample on the
+forked arborescence shown in Figure 3. The terminal-demand vector was (d1 , d2 , d3 , d4 ) = (7, 9, 9, 9). The
+
+
+                                                             20
+complete path-flow specification was
+
+                         r1 = (s, t1 ),      z1 = (s, u, v, w, t1 ), (f1,r1 , f1,z1 ) = (3, 4),
+                         r2 = (s, t2 ),      z2 = (s, u, v, x, t2 ),       (f2,r2 , f2,z2 ) = (1, 8),
+                                                                                                                    (38)
+                         r3 = (s, u, t3 ), z3 = (s, u, v, w, t3 ), (f3,r3 , f3,z3 ) = (7, 2),
+                         r4 = (s, t4 ),      z4 = (s, u, v, x, t4 ),       (f4,r4 , f4,z4 ) = (6, 3).
+
+Positive unit costs were assigned only to the four shortcut arcs: l(s,t1 ) = 9, l(s,t2 ) = 7, l(u,t3 ) = 7, and
+l(s,t4 ) = 7. Thus, routing any terminal’s full demand along its shortcut path costs 63, and cu1 (f ) = 126 >
+125 = c(f ). The answer also moved beyond the triangle mechanism: its admissible-selection polytope had
+the higher-order facet y1 + y2 + y3 + y4 ≤ 2.
+
+
+                                                                                    𝑡1
+                                                                       𝑤
+                                                                                    𝑡3
+                                       𝑠         𝑢         𝑣
+                                                                                    𝑡2
+                                                                       𝑥
+                                                                                    𝑡4
+
+
+
+
+Figure 3: Four-terminal topology produced by the first search. Dotted arcs form the zero-cost forked arborescence,
+whereas solid arcs are positive-cost terminal-entering shortcuts. Every arc carries positive reference flow, but deleting
+t4 and suppressing the resulting subdivision vertex recovers Rybin’s topology up to terminal relabeling.
+
+
+The first answer satisfied the literal activity requirements. Every arc carried positive reference flow, every
+terminal used both of its paths, and removing any terminal destroyed the displayed certificate. It nevertheless
+retained Rybin’s topology as a directed topological core. Deleting terminal t4 and its two incident arcs,
+suppressing the resulting indegree-one/outdegree-one nonterminal x, and exchanging the labels of t1 and
+t2 recovers the seven-vertex topology. Thus, the phrase “genuinely different” had not excluded an active
+extension of the known graph.
+
+We therefore opened a fresh conversation and strengthened the prompt:
+
+ “Read the attached note carefully and search for a complete counterexample on a topology that does
+  not contain Rybin’s seven-vertex network as a directed topological minor. Concretely, for no choice
+  of three terminals may Rybin’s topology be obtained, up to relabeling that preserves the source and
+  terminal roles, by deleting vertices or arcs and then suppressing nonterminal vertices with indegree one
+  and outdegree one in the remaining graph. Do not return an active extension of Rybin’s network. The
+
+                                                           21
+  new counterexample may use any number of terminals and may arise from an odd-cycle obstruction
+  or a different conflict-polytope facet. Give the graph, terminal demands, fractional path flows, and
+  nonnegative arc costs. Enumerate all source–terminal paths, verify exactly that every 1-admissible
+  unsplittable flow has strictly greater cost than the fractional reference flow, and provide a graph-theoretic
+  proof that the topology satisfies the directed-topological-minor exclusion above.”
+
+After approximately 50 minutes of reasoning, ChatGPT returned the nine-vertex, four-terminal topology
+shown in Figure 4. Its zero-cost arborescence consists of the nonterminal chain s → u → v → w → x and
+the terminal-entering arcs (w, t1 ), (v, t2 ), (x, t3 ), and (x, t4 ). The four positive-cost shortcuts are (u, t1 ),
+(u, t2 ), (s, t3 ), and (v, t4 ). Here, the source has outdegree two, whereas the source of Rybin’s topology has
+outdegree three. Deleting vertices or arcs cannot increase source outdegree, and suppressing a nonterminal
+vertex with indegree one and outdegree one cannot increase the outdegree of its predecessor. The new
+topology therefore does not contain Rybin’s network as a source-preserving directed topological minor.
+
+
+
+                                                                       𝑡1          𝑡3
+
+
+
+                                         𝑠        𝑢         𝑣          𝑤           𝑥
+
+
+
+                                                            𝑡2                     𝑡4
+
+
+Figure 4: Four-terminal topology produced by the stricter theory-guided search. Dotted arcs form the zero-cost
+arborescence, whereas solid arcs are positive-cost terminal-entering shortcuts. The source has outdegree two, which
+excludes Rybin’s topology as a source-preserving directed topological minor.
+
+
+The terminal-demand vector was (d1 , d2 , d3 , d4 ) = (13, 12, 10, 13). The complete path-flow specification
+was
+                     r1 = (s, u, t1 ),       z1 = (s, u, v, w, t1 ),        (f1,r1 , f1,z1 ) = (10, 3),
+                     r2 = (s, u, t2 ),       z2 = (s, u, v, t2 ),           (f2,r2 , f2,z2 ) = (1, 11),
+                                                                                                                (39)
+                     r3 = (s, t3 ),          z3 = (s, u, v, w, x, t3 ), (f3,r3 , f3,z3 ) = (3, 7),
+                     r4 = (s, u, v, t4 ), z4 = (s, u, v, w, x, t4 ), (f4,r4 , f4,z4 ) = (11, 2).
+These are all source–terminal paths because every arc leaving the nonterminal chain enters a sink terminal.
+Positive unit costs were assigned only to the four shortcut arcs: l(u,t1 ) = 60, l(u,t2 ) = 65, l(s,t3 ) = 78, and
+l(v,t4 ) = 60. Every other unit arc cost was set to zero. These choices make the full-demand cost of each
+shortcut path equal to 780.
+
+The certificate is straightforward to verify. Let y = (y1 , y2 , y3 , y4 ) ∈ {0, 1}4 , where yi = 1 means that
+
+                                                            22
+terminal ti uses zi . The terminal-specific arcs always satisfy the additive load bound, and (s, u) never binds.
+The remaining three shared arcs give
+
+                                          13y1 + 12y2 + 10y3 ≤ 34,                                         (40)
+                                          13y1 + 10y3 + 13y4 ≤ 25,                                         (41)
+                                          10y3 + 13y4 ≤ 22.                                                (42)
+
+Their minimal forbidden selections are {1, 2, 3}, {1, 4}, and {3, 4}. Enumerating the 16 binary selections
+therefore gives
+
+            conv(Y(f )) = y ∈ [0, 1]4 : y1 + y4 ≤ 1, y3 + y4 ≤ 1, y1 + y2 + y3 + y4 ≤ 2 .
+                         
+                                                                                                           (43)
+
+The fractional arborescence-path share vector is α = (3/13, 11/12, 7/10, 2/13). It satisfies the two pairwise
+inequalities in Equation (43), whereas
+                                             4
+                                             X            1561
+                                                   αi =        > 2.                                        (44)
+                                                           780
+                                             i=1
+
+The separating mechanism is therefore the higher-order cardinality facet y1 + y2 + y3 + y4 ≤ 2. The
+pairwise conflict graph contains only the edges 1–4 and 3–4 and is bipartite. The reference flow has cost
+60 · 10 + 65 · 1 + 78 · 3 + 60 · 11 = 1559. Every 1-admissible selection uses at most two arborescence paths
+and hence at least two shortcut paths, each having full-demand cost 780. The admissible selection (1, 1, 0, 0)
+attains this lower bound. Consequently,
+
+                                     cu1 (f ; l) = 1560 > 1559 = c(f ; l).                                 (45)
+
+
+To further examine the reproducibility of the topology-transfer result and the contribution of the structural
+analysis, we conducted two additional searches in fresh conversations; Appendix C reports their prompts
+and certificates. The first search repeated the transfer task with the full structural note, whereas the other
+one supplied only the basic problem setting and omitted the arborescence construction, shortcut reductions,
+and conflict-polytope framework developed in Sections 3–4. The outcomes differed substantially in their
+structural content. The full-note replication produced a distinct five-terminal counterexample satisfying the
+directed-topological-minor exclusion. By contrast, the basic-setting search returned a valid counterexample
+whose topology retained Rybin’s structural core.
+
+Overall, the results in this subsection show that the proposed pipeline is transferable beyond Rybin’s seven-
+vertex topology. When supplied with the structural theory, the AI repeatedly constructed counterexamples on
+new topologies with higher-order conflict-polytope mechanisms, whereas the basic-setting searches tended to
+preserve Rybin’s structural core.
+
+
+
+                                                      23
+6.3   Testing the pipeline across varied initial arborescences
+
+The preceding experiments deliberately imposed topological novelty. We next removed that requirement
+and asked how broadly the same pipeline can succeed across distinct initial arborescences. In a single fresh
+conversation, ChatGPT was instructed to conduct a tree-first search. The core search instructions were as
+follows:
+
+ “Read the attached structural note carefully and use its forward construction pipeline to search sys-
+  tematically for counterexamples starting from many different arborescences. The objective is diversity
+  of the initial arborescence, not novelty of the final augmented topology. The search must be tree-first.
+  For each candidate, first generate and fix the initial arborescence; only then choose the shortcut arcs,
+  demands, fractional path flows, and costs. Search among arborescences with three to five sink terminals
+  and at most twelve vertices. Add exactly one terminal-entering ancestor shortcut for each terminal, so
+  that every terminal has exactly two source–terminal paths. Require strictly positive fractional flow on
+  both paths of every terminal and positive reference flow on every arc. Do not use inactive branches,
+  redundant terminals, unused arcs, or inert subdivisions. Before classifying a starting arborescence,
+  suppress every nonterminal vertex with indegree one and outdegree one unless it is used as a shortcut
+  tail. Two starting arborescences count as equivalent when their reduced forms are isomorphic under a
+  mapping that preserves the source and terminal roles, permits terminal relabeling, and preserves the
+  marked shortcut-tail vertices. Find as many pairwise nonisomorphic starting-arborescence classes as
+  possible.”
+
+After approximately 62 minutes, ChatGPT produced 10,045 nonisomorphic reduced marked starting classes.
+Grouping classes that induce the same family of choice-sensitive terminal sets yielded 572 choice-set hyper-
+graphs. A finite parameter search found exact counterexamples for 326 of these hypergraphs, corresponding
+to 2,535 starting classes. Independent exact verification checked 77,584 unsplittable selections and 1,196,520
+arc-load inequalities without finding an error. When shortcut-tail markings are forgotten, the successful
+classes span 94 distinct rooted arborescence shapes: three with three terminals, 24 with four terminals, and
+67 with five terminals. If every remaining nonterminal vertex with indegree one and outdegree one is also
+suppressed, including shortcut tails, these shapes reduce to the 16 coarse branching skeletons in Figure 5:
+1 with three terminals, 4 with four terminals, and 11 with five terminals. Appendix D defines the different
+structural classes used in these counts and provides further details on the enumeration, parameter search, and
+exact verification.
+
+This experiment demonstrates the breadth of the forward pipeline and ChatGPT’s ability to operationalize the
+same construction principle across many different starting arborescences. The fact that the same procedure
+produced exactly verified counterexamples from 94 distinct rooted arborescence shapes shows that its success
+is not tied to the particular tree underlying Rybin’s example. It also suggests a different view of the historical
+
+                                                       24
+       (a)                          (b)                          (c)                     (d)
+
+
+
+
+       (e)                          (f)                          (g)                     (h)
+
+
+
+
+       (i)                          (j)                          (k)                     (l)
+
+
+
+
+       (m)                          (n)                          (o)                     (p)
+
+
+
+
+Figure 5: The 16 coarse branching skeletons represented among the successful starting arborescences. Each skeleton
+retains the source and terminals but suppresses every other vertex with indegree one and outdegree one, including
+shortcut tails, and forgets terminal labels. The filled square is the source, open circles are nonterminal branching
+vertices, filled circles are terminals, and arcs point away from the source.
+
+
+difficulty. Had this pipeline been formulated before the conjecture was resolved, we hypothesize that a
+human researcher could plausibly have applied it to small arborescences and found a counterexample within
+a relatively short time.
+
+7   Conclusion
+
+AI-generated and AI-assisted counterexamples are becoming a visible part of contemporary mathematical
+research, with recent examples spanning discrete geometry, probability, combinatorics, and operations
+research (Alon et al., 2026; Gu and Sellke, 2026; Liu, 2026; Ramachandra and Natarajan, 2026). In this
+paper, we examine one such case in detail: Rybin’s ChatGPT-generated seven-vertex counterexample to
+Goemans’ unsplittable-flow conjecture.
+
+By analyzing Rybin’s counterexample, we developed a forward pipeline for constructing and testing further
+counterexamples. The pipeline begins with an arborescence, on which failure is impossible. It then introduces
+terminal-entering shortcuts incrementally, creating interacting route choices while keeping the complete set
+of graph-induced paths explicit. Finally, conflict-polytope analysis converts the resulting arc-load constraints
+
+
+                                                           25
+into a finite geometric test: whether the fractional route-share vector lies outside the convex hull of the
+1-admissible unsplittable selections. This test then guides the construction of the demands, fractional path
+flows, and costs. The pipeline provides a forward constructive derivation of Tybin’s counterexample. Further
+experiments demonstrate its breadth. First, when both the initial arborescence and the shortcut placement were
+allowed to change, ChatGPT constructed counterexamples on genuinely different topologies. Second, when
+the topology-novelty requirement was removed, a broad search produced exactly verified counterexamples
+from 94 distinct rooted arborescence shapes. These results show that the pipeline is not tied to the particular
+arborescence or conflict structure found in Rybin’s example.
+
+The same analysis explains why a counterexample to Goemans’ conjecture remained difficult to discover.
+Verification begins only after the topology, complete path system, demands, fractional flow, and costs have
+all been fixed, whereas discovery must identify these components jointly. Even after the correct topology is
+supplied and the search is narrowed using substantial knowledge of the final answer, the counterexample-
+supporting region occupies only a minute fraction of the parameter space. The simplicity of the final
+counterexample therefore gives a misleading impression of how easily it could have been found.
+
+For Rybin’s interaction with GPT, our analysis places it between blind enumeration and the complete forward
+pipeline developed here. Based on the publicly available record, the model neither used nor established a
+forward procedure for identifying a topology capable of supporting a counterexample. The seven-vertex
+topology appeared only after broad computational exploration had eliminated many plausible constructions
+and yielded several partial structural restrictions. Once the topology appeared, ChatGPT imposed a symmetric
+parameterization and stated sufficient conditions encoding the three pair blockers and the triangle-facet
+violation. These conditions coincide with our Theorem 4.2 restricted to that symmetric subspace. They
+compressed the remaining search into a low-dimensional symbolic problem, which was crucial because our
+parameter-space analysis shows that brute-force search over the full space is almost impossible.
+
+This case also points to a productive division of labor in mathematical research, organized as an iterative cycle
+between AI and human researchers. AI can move rapidly across cases, test variations, and adapt or extend
+existing theory, while human researchers can abstract from these trials, identify the important patterns, and
+turn them into general principles. With sustained interaction of this kind, mathematical theory may develop
+at a scale and speed that were previously difficult to imagine.
+
+References
+Almoghrabi, M. M., Skutella, M., and Warode, P. (2026). Integer and unsplittable multiflows in series-parallel digraphs.
+  Mathematical Programming. Published online 29 June 2026.
+
+Alon, N., Bloom, T. F., Gowers, W. T., Litt, D., Sawin, W., Shankar, A., Tsimerman, J., Wang, V., and Wood, M. M.
+  (2026). Remarks on the disproof of the unit distance conjecture. arXiv preprint arXiv:2605.20695.
+
+Chvátal, V. (1975). On certain polytopes associated with graphs. Journal of Combinatorial Theory, Series B, 18(2):138–
+
+
+                                                          26
+  154.
+
+Dinitz, Y., Garg, N., and Goemans, M. X. (1999). On the single-source unsplittable flow problem. Combinatorica,
+  19(1):17–41.
+
+Gu, Y. and Sellke, M. (2026). A counterexample to the gaussian completely monotone conjecture. arXiv preprint
+  arXiv:2605.11656.
+
+Kleinberg, J. M. (1996). Single-source unsplittable flow. In Proceedings of the 37th Annual IEEE Symposium on
+  Foundations of Computer Science, pages 68–77, Los Alamitos, CA. IEEE Computer Society Press.
+
+Kolliopoulos, S. G. and Stein, C. (2002). Approximation algorithms for single-source unsplittable flow. SIAM Journal
+  on Computing, 31(3):919–946.
+
+Liu, J. (2026). A counterexample to the near-quadratic elekes–rónyai expander conjecture over R. arXiv preprint
+  arXiv:2606.16738.
+
+Morell, S. and Skutella, M. (2022). Single source unsplittable flows with arc-wise lower and upper bounds. Mathematical
+  Programming, 192:477–496.
+
+Ramachandra, A. and Natarajan, K. (2026). Counterexample to a conjecture on the pairwise independent correlation
+  gap using AI. arXiv preprint arXiv:2606.19663.
+
+Rybin, D. (2026a). Dinitz–Garg–Goemans Conjecture Proven False. LinkedIn post and public discussion. Accessed 1
+  September 2026.
+
+Rybin, D. (2026b). Public announcement of a counterexample to Goemans’ unsplittable-flow conjecture. Post on X
+  with a public ChatGPT transcript. Posted 22 July 2026; accessed 7 August 2026.
+
+Salazar, F. and Skutella, M. (2009). Single-source k-splittable min-cost flows. Operations Research Letters, 37(2):71–
+  74.
+
+Schrijver, A. (2003). Combinatorial Optimization: Polyhedra and Efficiency. Springer.
+
+Skutella, M. (2002). Approximating the single source unsplittable min-cost flow problem. Mathematical Programming,
+  91(3):493–514.
+
+Traub, V., Vargas Koch, L., and Zenklusen, R. (2026). Single-source unsplittable flows in planar and bounded-genus
+  graphs. Mathematical Programming. Published online 22 July 2026.
+
+
+
+
+                                                          27
+A     Proofs in Section 3
+
+A.1     Proof of Proposition 3.3
+
+If |Asc | = 0, then G = G 0 , and the result follows from Proposition 3.2. Hence, suppose that 1 ≤ |Asc | ≤ 2.
+For each terminal ti that receives a shortcut arc (qi , ti ), let zi denote its original s–ti path in G 0 , and let ri
+denote the path formed by the unique s–qi path in G 0 followed by (qi , ti ). Define
+                                                         fi,zi
+                                                  αi =         ∈ [0, 1].                                          (46)
+                                                          di
+For each terminal th that does not receive a shortcut arc, let ph denote its unique s–th path in G 0 . This is also
+the only s–th path in G, so the reference flow necessarily satisfies fh,ph = dh .
+
+Suppose that |Asc | = 1, and let ti be the terminal that receives the shortcut arc. Define two unsplittable
+flows f z and f r by fi,z
+                      z = d , f r = d , and f z
+                          i i i,ri   i
+                                                     r
+                                             h,ph = fh,ph = dh for every h ̸= i; all remaining path-flow
+components of f z and f r are zero. Relative to the reference flow, either choice changes the load on any arc
+by at most di ≤ D. Hence, both f z and f r are 1-admissible. Moreover, as f = αi · f z + (1 − αi ) · f r , the
+linearity of the routing cost gives
+
+                                       c(f ) = αi · c(f z ) + (1 − αi ) · c(f r ),                                (47)
+
+so at least one of f z and f r has cost no greater than c(f ).
+
+Suppose now that |Asc | = 2, and let ti and tj be the two terminals that receive shortcut arcs. Define four
+unsplittable flows f zz , f zr , f rz , and f rr by
+                                                 zz            zz
+                                                fi,z i
+                                                       = di , fj,zj
+                                                                    = dj ,
+                                                 zr            zr
+                                                fi,z i
+                                                       = di , fj,rj
+                                                                    = dj ,
+                                                 rz            rz
+                                                fi,r i
+                                                       = di , fj,zj
+                                                                    = dj ,
+                                                 rr            rr
+                                                fi,r i
+                                                       = di , fj,rj
+                                                                    = dj .
+For every h ∈
+            / {i, j}, all four flows assign the entire demand dh to the unique path ph , and all remaining
+path-flow components are zero. Thus, the first and second superscripts indicate the paths selected by terminals
+ti and tj , respectively.
+
+The flows f rr , f zr , and f rz are 1-admissible. On a backbone arc, choosing a shortcut path cannot increase
+the reference load, while the only terminal that may choose its original path can increase the load by at most
+its demand, which does not exceed D. On an arc entering a terminal, the load increase is also at most the
+demand of that terminal. We then consider two cases:
+
+      • Suppose first that f zz is 1-admissible. The reference flow satisfies
+
+            f = αi · αj · f zz + αi · (1 − αj ) · f zr + (1 − αi ) · αj · f rz + (1 − αi ) · (1 − αj ) · f rr .   (48)
+
+                                                           28
+        The coefficients are nonnegative and sum to one. By linearity of the routing cost, at least one of these
+        four 1-admissible unsplittable flows has cost no greater than c(f ).
+
+      • Suppose instead that f zz is not 1-admissible, and let a be an arc on which it violates the load bound.
+        Since f zr and f rz are 1-admissible, the arc a must be used by both original paths and bypassed by
+        both shortcut paths; that is,
+                                                                               
+                                           a ∈ (Ai,zi \ Ai,ri ) ∩ Aj,zj \ Aj,rj .                                (49)
+
+        On this arc, terminals ti and tj contribute αi di + αj dj in the reference flow and di + dj in f zz , while
+        all other contributions are unchanged. Hence,
+
+                                                 di + dj > αi di + αj dj + D.                                    (50)
+
+        Without loss of generality, suppose that di ≥ dj . Since D ≥ di , Equation (50) implies
+
+                                (αi + αj ) · dj ≤ αi · di + αj · dj < di + dj − D ≤ dj .                         (51)
+
+        Therefore, αi + αj < 1, and
+
+                                        f = αi f zr + αj f rz + (1 − αi − αj ) · f rr .                          (52)
+
+        The three coefficients are nonnegative and sum to one. Since f zr , f rz , and f rr are 1-admissible,
+        linearity of the routing cost implies that at least one of them has cost no greater than c(f ).
+
+A.2     Proof of Theorem 3.4
+
+By Proposition 3.3, the assumed cost gap requires |Asc | = 3. Since Equation (16) allows at most one shortcut
+arc entering each of the three terminals, exactly one arc is selected from each of Asc   sc       sc
+                                                                                    1 , A2 , and A3 . It
+therefore remains to compare the three-shortcut placements.
+
+Label the three backbone arcs of G 0 by b1 = (s, u), b2 = (u, v), and b3 = (v, w). For each terminal ti , let
+(qi , ti ) denote its shortcut arc, let zi denote its original s–ti path in G 0 , and let ri denote the path formed by
+the unique s–qi path in G 0 followed by (qi , ti ). We record the backbone arcs that are used by zi and bypassed
+by ri through
+                                    Ii = {j ∈ {1, 2, 3} : bj ∈ Ai,zi \ Ai,ri } .                                 (53)
+
+The allowable shortcut arcs give
+
+                      I1 ∈ {{1, 2}, {2}}      and    Ii ∈ {{1, 2, 3}, {2, 3}, {3}}   (i = 2, 3).                 (54)
+
+Define
+                                                 fi,zi
+                                          αi =         ∈ [0, 1]   (i = 1, 2, 3).                                 (55)
+                                                  di
+
+                                                           29
+For y ∈ {0, 1}3 , let f u (y) denote the unsplittable flow in which terminal ti uses zi when yi = 1 and ri when
+yi = 0. For each backbone arc bj , define
+
+                                              Sj = {i ∈ {1, 2, 3} : j ∈ Ii }.                                                       (56)
+
+Thus, Sj contains the terminals whose original paths use bj and whose shortcut paths bypass it.
+
+Lemma A.1 (Admissibility on the backbone). The flow f u (y) is 1-admissible if and only if
+                                    X                  X
+                                           di · yi ≤          αi · di + D        (j = 1, 2, 3).                                     (57)
+                                    i∈Sj               i∈Sj
+
+
+Proof. Fix j ∈ {1, 2, 3}. For each i ∈ Sj , terminal ti contributes αi · di to bj in the reference flow and di · yi
+in f u (y). For each i ∈
+                       / Sj , its original and shortcut paths either both use bj or both avoid it, so its contribution
+is identical in the two flows. This gives (57). Every arc outside the backbone enters one terminal and belongs
+to at most one of its two paths. Its load can therefore increase by at most that terminal’s demand, which does
+not exceed D. Hence, the three inequalities in (57) completely characterize 1-admissibility.
+
+The next lemma converts a weighted-average representation of the route shares into a cost guarantee.
+
+Lemma A.2. Let Y ⊆ {0, 1}3 be the set of 1-admissible selections for a fixed reference flow. Suppose that
+there exist y 1 , . . . , y N ∈ Y and θ1 , . . . , θN ≥ 0 satisfying
+                                              N
+                                              X                           N
+                                                                          X
+                                                    θl = 1,       α=            θl · y l .                                          (58)
+                                              l=1                         l=1
+
+Then, for every collection of nonnegative unit arc costs, at least one 1-admissible unsplittable flow has cost
+no greater than the reference flow.
+
+Proof. Let f u,l = f u (y l ). For each terminal ti , the weighted average of these flows assigns
+                                                 N
+                                                 X
+                                                          θl · di · yil = αi · di                                                   (59)
+                                                    l=1
+                                                                                        PN                u,l . Since the routing cost is
+units to zi and the remaining (1 − αi ) · di units to ri . Hence, f =                        l=1 θl · f
+linear in the path flows,
+                                                              N
+                                                              X
+                                                 c(f ) =             θl · c(f u,l ).                                                (60)
+                                                               l=1
+
+At least one term in this weighted average is no greater than c(f ).
+
+We also use the following implication of an inadmissible pair selection.
+
+                                                                 30
+Lemma A.3. Let i, h, k be distinct indices in {1, 2, 3}. If the selection y satisfying yi = yh = 1 and yk = 0
+is not 1-admissible, then
+                                                        αi + αh < 1.                                           (61)
+
+Proof. By Lemma A.1, the selection violates (57) on some backbone arc bj . Its choice set Sj must contain
+both i and h; otherwise, the left-hand side of (57) is at most one terminal demand and hence at most D.
+Therefore,
+                                             X
+                              di + d h >            αl · dl + D ≥ αi · di + αh · dh + D.                       (62)
+                                             l∈Sj
+
+Without loss of generality, suppose that di ≥ dh . Since D ≥ di ,
+
+                            (αi + αh ) · dh ≤ αi · di + αh · dh < di + dh − D ≤ dh .                           (63)
+
+Dividing by dh > 0 proves (61).
+
+A.2.1    Classification of the three-shortcut augmentations
+
+We abbreviate subsets of {1, 2, 3} by concatenating their elements; for example, 12 denotes {1, 2} and 123
+denotes {1, 2, 3}. Because t2 and t3 are symmetric in G 0 , patterns that differ only by exchanging I2 and I3
+belong to the same class. The interval options in (54) produce the 12 classes in Table 2. The table also reports
+the choice sets (S1 , S2 , S3 ) from (56).
+
+Table 2: Three-shortcut augmentations up to exchanging t2 and t3 . The notation 12 denotes {1, 2}, and similarly for
+the other sets.
+
+
+                                   Pattern (I1 , I2 , I3 )   S1        S2   S3 Classification
+
+                                     (12, 123, 123)          123 123 23            Nested
+                                      (12, 123, 23)          12    123 23          Rybin
+                                       (12, 123, 3)          12        12   23    Pairwise
+                                       (12, 23, 23)          1     123 23          Nested
+                                       (12, 23, 3)           1         12   23    Pairwise
+                                        (12, 3, 3)           1         1    23    Pairwise
+                                      (2, 123, 123)          23    123 23          Nested
+                                       (2, 123, 23)          2     123 23          Nested
+                                       (2, 123, 3)           2         12   23    Pairwise
+                                       (2, 23, 23)           ∅     123 23          Nested
+                                        (2, 23, 3)           ∅         12   23    Pairwise
+                                         (2, 3, 3)           ∅         1    23    Pairwise
+
+
+We exclude the six pairwise classes and the five nested classes separately.
+
+
+                                                                  31
+A.2.2   Exclusion of the pairwise classes
+
+In a pairwise class, every choice set containing at least two terminals is either {1, 2} or {2, 3}. Define a
+graph H on {1, 2, 3} by placing an edge ih when the selection using zi and zh and the shortcut path of the
+remaining terminal is not 1-admissible. The 1-admissible selections are exactly the incidence vectors of the
+stable sets of H. Indeed, every selection containing an edge is inadmissible; the empty selection and all
+singleton selections are admissible; and a pair is admissible exactly when it is not an edge of H. If H has
+no edges, the all-one selection also satisfies every backbone constraint because each nontrivial choice set
+contains only two terminals.
+
+The graph H is a subgraph of the path with edges 12 and 23, so it is bipartite. Lemma A.3 gives αi + αh < 1
+for every edge ih of H. The stable-set polytope of a bipartite graph is described by 0 ≤ yi ≤ 1 and
+yi + yh ≤ 1 for every edge ih (Chvátal, 1975; Schrijver, 2003). Hence, α is a weighted average of the
+1-admissible selections, and Lemma A.2 excludes a counterexample in every pairwise class.
+
+A.2.3   Exclusion of the nested classes
+
+After repeated and singleton choice sets are removed, every nested class has at most the two nontrivial sets
+
+                                               {2, 3} ⊆ {1, 2, 3}.                                          (64)
+
+Let H again denote the graph of blocked pair selections.
+
+Suppose first that H has one or two edges. The graph is bipartite, and its stable sets are exactly the 1-
+admissible selections. Every selection containing an edge is inadmissible, while every stable set is the empty
+selection, a singleton, or a pair that is admissible by the definition of H. Lemma A.3 gives every edge
+inequality satisfied by α, so the bipartite stable-set description and Lemma A.2 exclude a counterexample.
+
+Suppose next that H has no edges. All three pair selections are then admissible. If (1, 1, 1) is also admissible,
+every binary selection is admissible, and Lemma A.2 applies. If (1, 1, 1) is inadmissible, it must be blocked
+by the constraint associated with {1, 2, 3}. Define ξi = (1 − αi ) · di for i = 1, 2, 3. The inadmissibility of
+(1, 1, 1) gives ξ1 + ξ2 + ξ3 > D, and hence
+                                 3                   3
+                                 X                   X ξi           ξ1 + ξ2 + ξ3
+                                       (1 − αi ) =              ≥                > 1.                       (65)
+                                                           di            D
+                                 i=1                 i=1
+
+Therefore, α1 + α2 + α3 < 2. The convex hull of the seven binary selections other than (1, 1, 1) is
+{y ∈ [0, 1]3 : y1 + y2 + y3 ≤ 2}, which contains α. Lemma A.2 again excludes a counterexample.
+
+Finally, suppose that H has all three edges. Pairs 12 and 13 can be blocked only by the constraint associated
+with {1, 2, 3}. Define A = α1 · d1 + α2 · d2 + α3 · d3 . The two blocked pairs imply
+
+                  A < d1 + d2 − D ≤ min{d1 , d2 },              A < d1 + d3 − D ≤ min{d1 , d3 }.            (66)
+
+                                                           32
+Thus, A < dmin , where dmin = min{d1 , d2 , d3 }, and
+                                                                3
+                                                                X αi · di            A
+                                      α1 + α 2 + α 3 =                         ≤           < 1.                            (67)
+                                                                       di           dmin
+                                                                i=1
+
+The admissible selections are then (0, 0, 0) and the three singletons, whose convex hull is {y ∈ R3+ :
+y1 + y2 + y3 ≤ 1}. This set contains α, and Lemma A.2 excludes a counterexample.
+
+All 11 non-Rybin classes in Table 2 have now been excluded. The remaining pattern is (I1 , I2 , I3 ) =
+({1, 2}, {1, 2, 3}, {2, 3}), with (S1 , S2 , S3 ) = ({1, 2}, {1, 2, 3}, {2, 3}). By (54), this pattern is generated,
+up to exchanging t2 and t3 , by Asc = {(s, t1 ), (s, t2 ), (u, t3 )}. This proves Theorem 3.4.
+
+B     Proofs in Section 4
+
+B.1    Proof of Proposition 4.1
+
+We use the path shares, selection vector, selected flow, and admissible selection set defined in Equations (22)
+and (23). The set Y(f ) is down-closed. To see this, take any y ∈ Y(f ) and any coordinate i with yi = 1.
+Changing yi from one to zero switches terminal ti from zi to ri , weakly decreasing the load on every arc used
+by zi and bypassed by ri . On the private shortcut arc of ri , the unsplittable load becomes di , whereas the
+reference load is (1 − αi )di . The increase is αi di ≤ di ≤ D. All other arc loads are unchanged or reduced.
+The resulting selection therefore remains in Y(f ). Repeating this operation shows that if y ∈ Y(f ) and
+ȳ ≤ y coordinatewise, then ȳ ∈ Y(f ).
+                      |A|
+Suppose that l ∈ R+ satisfies cu1 (f ; l) > c(f ; l). For each terminal ti , define the costs of routing its full
+demand along zi and ri as
+                                                  X                                      X
+                                    κzi = di ·             la    and    κri = di ·              la ,                       (68)
+                                                 a∈Ai,zi                              a∈Ai,ri
+
+and let ∆i = κri − κzi . For every y ∈ Y(f ), the selected flow f u (y) is 1-admissible relative to f , so
+c(f u (y); l) ≥ cu1 (f ; l) > c(f ; l). Because the reference flow assigns αi di units to zi and (1 − αi )di units to
+ri , direct calculation gives
+                                                                      3
+                                                                      X
+                                   c(f u (y); l) − c(f ; l) =               ∆i · (αi − yi ) > 0                            (69)
+                                                                      i=1
+
+for every y ∈ Y(f ).
+
+Define ∆+                                                                                   3
+        i = max{∆i , 0} and let J+ = {i : ∆i > 0}. Fix any y ∈ Y(f ), and define ȳ ∈ {0, 1} by ȳi = yi
+for i ∈ J+ and ȳi = 0 for i ∈
+                             / J+ . Since ȳ ≤ y, down-closedness gives ȳ ∈ Y(f ). Applying Equation (69)
+to ȳ yields
+                    3
+                    X                          X                              X                   3
+                                                                                                  X
+               0<         ∆i · (αi − ȳi ) =          ∆i · (αi − yi ) +             ∆i · αi ≤           ∆+
+                                                                                                         i · (αi − yi ).   (70)
+                    i=1                        i∈J+                          i∈J
+                                                                              / +                 i=1
+
+
+                                                                  33
+                                                                                                                P3    +
+The last inequality uses ∆i ≤ 0 and αi ≥ 0 for every i ∈
+                                                       / J+ . Since y ∈ Y(f ) was arbitrary,                     i=1 ∆i ·
+(αi − yi ) > 0 for every y ∈ Y(f ).
+
+Set Ki = ∆+                              ′    ′
+          i for i = 1, 2, 3, and define l = (la )a∈A by
+
+                 ′          K1      ′           K2      ′           K3
+                l(s,t1)
+                        =      ,   l(s,t 2)
+                                            =      ,   l(u,t3)
+                                                               =       ,     la′ = 0   for every a ∈ A \ Ap .        (71)
+                            d1                  d2                  d3
+
+Thus, l′ ∈ L′ . Under l′ , every arborescence path zi has zero cost, while routing the full demand di along
+shortcut path ri costs Ki . Consequently, for every y ∈ Y(f ),
+                                                                    3
+                                                                    X
+                                   c(f u (y); l′ ) − c(f ; l′ ) =         Ki · (αi − yi ) > 0.                       (72)
+                                                                    i=1
+
+The 1-admissible unsplittable flows are precisely the flows f u (y) generated by selections y ∈ Y(f ).
+Moreover, Y(f ) is finite and nonempty by Theorem 2.3. Taking the minimum over y ∈ Y(f ) therefore gives
+cu1 (f ; l′ ) > c(f ; l′ ), which proves the result.
+
+B.2    Proof of Theorem 4.2
+
+By Equations (22) and (25), α = (a/d1 , b/d2 , c/d3 ) ∈ [0, 1]3 . For every selection y ∈ {0, 1}3 , the loads of
+f u (y) on the three shared backbone arcs (s, u), (u, v), and (v, w) are d3 +d1 ·y1 +d2 ·y2 , d1 ·y1 +d2 ·y2 +d3 ·y3 ,
+and d2 · y2 + d3 · y3 , respectively. The corresponding reference loads are a + b + d3 , a + b + c, and b + c.
+Every other arc is terminal-specific, so its unsplittable load can exceed its reference load by at most the
+corresponding terminal demand, which is no greater than D. Therefore, y ∈ Y(f ) if and only if
+
+                                     d1 · y1 + d2 · y2 ≤ a + b + D,                                                  (73)
+                                     d1 · y1 + d2 · y2 + d3 · y3 ≤ a + b + c + D,                                    (74)
+                                     d2 · y2 + d3 · y3 ≤ b + c + D.                                                  (75)
+
+The left-hand sides are coordinatewise nondecreasing in y, so Y(f ) is down-closed. The all-shortcut selection
+(0, 0, 0) and the three selections using exactly one arborescence path, (1, 0, 0), (0, 1, 0), and (0, 0, 1), always
+belong to Y(f ) because the left-hand side of every applicable constraint is at most D.
+
+Substituting (1, 1, 0) into Equations (73)–(75) shows that the pair 1–2 is blocked exactly when d1 + d2 >
+a + b + D. Indeed, Equation (73) is the strongest constraint for this selection: if it holds, then Equation (74)
+holds because c ≥ 0, while Equation (75) holds because d2 ≤ D. Similarly, Equation (74) is the only
+constraint that can block (1, 0, 1), and Equation (75) is the strongest constraint for (0, 1, 1). Hence, the pairs
+1–2, 1–3, and 2–3 are blocked exactly when the first, second, and third inequalities in Equation (26) hold,
+respectively.
+
+
+
+                                                              34
+Sufficiency. Suppose that the four inequalities in Equation (26) hold. The exact blocker conditions established
+above imply that all three pairs are blocked. The four selections in Equation (28) remain admissible. Every
+other selection uses at least two arborescence paths and is inadmissible, because otherwise down-closedness
+would make one of the blocked pair selections admissible. Hence, Y(f ) = Y1 .
+
+Choose any K0 > 0 and define l′ by assigning unit costs K0 /d1 , K0 /d2 , and K0 /d3 to (s, t1 ), (s, t2 ), and
+(u, t3 ), respectively, and zero unit cost to every other arc. Then l′ ∈ L′ , and each shortcut path has full-
+demand cost K0 . The fourth inequality gives α1 + α2 + α3 > 1, so Equation (29) yields cu1 (f ; l′ ) > c(f ; l′ ).
+Thus, a nonnegative unit arc-cost vector producing a counterexample exists.
+                                                              |A|
+Necessity. Suppose that cu1 (f ; l) > c(f ; l) for some l ∈ R+ . By Proposition 4.1, there exists l′ ∈ L′ such
+that cu1 (f ; l′ ) > c(f ; l′ ). The convex-combination argument leading to Equation (27) then gives α ∈
+                                                                                                       / C(f ).
+It remains to show that this condition requires all three pairs to be blocked.
+
+Define a graph H on {1, 2, 3} by placing an edge between i and j whenever the pair i–j is blocked. Every
+edge between i and j satisfies αi + αj < 1. Indeed, the exact blocker conditions established above imply
+di + dj > αi di + αj dj + D; for the pair 1–3, this follows after dropping the nonnegative term b from the
+right-hand side. Without loss of generality, suppose that di ≥ dj . Since D ≥ di ,
+
+                            (αi + αj ) · dj ≤ αi · di + αj · dj < di + dj − D ≤ dj ,                          (76)
+
+which proves αi + αj < 1.
+
+Suppose first that H has one or two edges. The all-shortcut selection and the three singleton selections are
+admissible, and every unblocked pair selection is admissible by definition. The triple selection is inadmissible,
+because its admissibility and the down-closedness of Y(f ) would imply that every pair selection is admissible.
+Hence, Y(f ) consists exactly of the incidence vectors of the stable sets of H. Since H is bipartite, its stable-
+set polytope is described by 0 ≤ yi ≤ 1 and yi + yj ≤ 1 for every edge between i and j (Chvátal, 1975;
+Schrijver, 2003). The vector α satisfies all these inequalities, so α ∈ C(f ), a contradiction.
+
+Suppose next that H has no edges. All three pair selections are admissible. If (1, 1, 1) is also admissible, then
+Y(f ) = {0, 1}3 , so C(f ) = [0, 1]3 contains α. If (1, 1, 1) is inadmissible, it can violate only Equation (74).
+Indeed, Equations (73) and (75) have the same left-hand sides under (1, 1, 1) as under the admissible pair
+selections (1, 1, 0) and (0, 1, 1), respectively. The inadmissibility of (1, 1, 1) therefore gives (d1 − a) + (d2 −
+b) + (d3 − c) > D. Since di ≤ D,
+            3
+            X                   d1 − a d2 − b d3 − c   (d1 − a) + (d2 − b) + (d3 − c)
+                  (1 − αi ) =         +      +       ≥                                > 1.                    (77)
+                                  d1     d2     d3                   D
+            i=1
+
+Thus, α1 + α2 + α3 < 2. In this case, Y(f ) contains every binary selection except (1, 1, 1), and
+
+                                 C(f ) = [0, 1]3 ∩ {y ∈ R3 : y1 + y2 + y3 ≤ 2}.                               (78)
+
+                                                        35
+This set contains α, again a contradiction.
+
+Therefore, H contains all three edges. By the exact blocker conditions established above, the first three
+inequalities in Equation (26) are necessary. Moreover, all three blocked pairs give Y(f ) = Y1 , and hence
+
+                                    C(f ) = {y ∈ R3+ : y1 + y2 + y3 ≤ 1}.                               (79)
+
+          / C(f ) and α ∈ [0, 1]3 , we must have α1 + α2 + α3 > 1. Since α1 = a/d1 , α2 = b/d2 , and
+Because α ∈
+α3 = c/d3 , this is the fourth inequality in Equation (26). This completes the proof.
+
+B.3   Proof of Theorem 4.3
+
+Normalize all demands and the arborescence-path flows a, b, c by D, and write A = a/D, B = b/D, and
+C = c/D. The normalized demand values are 1 ≥ σ ≥ ρ > 0. By Theorem 4.2, a counterexample exists
+exactly when the three blocker inequalities admit a fractional flow whose total arborescence-path share
+exceeds one. We first replace the three strict blocker inequalities by their non-strict versions and maximize
+this total share over the resulting closed region.
+
+We begin by determining which demand can be assigned to the central terminal t2 . Suppose first that d2 = M .
+By endpoint symmetry, it suffices to consider the normalized assignment
+                                                    
+                                          d1 d2 d3
+                                             , ,       = (1, σ, ρ).                                     (80)
+                                          D D D
+
+The non-strict blocker for the pair 1–3 gives A + B + C ≤ ρ. Since 1/ρ is the largest reciprocal demand,
+                                            B C     A+B+C
+                                      A+      +   ≤       ≤ 1.                                          (81)
+                                            σ   ρ     ρ
+Thus, the total arborescence-path share cannot exceed one.
+
+Suppose next that d2 = D. By endpoint symmetry, consider
+                                                
+                                        d1 d2 d3
+                                          , ,      = (σ, 1, ρ).                                         (82)
+                                        D D D
+The non-strict blockers for the pairs 1–3 and 2–3 imply A + B + C ≤ σ + ρ − 1 and B + C ≤ ρ. Multiplying
+the first inequality by 1/σ and the second by 1/ρ − 1/σ ≥ 0 gives an inequality whose left-hand side
+dominates the total share. Hence,
+                                                                         
+                         A     C   σ+ρ−1                          1   1             1
+                           +B+   ≤       +ρ·                        −         =2−     ≤ 1.              (83)
+                         σ     ρ     σ                            ρ σ               σ
+
+Therefore, a counterexample requires d2 = S. By endpoint symmetry, it suffices to analyze the normalized
+assignment                                              
+                                              d1 d2 d3
+                                                , ,          = (1, ρ, σ).                               (84)
+                                              D D D
+
+                                                     36
+Under this assignment, the closed blocker region is
+
+                                            A + B ≤ ρ,                                                  (85)
+                                            A + B + C ≤ σ,                                              (86)
+                                            B + C ≤ ρ + σ − 1,                                          (87)
+                                            A, B, C ≥ 0.                                                (88)
+
+The total arborescence-path share is
+                                                             B C
+                                        Φ(A, B, C) = A +       + .                                      (89)
+                                                             ρ  σ
+If ρ + σ < 1, the region is empty by Equation (87). Hence, assume ρ + σ ≥ 1.
+
+Suppose first that ρ ≤ 1/2, and define θ = max {1/σ, 1/ρ − 1} . Adding Equation (85) to θ times Equa-
+tion (87) gives an inequality whose coefficients dominate those in Equation (89). Therefore,
+
+                                  Φ(A, B, C) ≤ ρ + θ · (ρ + σ − 1) ≤ 1.                                 (90)
+
+For θ = 1/σ, the last inequality follows from ρ · σ ≤ ρ ≤ 1 − ρ; for θ = 1/ρ − 1, its right-hand side equals
+1 + (1 − ρ) · (σ − 1)/ρ ≤ 1. Thus, no counterexample exists when ρ ≤ 1/2.
+
+Suppose now that ρ > 1/2. The point
+
+                                A∗ = 1 − ρ,     B ∗ = 2ρ − 1,      C∗ = σ − ρ                           (91)
+
+satisfies Equations (85)–(87) at equality. Consider the multipliers
+                                    1  1                   1  1              1
+                             λ1 =     − ,     λ2 = 1 +       − ,      λ3 =     − 1.                     (92)
+                                    ρ σ                    σ ρ               ρ
+
+They are nonnegative because ρ ≤ σ ≤ 1 and ρ > 1/2. Multiplying Equations (85), (86), and (87) by λ1 , λ2 ,
+and λ3 , respectively, reproduces the coefficients in Equation (89). The resulting upper bound is attained at
+Equation (91). Hence,
+                                                                      1 ρ
+                                    Φ∗ (ρ, σ) := max Φ = 4 − ρ −       − .                              (93)
+                                                                      ρ σ
+A total share greater than one is therefore possible exactly when ρ > 1/2 and Φ∗ (ρ, σ) > 1. Since
+3ρ − ρ2 − 1 > 0 for ρ > 1/2, rearranging the latter inequality gives σ > ρ2 /(3ρ − ρ2 − 1). Because σ ≤ 1,
+this strict inequality also requires ρ < 1. This proves the necessity of Equation (31).
+
+Conversely, suppose that Equation (31) holds. Then Φ∗ (ρ, σ) > 1, and
+
+                                                    ρ2
+                                           σ>               > ρ.                                        (94)
+                                                3ρ − ρ2 − 1
+
+
+                                                      37
+Thus, all three coordinates in Equation (91) are positive and smaller than the corresponding normalized
+demands. Choose any η satisfying 1/Φ∗ (ρ, σ) < η < 1, and set
+
+                             A = η · (1 − ρ),         B = η · (2ρ − 1),         C = η · (σ − ρ).                          (95)
+
+Because Equations (85)–(87) are tight at (A∗ , B ∗ , C ∗ ), multiplying this point by η < 1 makes all three
+blocker inequalities strict. Moreover, Φ(A, B, C) = η · Φ∗ (ρ, σ) > 1. Rescaling by D gives
+
+                            a = η · (D − S),         b = η · (2S − D),          c = η · (M − S).                          (96)
+
+These values satisfy all four inequalities in Equation (26). Theorem 4.2 therefore gives a fractional flow and
+a nonnegative unit arc-cost vector producing a counterexample for (d1 , d2 , d3 ) = (D, S, M ). Exchanging
+the endpoint terminals gives the same conclusion for (d1 , d2 , d3 ) = (M, S, D). This completes the proof.
+
+C     Additional AI-search runs
+
+We supplemented the experiments in Section 6 with two fresh-conversation runs. The first repeated the
+stricter topology-transfer experiment with the full structural note. The second supplied only the basic-setting
+note, where the results in Sections 3– 4 are not included.
+
+C.1    A five-terminal replication with the structural note
+
+Repeating the stricter prompt from Section 6.2 with the full structural note produced the five-terminal topology
+in Figure 6. Its vertex set is {s, h, a, b, c, d, e, t1 , t2 , t3 , t4 , t5 }. The zero-cost arborescence arcs are
+
+            A0rep = {(s, a), (a, b), (b, c), (c, d), (d, e), (s, h), (d, t1 ), (e, t2 ), (e, t3 ), (e, t4 ), (c, t5 )},   (97)
+
+and the five positive-cost terminal-entering shortcuts are
+
+                                    Aprep = {(h, t1 ), (b, t2 ), (a, t3 ), (b, t4 ), (h, t5 )}.                           (98)
+
+
+Each terminal has exactly two source–terminal paths:
+
+                     r1 = (s, h, t1 ),       z1 = (s, a, b, c, d, t1 ),         (f1,r1 , f1,z1 ) = (19, 1),
+                     r2 = (s, a, b, t2 ), z2 = (s, a, b, c, d, e, t2 ),         (f2,r2 , f2,z2 ) = (1, 19),
+                     r3 = (s, a, t3 ),       z3 = (s, a, b, c, d, e, t3 ),    (f3,r3 , f3,z3 ) = (10, 10),
+                     r4 = (s, a, b, t4 ), z4 = (s, a, b, c, d, e, t4 ),         (f4,r4 , f4,z4 ) = (19, 5),
+                     r5 = (s, h, t5 ),       z5 = (s, a, b, c, t5 ),            (f5,r5 , f5,z5 ) = (16, 8).
+
+The demand vector is (d1 , d2 , d3 , d4 , d5 ) = (20, 20, 20, 24, 24), so D = 24. These are all source–terminal
+paths because the nonterminal subgraph is an arborescence and every arc leaving it enters a sink terminal.
+
+                                                               38
+                                                                                   𝑡1
+                                         ℎ
+                                                                                                       𝑡2
+
+
+                            𝑠            𝑎           𝑏             𝑐           𝑑           𝑒           𝑡3
+
+
+                                                                                                       𝑡4
+
+                                                                       𝑡5
+
+
+Figure 6: Five-terminal topology from an additional theory-guided run. Dotted arcs are zero-cost; solid arcs are
+positive-cost shortcuts.
+
+
+Positive unit costs are assigned only to the shortcut arcs:
+                                                                   1                                1
+                                l(h,t1 ) = l(b,t2 ) = l(a,t3 ) =      ,     l(b,t4 ) = l(h,t5 ) =      .               (99)
+                                                                   20                               24
+Every full-demand shortcut path therefore costs one, while every arborescence path has zero cost. Let
+y ∈ {0, 1}5 , where yi = 1 means that terminal ti uses zi . The five backbone arcs give the exact choice-
+sensitive inequalities
+
+                                       20y1 + 24y5 ≤ 33,
+                                       20y1 + 20y3 + 24y5 ≤ 43,
+                                       20y1 + 20y2 + 20y3 + 24y4 + 24y5 ≤ 67,
+                                       20y1 + 20y2 + 20y3 + 24y4 ≤ 59,
+                                       20y2 + 20y3 + 24y4 ≤ 58.
+
+The remaining arcs automatically satisfy the additive load bound. Enumerating the 32 binary selections gives
+
+ Y(f ) = {0, e1 , e2 , e3 , e4 , e5 , e1 + e2 , e1 + e3 , e1 + e4 , e2 + e3 , e2 + e4 , e2 + e5 , e3 + e4 , e4 + e5 }, (100)
+
+where ei denotes the ith unit vector. In particular, every admissible selection satisfies
+                                                          5
+                                                          X
+                                                                 yi ≤ 2.                                             (101)
+                                                           i=1
+
+This inequality is a facet of conv(Y(f )). The pair-conflict graph has only the edges 1–5 and 3–5, so it
+contains no odd cycle. The fractional arborescence-path share vector is
+                                                          5
+                                      1 19 1 5 1           X         49
+                             α=         , , , ,        ,       αi =     > 2,                                         (102)
+                                     20 20 2 24 3                    24
+                                                                            i=1
+
+
+                                                                   39
+while α1 + α5 = 23/60 < 1 and α3 + α5 = 5/6 < 1. Separation therefore comes from the five-coordinate
+cardinality facet rather than from the pair-conflict graph.
+
+The reference cost is
+                                          19      1     10 19 16            71
+                                  c(f ; l) =   +      +     +      +     = .                               (103)
+                                          20 20 20 24 24                    24
+Every 1-admissible unsplittable flow uses at least three shortcut paths, and an admissible pair selection attains
+this bound. Hence,
+                                                     71
+                                            cu1 (f ; l) = 3 >
+                                                         = c(f ; l).                              (104)
+                                                     24
+The source has the two outgoing arcs (s, a) and (s, h). The allowed deletion and suppression operations
+cannot increase source outdegree, whereas Rybin’s source has outdegree three. The topology therefore
+satisfies the source-preserving directed-topological-minor exclusion used in the prompt. This independent
+run thus produced a different topology and a five-dimensional realization of the same higher-order rank-two
+mechanism observed in Section 6.2.
+
+C.2   A basic-setting control
+
+To understand the contribution of the structural analysis, we conducted a control in a separate fresh conversa-
+tion. The conversation received only the basic-setting note (Section 2), which states the problem and records
+Rybin’s counterexample but omits the arborescence construction, shortcut reductions, and conflict-polytope
+framework developed in Sections 3–4. It then used the following prompt:
+
+
+ “Read the attached material carefully and search for a complete counterexample on a topology that does
+  not contain Rybin’s seven-vertex network as a directed topological minor. Concretely, for no choice
+  of three terminals may Rybin’s topology be obtained, up to relabeling that preserves the source and
+  terminal roles, by deleting vertices or arcs and then suppressing nonterminal vertices with indegree
+  one and outdegree one in the remaining graph. Do not return an active extension of Rybin’s network.
+  The counterexample may use any number of terminals. Give the graph, terminal demands, fractional
+  path flows, and nonnegative arc costs. Enumerate all source–terminal paths, verify exactly that every
+  1-admissible unsplittable flow has strictly greater cost than the fractional reference flow, and provide a
+  graph-theoretic proof that the topology satisfies the directed-topological-minor exclusion above. Think
+  for no more than 75 minutes. Use only the attached material and the information provided in this
+  conversation.”
+
+
+The response returned the eight-vertex graph in Figure 7. Relative to Rybin’s topology, it replaced the two
+arcs (s, t1 ) and (s, t2 ) by the three-arc branch
+
+                                  (s, t1 ), (s, t2 )   −→        (s, q), (q, t1 ), (q, t2 ),               (105)
+
+                                                            40
+                                                                       𝑡1
+                                              𝑞
+                                                                                    𝑡2
+
+                                 𝑠            𝑢            𝑣             𝑤
+
+
+                                                                                    𝑡3
+
+
+Figure 7: Topology returned by the first basic-setting control. Dotted arcs have zero unit cost and solid arcs have
+positive unit cost. Contracting (s, q) recovers Rybin’s topology in Figure 1 exactly.
+
+
+and left all other arcs unchanged.
+
+The response also reused Rybin’s demands, fractional path flows, and costs on the corresponding arcs; every
+other arc had zero unit cost. Consequently, the admissible-selection set and cost gap were identical to Rybin’s:
+
+               Y(f ) = {(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)},   cu1 (f ; l) = 60 > 58 = c(f ; l).     (106)
+
+The returned graph passed the literal source-preserving directed-topological-minor test because its designated
+source has outdegree two and q is not suppressible under the indegree-one/outdegree-one rule. However, it
+did not produce a substantively new topology. This control suggests that, without an explicit framework for
+organizing the search, ChatGPT may find it difficult to move beyond the structural template of the known
+counterexample.
+
+D    Details of the systematic arborescence search
+
+Section 6.3 reports the principal findings of the search. This appendix defines the structural classes used in
+those counts, explains their reduction to choice-set hypergraphs, and summarizes the parameter search and
+exact verification.
+
+The structural search began with undirected tree shapes having at most twelve vertices. Each tree was
+rooted at every possible source, with all arcs directed away from the root. Retained arborescences had
+three to five sink terminals, each at depth at least two. For every terminal ti , exactly one strict ancestor
+of its parent was selected as the tail of a shortcut entering ti . A nonterminal vertex with indegree one and
+outdegree one was suppressed unless it served as a shortcut tail. Two resulting objects were identified when a
+rooted-tree isomorphism preserved the source, mapped terminals to terminals, permitted terminal relabeling,
+and preserved the corresponding shortcut-tail locations. An equivalence class under these rules is called a
+reduced marked starting-arborescence class. The marking is essential: a single unmarked rooted tree can
+generate several classes when its shortcuts depart from inequivalent vertices. Within the finite scope specified
+in the prompt, the structural enumeration produced 10,045 such classes.
+
+                                                          41
+For each tree arc e, define its choice-sensitive terminal set by
+
+                                       Se = {i : e ∈ Ai,zi and e ∈
+                                                                 / Ai,ri } ,
+
+where zi is terminal ti ’s arborescence path and ri is its shortcut path. Continue to write ai = fi,zi and
+αi = ai /di . If yi = 1 means that terminal ti uses zi , then, after cancelling route-independent loads, the
+1-admissibility condition on e is
+                                            X                X
+                                                   di yi ≤          ai + D.                                  (107)
+                                            i∈Se             i∈Se
+
+Empty, singleton, and duplicate sets can be omitted because they add no nontrivial restriction. The remaining
+family of sets, considered up to terminal relabeling, is the choice-set hypergraph of the starting class.
+
+Starting classes with the same choice-set hypergraph induce the same binary admissibility system in Equa-
+tion (107). A demand-and-flow construction found for one hypergraph can therefore be transferred to every
+marked arborescence realizing that hypergraph, after matching the terminal labels. This reduction compresses
+the 10,045 starting classes into 572 distinct hypergraph types.
+
+For each hypergraph, the parameter search generated positive demands and positive path flows and enumerated
+all 2k binary selections exactly. Every retained counterexample could be certified by a uniform rank inequality
+                     k
+                     X
+                            yi ≤ r,    (k, r) ∈ {(3, 1), (4, 1), (4, 2), (5, 1), (5, 2), (5, 3)},            (108)
+                      i=1
+                                                     P
+that was violated by the fractional share vector:      i αi > r. Assigning unit cost 1/di to terminal ti ’s private
+shortcut arc and zero cost to every tree arc makes the full-demand cost of each shortcut path equal to one.
+The reference cost is then
+                                                                    k
+                                                                    X
+                                              c(f ; l) = k −              αi ,
+                                                                    i=1
+whereas every 1-admissible unsplittable flow has cost at least k − r. Thus, the violation of Equation (108)
+yields the strict cost gap directly.
+
+The search found exact counterexamples for 326 choice-set hypergraphs, corresponding to 2,535 reduced
+marked starting classes. The structural distribution is summarized in Table 3.
+
+These counts describe three levels of structural resolution. The 2,535 marked classes distinguish both the
+rooted tree and the shortcut-tail locations. Forgetting the shortcut-tail markings leaves 94 rooted arborescence
+shapes. Suppressing all remaining nonterminal vertices with indegree one and outdegree one, including
+shortcut tails, gives the 16 coarse branching skeletons displayed in Figure 5. The 2,535 final augmented
+networks are also pairwise nonisomorphic under directed isomorphisms preserving the source and terminal
+roles; exactly one is isomorphic to Rybin’s topology. Every retained construction satisfies the activity
+conditions imposed in the prompt. Each terminal has exactly two source–terminal paths and sends positive
+
+                                                         42
+                   Table 3: Structural classes represented among the verified counterexamples.
+
+                 Number of  Catalogued    Catalogued     Successful    Successful    Rooted tree Coarse
+                 terminals marked classes hypergraphs   hypergraphs   marked classes   shapes    skeletons
+
+                    3                 44           5             1                6           3         1
+                    4                782          39            19             212           24         4
+                    5               9,219        528           306           2,317           67        11
+
+                   Total           10,045        572           326           2,535           94        16
+
+
+
+fractional flow on both; every tree arc and shortcut carries positive reference flow; and no retained degree-two
+nonterminal is an inert subdivision. The constructions also passed a terminal-nonredundancy test, so the
+four- and five-terminal examples are not obtained by adding inactive terminals to smaller counterexamples.
+A separate exact verifier reconstructed every retained graph and checked every binary selection arc by arc.
+Across all 2,535 constructions, it examined 77,584 unsplittable selections and 1,196,520 arc-load inequalities,
+and found no error. Reference costs, minimum admissible unsplittable costs, and strict gaps were recomputed
+using exact rational arithmetic.
+
+The scope of the conclusions requires one qualification. The enumeration of the 10,045 reduced marked
+starting classes is exhaustive under the stated limits on vertices, terminals, shortcut number, and reducedness.
+The parameter search is a large but finite search over a continuous space and is not exhaustive. Hence, the
+2,535 successful marked classes, 94 rooted tree shapes, and 16 coarse skeletons are certified lower bounds on
+the breadth of the pipeline. The six rank-facet types in Equation (108) are likewise the mechanisms found by
+the search, rather than an exhaustive classification of all facets that these arborescences may support.
+
+
+
+
+                                                          43
+

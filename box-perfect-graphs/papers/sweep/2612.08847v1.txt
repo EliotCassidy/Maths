@@ -1,0 +1,548 @@
+                                               Totally equimodular matrices: polarity and recognition
+                                                                    Roland Grappe∗               Mathieu Vallée†
+
+
+
+                                                                                      Abstract
+                                                 A matrix is totally equimodular if, for each of its row-induced submatrices of full row
+                                              rank, all nonzero maximal minors have the same absolute value. Totally equimodular
+                                              matrices generalize totally unimodular matrices and naturally arise in the study of box-
+arXiv:2612.08847v1 [cs.DM] 5 Dec 2026
+
+
+
+
+                                              totally dual integral systems. Chervet, Grappe, and Vallée showed that the rows of
+                                              totally equimodular 0, ±1 matrices of full row rank decompose into four types of building
+                                              blocks. We show that the polar of such a square matrix has the same decomposition up to
+                                              exchanging the roles of two types of blocks. Building on this, we give a polynomial-time
+                                              algorithm deciding whether a rational matrix of full row rank is totally equimodular. As
+                                              an application, one can decide in polynomial time whether a simplicial cone is box-integer
+                                              and, in the full-dimensional case, compute its Schrijver system.
+                                              Keywords: Totally equimodular matrices · Totally unimodular matrices · Box-total dual
+                                              integrality · Box-integer cones · Recognition algorithm
+                                              Mathematics Subject Classification (2020): 90C27 · 90C57 · 15B36
+
+
+                                        1    Introduction
+                                        A full row rank matrix A ∈ Qm×n is equimodular if all its nonzero m × m subdeterminants have
+                                        the same absolute value, denoted by eqdet(A). A matrix is totally equimodular if every row-
+                                        induced submatrix of full row rank is equimodular. Totally equimodular matrices generalize
+                                        totally unimodular matrices and naturally appear in the study of box-totally dual integral
+                                        (box-TDI) systems and polyhedra [2, 6].
+                                            Chervet, Grappe, and Vallée [3] studied the sets of row vectors of totally equimodular 0, ±1
+                                        matrices of full row rank, called te-sets. They introduced four types of building blocks, the te-
+                                        bricks: tu-sets, te-laces, thin te-interlaces, and thick te-interlaces. They proved that a linearly
+                                        independent set of 0, ±1 vectors is a te-set if and only if it is the disjoint union of te-bricks
+                                        satisfying a compatibility condition called mutual total unimodularity. The precise definitions
+                                        are recalled in Section 2.1. They observed that a candidate decomposition into te-bricks can
+                                        be computed in polynomial time, but left open whether the mutual total unimodularity of the
+                                        resulting bricks can be decided in polynomial time. We give an algorithm that settles this
+                                        question and answers the full row rank case of [2, Open Problem 1].
+                                        Theorem 1.1. One can decide in polynomial time whether a rational matrix of full row rank
+                                        is totally equimodular.
+                                           The general case remains open, and no decomposition theorem is known for general totally
+                                        equimodular matrices, a question raised in [3, Section 3.2].
+                                             Our main tool, given in Section 2, describes the polar A⋆ of a spanning te-set A, that
+                                        is, the rescaling of −A−T , which is a te-set by [3, Theorem 3.6]. We show in Theorem 2.8
+                                           ∗
+                                             LAMSADE (CNRS UMR7243), Université Paris Dauphine-PSL, Paris, France.                     E-mail:
+                                        roland.grappe@lamsade.dauphine.fr. ORCID: 0000-0002-7093-2175.
+                                           †
+                                             Max Planck Institute for Mathematics in the Sciences, Leipzig, Germany. E-mail: vallee@mis.mpg.de.
+                                        ORCID: 0000-0001-6336-9225.
+
+
+                                                                                          1
+that its decomposition is obtained from that of A by exchanging the roles of te-laces and thin
+te-interlaces. This extends [3, Corollary 3.38] from spanning te-interlaces to arbitrary spanning
+te-sets. Non-spanning te-sets reduce to spanning ones by adding rows of the identity matrix,
+which are added to the tu-set of the decomposition.
+    In Section 3, we compute a candidate decomposition from the binary matroid of the rows,
+and we explain how to recognize each te-brick. It remains to decide mutual total unimodularity,
+which involves exponentially many row subsets. The main ingredient is Proposition 3.8 which
+describes a two layered usage of Camion’s theorem on the uniqueness of totally unimodular
+signings together with the decomposition of the polar.
+    In Section 4, we deduce that one can decide in polynomial time whether a simplicial cone,
+or the polar of a simplicial cone, is box-integer, which answers a question of [2] for these
+cones. In the full-dimensional case, we also compute the Schrijver system of a full-dimensional
+box-integer simplicial cone, and show that its size is at most quadratic, which is best possible.
+
+
+2      Decomposition of the polar
+2.1     Decomposition of te-sets
+Throughout, matrices have rational entries, and the rows of a matrix with m rows are indexed
+by [m] = {1, . . . , m}. For a matrix A, a set I of row indices, and a set J of column indices, we
+write AI , AJ , and AJI for the submatrices induced by the rows in I, by the columns in J, and
+by both, respectively. We identify a matrix with its set of rows. A linearly independent set of
+vectors of Rn is spanning if it spans Rn , that is, if its matrix is square. The support supp(x) of
+a vector x is the set of indices of its nonzero coordinates. Rescaling a matrix means replacing
+each nonzero row by its positive multiple which is a primitive integer vector. Multiplying rows
+by nonzero scalars preserves total equimodularity. Note that rescaling a totally equimodular
+matrix yields a 0, ±1 matrix, since each of its rows is equimodular. Resigning a matrix means
+multiplying some of its rows and columns by −1, which preserves both total unimodularity
+and total equimodularity.
+   Following [3], in which small examples can be found, a linearly independent set of 0, ±1
+vectors is called a:
+      • te-set if its associated matrix is totally equimodular,
+      • tu-set if its associated matrix is totally unimodular,
+      • te-lace if it is a te-set, not a tu-set, and all its proper subsets are tu-sets,
+      • te-interlace if it is a te-set, not a tu-set, and each pair of vectors is a te-lace.
+
+By [3, Lemma 3.15], two linearly independent 0, ±1 vectors form a te-lace if and only if they
+have the same support. Hence, two vectors of a te-set form a tu-set if and only if their supports
+differ, and a set of at least two 0, ±1 vectors is a te-interlace if and only if it is a te-set whose
+vectors have the same support. By [3, Lemma 3.9 and Remark 3.36], a te-interlace X is either
+thin, that is, eqdet(X) = 2|X|−1 , or thick, that is, eqdet(X) = 2|X| , and in both cases
+                          eqdet(Y ) = 2|Y |−1   for every nonempty Y ⊊ X.                         (1)
+A te-brick is a tu-set, a te-lace, or a te-interlace. Since a te-lace of size two is also a thin
+te-interlace, we use the convention that te-laces have size at least three, te-laces of size two
+being considered as thin te-interlaces.
+   Let A be a linearly independent set of m vectors of {0, ±1}n , and let [m] = U ⊔ L1 ⊔ · · · ⊔
+Lk ⊔ S1 ⊔ · · · ⊔ Ss ⊔ T1 ⊔ · · · ⊔ Tt be a partition of its row indices such that
+                  A = AU ⊔ AL1 ⊔ · · · ⊔ ALk ⊔ AS1 ⊔ · · · ⊔ ASs ⊔ AT1 ⊔ · · · ⊔ ATt .            (2)
+                      |{z} |      {z       } |       {z        } |       {z        }
+                       tu-set       te-laces       thin te-interlaces   thick te-interlaces
+
+
+                                                    2
+A set I ⊆ [m] is admissible if it contains no Li and at most one element of every Sj and every
+Tj . The te-bricks of (2) are mutually totally unimodular, or mutually-tu, if AI is a tu-set for
+every admissible set I.
+
+Theorem 2.1 ([3, Theorem 3.8]). A linearly independent set of 0, ±1 vectors is a te-set if
+and only if it is a disjoint union of mutually-tu te-bricks, as in (2).
+
+    If the te-bricks of (2) are mutually-tu, we call (2) the decomposition of A, which is unique
+by [3] with our convention on te-laces of size two. It determines the equideterminant as follows.
+
+Proposition 2.2 ([3, Corollary 3.11]). If A is a te-set with decomposition (2), then
+                            s
+                            Y                   t
+                                                Y                     Ps                   Pt
+           eqdet(A) = 2 k
+                                  eqdet(ASj )         eqdet(ATj ) = 2k+   j=1 (|Sj |−1)+    j=1 |Tj |   .
+                            j=1                 j=1
+
+   A special case is the following.
+
+Lemma 2.3 ([3, Lemma 3.1]). A full row rank 0, ±1 totally equimodular matrix of equideter-
+minant one is totally unimodular.
+
+    Conversely, a totally unimodular matrix of full row rank has equideterminant one. Hence,
+a te-set is a tu-set if and only if its equideterminant is one. Subsets of te-sets inherit their
+decomposition as follows.
+
+Lemma 2.4. If A is a te-set with decomposition (2) and I ⊆ [m], then the decomposition of
+AI consists of the te-laces ALi with Li ⊆ I, the te-interlaces ASj ∩I and ATj ∩I with at least
+two elements, thin except the ATj with Tj ⊆ I, and a tu-set formed by the remaining rows.
+
+Proof. Each such ASj ∩I or ATj ∩I is a te-set whose vectors have the same support, hence a
+te-interlace, which is thin by (1) unless it is some ATj . The set of remaining rows and the row
+subsets admissible with respect to this partition of AI are of the form AJ with J admissible,
+hence are tu-sets. We conclude by uniqueness of the decomposition.
+
+2.2   Square completion and polar
+To deal with non-square totally equimodular matrices of full row rank, we complete them into
+square matrices. Let A be a linearly independent set of m vectors of {0, ±1}n , and let J be a
+set of m columns such that AJ is nonsingular. The square completion of A with respect to J is
+the 0, ±1 matrix A obtained by adding to A the unit vectors ej for j ∈ J c = [m] \ J. Its rows
+are indexed by [n], so that A[m] = A, and we denote by K = [n] \ [m] the set of its added rows.
+Hence, up to permuting columns, A is the following matrix, which is invertible since AJ is:
+
+                                                              Jc
+                                               J                c
+                                            [m] AJ           AJ
+                                         A=                       .
+                                             K   0            I
+
+Lemma 2.5. The set A is a te-set if and only if A is a te-set. Moreover, if A is a te-set with
+decomposition (2), then the decomposition of A is obtained from (2) by replacing U by U ⊔ K.
+
+Proof. Identify each added row with the column of its nonzero entry, and let I ⊆ [m] and
+K ′ ⊆ K. Expanding a maximal minor of AI∪K ′ along its rows in K ′ shows that it is, up to
+sign, a maximal minor of AI . Hence AI∪K ′ is equimodular, respectively a tu-set, whenever AI
+is. Since A = A[m] and A is invertible, the first statement follows. For the second one, AU ⊔K is
+a tu-set, and every admissible subset of [n] is of the form I ∪ K ′ with I ⊆ [m] admissible.
+
+
+                                                        3
+   For an invertible matrix M , we write M −T = (M −1 )T , and we index the rows and columns
+of M −T as those of M .
+Theorem 2.6 ([3, Theorem 3.6]). An invertible matrix M is totally equimodular if and only
+if M −T is totally equimodular.
+   For a set I of row indices and a set J of column indices of M with |I| = |J|, Jacobi’s
+                                                                        c
+complementary minor identity states that | det((M −T )JI )| = | det(MIJc )|/| det M |, where com-
+plements I c and J c are taken in the sets of row and column indices of M . Hence (M −T )I is
+equimodular if and only if MI c is, and then eqdet((M −T )I ) = eqdet(MI c )/| det M |, with the
+convention that the empty matrix has equideterminant one.
+    The polar of an invertible matrix M is the matrix M ⋆ obtained by rescaling −M −T , and
+we write MI⋆ = (M ⋆ )I for a set I of row indices. The rows of M ⋆ generate the polar of
+the cone generated by the rows of M , explaining its name, see Section 4. By Theorem 2.6,
+M is totally equimodular if and only if M ⋆ is. If M is totally equimodular, then every
+row of M −T is equimodular, so M ⋆ is a 0, ±1 matrix and M ⋆ = − diag(ρ)M −T with ρa =
+| det M |/ eqdet(M{a}c ) for every row index a. Whence, for every set I of row indices we have
+                                                      Y            eqdet(MI c )
+                                   eqdet(MI⋆ ) =            ρa ·                .                            (3)
+                                                                     | det M |
+                                                      a∈I
+
+   By Lemma 2.5 and Theorem 2.6, a linearly independent set A of 0, ±1 vectors is a te-set if
+and only if A⋆ is totally equimodular, that is, if and only if A⋆ is a te-set, since A⋆ is invertible
+and rescaled.
+Lemma 2.7. If A is an invertible 0, ±1 matrix, then (A⋆ )⋆ = A.
+Proof. We have A⋆ = − diag(λ)A−T for a positive vector λ, so −(A⋆ )−T = diag(λ)−1 A, whose
+rescaling is A.
+
+2.3    Decomposition of the polar of te-sets
+For a spanning te-set A, the decomposition of A⋆ is obtained from that of A by exchanging
+the index sets of te-laces and thin te-interlaces.
+Theorem 2.8. If A is a spanning te-set with decomposition (2), then A⋆ has decomposition
+
+                 A⋆ = A⋆U ⊔ A⋆L1 ⊔ · · · ⊔ A⋆Lk ⊔ A⋆S1 ⊔ · · · ⊔ A⋆Ss ⊔ A⋆T1 ⊔ · · · ⊔ A⋆Tt ,
+                      |{z} |        {z        } |        {z         } |        {z         }
+                        tu-set   thin te-interlaces            te-laces             thick te-interlaces
+
+where A⋆Sj is a thin te-interlace if |Sj | = 2.
+
+Proof. Let P = {U, L1 , . . . , Lk , S1 , . . . , Ss , T1 , . . . , Tt } be the partition corresponding to the
+decomposition of A as in (2). For X ∈ P, let ρX be 1, 2, 2, or 4, according to whether AX
+is a tu-set, a te-lace, a thin te-interlace, or a thick te-interlace. We first show that, for every
+I ⊆ [m],
+
+                                                                          |Y | eqdet(AX\Y )
+                            Y
+           eqdet(A⋆I ) =         fX (I ∩ X), where fX (Y ) = ρX                                   (Y ⊆ X).   (4)
+                                                                              eqdet(AX )
+                           X∈P
+
+Let I ⊆ [m]. By Lemma 2.4 and Proposition 2.2, we have
+                                 s
+                                 Y                      t
+                                                        Y                            Y
+             eqdet(AI ) = 2kI          eqdet(ASj ∩I )         eqdet(ATj ∩I ) =             eqdet(AX∩I ),     (5)
+                                 j=1                    j=1                         X∈P
+
+
+                                                         4
+where kI is the number of Li contained in I, a set of at most one vector has equideterminant
+one, and the second equality holds since AU and the proper subsets of the ALi are tu-sets.
+By (1) and (5), the coefficient
+                         Q      ρa of (3) for M = A equals ρX for every a ∈ X. Plugging (5)
+into (3), with | det A| = X∈P eqdet(AX ), gives (4).
+    Since fX (∅) = 1 for every X, (4) gives eqdet(A⋆Y ) = fX (Y ) for every Y ⊆ X. Moreover,
+by Proposition 2.2 and (1), for every nonempty Y ⊆ X:
+      • if AX is a tu-set, then fX (Y ) = 1,
+      • if AX is a te-lace, then fX (Y ) = 2|Y |−1 ,
+      • if AX is a thin te-interlace, then fX (Y ) = 1 if Y ̸= X, and fX (X) = 2,
+      • if AX is a thick te-interlace, then fX (Y ) = 2|Y |−1 if Y ̸= X, and fX (X) = 2|X| .
+
+Recall that a row subset of a te-set is a tu-set if and only if its equideterminant is one, and
+that two rows of a te-set have the same support if and only if they do not form a tu-set. Hence
+A⋆U is a tu-set, and every A⋆Sj is a te-lace (of size two, hence a thin te-interlace, if |Sj | = 2).
+Moreover, any two rows of A⋆Li , respectively A⋆Tj , form a set of equideterminant two, hence
+have the same support, so A⋆Li , respectively A⋆Tj , is a te-interlace, which is thin, respectively
+thick, by the value of fX (X). Finally, for every set I admissible with respect to these te-bricks
+of A⋆ , all the factors fX (I ∩ X) equal one, so A⋆I is a tu-set.
+
+    For a non-spanning te-set A with decomposition (2), Lemma 2.5 and Theorem 2.8 show
+that the decomposition of A⋆ is obtained by replacing A by A and U by U ⊔ K in Theorem 2.8.
+    For spanning te-interlaces, Theorem 2.8 recovers [3, Corollary 3.38] up to sign and transpo-
+sition, with A⋆ = −2A−T if A is thin, and A⋆ = −4A−T if A is thick.
+Example 2.9. For odd n ≥ 3, let Cn be the n × n matrix with rows ei + ei+1 for i ∈ [n], where
+en+1 = e1 . Then | det Cn | = 2, and the proper row subsets of Cn are tu-sets, as incidence
+matrices of bipartite graphs. Hence Cn is a spanning te-lace, and Cn⋆ is a thin te-interlace by
+Theorem 2.8.
+
+
+3      Polynomial recognition of te-sets
+In this section, we decide in polynomial time whether a linearly independent set A of m vectors
+of {0, ±1}n is a te-set, which suffices by rescaling. We measure complexity by the number
+of matrix inversions and total-unimodularity tests, all applied to matrices with at most n
+rows and n columns, since m ≤ n. The other operations are polynomial in n. Following
+Theorem 2.1, we compute a candidate decomposition of A in Section 3.1, recognize its bricks
+in Section 3.2, and test their mutual total unimodularity in Section 3.3.
+
+3.1      Candidate decomposition
+We refer to [7] for matroid notation and definitions. For a linearly independent set A of m
+vectors of {0, ±1}n , let M2 (A) be the binary matroid on [m] in which a set I is independent if
+the rows of AI are linearly independent over F2 . It has no loops, and two elements are parallel
+if and only if the corresponding rows have the same support.
+
+Lemma 3.1. Let A be a te-set. A row subset AI is a tu-set if and only if I is independent in
+M2 (A).
+
+Proof. If AI is a tu-set, then it has a maximal minor equal to ±1, so I is independent in
+M2 (A). Conversely, if I is independent in M2 (A), then AI has an odd maximal minor. Since
+AI is a te-set, eqdet(AI ) is a power of two by Proposition 2.2, hence equals one, and AI is a
+tu-set by Lemma 2.3.
+
+
+                                                       5
+    Let A be a te-set with decomposition (2). A set I ⊆ [m] which is not admissible contains
+either some Li or two elements of some Sj or Tj , so AI is not a tu-set. By Lemma 3.1, the
+independent sets of M2 (A) are thus exactly the admissible sets, that is,
+                                       k
+                                       M                     s
+                                                             M               t
+                                                                             M
+                    M2 (A) = F(U ) ⊕         U|Li |−1,Li ⊕         U1,Sj ⊕         U1,Tj ,     (6)
+                                       i=1                   j=1             j=1
+
+where F(U ) is the free matroid on U and Ur,V is the uniform matroid of rank r on V . Since
+U|X|−1,X and U1,X are connected for |X| ≥ 2, the connected components of M2 (A) are the
+coloops, which form U , the circuits Li , which have at least three elements, and the parallel
+classes Sj and Tj , which have at least two elements.
+    Hence, the decomposition of a te-set A can be read from M2 (A), which motivates the
+following definition. A linearly independent set A of m vectors of {0, ±1}n has a candidate
+decomposition if every connected component of M2 (A) is a coloop, a circuit with at least three
+elements, or a parallel class with at least two elements. Its candidate decomposition is then
+
+                         A = AZ ⊔ AC1 ⊔ · · · ⊔ ACc ⊔ AP1 ⊔ · · · ⊔ APp ,                      (7)
+
+where Z is the set of coloops, the Ci are the circuits, and the Pj are the parallel classes. We
+call AZ , the ACi , and the APj the candidate bricks of A. As for (2), a set I ⊆ [m] is admissible
+if it contains no Ci and at most one element of every Pj . Note that M2 (A) does not determine
+whether a candidate brick APj should be a thin or a thick te-interlace.
+
+Proposition 3.2. Let A be a linearly independent set of 0, ±1 vectors.
+
+  (i) One can decide in polynomial time whether A has a candidate decomposition and, if so,
+      compute it.
+
+ (ii) If A is a te-set, then A has a candidate decomposition, whose candidate bricks are the
+      te-bricks of its decomposition.
+
+Proof. (i) The connected components of a binary matroid can be computed in polynomial
+time, for instance from the fundamental circuits with respect to a basis [7]. A component C is
+a circuit if its rank is |C| − 1, and a parallel class if its rank is one.
+    (ii) This is the description of the connected components of M2 (A) following (6).
+
+3.2   Recognizing te-bricks
+We now show that each type of te-brick can be recognized in polynomial time. A major tool is
+the following result of Seymour.
+
+Theorem 3.3 (Seymour [9], see also [8, Chapter 20]). One can decide in polynomial time
+whether a rational matrix is totally unimodular.
+
+   Moreover, equimodularity reduces to total unimodularity by the following result.
+
+Lemma 3.4 ([5]). Let M ∈ Qm×n have full row rank, and let D be a nonsingular m × m
+submatrix of M . Then M is equimodular if and only if D−1 M is totally unimodular.
+
+   We now have all the tools needed to recognize each te-brick.
+
+Proposition 3.5. Let X be a linearly independent set of m vectors of {0, ±1}n . One can
+decide whether X is a tu-set, a te-lace, a thin te-interlace, or a thick te-interlace using O(1)
+matrix inversions and O(m) total-unimodularity tests.
+
+
+                                                  6
+Proof. There are four types of te-bricks.
+      • Tu-sets. By Theorem 3.3, one total-unimodularity test decides whether X is a tu-set.
+      • Te-laces. By our convention, we have m ≥ 3. Note that X is a te-lace if and only if X is
+        equimodular, X is not a tu-set, and X \ {x} is a tu-set for every x ∈ X. These conditions
+        are indeed necessary. Conversely, every proper subset of X lies in some X \ {x}, so it is
+        a tu-set, hence equimodular, and X is a te-set, hence a te-lace. By Lemma 3.4, these
+        conditions are checked using one matrix inversion and m + 2 total-unimodularity tests.
+      • Thin te-interlaces. If m = 2, then X is a thin te-interlace if and only if its vectors have
+        the same support. If m ≥ 3, let X be a square completion of X, with set of added
+        rows K, and let Y = X ⋆ . By Lemma 2.5, Theorem 2.8, and Lemma 2.7, X is a thin
+        te-interlace if and only if Y is a te-set with decomposition YK ⊔ Y[m] , where Y[m] is a
+        te-lace. In particular, we may assume that Y is a 0, ±1 matrix. By Theorem 2.1, this
+        holds if and only if Y[m] is a te-lace and Y[n]\{a} is a tu-set for every a ∈ [m], which
+        is checked by the previous case. In total, we used two matrix inversions and 2m + 2
+        total-unimodularity tests.
+      • Thick te-interlaces. By (1), X is a thick te-interlace if and only if X is equimodular with
+        eqdet(X) = 2m , and every Y ⊊ X with |Y | ≥ 2 is equimodular with eqdet(Y ) = 2|Y |−1 .
+        Indeed, these conditions imply that X is a te-set, not a tu-set, in which any two vectors
+        form a te-lace. Since thick te-interlaces have size four or six by the second statement
+        of [4, Corollary 1.2], we may thus assume that m ∈ {4, 6}. Then, by Lemma 3.4, these
+        conditions are checked using O(1) matrix inversions and total-unimodularity tests.
+
+
+
+3.3     Mutual total unimodularity
+Now we have a candidate decomposition composed of te-bricks. It remains to decide whether
+AI is a tu-set for every admissible set I. There may be exponentially many admissible sets, as
+they may contain any element of each parallel class. We will show, using a classical result of
+Camion, that linearly many choices suffice.
+
+Theorem 3.6 (Camion [1]). Let M and N be two 0, ±1 totally unimodular matrices with the
+same support. Then N is obtained from M by resigning rows and columns.
+
+    Since the rows of a te-interlace have the same support, Theorem 3.6 allows us to change
+the chosen row in each te-interlace independently, as follows.
+    For a 0, ±1 matrix W and rows r1 , . . . , rp , we denote by W (r1 , . . . , rp ) the matrix obtained
+by appending these rows to W . For j = 1, . . . , p, let Rj be a nonempty set of 0, ±1 rows with
+a common support. Fix rj0 ∈ Rj for every j, let W (0) = W (r10 , . . . , rp0 ), and, for r ∈ Rj , let
+W (j,r) be obtained from W (0) by replacing rj0 by r.
+
+Lemma 3.7. If W (0) and all the matrices W (j,r) for j = 1, . . . , p and r ∈ Rj are totally
+unimodular, then so are all the matrices W (r1 , . . . , rp ) for (r1 , . . . , rp ) ∈ R1 × · · · × Rp .
+
+Proof. Let j ∈ {1, . . . , p} and r ∈ Rj . By Theorem 3.6, there exist sign vectors ε and µ such
+that diag(ε)W (0) diag(µ) = W (j,r) . Since these matrices coincide outside the row of rj0 , we
+have εa µb = 1 for every nonzero entry (a, b) of W (0) outside this row. Hence, for every matrix
+M with the same support as W (0) and with rj0 in the same row, the matrix diag(ε)M diag(µ)
+is obtained from M by replacing rj0 by r. Applying successively to W (0) these resignings for
+(1, r1 ), . . . , (p, rp ) yields W (r1 , . . . , rp ), which is therefore totally unimodular.
+
+    We are now ready to prove the main result of this section.
+
+                                                   7
+Proposition 3.8. Let A be a linearly independent set of m vectors of {0, ±1}n with candidate
+decomposition (7). One can decide whether A is a te-set using O(m2 ) matrix inversions and
+total-unimodularity tests.
+
+Proof. By Proposition 3.2(ii) and Theorem 2.1, A is a te-set if and only if, in (7), every ACi is
+a te-lace, every APj is a te-interlace, and AI is a tu-set for every maximal admissible set I.
+There are three cases.
+   • No te-lace. Suppose that c = 0. By Proposition 3.5, checking whether every APj is a
+                                 P
+      te-interlace takes O(1 + j |Pj |) matrix inversions and total-unimodularity tests. If
+      so, the rows of each APj have the same support. Choose rj0 ∈ APj for every j. For I
+      maximal admissible, AI is of the form AZ (r1 , . . . , rp ) with rj ∈ APj . By Lemma 3.7 with
+      W = AZ and Rj = APj , all theseP  matrices are tu-sets if and only if W (0) and the W (j,r)
+      with r ̸= rj0 are, which takes 1 + j |Pj | = O(m) total-unimodularity tests.
+   • No te-interlace.      Suppose that p = 0, and let A be a square completion of A, with
+     set of added rows K. If A is a te-set, then, by Proposition 3.2(ii), Lemma 2.5, and
+     Theorem 2.8, A⋆ is a te-set with decomposition A⋆Z⊔K ⊔ A⋆C1 ⊔ · · · ⊔ A⋆Cc , where the A⋆Ci
+     are thin te-interlaces. Conversely, if A⋆ is a te-set, then so is A by Theorem 2.6 and
+     Lemma 2.7, hence so is A. Thus, by Proposition 3.2, we may assume that A⋆ is a 0, ±1
+     matrix whose candidate decomposition consists of the coloops Z ⊔ K and the parallel
+     classes                                            ⋆
+         P C1 , . . . , Cc . The first case applied to A then decides whether A is a te-set using
+     1 + i |Ci | = O(m) matrix inversions and total-unimodularity tests.
+   • No restrictions. Choose rj0 ∈ APj for every j, and define W (0) and the W (j,r) with
+     W = AZ⊔C1 ⊔···⊔Cc and Rj = APj . Their binary matroids are restrictions of M2 (A), so
+     their candidate decompositions consist of their coloops and of AC1 , . . . , ACc .
+     We show that A is a te-set if and only if every APj is a te-interlace, and W (0) and the
+     W (j,r) with r ̸= rj0 are te-sets. By Proposition 3.5 and the previous case, this is checked
+     using O(m) matrix inversions and total-unimodularity tests for the APj and for each of
+     these at most m + 1 matrices, hence O(m2 ) in total.
+     The direct implication is obvious. Conversely, the ACi are te-laces by Proposition 3.2(ii),
+     since W (0) is a te-set. Let I be a maximal admissible set, and write AI = V (r1 , . . . , rp ),
+     where rj is the row of AI in APj , and V = AI\(P1 ∪···∪Pp ) consists of AZ and all but
+     one row of each ACi . The matrix V (r10 , . . . , rp0 ), and the matrices obtained from it
+     by replacing one rj0 by some r ∈ APj , are row subsets of the te-sets W (0) and W (j,r)
+     containing no ACi , hence tu-sets. By Lemma 3.7 with W = V , AI is a tu-set.
+
+
+
+   We can now conclude.
+
+Proof of Theorem 1.1. As rescaling preserves total equimodularity and turns totally equimod-
+ular matrices into 0, ±1 matrices, we rescale the input and reject it if the result is not a 0, ±1
+matrix. Hence we may assume that the input is a linearly independent set A of m vectors of
+{0, ±1}n . By Proposition 3.2, we may moreover assume that A has a candidate decomposition,
+which is computed in polynomial time. Proposition 3.8 then decides whether A is a te-set using
+O(m2 ) matrix inversions and total-unimodularity tests, which are polynomial by Theorem 3.3.
+Finally, every inverted matrix is a 0, ±1 matrix, so all the numbers involved have polynomial
+bit length by Hadamard’s inequality.
+
+
+
+
+                                                 8
+4    Application
+For a matrix R, we denote by cone(R) the cone generated by its rows. The polar of a cone C
+is C ⋆ = {y : y ⊤ x ≤ 0 for all x ∈ C}.
+     A cone C ⊆ Rn is box-integer if C ∩ {x : ℓ ≤ x ≤ u} is an integer polyhedron for all
+ℓ, u ∈ Zn . Chervet, Grappe, and Robert asked for the complexity of deciding whether a given
+cone is box-integer [2, Open Problem 2]. They proved that a cone is box-integer if and only
+if it is box-TDI, which holds if and only if its polar cone C ⋆ is box-integer [2, Lemma 6].
+Moreover, a simplicial cone is box-TDI if and only if its primitive generators form a te-set [3,
+Section 4.3.5]. Hence, for a rational matrix R of full row rank, both cone(R) and its polar
+{x : Rx ≤ 0} are box-integer if and only if R is totally equimodular, and Theorem 1.1 gives
+the following.
+
+Corollary 4.1. Let R be a rational matrix of full row rank. One can decide in polynomial
+time whether cone(R), or equivalently {x : Rx ≤ 0}, is box-integer.
+
+    We now turn to the minimal TDI system of a full-dimensional box-integer simplicial cone.
+The Hilbert basis H(C) of a pointed rational cone C is the unique inclusionwise minimal set of
+integer vectors whose nonnegative integer combinations are exactly the integer points of C.
+If C is full-dimensional and pointed, the unique minimal TDI system with integer left-hand
+sides describing C, called its Schrijver system, is h⊤ x ≤ 0, h ∈ H(C ⋆ ), see [8, Theorems 22.5
+and 22.6].
+    The polar of a full-dimensional simplicial cone is generated by its polar matrix. That is,
+for R invertible,
+                             cone(R)⋆ = {y : Ry ≤ 0} = cone(R⋆ ).                            (8)
+If moreover cone(R) is box-integer, then R⋆ is a te-set.
+
+Corollary 4.2. The Schrijver system of a full-dimensional box-integer simplicial cone C ⊆ Rn
+has O(n2 ) inequalities, which is best possible, and can be computed in polynomial time.
+
+Proof. Let C = cone(R), where R ∈ Zn×n is invertible with primitive rows (if C = {x : N x ≤
+0}, then R = N ⋆ by (8)). Since C is box-integer, R is a te-set, and its decomposition (2) is
+computed by Proposition 3.2, the type of each te-interlace being given by its equideterminant.
+By (8), we have C ⋆ = cone(R⋆ ), and, by Theorem 2.8, the te-bricks of the te-set R⋆ are the
+tu-set RU⋆ , the thin te-interlaces R⋆ , the te-laces R⋆ , and the thick te-interlaces R⋆ . Hence,
+                                      Li                Sj                                  Tj
+by [3, Lemma 4.1 and Theorem 4.2], H(C ⋆ ) is the union of the Hilbert bases of the cones
+generated by these te-bricks, which are explicitly described there. For a te-brick          of size m,
+this Hilbert basis has m elements if it is a tu-set, m + 1 if it is a te-lace, m + m
+                                                                                      
+                                                                                    2   if it  is a thin
+                                    m                                            ⋆
+te-interlace, and at most 2m + 2 if it is a thick te-interlace. Thus H(C ) has at most
+
+                             k               t        
+                             X  |Li |          X    |Tj |            
+                        n+               +s+                  + |Tj | = O(n2 )
+                                    2                   2
+                             i=1                j=1
+
+elements. For the te-lace Cn of Example 2.9, H(cone(Cn )⋆ ) has n + n2 elements.
+                                                                      
+
+
+Acknowledgements
+During the preparation of this work, the authors used Claude (Anthropic), through the Claude
+Code interface, to restructure and edit the manuscript, to draft and shorten proofs, to check
+notation and cross-references, and to compare citations with the cited works. Theorem 2.6 is
+the one of the authors. We are grateful to Patrick Chervet who gave the idea to use Camion’s
+
+
+                                                   9
+signing algorithm. This was fruitful as a later interaction between the second author and
+Claude Opus 5.4 led to Proposition 3.8. The authors verified all mathematical arguments and
+references, and take full responsibility for the content of this article.
+
+Statements and Declarations Competing interests: none. Data availability: not applica-
+ble, as no datasets were generated or analysed.
+
+
+References
+ [1] Camion, P.: Characterization of totally unimodular matrices. Proc. Am. Math. Soc. 16(5),
+     1068–1073 (1965)
+
+ [2] Chervet, P., Grappe, R., Robert, L.-H.: Box-total dual integrality, box-integrality, and
+     equimodular matrices. Math. Program. 188(1), 319–349 (2021)
+
+ [3] Chervet, P., Grappe, R., Vallée, M.: Totally equimodular matrices: decomposition and
+     triangulation. Math. Program. (2026)
+
+ [4] Choi, S., Vallée, M.: Complement minimally non-totally unimodular matrices. Preprint,
+     arXiv:2608.08334 (2026). https://arxiv.org/abs/2608.08334
+
+ [5] Heller, I.: On linear systems with integral valued solutions. Pac. J. Math. 7(3), 1351–1364
+     (1957)
+
+ [6] Lancini, E., Pisanu, F.: A horizon tour of box-total dual integrality. Comput. Sci. Rev.
+     61, 100928 (2026)
+
+ [7] Oxley, J.: Matroid Theory, 2nd edn. Oxford University Press, Oxford (2011)
+
+ [8] Schrijver, A.: Theory of Linear and Integer Programming. Wiley, Chichester (1986)
+
+ [9] Seymour, P.D.: Decomposition of regular matroids. J. Comb. Theory Ser. B 28(3),
+     305–359 (1980)
+
+
+
+
+                                              10
+
