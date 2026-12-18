@@ -22,6 +22,8 @@
 \maketitle
 
 \begin{abstract}
+\textbf{$K_4$-free graphs.} A $K_4$-free perfect graph with a ``clean'' odd clique cycle is not box-perfect, and the converse holds for graphs in which no hole edge lies in a triangle. We conjecture the converse in general, reduce it to a local statement on maximal bad faces of $\STAB(G)$, and prove that a bad elementary direction of such a face has support of size $\operatorname{rank}+1$, which further reduces it to a combinatorial statement (P$_D$) on zero-sum pairs and triples.
+
 \textbf{Main result.} A chordal graph is box-perfect if and only if its maximal-clique matrix is totally unimodular. So box-perfect chordal graphs are characterised by forbidding the minimal chordal graphs with non-TU clique matrix, and they can be recognised in polynomial time. This extends the Ding--Zang--Zhao theorem for split graphs. For chordal graphs with $\omega\le3$ the only forbidden induced subgraph is the $3$-sun. The proof rests on a new theorem on exact covers by subtrees of a tree.
 
 
@@ -410,7 +412,33 @@ Let $\mathcal T\subset\mathbb R^V$ be a finite set lying on an affine hyperplane
 For a facet $\mathcal F$ with outer normal $g$, $\mathrm{span}(\mathcal F)^\perp=L+\mathbb R g$. A vector $\ell+tg$ ($\ell\in L$) supported in $D$ with $t\neq0$ exists only if $g|_{V\setminus D}\in\pi_{V\setminus D}(L)$; otherwise $d$ is still an elementary vector of $\mathrm{span}(\mathcal F)^\perp$, which is then not regular. Hence every facet normal lies in $L+\mathbb R^D$. The cone $\{g: g\cdot t\ge0\ \forall t\in\mathcal T\}=L+\mathrm{cone}(\text{facet normals})$ has $\bar x$ in its interior, so $L+\mathbb R^D=\mathbb R^V$, i.e.\ $\pi_{V\setminus D}(L)=\mathbb R^{V\setminus D}$, i.e.\ $W\cap\mathbb R^{V\setminus D}=0$. Counting dimensions ($L\cap\mathbb R^D=\mathbb R d$) gives $|D|=r+1$.
 \end{proof}
 
-Consequently, if $F$ is bad and every face covering $F$ is good, then every tight clique meets $D$, and $P_F$ is affinely isomorphic to $Q=\mathrm{conv}\{\chi(K\cap D)\}\subset d^\perp\cap\mathbb R^D$, where each $K\cap D$ is a pair or a triple with $d$-sum $0$. A face of $Q$ with non-regular span gives a bad face above $F$. A regular facet $\mathcal F$ of $Q$ with normal $h$ forces the columns $(d_k,h_k)$ into $\pm\{\alpha,\beta,\alpha+\beta\}$; analysing which pairs and triples can lie off $\mathcal F$ shows that, after scaling, $|d|$ takes the values $\{1,2\}$ or $\{1,2,3\}$. Statement~(I) is thereby reduced to:
+\begin{corollary}\label{cor:M2}
+Let $F$ be a bad full-support face such that every face covering $F$ (i.e.\ $F'\supsetneq F$ with $\dim F'=\dim F+1$) is good, for instance a maximal bad face. Let $d$ be a bad elementary vector of $\mathrm{lin}(F)$ and $D=\mathrm{supp}\,d$. Then every tight clique meets $D$, each $K\cap D$ ($K\in\mathcal T$) is a pair or a triple with $d(K\cap D)=0$, and $K\mapsto\chi(K\cap D)$ identifies $P_F$ affinely with $Q=\mathrm{conv}\{\chi(K\cap D):K\in\mathcal T\}\subset d^\perp\cap\mathbb R^D$, whose span is $d^\perp\cap\mathbb R^D$. If a face $\mathcal F$ of $Q$ spans a non-regular subspace of $\mathbb R^D$, the corresponding face of $\STAB(G)$ above $F$ is bad.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:M1} to $\chi(\mathcal T)$. Since $W\cap\mathbb R^{V\setminus D}=0$, no $\chi(K)$ is supported outside $D$; $|K\cap D|\ne1$ because $d(K)=0$ and $d$ has no zero entry on $D$. For the last claim, if $\mathcal F$ corresponds to the face $F'$ with $\mathrm{span}(\mathcal F)^\perp=L+\mathrm{span}\{g_i\}$ in $\mathbb R^V$, the vectors of $\mathrm{lin}(F')$ supported in $D$ form exactly the orthogonal complement of $\mathrm{span}(\mathcal F|_D)$ inside $\mathbb R^D$ (all facet normals lie in $L+\mathbb R^D$ and $L\cap\mathbb R^D=\mathbb R d$); an elementary vector of that space which is not $\pm1$-valued is an elementary vector of $\mathrm{lin}(F')$.
+\end{proof}
+
+\begin{lemma}[regular facets]\label{lem:M3}
+In the setting of Corollary~\ref{cor:M2}, let $\mathcal F$ be a facet of $Q$ with normal $h$ ($h\cdot\chi=0$ on $\mathcal F$, $>0$ off $\mathcal F$) whose span is regular. Then there are a basis $\alpha,\beta$ of $\mathbb R^2$ and a partition $D=A\sqcup B\sqcup C$ with $p_k:=(d_k,h_k)\in\pm\alpha$ on $A$, $\pm\beta$ on $B$, $\pm(\alpha+\beta)$ on $C$. In particular $|d|$ is constant on each class, and $\mathcal F=\{K: z(K)=0\}$ for a vector $z\in\{0,\pm1\}^D$ with $z(K)\ge0$ for all $K$. A set $K\cap D$ off $\mathcal F$ is either a pair meeting two classes on which $|d|$ is equal, or a triple $\{k,l,m\}$ with $p_k=p_l$ and $|d_m|=2|d_k|$.
+\end{lemma}
+\begin{proof}
+$\mathrm{span}(\mathcal F)^\perp=\mathrm{span}(d,h)$, so the $2\times D$ matrix with rows $d,h$ is equimodular, all its columns being non-zero. Equimodularity of a rank-$2$ matrix forces its columns onto at most three lines, with columns on a line equal up to sign and representatives $\alpha,\beta,\alpha+\beta$. Take $z=z_B$, the elementary vector of $\mathrm{span}(d,h)$ vanishing on $B$ (it is $\pm1$ on $A\cup C$); $h\equiv c\,z_B\pmod d$ and $d(K)=0$, so $h(K)=c\,z_B(K)$. For $K$ off $\mathcal F$, $\sum_{k\in K}p_k=(0,s)$ with $s>0$. A pair needs $p_l\ne-p_k$ with equal first coordinates up to sign, hence two classes of equal $|d|$. For a triple with one element per class, first coordinates summing to $0$ forces signs $\pm(1,1,-1)$, i.e.\ sum $0$, so such a triple is on $\mathcal F$. Three elements of one class cannot have first-coordinate sum $0$. Two elements of one class with opposite signs leave a single $p_m$ with first coordinate $0$, impossible. What remains is $p_k=p_l$ with $|d_m|=2|d_k|$.
+\end{proof}
+
+\begin{lemma}\label{lem:M4}
+In the setting of Corollary~\ref{cor:M2}, if all facets of $Q$ are regular, then after scaling $\{|d_k|:k\in D\}$ is $\{1,2\}$ or $\{1,2,3\}$.
+\end{lemma}
+\begin{proof}
+Fix a facet. Its classes partition $D$, so the values of $|d|$ are among $|\alpha_1|,|\beta_1|,|\alpha_1+\beta_1|$, and at least two differ, since $d$ is bad. Some vertex lies off the facet, so by Lemma~\ref{lem:M3} two classes have equal $|d|$ or one class has twice the $|d|$ of another. The values are then $\{t,2t\}$ or $\{t,2t,3t\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:PD}
+Statement (P$_D$) below implies statement (I), and in fact the stronger statement that every non-simplicial bad full-support face of a $K_4$-free perfect graph is covered by a bad face.
+\end{proposition}
+\begin{proof}
+If $F$ is bad, non-simplicial and all its covers are good, then by Corollary~\ref{cor:M2} and Lemmas~\ref{lem:M3},~\ref{lem:M4} the family $\mathcal Q=\{K\cap D\}$ satisfies the hypotheses of (P$_D$) (the affine hyperplane is the image of $\{\bar x\cdot y=1\}$). The polytope $Q\cong P_F$ is not a simplex, which contradicts (P$_D$).
+\end{proof}
 
 \smallskip\noindent\textbf{(P$_D$)} \emph{Let $d\in\mathbb R^D$ have full support with $\{|d_k|\}\in\{\{1,2\},\{1,2,3\}\}$, and let $\mathcal Q$ be a family of $d$-zero-sum $2$- and $3$-subsets of $D$ whose indicator vectors span $d^\perp$ and lie on an affine hyperplane missing $0$. If every facet of $\mathrm{conv}\,\chi(\mathcal Q)$ spans a regular subspace, then $|\mathcal Q|=|D|-1$.}
 
@@ -478,6 +506,7 @@ has $G(A_\star)$ perfect, $\wmax=6$, and feasible sizes exactly $\{6,7,8\}$, so 
 \item Can $G(A)$ be an odd antihole of order at least $7$? This does not happen for $m\le8$.
 \item \emph{Refined forbidden structures.} The natural refinement of~\cite[Conj.~1.4]{DZZ18}, ``box-perfect iff no induced extension graph'' (with \emph{some} instead of \emph{all} unit vectors), holds on $\le7$ vertices but \textbf{fails on $8$ vertices}: $4$ of the $9$ minimal obstructions have no face of the form $[A\mid I_R]$. Three of them have a bad face $[A\mid\text{units}\mid w]$ with a single non-unit column $w$. This suggests generalising Question~1 to ``unit vectors and few other $0/1$ columns'', and combining it with unfolding.
 \item Are extension graphs with $r=r^+(A)$ always minimally non-box-perfect? This holds in every case we could test.
+\item \emph{$K_4$-free graphs.} Prove Conjecture~\ref{conj:K}. By Theorem~\ref{thm:Q} and Proposition~\ref{prop:PD} it suffices to prove (P$_D$). A proof must use non-coordinate facets, since faces $\{K:u\notin K\}$ do not suffice for $d=(1,1,1,1,-2,-2)$, and it must use that the sets have size at most $3$, since the weight-$5$ analogue fails. A natural first case is $\{|d_k|\}=\{1,2\}$: the sets are then pairs of opposite-sign entries of equal magnitude, and triples formed by two entries $\pm1$ and one entry $\mp2$.
 \end{enumerate}
 
 \begin{thebibliography}{99}
