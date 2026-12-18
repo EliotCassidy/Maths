@@ -50,6 +50,11 @@ Start with `notebook.md` (the full research log, §0–16), then `paper/main.pdf
    - Census to n = 10 fits the structure conjecture.
    - Reduction (agent, `data/conjK_REPORT.md`, checked line by line): Conjecture K ⇔ (I)
      every maximal bad face has linearly independent tight cliques. (I) held in all tests.
+   - Attack on (I) (`data/I_REPORT.md`, paper Lemma 8.7): proved Lemma M1. If all facets above a bad face F are
+     good, every bad circuit d of lin F has |supp d| = rank + 1, and P_F embeds in d^⊥ ∩ R^D. Regular facets have
+     0/±1 normals, and |d| ∈ {1,2} or {1,2,3}. So (I) reduces to the combinatorial statement (P_D) on zero-sum
+     pairs and triples: 0 failures in ~10k tests, not yet proved. A proof must use non-coordinate facets
+     (counterexample to (★) at |D| = 6) and weight ≤ 3 (the weight-5 analogue fails).
    OPEN: Conjecture K, i.e. K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean
    odd clique cycle. The missing step: every bad face yields a clean odd cycle. Also the n = 11
    census.

@@ -597,3 +597,19 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
   Theorem E, Lemma R, Theorem Q (incl. the reduction G → G − Z, which preserves badness since
   unit rows split off in maximal minors) and Lemma D are all correct. So Conjecture K ⇔ (I) is
   established; (I) itself is open.
+
+## 17. Attack on statement (I) (2026-12-18)
+
+Full report: `data/I_REPORT.md`.
+* **Proved.**
+  - Lemma 0: the face lattice above a full-support face depends only on 𝒯.
+  - **Lemma M1** (for arbitrary real vectors): if every facet of P_F is regular, then every bad circuit d of lin F has
+    |supp d| = r + 1, and W ∩ R^{V∖D} = 0.
+  - Lemma M3: the shape of a regular facet (rank-2 columns in ±{α, β, α+β}, normal in {0,±1}^D).
+  - Lemma M4: |d| takes the values {1,2} or {1,2,3}.
+  - Together these reduce (I) to the combinatorial statement **(P_D)**. Its only hypothesis is that facets are
+    regular, so it also gives the stronger (H1): a non-simplicial bad face has a bad cover.
+* **Computed.**
+  - (P_D) and (H1): 0 failures. Pure set-system version with weights ≤ 3: 0 failures.
+  - The weight-5 analogue fails. Coordinate facets alone (★) fail at |D| = 6.
+* **Not proved:** (P_D), hence (I).
