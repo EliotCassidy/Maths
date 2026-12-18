@@ -6,6 +6,18 @@
 * `code/` — reproducible experiments (Python 3 + gcc; `pip install numpy sympy networkx python-sat scipy`).
 * `data/` — enumerated matrices and results.
 
+## General perfect graphs
+
+**[PROVED]** [Paper Section 9](paper/main.pdf) gives a parity characterisation
+by forbidden induced subgraphs. It also refutes the version of Conjecture 9.1
+using bad-face unit extensions and Split-Lemma splits. The distinction from
+unrestricted graph splits is explained in [the report](data/structure_REPORT.md).
+
+```sh
+python3 code/parity_obstruction.py 'Ilu]@_Wz_'  # smallest witness in a perfect graph
+python3 code/structure_exact.py                 # exact regression checks
+```
+
 ## Conventions
 0/1 matrix A (m×m), rows = cliques, columns = vertices. Appending unit column e_i adds a
 vertex t_i lying only in the clique of row i. M_R = [A | I_R]. "M describes a face of

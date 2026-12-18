@@ -10,6 +10,7 @@ import networkx as nx
 import sympy as sp
 
 from I_K_exact import det, directions, inspect, matrix
+from parity_obstruction import bits, smallest, verify as verify_cover, whole_graph
 from I_explore import faces_full
 from conjK_lib import is_perfect
 from k4f_lib import from_edges, g6_decode, g6_encode, maximal_cliques, stable_masks, to_nx
@@ -139,6 +140,14 @@ def verify(n, a, stats):
         assert not found or bad
         stats['parity'] += found
         stats['bad'] += bad
+    result = whole_graph(n, a)
+    if result:
+        cover, marked, selected = result
+        verify_cover(n, a, dict(vertices=list(range(n)), marked=list(bits(marked)),
+                                stable_cover=[list(bits(s)) for s in cover],
+                                selected_cliques=[list(bits(q)) for q in selected]))
+        stats['certified_graphs'] += 1
+    assert bool(result) == any(bad for rows, r, bad in info.values())
     for f, (rows, r, bad) in info.items():
         if not bad:
             continue
@@ -217,6 +226,16 @@ def ten():
                             to_nx(*g6_decode('EyuG')))
     assert set(even_cores(rows, n)) == {c for c in range(1, 1 << n)
                                         if all((q & c).bit_count()%2 == 0 for q in rows)}
+    assert smallest(n, a)['vertices'] == list(range(n))
+    # A *good* face using nonmaximal cliques also has a det-2 block.
+    other = list(map(mask, '8 27 016 035 045 059 348'.split()))
+    points = list(map(mask, '5678 2568 1578 078'.split()))
+    assert all(any(q & u == q for u in Q) for q in other)
+    assert all(s in S and all(q & s for q in other) for s in points)
+    assert inspect([s ^ points[0] for s in points[1:]]) == (3, False)
+    assert inspect(other) == (7, False)
+    assert det(tuple(q & mask('0345789') for q in other)) == -2
+    assert all(sum(q >> i & 1 for q in other) == 1 for i in [1, 2, 6])
     print('ten vertices', len(S), 'stable sets,', len(faces), 'nonempty faces,',
           len(bad), 'bad', flush=True)
     return n, a

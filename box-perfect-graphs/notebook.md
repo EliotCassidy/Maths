@@ -641,3 +641,41 @@ the proof.
 
 **[OPEN]** Recognition complexity for the K₄-free perfect class and explicit
 structure of its minimal obstructions. The general structure conjecture is separate.
+
+## 19. Arbitrary clique number, parity and Conjecture 9.1
+
+**[PROVED]** The witness formulation in `data/census9_REPORT.md` §2 fails for
+`Ilu]@_Wz_`. All details are in [paper §9](paper/main.pdf) and
+[the report](data/structure_REPORT.md). I searched for a 5-cycle block with
+a weight-three column and four unit columns. Requiring stable sets to
+distinguish all vertices obstructs every Split-Lemma split from a bad face
+once uniqueness of that face is established. The example has two degree-two
+vertices but both have adjacent neighbours. Excluding all vertices of degree
+two during the search would have missed it. The original paper's wording
+requires care. Merging 0 and 2 gives an unrestricted split source, and a
+different, good face has a determinant-two block if nonmaximal cliques are
+allowed. Neither fact explains non-box-perfection by the proposed operations.
+
+**[PROVED]** Comparing all facet normals as in §18 still forces exactly one
+magnitude-two index without any clique-size bound. Only the subsequent graph
+projection in §18 required small cliques. Normalise a tight row basis on a
+maximum determinant column basis. Every outside column is zero, a copy of a
+basis column or a dense half-sign column. This follows by applying the circuit
+shape both before and after a basis exchange. The nonzero maximal minors
+therefore have ratio at most two, by divisibility of sign determinants.
+A flag above the face gives a clique basis with integer right inverse, fixing
+the scale to 1 and 2. A flag inside the face gives stable points affinely
+independent modulo two.
+
+**[PROVED]** A determinant-two column basis A with even row sums makes
+Az = A1/2 inconsistent modulo two. A left-kernel witness is an even collection
+of marked incidences with total 2 modulo 4. The converse follows by reducing
+an odd-denominator solution modulo two. This yields Theorem 9.6, a parity
+description of forbidden graphs and a way to generate all minimal obstructions
+by increasing order. Corollary 9.7 gives an equivalent cover test.
+
+**[COMPUTED]** `code/structure_exact.py` and `code/parity_obstruction.py`
+verify the example on all 13,263 nonempty faces and test the general results
+on the census lists, atlas and random extensions. See the report for the
+separate test populations. **[OPEN]** An intrinsic minimality criterion on the
+free pairs, the unrestricted operation conjecture and recognition complexity.

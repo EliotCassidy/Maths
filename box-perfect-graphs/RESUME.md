@@ -6,7 +6,7 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–18), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–19), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
@@ -36,6 +36,17 @@ Start with `notebook.md` (the full research log, §0–18), then `paper/main.pdf
    - [COMPUTED] Exact tests in `code/I_PD_exact.py` and `code/I_K_exact.py`.
      The earlier `NEXT_AGENT_PROMPT.md` is historical.
 
+6. **General perfect graphs [PROVED]** (paper §9, [proof guide and tests](data/structure_REPORT.md)).
+   - Theorem 9.2 refutes the witness version of Conjecture 9.1 on ten vertices
+     (`Ilu]@_Wz_`, clique number four). The graph has an unrestricted reverse split
+     and a good face using nonmaximal clique rows. Neither witnesses its bad face.
+   - Theorem 9.4 gives a flag basis with minor magnitudes 1 and 2 at every maximal
+     bad full-support face. Theorem 9.6 gives a forbidden induced subgraph description
+     by set families and parity. Corollary 9.7 uses a stable-set cover and all common
+     maximal cliques. Both apply at arbitrary clique number.
+   - Run `python3 code/parity_obstruction.py 'Ilu]@_Wz_'` to find a smallest
+     induced certificate, or `python3 code/structure_exact.py` for the checks.
+
 ## Computed data (`data/`)
 - **Minimal non-box-perfect graphs.**
   - Counts 1, 1, 9, 27 for n = 6..9: `census_8.txt`, `cens9_minimal9.txt`;
@@ -45,23 +56,20 @@ Start with `notebook.md` (the full research log, §0–18), then `paper/main.pdf
 - **K₄-free perfect graphs (census and analysis done; `data/k4free_REPORT.md`).**
   - Minimal obstructions: 1, 0, 6, 0 for n = 6..9 (`k4f_minimal_*.txt`).
   - **80 on n = 10** (`k4f_minimal_10.txt`, from `k4f_c10_*.progress`, both halves complete).
-- **Structure conjecture (fits all 38 obstructions on ≤ 9 vertices).** Every minimal
-  obstruction is either a unit-vector extension [A | U] with |det A| = 2, or arises from a
-  smaller obstruction by one of:
-  - unfolding;
-  - split;
-  - G ↦ complement(G) + universal vertex.
+- The witness version of Conjecture 9.1 fits the old 38 examples through nine
+  vertices. The ten-vertex graph in Theorem 9.2 lies outside those lists.
 
 ## Open threads (next steps)
 1. **K₄-free [OPEN].** Polynomial-time detection of a clean odd clique cycle in
    some induced subgraph, the n = 11 census and whether duplicate columns can occur
    in a maximal bad face of a minimal obstruction.
-2. **Structure conjecture:** prove uniqueness of the bad face, the [A | U | W] shape, and the
-   three operations.
+2. **General structure [OPEN].** Determine which completions in Theorem 9.6 are
+   minimal without recursive exclusion. Investigate uniqueness of the bad face,
+   bounds on non-unit columns, and weaker versions allowing arbitrary splits.
 3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;
    find the explicit list (odd suns, S̄₃⁺, tree-house graphs; Caoduro–Neuwohner–Paat
    Thm 1.4).
-4. **Proposal Q2/Q3:** bad even pairs (splits = reversed even-pair contractions).
+4. **Proposal Q2/Q3:** bad even pairs. General splits need not invert even-pair contractions.
 
 ## Environment notes
 - arXiv PDFs: the official mirror `https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/YYMM/ID vN.pdf`.

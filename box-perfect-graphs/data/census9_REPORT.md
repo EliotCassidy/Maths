@@ -1,5 +1,11 @@
 # Minimal non-box-perfect graphs on 9 vertices, and the structure of all minimal obstructions on ≤ 9 vertices
 
+> **Later update [PROVED].** The amended conjecture in §2 fails at ten vertices
+> under its stated bad-face and Split-Lemma conditions. See
+> [the general report](structure_REPORT.md) for the counterexample, scope and
+> parity theorem. The results below record the earlier census.
+
+
 **Status labels.**
 * [COMPUTED]: an exact computer check. Scripts are `code/cens9_*.py`; outputs are `data/cens9_*`.
 * [PROVED]: a proof is given here.
