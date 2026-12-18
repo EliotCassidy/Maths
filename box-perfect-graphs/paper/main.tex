@@ -23,6 +23,8 @@
 \maketitle
 
 \begin{abstract}
+\textbf{General perfect graphs [PROVED].} We give a forbidden induced subgraph characterisation using two families of sets and an incidence count modulo four. Its key step is a normal form for maximal bad faces at arbitrary clique number. We also give a ten-vertex minimal obstruction outside the proposed list of unit extensions witnessing bad faces, unfoldings, splits satisfying the Split Lemma and complements with a universal vertex added.
+
 \textbf{$K_4$-free graphs [PROVED].} A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle. More precisely, every maximal bad full-support face of the stable set polytope has exactly the cliques of such a cycle as its tight maximal cliques. We prove this by projecting the clique vectors onto the support of a bad elementary direction and comparing the normals of the resulting facets.
 
 \textbf{Main result.} A chordal graph is box-perfect if and only if its maximal-clique matrix is totally unimodular. So box-perfect chordal graphs are characterised by forbidding the minimal chordal graphs with non-TU clique matrix, and they can be recognised in polynomial time. This extends the Ding--Zang--Zhao theorem for split graphs. For chordal graphs with $\omega\le3$ the only forbidden induced subgraph is the $3$-sun. The proof rests on a new theorem on exact covers by subtrees of a tree.
@@ -244,10 +246,10 @@ So unit-vector extensions (Question~1) account for $5$ of the $9$ minimal obstru
 \begin{lemma}[Split Lemma]\label{lem:split}
 Let $F$ be a face of $\STAB(G)$ whose face-defining matrix has rows from a family $\mathcal K$ of tight cliques, and let $X,Y\subseteq N(v)$. Assume (i) every $K\in\mathcal K$ with $v\in K$ has $K\setminus v\subseteq X$ or $K\setminus v\subseteq Y$, and (ii) some $K_0\in\mathcal K$ with $v\in K_0$ has $K_0\setminus v\subseteq X\cap Y$. Then the split graph $G'$ has a face whose face-defining matrix has every nonzero maximal minor of the original among its own. In particular, if $G'$ is perfect and $G$ has a non-equimodular face satisfying (i)--(ii), then $G'$ is not box-perfect.
 \end{lemma}
-\begin{proof}[Sketch]
-Replace $v$ by $x$ in the rows $K$ with $K\setminus v\subseteq X$, and by $y$ in the others. Then add the row $K_0-v+y$. A stable set $S\ni v$ becomes $S-v+\{x,y\}$, which is stable because $X,Y\subseteq N(v)$; the other stable sets are unchanged. These sets meet every new row exactly once and remain affinely independent. The column operation $x\mapsto x+y$ recovers the old minors, as in the proof of~\cite[Lemma~6.4]{CGR21}.
+\begin{proof}
+Replace $v$ by $x$ in the rows $K$ with $K\setminus v\subseteq X$, and by $y$ in the others. Then add the row $K_0-v+y$. Choose an affine basis of stable sets of $F$. A chosen $S\ni v$ becomes $S-v+\{x,y\}$, which is stable because $X,Y\subseteq N(v)$; the other stable sets are unchanged. The lifted sets meet every new row exactly once and remain affinely independent since forgetting $y$ and renaming $x$ recovers the original sets. Subtract the copy using $x$ from the copy using $y$ to obtain $e_y-e_x$. For each old maximal minor omitting $v$, append column $y$ and expand on this last row. For a minor using $v$, use both $x,y$ instead, add the $y$ column to the $x$ column, then expand on the last row. The old determinant is recovered up to sign. This also proves full row rank, so the lifted stable sets certify the required dimension.
 \end{proof}
-\verb|GCpe^g|, \verb|GCpe^w| and \verb|GCZNNo| are splits of the $3$-sun, and \verb|GCrmt[| is a split of the dominating vertex of $\bar S_3^+$. Equivalently, these graphs arise by reversing even-pair contractions, which links Question~1 to Question~2 of the proposal (``bad even pairs'').
+\verb|GCpe^g|, \verb|GCpe^w| and \verb|GCZNNo| are obtained by two successive splits of the $3$-sun, and \verb|GCrmt[| is a split of the dominating vertex of $\bar S_3^+$. The neighbourhoods of the two new vertices need not cover the old neighbourhood, so a split need not invert an even-pair contraction. This distinction matters for Question~2 of the proposal (``bad even pairs'').
 
 \emph{Zigzag graphs.} Let $Z_k$ consist of a path $a_1b_1a_2b_2\cdots a_kb_k$, a vertex $w$ adjacent to the whole path, a vertex $c$ adjacent to $a_1,\dots,a_k,b_k$ (not to $w$), and ears $p\sim\{a_1,c\}$, $q\sim\{b_k,c\}$. Let $Z'_k$ be $Z_k$ plus all edges $cb_i$. Then $Z_1$ is the $3$-sun, $Z_2=$\,\verb|GCpe^g| and $Z'_2=$\,\verb|GCpe^w|. The bad face is $[C_{2k+1}\mid e_p\mid e_q\mid w]$; its vertices are the stable sets $\{a_*,q\}$, $\{b_*,p\}$, $\{c,w\}$ and $\{w,p,q\}$. Every $Z_k$ is perfect (all holes are $C_4$'s) and not box-perfect (Lemma~\ref{lem:oddcycle}); $Z_k$ and $Z'_k$ are minimal for $k\le4$ (computed). More generally, for $M=[A\mid U\mid W]$ with $A$ nonsingular, $M$ is equimodular iff $A^{-1}[U\ W]$ is TU. So when $A$ is mnTU any unit column already destroys equimodularity, and the extra columns $W$ are needed only to make the matrix face-defining.
 
@@ -499,9 +501,9 @@ The integer-minor tests in \texttt{I\_PD\_exact.py} checked all eligible familie
 
 \paragraph{Research note.} AI research agents contributed the Split Lemma and the arguments in this section, including the comparison of facet normals in Theorem~\ref{prop:PD}. The verification scripts and proof notes are recorded in \texttt{data/I\_REPORT.md}.
 
-\section{All minimal obstructions on at most 9 vertices, and a structure conjecture}\label{sec:census9}
+\section{Minimal obstructions and a parity characterisation}\label{sec:census9}
 
-An exhaustive search over all connected graphs, with exact box-perfection tests and two independent testers, gives the number of minimally non-box-perfect graphs: $1,1,9,27$ for $n=6,7,8,9$ and none for $n\le5$. That is $38$ graphs in all. Three operations preserve non-box-perfection:
+\paragraph{Earlier census [COMPUTED].} An exhaustive search over all connected graphs, with exact box-perfection tests and two independent testers, gives the number of minimally non-box-perfect graphs: $1,1,9,27$ for $n=6,7,8,9$ and none for $n\le5$. That is $38$ graphs in all. Three operations preserve non-box-perfection:
 \begin{itemize}
 \item unfolding~\cite[Lemma~6.4]{CGR21};
 \item splitting a vertex into two non-adjacent copies under the condition of the Split Lemma (Lemma~\ref{lem:split});
@@ -509,10 +511,12 @@ An exhaustive search over all connected graphs, with exact box-perfection tests 
 \end{itemize}
 In addition, unit-vector extensions (Question~1) produce obstructions directly.
 
-\begin{conjecture}[structure of minimal obstructions]\label{conj:structure}
+\begin{conjecture}[original structure conjecture]\label{conj:structure}
 Every minimally non-box-perfect graph is a unit-vector extension (it has a face with face-defining matrix $[A\mid U]$, $|\det A|=2$, $U$ unit columns), or is obtained from a smaller non-box-perfect graph by an unfolding, a split, or $G\mapsto\bar G^+$.
 \end{conjecture}
-This holds for all $38$ obstructions on $\le9$ vertices. Exactly three of them ($9$ vertices) need the third operation: they are $\bar H^+$ for the three unfoldings $H$ of the $3$-sun. It also holds for twelve further known obstructions on $10$ and $12$ vertices.
+\paragraph{Interpretation.} Throughout we consider perfect graphs. We quote the original conjecture verbatim. The version tested in \texttt{data/census9\_REPORT.md}, \S2, requires a \emph{bad} face for the unit extension and the Split Lemma applied to a bad face for a split. We call this the \emph{witness version}. The distinction affects the answer, as we show below.
+
+\paragraph{Historical evidence [COMPUTED].} The witness version holds for all $38$ obstructions on $\le9$ vertices. Exactly three of them ($9$ vertices) need the third operation: they are $\bar H^+$ for the three unfoldings $H$ of the $3$-sun. It also holds for twelve further known obstructions on $10$ and $12$ vertices.
 
 \paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free graphs on $8$ and $10$ vertices (Section~\ref{sec:k4free}). The $80$ on $10$ vertices are new data beyond the general census above. The findings:
 \begin{itemize}
@@ -523,9 +527,168 @@ This holds for all $38$ obstructions on $\le9$ vertices. Exactly three of them (
 \item the $8$ that are neither are exactly the zigzag realisations ($Z_2$, $Z'_2$, \verb|GCZNNo| and the five realisations with $k=3$), each a split of a smaller obstruction;
 \item none has a universal vertex, so the operation $G\mapsto\bar G^+$ is never needed.
 \end{itemize}
-Hence Conjecture~\ref{conj:structure} holds for all $86$, with one caveat: for the reverse splits we checked the graph operation but not the face condition of the Split Lemma. Together with the census above, the conjecture is confirmed on $118$ distinct minimal obstructions ($38$ on $\le9$ vertices and the $80$ $K_4$-free ones on $10$ vertices), and on the $12$-vertex zigzag examples.
+For these reverse splits the graph operation was tested without verifying the Split Lemma condition. Thus the census alone does not establish the face-conditioned assertion for all $86$. We retain the numbering of the original conjecture. The following results are [PROVED] independently of the census.
 
-Proved facts about bad faces: they have dimension $\ge3$, and a bad $3$-dimensional face always has maximal minors exactly $\{1,2\}$.
+\subsection{A ten-vertex counterexample}
+
+We use the face condition of Lemma~\ref{lem:split}, as in the list of operations preceding Conjecture~\ref{conj:structure}. A unit extension uses the binary clique rows of Definition~\ref{def:I}. We distinguish the operation of splitting a graph without any face condition at the end of the proof.
+
+\begin{theorem}[Counterexample to the witness version of Conjecture~\ref{conj:structure}]\label{thm:ten}
+Let $J$ have vertices $0,\ldots,9$. Make each of the following sets a clique and add no other edges. A string of digits denotes a set.
+\[
+\begin{array}{c|ccccccc}
+i&0&1&2&3&4&5&6\\ \hline
+Q_i&0149&0169&0345&0459&129&237&348
+\end{array}
+\]
+Then $J$ is perfect with clique number four and is minimally non-box-perfect. It is not a unit extension witnessing a bad face, a CGR unfolding, a split satisfying the Split Lemma from a bad face, or a complement with a universal vertex added.
+\end{theorem}
+
+\begin{proof}
+\emph{The graph.} The vertices $6,7,8$ are simplicial. On deleting them the complement is the path $0,2,5,1,3,9$ with the leaf $4$ attached to $2$. Thus the remaining graph is the complement of a bipartite graph and is perfect. Adding simplicial vertices preserves perfection, by colouring their clique neighbourhoods first. The maximal cliques are exactly the seven displayed sets. Indeed, among the maximal stable sets of the indicated tree, those containing $2$ are $23,129$ and those avoiding it are $0149,0345,0459$. The three simplicial vertices extend $23$ and supply the cliques $0169,348$.
+
+\emph{Localising all bad faces.} We claim that every minimally non-TU submatrix of the maximal-clique matrix uses exactly the rows
+\[
+             I=\{1,3,4,5,6\}\quad\text{and columns}\quad C=\{0,1,2,3,4\}.
+\]
+Order the rows as $5,4,1,0,3,2,6$. Every column is an interval except column $3$, whose support consists of the first and the last two positions. In particular every column is a circular interval. By Lemma~\ref{lem:camion}, a minimally non-TU submatrix is nonsingular and all row and column weights are positive and even. Its order must be odd, since at even order alternating signs on the selected rows annihilate every even circular interval. Likewise, some selected column must wrap around the cut in the displayed order, since alternating signs annihilate all even ordinary intervals. Thus column $3$ is selected, as are row $5$ and exactly one of rows $2,6$. Row $5$ forces column $2$, which forces row $4$. Columns $6,7,8$ have weight one in the whole matrix and are unavailable.
+
+There must now be zero or two further rows from $1,0,3$. With zero, row $4$ has only one available entry, at $2$, since $1$ and $9$ occur only once. With two, the columns of positive even weight among the five selected rows are obtained by intersecting the seven displayed cliques with the column labels, giving
+\[
+\begin{array}{c|cc}
+\text{two further rows}&\text{last row }2&\text{last row }6\\ \hline
+1,0&234&0234\\
+1,3&12345&01234\\
+0,3&1235&0123
+\end{array}
+\]
+The entry $12345$ would leave row $1$ of weight one. Only the claimed choice remains, and it gives the $5$-cycle matrix.
+
+At any bad face, delete the zero coordinates from the tight maximal-clique rows. The resulting matrix is non-TU, since otherwise a row basis together with the zero-coordinate equations would give a regular row space. Thus every bad face lies in
+\[
+                 F=\{x\in\STAB(J):x(Q_i)=1\ (i\in I)\}.
+\]
+
+\emph{The simplex.} The stable sets meeting these five cliques are
+\[
+\begin{array}{c|cccccc}
+ &a&b&c&d&e&f\\ \hline
+ &789&39&2568&246&1578&028 .
+\end{array}
+\]
+Indeed, choosing $9$ leaves $3$ or $78$. Otherwise $0459$ requires $0,4$ or $5$. The first two choices give $028,246$, respectively, while $5$ gives $1578$ or $2568$ according as $1$ or $2$ meets $129$. These six vectors are affinely independent. Coordinates $0,1,3,4$ isolate $f,e,b,d$, then $5$ distinguishes $c$ from $a$. They cover every vertex. Clique $Q_0$ misses $c$ and $Q_2$ misses $a$. Hence precisely the five rows in $I$ are tight. Their minor on $C$ has magnitude two, and replacing column $0$ by the unit column $6$ gives magnitude one. Thus $F$ is bad.
+
+\emph{Every proper face of $F$ is good.} For each facet omitting one of $b,c,d,e,f$, respectively, use the following cyclic orders of the remaining stable sets.
+\[
+      a e c d f,\qquad a b d f e,\qquad a b f c e,\qquad
+      a b d c f,\qquad a b d c e .
+\]
+In each order the ones of every coordinate form a circular interval. This follows directly from the membership lists in vertex order $0,\dots,9$,
+\[
+                 f,\ e,\ cdf,\ b,\ d,\ ce,\ cd,\ ae,\ acef,\ ab .
+\]
+The property persists on any subset. Subtract the first point from the others, and negate columns that had a one at the first point. Each column now has consecutive ones. This matrix is TU, since in any square submatrix taking successive row differences gives at most one $+1$ and one $-1$ per column. Such a determinant is zero if all columns sum to zero, and otherwise expands along a column with at most one nonzero entry.
+
+For the facet omitting $a$, subtract $f$ and negate columns as before. On $b,c,d,e$ the columns of weight greater than one have supports $be,ce,cd,bd$. These are the edges of a bipartite $4$-cycle. Negating the rows in one part again gives at most one $+1$ and one $-1$ per column, hence TU. For subfaces containing $f$ restrict rows. For those omitting $f$ use the preceding cyclic order for the facet omitting $f$. In all cases the direction space is regular and so is its orthogonal complement.
+
+Thus $F$ is the only bad face. Its full support implies minimality by the zero-coordinate embedding of Section~\ref{sec:k4free}.
+
+\emph{Excluding the operations.} No vertex is universal. The only degree-two vertices, $7,8$, have adjacent neighbours, whereas the new degree-two vertex in an unfolding has nonadjacent neighbours. A Split-Lemma construction from a bad face produces a bad face on which the split coordinates are equal, by the two copies of $K_0$. All ten membership lists above are distinct.
+
+Only four columns of the five tight rows are unit columns ($5,6,7,8$). There is no other tight clique basis, since $F$ has full support and exactly five tight maximal cliques. In fact no change of row basis can produce $[A\mid U]$ with $A$ nonnegative and $U$ consisting of five unit columns. To see this, the ten columns are distinct, so the five unit columns would form an identity matrix up to order. The corresponding five original columns would then generate the cone of all original columns. Yet the columns $5,6,7,8,1,2$ give six distinct extreme rays. The first four are units. To generate $1$ or $2$ one needs a column meeting row $4$ with support contained in that of the target, and only the target itself qualifies.
+\end{proof}
+
+\paragraph{Scope of the refutation [PROVED].}
+An unrestricted split does produce $J$. Merge $0,2$ into $v$ with the union of their neighbourhoods. In the quotient, $6,7,8,1,3$ can be removed in that simplicial order, leaving a clique. The triangle $v34$ with ears $7,8,1$ induces a $3$-sun. Thus the quotient is perfect and non-box-perfect. The version allowing arbitrary graph splits without the face condition remains [OPEN]. Such splits need not preserve non-box-perfection, as one can split a vertex of the $3$-sun into two isolated vertices.
+
+Even if one permits good faces, the seven \emph{maximal} clique rows of $J$ are independent modulo two. In a binary dependence, columns $6,7,8$ first eliminate rows $1,5,6$, then columns $2,1,3$ eliminate rows $4,0,2$, leaving only row $3$. Thus any subset of these rows describing a good face has an odd maximal minor and cannot also have one of magnitude two.
+
+If one allows both good faces and nonmaximal clique rows, the phrase \emph{a face} in Conjecture~\ref{conj:structure} is too weak to express the witness property. For example, take in $J$ the seven rows
+\[
+                       8,\quad27,\quad016,\quad035,\quad045,\quad059,\quad348.
+\]
+Columns $1,2,6$ are unit columns. On the other columns in increasing order the determinant is $-2$ by expansion. The four stable sets $5678,2568,1578,078$ satisfy all seven equalities and are affinely independent by coordinates $2,1,0$. Thus the matrix is face-defining. This face is good since $x_8=1$ there and the unique bad face has full support. For this broader convention $J$ is not a counterexample.
+
+\subsection{A general structure theorem for bad faces}
+
+We now drop every clique-size bound. We use \emph{maximal minors} to mean minors of full row order. Absolute values depend on the row basis, so a choice of basis matters.
+
+\begin{lemma}[Integral bases from flags]\label{lem:flag}
+Let $F$ be a full-support face of $\STAB(G)$ for a perfect graph on $n$ vertices, and let $r=n-\dim F$. There are $r$ tight maximal cliques whose incidence matrix $B$ has an integer right inverse. There are also $n-r+1$ stable sets of $F$ whose incidence rows, with a final one appended, are independent modulo two.
+\end{lemma}
+\begin{proof}
+Take a complete flag $F=F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_r=\STAB(G)$ with dimension increasing by one. At step $i$ choose a maximal clique tight on $F_{i-1}$ but not on $F_i$. This exists by full support and perfection. Choose a stable set $S_i$ of $F_i$ missing it, and $S_0$ in $F$. The product of $B$ with the columns $\chi(S_0)-\chi(S_i)$ is triangular with diagonal one. Its inverse is integral, proving the first assertion.
+
+For the second, take a complete flag from a vertex of $F$ up to $F$. At each step choose a defining inequality of $\STAB(G)$ tight before the step and slack at a new vertex of the larger face. Its slack on that vertex is one, since a stable set meets any clique at most once and coordinates are binary. Evaluating these affine slacks, together with the constant one, on the initial vertex and the chosen new vertices gives a triangular matrix with diagonal one. This proves independence modulo two. The chosen vertices affinely span $F$, so they cover all graph vertices.
+\end{proof}
+
+\begin{theorem}[Maximal bad faces in arbitrary perfect graphs]\label{thm:normal}
+Let $F$ be a bad full-support face with every cover good, of tight rank $r$. Then the following hold.
+\begin{enumerate}
+\item Every bad elementary direction has support of size $r+1$ and, after scaling, magnitudes $1,\ldots,1,2$.
+\item In a tight-clique basis $B$ from Lemma~\ref{lem:flag}, the nonzero maximal minors have absolute values exactly $1,2$. In any other row basis their values are proportional to these.
+\item For any maximum absolute determinant column basis $A$ of $B$, every column of $A^{-1}B$ is zero, a unit vector, or a vector all of whose entries are $\pm1/2$. At least one column of the last kind occurs.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:M1} to any bad elementary direction $d$, and project onto its support $D$. The proof of Corollary~\ref{cor:M2} gives a configuration of distinct nonzero binary rows spanning $d_D^\perp$ with regular facet spans. We no longer assume that the rows have weight at most three. As in Theorem~\ref{prop:PD}, for any two indices some facet separates their column lines. The rank-two argument of Lemma~\ref{lem:M3} still applies, since it used row weights only to analyse off-facet vertices.
+
+Thus there are at most three magnitudes. If all magnitudes are distinct, then $|D|\le3$. Here $r\ge2$ since a single binary row has regular span. On three coordinates of distinct magnitudes the only possible nonempty zero-sum subset is the whole triple, insufficient for rank two. Hence two indices have equal magnitude. A facet separating them must have three lines since at least two magnitudes occur. The three magnitudes counted by line are $a,b,a+b$ for $0<a\le b$, so $a=b$. Every facet now has just one line of the larger magnitude. Separation forces a unique index of that magnitude.
+
+Choose $A$ as in the statement. Every entry of $N=A^{-1}B$ has magnitude at most one by column exchange. The dependence of a nonzero outside column on the basis is elementary. By the first part, the column in $N$ is integral or is dense with entries $\pm1/2$. If all columns were integral, maximality of $|\det A|$ would make all nonzero maximal minors of $N$ have magnitude one, contradicting badness.
+
+Fix a dense half-integral column $h$. If an integral column $u$ has two nonzero entries $u_i,u_j$, replace basis column $i$ by $u$. This preserves maximum volume. In the new coordinates $h$ has entry $h_i/u_i$ at $i$, of magnitude $1/2$, and entry $h_j-u_jh_i/u_i$ at $j$, an integer. This contradicts the preceding dichotomy. A negative unit is impossible because the original columns are nonnegative and basis columns are nonzero.
+
+Expand any nonzero maximal minor of $N$ along its unit columns. What remains is either empty or a $k\times k$ sign matrix divided by two entrywise. Subtracting its first row from all other rows before scaling shows the sign determinant is divisible by $2^{k-1}$. Hence the nonzero magnitudes are $1/2$ or $1$, and both occur by one exchange. The maximal minors of $B$ have greatest common divisor one by its integer right inverse and Cauchy--Binet. They must therefore have magnitudes $1,2$.
+\end{proof}
+
+\subsection{Forbidden patterns for arbitrary clique number}
+
+The next description generates graphs by prescribing edges and nonedges. It uses only sets and parity. It refines the face-defining pairs of Chervet and Grappe~\cite[Theorem~2]{CG24} by specifying a particular parity obstruction and requiring independence only over the two-element field.
+
+\begin{definition}\label{def:pattern}
+On an $n$-element set choose a family $\mathcal B$ of $r$ sets, a family $\mathcal S$ of $n-r+1$ sets, a marked set $C$ of size $r$, and a subfamily $\mathcal R\subseteq\mathcal B$. Impose the following conditions.
+\begin{enumerate}
+\item Every $B\in\mathcal B$ meets every $S\in\mathcal S$ in exactly one element, and $\mathcal S$ covers the ground set.
+\item Every nonempty subfamily of $\mathcal B$ has nonempty symmetric difference. The same holds for every nonempty \emph{even-sized} subfamily of $\mathcal S$.
+\item Every $B\in\mathcal B$ meets $C$ in a positive even number of elements. Each element of $C$ occurs evenly often in $\mathcal R$, yet
+\[
+                        \sum_{B\in\mathcal R}|B\cap C|\equiv 2\pmod4 .
+\]
+\end{enumerate}
+Make all pairs within a member of $\mathcal B$ edges and all pairs within a member of $\mathcal S$ nonedges. The first condition makes these prescriptions consistent. Complete all remaining pairs arbitrarily and retain the perfect graphs. Call the resulting class $\mathcal P$.
+\end{definition}
+
+\begin{theorem}[Forbidden induced subgraphs]\label{thm:pattern}
+A perfect graph is box-perfect if and only if it has no induced subgraph in $\mathcal P$. The minimally non-box-perfect perfect graphs are exactly the induced-subgraph-minimal members of $\mathcal P$.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency of the obstruction.} Write $B$ for the incidence matrix of $\mathcal B$. The second condition says that $B$ has full row rank modulo two and that the rows of $\mathcal S$ with an appended one have full row rank modulo two. Hence both have full row rank over the reals. The stable sets in $\mathcal S$ are affinely independent points of $Bx=\one$. They give the face defined by these clique equalities dimension $n-r$, so $B$ is face-defining.
+
+Put $A=B[:,C]$ and $b=A\one/2$, an integer vector. If $B$ were equimodular, every nonzero maximal minor would be odd, since some maximal minor is odd. Choose a basis of the column space of $A$ among its columns and complete it to a column basis of $B$. Express $b$ in this basis. Only the chosen columns of $A$ are needed, and Cramer's rule gives coefficients with odd denominators. Reducing modulo two therefore solves $Az=b$ over the two-element field. But summing the equations in $\mathcal R$ gives $0=1$ by the third condition. Thus the face is bad.
+
+\emph{Necessity.} In a non-box-perfect perfect graph, delete the zero coordinates of a bad face and enlarge to a maximal bad face $F$ of the resulting induced subgraph. Let $n$ denote its order. Use the clique and stable-set families from Lemma~\ref{lem:flag}. They satisfy the first two conditions. Take $C$ indexing a maximum determinant basis $A$ in Theorem~\ref{thm:normal}, so $|\det A|=2$. A dense half-integral column gives a sign vector $s$ with $As$ even. Thus $A\one$ is even, and each row is nonzero.
+
+The vector $b=A\one/2$ cannot be in the column space of $A$ modulo two. Otherwise $b=Az+2w$ for integer vectors $z,w$, forcing $\one/2=z+2A^{-1}w$ integral, since $|\det A|=2$. A vector in the left kernel modulo two distinguishing $b$ from the column space supplies exactly $\mathcal R$. This proves necessity. The last assertion follows by taking induced-subgraph-minimal graphs on both sides.
+\end{proof}
+
+\paragraph{Generating the minimal graphs [PROVED].}
+At each order, enumerate the set families of Definition~\ref{def:pattern} up to relabelling and complete the free pairs. Discard imperfect graphs, duplicates, and graphs containing a previously retained graph as a proper induced subgraph. Induction on the order using Theorem~\ref{thm:pattern} proves that this produces precisely the minimal obstructions. This is a finite procedure at each order. It does not give a polynomial recognition bound or assert that all completions are minimal.
+
+\begin{corollary}[A test using only a stable-set cover]\label{cor:coverparity}
+Equivalently, forbid induced subgraphs with a stable-set cover $\mathcal S$ and a marked set $C$ for which the third condition holds with $\mathcal B$ the family of \emph{all} maximal cliques meeting every member of $\mathcal S$. Here no cardinality or independence conditions are imposed.
+\end{corollary}
+\begin{proof}
+For necessity use the spanning stable sets from the preceding proof. Every maximal clique meeting them is tight on $F$, so its row is a linear combination of the chosen basis rows. The same signed half-column identity holds on that row, giving an even trace on $C$. Its trace cannot vanish because projection on the basis columns is injective on the row space.
+
+Conversely, the average of the cover has full support and exactly the indicated tight maximal cliques. Use a flag basis $B$ of its minimal face. If the face were good, every nonzero maximal minor of $B$ would be a unit by Lemma~\ref{lem:flag}. As above, $B[:,C]z=B[:,C]\one/2$ would have an integral solution. The same equality then holds on every tight row by linearity, contradicting the sum over $\mathcal R$ modulo two.
+\end{proof}
+
+\paragraph{Example.}
+For $J$ use the five tight cliques and six stable sets displayed in Theorem~\ref{thm:ten}, mark $01234$ and take all five rows for $\mathcal R$. Each trace has size two and each marked vertex occurs twice, giving ten incidences. Independence modulo two follows from the same coordinate eliminations used above. Thus the parity test detects this obstruction despite the extra column $9$ of weight three.
+
+\paragraph{Checks [COMPUTED].}
+The script \texttt{structure\_exact.py} enumerates all $13{,}263$ nonempty faces of $J$, checking both tight rows and stable-set differences. It finds exactly the face above. It also checks the normal form and the parity certificates on the $125$ graphs in the pooled census lists, the $1{,}105$ nonempty perfect graphs in the NetworkX atlas, and $100$ random perfect extensions. Details and sample boundaries are in \texttt{data/structure\_REPORT.md}. These computations are independent checks of the proofs. The counterexample and the general arguments in this section were developed with AI assistance.
 
 \section{Computational results and a refuted conjecture}
 
@@ -554,6 +717,7 @@ has $G(A_\star)$ perfect, $\wmax=6$, and feasible sizes exactly $\{6,7,8\}$, so 
 
 \section{Open problems}
 \begin{enumerate}
+\item For the patterns of Theorem~\ref{thm:pattern}, which conditions on the free pairs force minimality? Does the weaker version of Conjecture~\ref{conj:structure} allowing arbitrary graph splits hold?
 \item Determine $r$ exactly in terms of the structure of the maximum-weight rows. A two-clique version of the projection argument of Theorem~\ref{thm:lower} gives $r\ge|J_1\cup J_2|-1-c$, where $c$ is the number of components of the graph of realized pairs; this explains the violations but does not yet yield a closed formula.
 \item Is $r^+(A)\le\wmax(A)+1$ always? Is $r(A)=4$ impossible? Does $r^+=\max(3,\wmax-1)$ hold for odd $m$?
 \item Can $G(A)$ be an odd antihole of order at least $7$? This does not happen for $m\le8$.
