@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=2.6cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref,upquote}
+\hypersetup{hidelinks}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,14 +23,14 @@
 \maketitle
 
 \begin{abstract}
-\textbf{$K_4$-free graphs.} A $K_4$-free perfect graph with a ``clean'' odd clique cycle is not box-perfect, and the converse holds for graphs in which no hole edge lies in a triangle. We conjecture the converse in general, reduce it to a local statement on maximal bad faces of $\STAB(G)$, and prove that a bad elementary direction of such a face has support of size $\operatorname{rank}+1$, which further reduces it to a combinatorial statement (P$_D$) on zero-sum pairs and triples.
+\textbf{$K_4$-free graphs [PROVED].} A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle. More precisely, every maximal bad full-support face of the stable set polytope has exactly the cliques of such a cycle as its tight maximal cliques. We prove this by projecting the clique vectors onto the support of a bad elementary direction and comparing the normals of the resulting facets.
 
 \textbf{Main result.} A chordal graph is box-perfect if and only if its maximal-clique matrix is totally unimodular. So box-perfect chordal graphs are characterised by forbidding the minimal chordal graphs with non-TU clique matrix, and they can be recognised in polynomial time. This extends the Ding--Zang--Zhao theorem for split graphs. For chordal graphs with $\omega\le3$ the only forbidden induced subgraph is the $3$-sun. The proof rests on a new theorem on exact covers by subtrees of a tree.
 
 
 A question raised in a LAMSADE PhD proposal on box-perfect graphs asks: \emph{given a minimally non-totally unimodular matrix, what is the minimum number of unit vectors to be added as new columns to obtain a matrix describing a face of the stable set polytope of some perfect graph?}
 We formalise the question and call the answer $r(A)$; $r^+(A)$ is the same minimum over extensions with at least one unit column, which is the variant relevant to box-perfection.
-We prove that $r(A)$ is always finite, that $r(A)\in\{0\}\cup[3,m]$, and that $r(A)=0$ if and only if the rows of $A$ admit an exact cover by columns.
+For $0/1$ mnTU matrices we prove that $r(A)$ is always finite, that $r(A)\in\{0\}\cup[3,m]$, and that $r(A)=0$ if and only if the rows of $A$ admit an exact cover by columns.
 We prove the general lower bound $r^+(A)\ge \max(3,\wmax(A)-1)$ and the upper bound $r^+(A)\le m-1$ for $m\ge 4$, where $\wmax$ is the largest row weight.
 We determine $r$ exactly for odd cycle matrices ($r=3$), for matrices with an all-ones row ($r^+=m-1$) and for odd-order matrices with a row of weight $m-1$ ($r=m-2$).
 We exhibit two infinite families showing that \emph{no universal upper bound exists}.
@@ -57,7 +58,7 @@ and $r^+(A)$ as the same minimum over $R\neq\emptyset$. We also define $r_{\math
 
 \paragraph{Notation.} $G(A)$ is the graph on the columns of $A$ in which two columns are adjacent if they share a row. A \emph{packing} is a set of columns with pairwise disjoint supports, i.e.\ a stable set of $G(A)$. $U(P)$ is the set of rows not covered by $P$. $\wmax(A)$ is the largest row weight.
 
-\section{Structure of $0/1$ mnTU matrices}
+\section{Structure of \texorpdfstring{$0/1$}{0/1} mnTU matrices}
 
 \begin{lemma}\label{lem:camion}
 Let $A\in\{0,\pm1\}^{m\times m}$, $m\ge2$, be mnTU. Then $|\det A|=2$ and $A^{-1}\in\{\pm\frac12\}^{m\times m}$. If $A$ is $0/1$, every row and every column of $A$ has even weight.
@@ -190,7 +191,7 @@ For the constructions of Theorems~\ref{thm:allones}, \ref{thm:m-2} and~\ref{thm:
 $A^\top$ is mnTU whenever $A$ is, but $r$ is not invariant under transposition: $r(F_2(5))=5$ while $r(F_2(5)^\top)=0$.
 \end{remark}
 
-\section{Relation to the Ding--Zang--Zhao class $\mathcal R$, and new minimal non-box-perfect graphs}\label{sec:minimal}
+\section{Relation to the Ding--Zang--Zhao class \texorpdfstring{$\mathcal R$}{R}, and new minimal non-box-perfect graphs}\label{sec:minimal}
 
 \paragraph{Question~1 refines $\mathcal R$.} Ding, Zang and Zhao~\cite[\S2]{DZZ18} define $\mathcal R$ as follows. Take a bipartite graph $(U,V,E')$ whose biadjacency matrix $A$ is mnTU, and add edges inside $V$ so that each $N(u)$ is a clique. If some $u$ has $N(u)=V$, delete it. In our language, a member of $\mathcal R$ is the extension $[A\mid I_R]$ with $R=[m]$, or $R=[m]\setminus\{k\}$ when $A$ has an all-ones row $k$. That is, it uses (almost) \emph{all} unit vectors. They prove that members of $\mathcal R$ are not box-perfect~\cite[Lemma~2.2]{DZZ18}, characterise box-perfect split graphs as the totally unimodular ones~\cite[Thm.~2.3]{DZZ18}, and conjecture~\cite[Conj.~1.4]{DZZ18}, also stated as \cite[Conj.~6.3]{CGR21}:
 \begin{quote}a perfect graph is box-perfect iff it contains no member of $\mathcal R$ as an induced subgraph.\end{quote}
@@ -332,7 +333,7 @@ Theorem~\ref{thm:Y} was found by an AI research agent during this project, after
 \end{itemize}
 Infinite subfamilies include DZZ's split class $\mathcal S$ (e.g.\ the odd suns $S_{2n+1}$) and the extension graphs of $F_3(t)$.
 
-\section{$K_4$-free perfect graphs}\label{sec:k4free}
+\section{\texorpdfstring{$K_4$}{K4}-free perfect graphs}\label{sec:k4free}
 
 An \emph{odd clique cycle} is $C=(x_1,K_1,\dots,x_k,K_k)$ with $k\ge3$ odd, distinct vertices $x_i$, distinct maximal cliques $K_i$, and $K_i\cap X=\{x_i,x_{i+1}\}$, where $X=\{x_i\}$; this is an odd-cycle submatrix of $B_G$. Let $F_C=\STAB(G)\cap\{x(K_i)=1\ \forall i\}$. Call $C$ \emph{clean} if: $F_C\ne\emptyset$; every $x_i$ lies in some stable set of $F_C$; and no other maximal clique is tight on all of $F_C$.
 
@@ -355,96 +356,148 @@ The lemma gives a uniform proof that the $3$-sun, every $\Sigma_m$ and every zig
 Let $\mathcal T$ be the class of $K_4$-free perfect graphs in which no edge of a hole lies in a triangle. This class contains all $K_4$-free chordal graphs and all bipartite graphs. For $G\in\mathcal T$: $G$ is box-perfect $\iff$ $G$ has no induced $3$-sun $\iff$ $B_G$ is TU.
 \end{theorem}
 \begin{proof}
-It suffices to show that a $3$-sun-free $G\in\mathcal T$ with non-TU $B_G$ cannot exist. By Berge's theorem there is an odd clique cycle; take one with $k$ minimum.
+It suffices to show that a $3$-sun-free $G\in\mathcal T$ with non-TU $B_G$ cannot exist. By Lemma~\ref{lem:B} there is an odd clique cycle; take one with $k$ minimum.
 
 Suppose $k\ge5$. If a chord $x_ax_b$ of the cycle lay in a maximal clique meeting the even arc $A$ between $x_a$ and $x_b$ only in $x_a,x_b$, then $A$ together with that clique would be a shorter odd clique cycle. So every chord lies in a triangle with a third cycle vertex. Chords exist, since $G$ has no odd hole. If $G[X]$ had a hole, its edges would lie in no triangle, so they would all be cycle edges, and the hole would be the whole cycle, which has chords. So $G[X]$ is chordal, and the argument of Theorem~\ref{thm:omega3} yields an odd clique cycle with $k=3$, a contradiction.
 
 So $k=3$, and $K_i=\{x_i,x_{i+1},w_i\}$ with distinct $w_i\not\sim x_{i+2}$. If $w_1\sim w_2$, then $w_1x_1x_3w_2$ is a hole whose edge $x_1x_3$ lies in a triangle, which is excluded. So the $w_i$ are pairwise non-adjacent, and they induce a $3$-sun.
 \end{proof}
 
-\paragraph{Census.} The numbers of minimally non-box-perfect $K_4$-free graphs are $1,0,6,0,80$ for $n=6,\dots,10$. Each of the $86$ obstructions on $8$ and $10$ vertices has exactly one bad face. All $87$ obstructions on $\le10$ vertices have a clean odd clique cycle, while none of $1726$ tested box-perfect graphs with non-TU $B_G$ has one. This supports:
+\paragraph{Census [COMPUTED].} The numbers of minimally non-box-perfect $K_4$-free perfect graphs are $1,0,6,0,80$ for $n=6,\dots,10$ (\texttt{k4f\_census.py}, \texttt{k4f\_census10.py}). Each of these $87$ obstructions has a clean odd clique cycle. The characterisation suggested by this census and its supporting lemmas are [PROVED] below without using the computations.
 
-\begin{conjecture}[Conjecture K]\label{conj:K}
+\begin{theorem}[Theorem K, formerly Conjecture K]\label{conj:K}
 A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle.
-\end{conjecture}
-The direction ``clean cycle $\Rightarrow$ not box-perfect'' is Lemma~\ref{lem:oddcycle}. For the converse we have a complete reduction to a local statement. Call a face \emph{full-support} if no coordinate vanishes on it, and \emph{simplicial} if the incidence vectors of its tight maximal cliques are linearly independent. For a family $\mathcal A$ of tight cliques of $F$, let $\mathrm{cl}(\mathcal A)$ be the set of maximal cliques tight on $F_{\mathcal A}=\STAB(G)\cap\{x(K)=1,\ K\in\mathcal A\}$.
+\end{theorem}
 
-\begin{lemma}[Berge's criterion via Camion]\label{lem:B}
-A $0/1$ matrix whose rows have at most three ones and which is not TU has an odd-cycle submatrix.
+We first explain the local statement that suffices for Theorem~\ref{conj:K}. We then prove it by projecting the tight cliques onto the support of an elementary direction. The decisive step is to compare the normals of \emph{all} facets of the projected configuration.
+
+\paragraph{Regularity and support.}
+A vector is \emph{elementary} in a subspace if it is nonzero and has inclusion-minimal support there. Call the subspace \emph{regular} if every elementary vector is a multiple of a $\{0,\pm1\}$-vector. A face is \emph{bad} if the span of its tight constraint rows is not regular, and \emph{good} otherwise.
+
+For clarity, a row space is regular exactly when a full-row-rank basis matrix is equimodular. Indeed, the columns outside an elementary support span a hyperplane in the column space (otherwise one could impose another zero). Completing a basis of that hyperplane by one column gives, up to scale and signs, the elementary entries as maximal minors. Conversely, two column bases differing by one exchange share such a hyperplane, spanned by the common columns. A nonzero functional vanishing on it gives an elementary row vector, so regularity forces the two determinants to agree in absolute value. Basis exchanges connect all bases. Regularity is also invariant under orthogonal complementation, since the complementary maximal minors of $[I\ A]$ and $[-A^\top\ I]$ agree up to sign by expansion along the identity columns.
+
+By~\cite[Thm.~1.4 and \S6]{CGR21}, a perfect graph is box-perfect exactly when all faces are good. For $Z\subseteq V$, the embedding of $\STAB(G-Z)$ obtained by fixing $x_Z=0$ identifies it with a face of $\STAB(G)$. For any face in this embedding, its tight row space is the orthogonal complement of its direction space, hence is the old row space extended by zeros, direct summed with $\mathbb R^Z$. Thus badness is preserved in both directions. Deleting the coordinates identically zero on a bad face gives a \emph{full-support} bad face, one with a strictly positive point.
+
+In fact every clean cycle has a full-support face. At a relative-interior point of $F_C$, all coordinates on $X$ are positive by cleanness, and all other maximal clique inequalities are strict. Give each zero coordinate the same small positive value and adjust the coordinates on $X$ to preserve the cycle equalities. This is possible since the cycle matrix on $X$ is invertible (its two determinant terms have the same sign for odd $k$). The adjustment tends to zero, so positivity on $X$ and all strict clique inequalities persist. Perfection makes the perturbed point feasible.
+
+Let $\mathcal T$ be the tight maximal cliques on a full-support face $F$. Call $F$ \emph{simplicial} if the rows $\chi(K)$ for $K\in\mathcal T$ are linearly independent. This refers to the normal cone of $F$. For $\mathcal A\subseteq\mathcal T$, write $F_{\mathcal A}=\STAB(G)\cap\{x(K)=1,\ K\in\mathcal A\}$ and let $\mathrm{cl}(\mathcal A)$ consist of all maximal cliques tight on $F_{\mathcal A}$.
+
+\begin{lemma}[odd-cycle criterion]\label{lem:B}
+A non-TU $0/1$ matrix with at most three ones per row has an odd-cycle submatrix.
 \end{lemma}
 \begin{proof}
-By Camion's theorem, a non-TU matrix has an Eulerian square submatrix $N$ whose entry sum is $\equiv2\pmod4$. Its rows have even weight $\le3$, so weight $0$ or $2$. Hence $N$ is the incidence matrix of an Eulerian multigraph with an odd number of edges, and this multigraph contains an odd cycle. The rows and columns of that cycle form an odd-cycle submatrix.
+Choose an inclusion-minimal non-TU submatrix. By Lemma~\ref{lem:camion}, it is square and nonsingular with positive even row and column weights. Each row has weight two, so each column also has weight two by counting. Thus the rows are edges of a $2$-regular multigraph on the columns. An even cycle component would give a kernel vector by alternating signs, so there is an odd cycle.
 \end{proof}
 
 \begin{theorem}[simplicial faces]\label{thm:S}
 Let $G$ be perfect and $F$ a full-support simplicial face with tight cliques $\mathcal T$. Then $\mathrm{cl}(\mathcal A)=\mathcal A$ for every $\mathcal A\subseteq\mathcal T$. In particular, every odd clique cycle formed by cliques of $\mathcal T$ is clean.
 \end{theorem}
 \begin{proof}
-$F_{\mathcal A}$ is the set of maximisers of $c=\sum_{K\in\mathcal A}\chi(K)$ over $\STAB(G)$, so $c$ lies in the relative interior of the normal cone of $F_{\mathcal A}$. That cone is $\mathrm{cone}\{\chi(K):K\in\mathrm{cl}(\mathcal A)\}$, because $F_{\mathcal A}\supseteq F$ has full support. It is simplicial, since $\mathrm{cl}(\mathcal A)\subseteq\mathcal T$ is independent. So the unique representation of $c$ must have every coefficient positive, which forces $\mathrm{cl}(\mathcal A)=\mathcal A$.
+Independence gives a vector $g$ with $g(K)=0$ on $\mathcal A$ and $g(K)=-1$ on $\mathcal T\setminus\mathcal A$. Adding a small positive multiple of $g$ to a relative-interior point of $F$ preserves positivity and all slack inequalities. The resulting point lies in $F_{\mathcal A}$ and is tight exactly on $\mathcal A$.
 \end{proof}
 
-\begin{theorem}[reduction of Conjecture K]\label{thm:Q}
-For $K_4$-free perfect graphs the following statements are equivalent, and each implies Conjecture~\ref{conj:K}:
+\begin{theorem}[local reduction]\label{thm:Q}
+For $K_4$-free perfect graphs the following statements are equivalent, and each implies Theorem~\ref{conj:K}.
 \begin{itemize}
-\item[(I)] every maximal bad face (every face strictly containing it is equimodular) is simplicial;
-\item[(Q)] every maximal bad face is $F_C$ for a clean odd clique cycle $C$ whose cliques are exactly the tight cliques.
+\item[(I)] Every maximal bad full-support face is simplicial.
+\item[($\mathrm Q'$)] Every maximal bad full-support face is $F_C$ for a clean odd clique cycle $C$ whose cliques are exactly the tight maximal cliques.
 \end{itemize}
-Moreover, Conjecture~\ref{conj:K} is equivalent to: every non-box-perfect $K_4$-free perfect graph has an induced subgraph with a full-support simplicial bad face.
+Here maximality is by inclusion among bad faces.
 \end{theorem}
 \begin{proof}
-(Q)$\Rightarrow$(I): odd-cycle rows are independent.
+$(\mathrm Q')$ implies (I) by invertibility on the cycle columns. Conversely, the tight-clique matrix of a bad full-support face $F$ cannot be TU, since a row basis would be equimodular. Lemma~\ref{lem:B} gives an odd clique cycle. If $F$ is maximal bad, (I) and Theorem~\ref{thm:S} make the cycle clean. Lemma~\ref{lem:oddcycle} shows that $F_C\supseteq F$ is bad. Maximality gives equality.
 
-(I)$\Rightarrow$(Q): a bad full-support face has a non-TU tight-clique matrix, so Lemma~\ref{lem:B} gives an odd clique cycle $C$ among the tight cliques. By Theorem~\ref{thm:S}, $\mathrm{cl}(C)=C$. The alternating cycle vector is elementary in $\mathrm{span}(C)$ and has entries $\pm2$ and odd (proof of Lemma~\ref{lem:oddcycle}), so $F_C\supseteq F$ is bad. Maximality gives $F_C=F$.
-
-(Q)$\Rightarrow$K: given a bad face, delete its zero set $Z$. Badness survives, because unit rows split off the maximal minors. Then move up to a maximal bad face of $\STAB(G-Z)$, which again has full support.
-
-The last equivalence combines Theorem~\ref{thm:S} with the determinant $\pm2$ of an odd-cycle submatrix.
+For a non-box-perfect graph, delete the zero coordinates of a bad face as above and enlarge the resulting face to a maximal bad face. Full support persists under enlargement. Thus $(\mathrm Q')$ gives a clean cycle in an induced subgraph. Conversely, a clean cycle in any induced subgraph gives a bad face there by Lemma~\ref{lem:oddcycle}, hence also in the original graph by the zero-coordinate embedding.
 \end{proof}
 
-Two further facts guide the search for a proof of (I). First, if $F$ is a maximal bad face, $y$ a bad elementary vector of its row space and $y\in\mathrm{span}\{\chi(K):K\in\mathcal A\}$, then $\mathrm{cl}(\mathcal A)=\mathcal T$. Second, an elementary vector $d$ of $\mathrm{lin}(F)$ is a multiple of a $\{0,\pm1\}$-vector iff no tight triangle lies inside $\mathrm{supp}\,d$. Linear dependences among tight cliques need not be small: besides ``squares'' $K_{ij}=Z\sqcup P_i\sqcup Q_j$ ($i,j\in\{1,2\}$, e.g.\ a $C_4$ in the neighbourhood of a vertex, or a pair of false twins), circuits with $6$ and $8$ cliques occur in bad faces.
+\paragraph{Projecting the tight cliques.}
+Put $W=\mathrm{span}\{\chi(K):K\in\mathcal T\}$, $L=W^\perp=\mathrm{lin}(F)$ (the direction space), $r=\dim W$ and $P_F=\mathrm{conv}\{\chi(K):K\in\mathcal T\}$. For $\bar x$ in the relative interior of $F$, all these rows lie on $\bar x\cdot y=1$. Each is a vertex since the rows are distinct binary vectors. The faces containing $F$ correspond in reverse order to the faces of $P_F$, including the empty face. Indeed, a subfamily is the exact tight set at a point of a larger or equal face precisely when some $g$ vanishes on it and is strictly positive on the remaining rows. Take $g$ to be $\bar x$ minus that point, or conversely use $\bar x-\epsilon g$ for small $\epsilon>0$. These are exactly the exposed faces, since one can subtract a multiple of $\bar x$ from an exposing functional. In particular facets correspond to covers of $F$.
 
-\paragraph{A reduction of (I).} Since $\STAB(G)=\mathrm{QSTAB}(G)$, the faces of $\STAB(G)$ containing a full-support face $F$ correspond, order-reversed, to the faces of $P_F=\mathrm{conv}\{\chi(K):K\in\mathcal T\}$; so (I) is a statement about the family $\mathcal T$ alone. Write $W=\mathrm{span}\,\chi(\mathcal T)$, $L=W^\perp=\mathrm{lin}(F)$, $r=\dim W$.
-
-\begin{lemma}\label{lem:M1}
-Let $\mathcal T\subset\mathbb R^V$ be a finite set lying on an affine hyperplane $\{\bar x\cdot y=1\}$, $P=\mathrm{conv}\,\mathcal T$ with $\dim P\ge1$, and suppose every facet of $P$ spans a regular subspace. If $d$ is an elementary vector of $L=(\mathrm{span}\,\mathcal T)^\perp$ that is not a multiple of a $\{0,\pm1\}$-vector and $D=\mathrm{supp}\,d$, then $W\cap\mathbb R^{V\setminus D}=0$ and $|D|=r+1$; restriction to $D$ maps $W$ isomorphically onto $d^\perp\cap\mathbb R^D$.
+\begin{lemma}[M1]\label{lem:M1}
+Let $\mathcal T\subset\mathbb R^V$ be finite, lying on $\bar x\cdot y=1$, and write $W=\mathrm{span}\,\mathcal T$, $r=\dim W$, $L=W^\perp$. Suppose $\dim P\ge1$ for $P=\mathrm{conv}\,\mathcal T$, and every facet of $P$ spans a regular subspace. Let $d$ be a bad elementary vector of $L$, meaning that its nonzero entries do not all have the same absolute value. For $D=\supp d$, restriction to $D$ maps $W$ isomorphically onto $d_D^\perp$ in $\mathbb R^D$. In particular $W\cap\mathbb R^{V\setminus D}=0$ and $|D|=r+1$.
 \end{lemma}
 \begin{proof}
-For a facet $\mathcal F$ with outer normal $g$, $\mathrm{span}(\mathcal F)^\perp=L+\mathbb R g$. A vector $\ell+tg$ ($\ell\in L$) supported in $D$ with $t\neq0$ exists only if $g|_{V\setminus D}\in\pi_{V\setminus D}(L)$; otherwise $d$ is still an elementary vector of $\mathrm{span}(\mathcal F)^\perp$, which is then not regular. Hence every facet normal lies in $L+\mathbb R^D$. The cone $\{g: g\cdot t\ge0\ \forall t\in\mathcal T\}=L+\mathrm{cone}(\text{facet normals})$ has $\bar x$ in its interior, so $L+\mathbb R^D=\mathbb R^V$, i.e.\ $\pi_{V\setminus D}(L)=\mathbb R^{V\setminus D}$, i.e.\ $W\cap\mathbb R^{V\setminus D}=0$. Counting dimensions ($L\cap\mathbb R^D=\mathbb R d$) gives $|D|=r+1$.
+For each facet choose $g$ vanishing on the facet and positive on all remaining points of $\mathcal T$. The facet span has dimension $r-1$ since the affine hull of the facet misses zero. Thus its orthogonal complement is $L+\mathbb Rg$. As $L\cap\mathbb R^D=\mathbb Rd$ by minimal support, if $g\notin L+\mathbb R^D$ the same intersection with $L+\mathbb Rg$ is still $\mathbb Rd$. This would keep $d$ elementary in a regular space, a contradiction.
+
+The chosen normals together with $L$ span $\mathbb R^V$. Indeed, $\mathrm{cone}(\mathcal T)$ is pointed with base $P$, so in $W$ it is cut out by these facet inequalities. A vector in $W$ annihilated by all of them would belong to the cone together with its negative and hence vanish. Therefore $L+\mathbb R^D=\mathbb R^V$. Taking orthogonal complements gives injectivity, and the dimension formula gives $|D|-1=r$. Since the image annihilates $d_D$, this gives surjectivity as well.
 \end{proof}
 
-\begin{corollary}\label{cor:M2}
-Let $F$ be a bad full-support face such that every face covering $F$ (i.e.\ $F'\supsetneq F$ with $\dim F'=\dim F+1$) is good, for instance a maximal bad face. Let $d$ be a bad elementary vector of $\mathrm{lin}(F)$ and $D=\mathrm{supp}\,d$. Then every tight clique meets $D$, each $K\cap D$ ($K\in\mathcal T$) is a pair or a triple with $d(K\cap D)=0$, and $K\mapsto\chi(K\cap D)$ identifies $P_F$ affinely with $Q=\mathrm{conv}\{\chi(K\cap D):K\in\mathcal T\}\subset d^\perp\cap\mathbb R^D$, whose span is $d^\perp\cap\mathbb R^D$. If a face $\mathcal F$ of $Q$ spans a non-regular subspace of $\mathbb R^D$, the corresponding face of $\STAB(G)$ above $F$ is bad.
+\begin{corollary}[M2]\label{cor:M2}
+Suppose $F$ is a bad full-support face of a $K_4$-free perfect graph and every cover of $F$ is good. Let $d$ be any bad elementary vector of $L$ and $D=\supp d$. Restriction to $D$ identifies $P_F$ affinely with
+\[
+ Q=\mathrm{conv}\{\chi(K\cap D):K\in\mathcal T\}\subseteq\mathbb R^D .
+\]
+The restricted rows are distinct zero-sum pairs or triples for $d_D$, span $d_D^\perp$, and lie on an affine hyperplane missing zero. Every facet of $Q$ spans a regular subspace.
 \end{corollary}
 \begin{proof}
-Apply Lemma~\ref{lem:M1} to $\chi(\mathcal T)$. Since $W\cap\mathbb R^{V\setminus D}=0$, no $\chi(K)$ is supported outside $D$; $|K\cap D|\ne1$ because $d(K)=0$ and $d$ has no zero entry on $D$. For the last claim, if $\mathcal F$ corresponds to the face $F'$ with $\mathrm{span}(\mathcal F)^\perp=L+\mathrm{span}\{g_i\}$ in $\mathbb R^V$, the vectors of $\mathrm{lin}(F')$ supported in $D$ form exactly the orthogonal complement of $\mathrm{span}(\mathcal F|_D)$ inside $\mathbb R^D$ (all facet normals lie in $L+\mathbb R^D$ and $L\cap\mathbb R^D=\mathbb R d$); an elementary vector of that space which is not $\pm1$-valued is an elementary vector of $\mathrm{lin}(F')$.
+Such a $d$ exists by regularity duality. A single binary row has regular span, so $\dim P_F\ge1$. Apply Lemma~\ref{lem:M1} using the cover correspondence. The isomorphism transports the affine equation and prevents empty or repeated restrictions. A singleton cannot have sum zero and the clique size is at most three. For a facet, the kernel of the restricted rows consists exactly of those vectors whose zero extensions lie in the kernel of the original facet rows. Elementary vectors there remain elementary after zero extension, so regularity descends.
 \end{proof}
 
-\begin{lemma}[regular facets]\label{lem:M3}
-In the setting of Corollary~\ref{cor:M2}, let $\mathcal F$ be a facet of $Q$ with normal $h$ ($h\cdot\chi=0$ on $\mathcal F$, $>0$ off $\mathcal F$) whose span is regular. Then there are a basis $\alpha,\beta$ of $\mathbb R^2$ and a partition $D=A\sqcup B\sqcup C$ with $p_k:=(d_k,h_k)\in\pm\alpha$ on $A$, $\pm\beta$ on $B$, $\pm(\alpha+\beta)$ on $C$. In particular $|d|$ is constant on each class, and $\mathcal F=\{K: z(K)=0\}$ for a vector $z\in\{0,\pm1\}^D$ with $z(K)\ge0$ for all $K$. A set $K\cap D$ off $\mathcal F$ is either a pair meeting two classes on which $|d|$ is equal, or a triple $\{k,l,m\}$ with $p_k=p_l$ and $|d_m|=2|d_k|$.
+\paragraph{The zero-sum problem.}
+From now on $d\in\mathbb R^D$ has full support and nonconstant absolute value. Let $\mathcal Q$ be a family of distinct pairs and triples with $d(K)=0$ for every $K\in\mathcal Q$. Assume their indicators span $d^\perp$ and lie on an affine hyperplane missing zero. Write $Q=\mathrm{conv}\,\chi(\mathcal Q)$. Necessarily $|D|\ge3$, so $\dim Q=|D|-2\ge1$.
+
+\begin{lemma}[M3, regular facets]\label{lem:M3}
+Let a facet with regular span have normal $h$, zero on the facet and positive elsewhere on the vertices. The columns $p_i=(d_i,h_i)^\top$ lie in
+$\{\pm\alpha,\pm\beta,\pm(\alpha+\beta)\}$ for a basis $\alpha,\beta$ of $\mathbb R^2$. The normal can be chosen in $\{0,\pm1\}^D$. A vertex off the facet is either a pair from different lines with equal absolute first coordinates, or a triple with $p_i=p_j$ and $d_k=-2d_i$.
 \end{lemma}
 \begin{proof}
-$\mathrm{span}(\mathcal F)^\perp=\mathrm{span}(d,h)$, so the $2\times D$ matrix with rows $d,h$ is equimodular, all its columns being non-zero. Equimodularity of a rank-$2$ matrix forces its columns onto at most three lines, with columns on a line equal up to sign and representatives $\alpha,\beta,\alpha+\beta$. Take $z=z_B$, the elementary vector of $\mathrm{span}(d,h)$ vanishing on $B$ (it is $\pm1$ on $A\cup C$); $h\equiv c\,z_B\pmod d$ and $d(K)=0$, so $h(K)=c\,z_B(K)$. For $K$ off $\mathcal F$, $\sum_{k\in K}p_k=(0,s)$ with $s>0$. A pair needs $p_l\ne-p_k$ with equal first coordinates up to sign, hence two classes of equal $|d|$. For a triple with one element per class, first coordinates summing to $0$ forces signs $\pm(1,1,-1)$, i.e.\ sum $0$, so such a triple is on $\mathcal F$. Three elements of one class cannot have first-coordinate sum $0$. Two elements of one class with opposite signs leave a single $p_m$ with first coordinate $0$, impossible. What remains is $p_k=p_l$ with $|d_m|=2|d_k|$.
+The orthogonal complement of the facet span is $\mathrm{span}(d,h)$, so all nonzero two-column determinants have equal absolute value. In a basis of two columns, each column has coordinates in $\{0,\pm1\}$ by Cramer's rule. The two diagonal lines cannot both occur, as their representatives give determinant of absolute value two in this basis. Changing a basis sign if needed gives the claim. An elementary row vanishing on one occupied line, scaled and oriented appropriately, gives the stated normal since it agrees with a positive multiple of $h$ modulo $d$.
+
+On each line the columns agree up to sign. This proves the assertion for pairs. A triple using all three lines has first coordinates summing to zero only with signs $\pm(1,1,-1)$ relative to the displayed representatives, since all three first coordinates are nonzero. Its full sum then vanishes. A triple using one line cannot have first-coordinate sum zero. With two lines, the two columns on the same line must coincide, since opposite columns would leave a nonzero first coordinate.
 \end{proof}
 
-\begin{lemma}\label{lem:M4}
-In the setting of Corollary~\ref{cor:M2}, if all facets of $Q$ are regular, then after scaling $\{|d_k|:k\in D\}$ is $\{1,2\}$ or $\{1,2,3\}$.
+\begin{lemma}[M4]\label{lem:M4}
+If every facet has regular span, the magnitudes of $d$ after scaling are $\{1,2\}$ or $\{1,2,3\}$.
 \end{lemma}
 \begin{proof}
-Fix a facet. Its classes partition $D$, so the values of $|d|$ are among $|\alpha_1|,|\beta_1|,|\alpha_1+\beta_1|$, and at least two differ, since $d$ is bad. Some vertex lies off the facet, so by Lemma~\ref{lem:M3} two classes have equal $|d|$ or one class has twice the $|d|$ of another. The values are then $\{t,2t\}$ or $\{t,2t,3t\}$.
+Fix one facet. With two occupied lines their magnitudes are distinct, so a vertex off the facet forces one to be twice the other by Lemma~\ref{lem:M3}. With three lines the magnitudes, counted once per line, are $a,b,a+b$ for $0<a\le b$, since the three representatives have a signed sum of zero. An off-facet vertex requires a repetition or a ratio of two. Hence $a=b$ or $b=2a$.
 \end{proof}
 
-\begin{proposition}\label{prop:PD}
-Statement (P$_D$) below implies statement (I), and in fact the stronger statement that every non-simplicial bad full-support face of a $K_4$-free perfect graph is covered by a bad face.
-\end{proposition}
+\begin{theorem}[(P$_D$), strengthened]\label{prop:PD}
+If every facet of $Q$ spans a regular subspace, then after scaling there is exactly one $t$ with $|d_t|=2$, and $|d_i|=1$ elsewhere. Deleting $t$ sends the members of $\mathcal Q$ bijectively to the edges of a single odd cycle on $D\setminus\{t\}$. In particular $|\mathcal Q|=|D|-1$ and $Q$ is a simplex.
+\end{theorem}
 \begin{proof}
-If $F$ is bad, non-simplicial and all its covers are good, then by Corollary~\ref{cor:M2} and Lemmas~\ref{lem:M3},~\ref{lem:M4} the family $\mathcal Q=\{K\cap D\}$ satisfies the hypotheses of (P$_D$) (the affine hyperplane is the image of $\{\bar x\cdot y=1\}$). The polytope $Q\cong P_F$ is not a simplex, which contradicts (P$_D$).
+\emph{Comparing facets.}
+Choose a homogeneous normal $h$ as in Lemma~\ref{lem:M3} for each facet. As in Lemma~\ref{lem:M1}, these normals together with $d$ span $\mathbb R^D$. Consequently, for each $i\ne j$ some facet satisfies
+\[
+                         d_i h_j-d_j h_i\ne0 .
+\]
+Indeed, otherwise the nonzero vector $d_i e_j-d_j e_i$ would annihilate that spanning set. Thus every pair of indices must lie on different column lines for at least one facet.
+
+In the $\{1,2,3\}$ case of Lemma~\ref{lem:M4}, every facet uses three lines, one for each magnitude. Equal magnitudes could never be separated. Hence $|D|=3$. But then no pair is zero-sum and at most one triple is available, contradicting rank two. In the $\{1,2\}$ case, every facet has only one line of magnitude two. This is immediate for two lines, and for three the list $a,b,a+b$ must be $1,1,2$. Separation now forces a unique index $t$ of magnitude two.
+
+\emph{Deleting $t$.}
+Write $N=D\setminus\{t\}$. Every zero-sum pair avoids $t$, and every zero-sum triple contains $t$. Deleting $t$ thus gives edges on $N$. Projection $d^\perp\to\mathbb R^N$ is an isomorphism with inverse
+\[
+                    u\longmapsto u-\frac{d_N\cdot u}{d_t}e_t ,
+\]
+where $u$ is extended by zero. The edges are distinct and their incidence vectors span $\mathbb R^N$. The resulting simple graph $H$ has an odd cycle, since otherwise a bipartition would give a nonzero sign vector orthogonal to every edge.
+
+\emph{Every odd cycle spans.}
+Suppose an odd cycle misses $v\in N$. Its lifted rows lie in the face $y_v=0$ of $Q$, proper since the projected rows span $\mathbb R^N$. Choose any facet containing this face. Starting at a cycle vertex $i$, take the alternating sum of the lifted cycle rows, starting with a plus sign. Its projection is $2e_i$, so the sum is
+\[
+                          2e_i-\frac{2d_i}{d_t}e_t .
+\]
+It has magnitudes two and one. It is elementary even in $d^\perp$, since no nonzero vector there has singleton support. Hence it is elementary in the containing facet span, contradicting regularity. This argument only needs the coordinate face to lie in a facet.
+
+An odd cycle of $H$ therefore visits every vertex. Any additional edge would be a chord, splitting the cycle into two shorter cycles of opposite parity. The odd one would miss a vertex. Thus $H$ is exactly the odd cycle, proving the theorem.
 \end{proof}
 
-\smallskip\noindent\textbf{(P$_D$)} \emph{Let $d\in\mathbb R^D$ have full support with $\{|d_k|\}\in\{\{1,2\},\{1,2,3\}\}$, and let $\mathcal Q$ be a family of $d$-zero-sum $2$- and $3$-subsets of $D$ whose indicator vectors span $d^\perp$ and lie on an affine hyperplane missing $0$. If every facet of $\mathrm{conv}\,\chi(\mathcal Q)$ spans a regular subspace, then $|\mathcal Q|=|D|-1$.}
+\begin{corollary}[H1, (I) and $(\mathrm Q')$]\label{cor:H1}
+In a $K_4$-free perfect graph every non-simplicial bad full-support face has a bad cover. In fact, if all covers of a bad full-support face are good, its tight maximal cliques are exactly a clean odd clique cycle.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:M2} and Theorem~\ref{prop:PD}. The projected rows are independent, and each original clique meets $N$ in exactly its cycle edge. Thus the original rows are independent and form an odd clique cycle. Theorem~\ref{thm:S} makes it clean. This proves H1 and gives (I) and $(\mathrm Q')$ in particular for maximal bad full-support faces.
+\end{proof}
 
-\smallskip\noindent (P$_D$) held in all $1{,}940$ random instances tested with only facets checked, and in $8{,}771$ instances with all proper faces checked. In random $K_4$-free extensions, every non-simplicial bad face had a bad face directly above it. Lemma~\ref{lem:M1} holds for all $69$ bad circuits of $23$ maximal bad faces that we examined. Two shortcuts fail. First, ``some face $\{K:u\notin K\}$ is a bad facet'' is false for $d=(1,1,1,1,-2,-2)$ with six triples, where only non-coordinate facets are bad. Second, the analogue of (P$_D$) for $0/1$ vectors of weight up to $5$ is false: $d=(-1,-1,-1,1,1,2)$ with $\{23,24,04,13,01235,01245\}$ is a counterexample. Our proof of (P$_D$) is incomplete, so (I) remains open.
+\begin{proof}[Proof of Theorem~\ref{conj:K}]
+Combine Corollary~\ref{cor:H1} with Theorem~\ref{thm:Q}.
+\end{proof}
 
-Statement~(I) held in every computed case: all $87$ minimal $K_4$-free obstructions have a unique bad face whose tight set is a single clean odd cycle (of length $3$, $5$ or $7$), and there were no failures on $323$ random $K_4$-free perfect graphs with bad faces on up to $12$ vertices. Three natural proof strategies are refuted by explicit examples: choosing a minimum-length odd cycle (false twins, e.g.\ \verb|H@hP~ws|), ``bad cycle face $\Rightarrow$ clean'' (\verb|IK@_oh]{W|), and ``a strictly shorter bad cycle exists'' (\verb|J@hP~w_G@o_|). Theorem~\ref{thm:T}, Lemma~\ref{lem:oddcycle}, Lemma~\ref{lem:B}, Theorems~\ref{thm:S} and~\ref{thm:Q}, and Lemma~\ref{lem:split} were found by AI research agents during this project and checked by us line by line.
+\paragraph{Independent checks [COMPUTED].}
+The integer-minor tests in \texttt{I\_PD\_exact.py} checked all eligible families through $|D|=7$ for the two magnitude sets of Lemma~\ref{lem:M4}, sorting $d$ and identifying $d$ with $-d$ up to permutation. Of $1{,}351{,}767$ families, $32$ had only regular facets. Each projected to an odd cycle. On the $87$ census obstructions and $100$ random extensions, \texttt{I\_K\_exact.py} found a bad cover for each of $51$ dependent bad full-support faces. All $724$ bad elementary directions checked on bad full-support faces with good covers gave the asserted projection.
+
+\paragraph{Research note.} AI research agents contributed the Split Lemma and the arguments in this section, including the comparison of facet normals in Theorem~\ref{prop:PD}. The verification scripts and proof notes are recorded in \texttt{data/I\_REPORT.md}.
 
 \section{All minimal obstructions on at most 9 vertices, and a structure conjecture}\label{sec:census9}
 
@@ -506,7 +559,7 @@ has $G(A_\star)$ perfect, $\wmax=6$, and feasible sizes exactly $\{6,7,8\}$, so 
 \item Can $G(A)$ be an odd antihole of order at least $7$? This does not happen for $m\le8$.
 \item \emph{Refined forbidden structures.} The natural refinement of~\cite[Conj.~1.4]{DZZ18}, ``box-perfect iff no induced extension graph'' (with \emph{some} instead of \emph{all} unit vectors), holds on $\le7$ vertices but \textbf{fails on $8$ vertices}: $4$ of the $9$ minimal obstructions have no face of the form $[A\mid I_R]$. Three of them have a bad face $[A\mid\text{units}\mid w]$ with a single non-unit column $w$. This suggests generalising Question~1 to ``unit vectors and few other $0/1$ columns'', and combining it with unfolding.
 \item Are extension graphs with $r=r^+(A)$ always minimally non-box-perfect? This holds in every case we could test.
-\item \emph{$K_4$-free graphs.} Prove Conjecture~\ref{conj:K}. By Theorem~\ref{thm:Q} and Proposition~\ref{prop:PD} it suffices to prove (P$_D$). A proof must use non-coordinate facets, since faces $\{K:u\notin K\}$ do not suffice for $d=(1,1,1,1,-2,-2)$, and it must use that the sets have size at most $3$, since the weight-$5$ analogue fails. A natural first case is $\{|d_k|\}=\{1,2\}$: the sets are then pairs of opposite-sign entries of equal magnitude, and triples formed by two entries $\pm1$ and one entry $\mp2$.
+\item \emph{$K_4$-free graphs [OPEN].} Can one detect a clean odd clique cycle in some induced subgraph in polynomial time? By Theorem~\ref{conj:K} this is equivalent to recognising box-perfection on $K_4$-free perfect graphs.
 \end{enumerate}
 
 \begin{thebibliography}{99}
