@@ -6,7 +6,7 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–16), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–18), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
@@ -24,7 +24,17 @@ Start with `notebook.md` (the full research log, §0–16), then `paper/main.pdf
 3. **Chordal graphs with ω ≤ 3.** Box-perfect ⇔ 3-sun-free (via Berge's theorem).
 4. **Σ_m family.** Σ_m (odd m ≥ 5; Σ₅ = DZZ's Fig. 2.2 graph) is an infinite family of
    counterexamples to Ding–Zang–Zhao's Conjecture 1.4.
-5. **Odd Cycle Face Lemma and Theorem T** (K₄-free; paper §"K4-free perfect graphs").
+5. **Theorem K [PROVED]** (paper §8, formerly Conjecture K). A K₄-free perfect graph
+   is box-perfect iff no induced subgraph has a clean odd clique cycle. Every maximal
+   bad full-support face has exactly the cliques of such a cycle as its tight set.
+   - [Zero-sum classification](data/I_REPORT.md) (Theorem 8.11). Compare all facet
+     normals to force one magnitude-2 coordinate. Delete it and rule out any odd
+     cycle missing a vertex by lifting its alternating sum to a containing facet.
+   - [Graph reduction](data/conjK_REPORT.md), Odd Cycle Face Lemma and Theorem T
+     in [the K₄-free report](data/k4free_REPORT.md). See §6 there for the gap
+     restriction on extra columns and the bound k < n ≤ 2k on minimal obstructions.
+   - [COMPUTED] Exact tests in `code/I_PD_exact.py` and `code/I_K_exact.py`.
+     The earlier `NEXT_AGENT_PROMPT.md` is historical.
 
 ## Computed data (`data/`)
 - **Minimal non-box-perfect graphs.**
@@ -43,21 +53,9 @@ Start with `notebook.md` (the full research log, §0–16), then `paper/main.pdf
   - G ↦ complement(G) + universal vertex.
 
 ## Open threads (next steps)
-1. **K₄-free:** DONE so far:
-   - Odd Cycle Face Lemma (proved): a clean odd clique cycle forces non-box-perfection.
-   - Theorem T (proved): K₄-free perfect graphs with no hole edge in a triangle are
-     box-perfect ⇔ 3-sun-free ⇔ TU.
-   - Census to n = 10 fits the structure conjecture.
-   - Reduction (agent, `data/conjK_REPORT.md`, checked line by line): Conjecture K ⇔ (I)
-     every maximal bad face has linearly independent tight cliques. (I) held in all tests.
-   - Attack on (I) (`data/I_REPORT.md`, paper Lemma 8.7 to Prop. 8.11; next-agent brief in `NEXT_AGENT_PROMPT.md`): proved Lemma M1. If all facets above a bad face F are
-     good, every bad circuit d of lin F has |supp d| = rank + 1, and P_F embeds in d^⊥ ∩ R^D. Regular facets have
-     0/±1 normals, and |d| ∈ {1,2} or {1,2,3}. So (I) reduces to the combinatorial statement (P_D) on zero-sum
-     pairs and triples: 0 failures in ~10k tests, not yet proved. A proof must use non-coordinate facets
-     (counterexample to (★) at |D| = 6) and weight ≤ 3 (the weight-5 analogue fails).
-   OPEN: Conjecture K, i.e. K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean
-   odd clique cycle. The missing step: every bad face yields a clean odd cycle. Also the n = 11
-   census.
+1. **K₄-free [OPEN].** Polynomial-time detection of a clean odd clique cycle in
+   some induced subgraph, the n = 11 census and whether duplicate columns can occur
+   in a maximal bad face of a minimal obstruction.
 2. **Structure conjecture:** prove uniqueness of the bad face, the [A | U | W] shape, and the
    three operations.
 3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;

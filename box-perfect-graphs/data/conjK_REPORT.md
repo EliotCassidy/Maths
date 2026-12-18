@@ -1,4 +1,7 @@
-# Conjecture K: reduction to simplicial bad faces
+# Theorem K and the reduction to simplicial bad faces
+
+**[PROVED]** The reduction below is now unconditional via [the proof of (P_D)](I_REPORT.md).
+All local statements about maximal bad faces in this report assume full support.
 
 Labels: **[PROVED]** = complete proof here, using only CGR Thm 1.4, Camion's theorem, standard polyhedral facts
 (normal cones) and the Odd Cycle Face Lemma of `k4free_REPORT.md` §2. **[COMPUTED]** = exact computer check
@@ -54,7 +57,12 @@ clean odd clique cycle.
 *Proof.*
 * (I′) ⇒ (K) is Corollary 1.
 * (K) ⇒ (I′): let C be clean in H. Then F_C is bad (Odd Cycle Face Lemma). It has full support and tight set C. The
-  rows of C are independent, because the odd-cycle submatrix has determinant ±2. ∎
+  rows of C are independent, because the odd-cycle submatrix has determinant ±2.
+  To justify full support, start at a relative-interior point of F_C, positive on X by
+  cleanness. All other maximal clique inequalities are strict. Give each zero coordinate
+  a small value ε > 0 and solve the cycle equalities for the X coordinates using the
+  invertible cycle submatrix. By continuity positivity on X and strict inequalities
+  persist, so perfection gives a positive point in F_C. ∎
 
 **Lemma R (maximal bad faces) [PROVED].** Let F be a maximal bad face (every face strictly containing F is good). Let y
 be a bad elementary vector of W, and suppose y ∈ span{χ(K) : K ∈ 𝒜} for some 𝒜 ⊆ 𝒯. Then cl(𝒜) = 𝒯.
@@ -120,27 +128,19 @@ Then (Q′) ⇔ (I), and (Q′) ⇒ Conjecture K.
 The perfection test (`conjK_lib.is_perfect`, odd hole/antihole search) was validated against brute force on 300
 random graphs.
 
-## 3. What remains
+## 3. Conclusion [PROVED]
 
-* **Conjecture K ⇔ (I′).** Find, in every non-box-perfect K4-free perfect graph, a bad face whose tight cliques are
-  linearly independent.
-* **Sufficient conditions:**
-  - **(I)**: maximal bad faces are simplicial (equivalent to (Q′));
-  - or **(A) + (U)**. Iterating U strictly shrinks cl, so it ends at a clean cycle.
-* **Why (I) is the right target.**
-  - Lemma R shows that every representation of a bad elementary vector is "spanning" for N_F.
-  - To prove (I), one has to show the following: if N_F is not simplicial, some facet of N_F spans a non-regular
-    space. The dependences behind this are the C₄-in-a-neighbourhood dependences above.
-* **Ruled out [COMPUTED].**
-  - Choosing a minimum-length odd cycle (V4).
-  - "Bad cycle face ⇒ clean" (B′).
-  - Strictly shortening the cycle (B″).
-  - Any proof must allow same-length replacement of a clique by a parallel clique, as in U.
-* **Honest status.**
-  - The ⇐ direction of Conjecture K is **not proved**.
-  - It is proved for every graph that has a simplicial bad face. This includes every minimal obstruction with
-    linearly independent clique vectors.
-  - It is reduced to the single local statement (I), which holds in all 3,000+ computed cases.
+For a face of STAB(G−Z), the zero extension into STAB(G) is a face since it lies
+in the face x_Z = 0 and faces of faces are faces. Its direction space is the old
+direction space extended by zero. Its orthogonal complement is therefore the old
+tight row space plus a disjoint coordinate summand ℝ^Z, preserving regularity in
+both directions. Thus any bad face yields a full-support one after deleting its
+zeros, and a bad face in an induced subgraph also gives one in G.
+
+Theorem E gives K ⇔ (I′). Theorem Q gives (I) ⇔ (Q′) ⇒ K. The earlier reduction
+alone did not establish K ⇒ (I). Now (I) and (Q′) follow directly from the stronger
+classification in [I_REPORT.md §4](I_REPORT.md). This proves Theorem K together
+with the Odd Cycle Face Lemma. The older attempts (A) and (U) are unnecessary.
 
 ## Files
 * Code: `code/conjK_lib.py`, `conjK_minimal_scan.py`, `conjK_testQ.py`, `conjK_testAB.py`, `conjK_testMin.py`,

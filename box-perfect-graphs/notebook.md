@@ -564,7 +564,7 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
   205,407 + 225,809 candidates). The jump from 0 to 80 shows that the K₄-free class has a rich,
   infinite obstruction list (it contains Σ_m, the zigzag graphs, the unfolded 3-sun), unlike
   chordal ω ≤ 3, where the 3-sun alone suffices.
-* Classification of the 80 is NOT done yet (see RESUME.md, open thread 1).
+* Classification subsequently completed in `data/k4free_REPORT.md`.
 * **[PROVED, agent; checked line by line by me]** Odd Cycle Face Lemma (any perfect graph):
   a clean odd clique cycle ⇒ not box-perfect (an elementary vector with entries −2 and odd
   cannot lie in an equimodular row space). **Theorem T:** for K₄-free perfect graphs in which
@@ -582,8 +582,7 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
   - **Theorem S:** a face with no zero coordinates and linearly independent tight cliques
     makes every odd clique cycle among its tight cliques clean.
   - **Lemma B:** Berge's criterion for rows of weight ≤ 3, via Camion.
-  - **Theorem E / Theorem Q:** Conjecture K ⇔ (I) every maximal bad face has linearly
-    independent tight cliques.
+  - **Theorem E / Theorem Q:** K ⇔ (I′), and (I) ⇔ (Q′) ⇒ K for maximal bad full-support faces.
   - **Lemma D:** non-±1 minimal-support directions ⇔ the support contains a tight triangle.
 * Computed: each of the 87 minimal obstructions has exactly one bad face, whose tight set is
   one clean odd cycle (length 3, 5 or 7). (Q′) had 0 failures on 323 random K₄-free perfect
@@ -595,8 +594,7 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
 * Verification (coordinator): Theorem S (normal-cone/simplicial argument), Lemma B (Camion ⇒
   Eulerian multigraph with an odd edge count ⇒ odd cycle; replaces the Berge citation), Corollary 1,
   Theorem E, Lemma R, Theorem Q (incl. the reduction G → G − Z, which preserves badness since
-  unit rows split off in maximal minors) and Lemma D are all correct. So Conjecture K ⇔ (I) is
-  established; (I) itself is open.
+  unit rows split off in maximal minors) and Lemma D are all correct. This establishes the sufficiency of (I). See §18 for its proof.
 
 ## 17. Attack on statement (I) (2026-12-18)
 
@@ -612,4 +610,34 @@ Full report: `data/I_REPORT.md`.
 * **Computed.**
   - (P_D) and (H1): 0 failures. Pure set-system version with weights ≤ 3: 0 failures.
   - The weight-5 analogue fails. Coordinate facets alone (★) fail at |D| = 6.
-* **Not proved:** (P_D), hence (I).
+* **[OPEN at the end of §17, resolved in §18]** (P_D), hence (I).
+
+## 18. Theorem K and the zero-sum classification (2026-12-18)
+
+**[PROVED]** [Paper §8](paper/main.pdf), [full combinatorial proof](data/I_REPORT.md),
+[graph reduction](data/conjK_REPORT.md). The hypothesis in (P_D) forces more than a
+simplex. The homogeneous facet normals together with d span the ambient space by
+pointedness. Every pair of indices must therefore separate on some facet, since
+otherwise dᵢeⱼ − dⱼeᵢ annihilates this spanning set. M3 and M4 now rule out {1,2,3}
+and leave exactly one index t of magnitude 2. Deleting t turns the rows into distinct
+edges spanning the coordinate space on the remaining vertices. An odd cycle exists.
+If it misses a vertex, the lifted rows lie in a proper coordinate face and hence in
+some facet. Their alternating sum has support {i,t} and magnitudes 2 and 1, elementary
+even in d^⊥. This contradicts regularity of that facet. Thus every odd cycle spans and
+there can be no chord. This proves (P_D), H1, (I), (Q′) and K.
+
+**[PROVED]** The earlier Theorem E needed an explicit full-support argument. Invert
+the odd cycle matrix to keep the cycle equalities while making zero coordinates
+positive. Also, the original reduction only gave (I) ⇒ K and (I′) ⇔ K.
+For minimal obstructions the extra columns obey a cyclic gap restriction and
+k < n ≤ 2k. See [the proof in §6](data/k4free_REPORT.md).
+
+**[COMPUTED]** `code/I_PD_exact.py` checked 1,351,767 eligible families through
+seven coordinates (sorted d up to sign), with 32 all-regular-facet families, and
+15,221 eligible subfamilies from 300 larger random pools. `code/I_K_exact.py`
+checked the small graph atlas, all 87 known census obstructions and 100 extensions.
+The counts, seeds and method are in `data/I_REPORT.md` §5. No finite check enters
+the proof.
+
+**[OPEN]** Recognition complexity for the K₄-free perfect class and explicit
+structure of its minimal obstructions. The general structure conjecture is separate.

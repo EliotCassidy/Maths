@@ -10,14 +10,10 @@ Setting, as in `conjK_REPORT.md`:
 
 **Statement (I).** Every maximal bad F is *simplicial*: χ(𝒯) is linearly independent, equivalently P_F is a simplex.
 
-Labels: **[PROVED]** = complete proof below. **[COMPUTED]** = exact check, code `code/I_*.py`. **[OPEN]**.
+Labels: **[PROVED]** = proof here or in paper §8. **[COMPUTED]** = exact checks in §5. Some earlier exploratory scripts use floating-point filters. **[OPEN]**.
 
-**Bottom line.**
-* (I) is **not yet proved**.
-* (I) is reduced, by the proved lemmas M0 to M4, to a purely combinatorial statement **(P_D)** about families of
-  zero-sum pairs and triples. Its only hypothesis is that facets are regular.
-* (P_D) holds in every computed case.
-* The reduction shows that (I) is a fact about the tight clique family alone, not about G.
+**[PROVED] Theorem K, (P_D), H1, (I) and (Q′).** The new argument in §4 compares
+all facet normals, then uses a spanning odd cycle. The exact checks in §5 are separate.
 
 ## 0. The face lattice depends only on 𝒯 [PROVED]
 
@@ -63,7 +59,7 @@ particular F maximal bad. Then for every bad circuit d of lin F:
 * every tight clique meets D;
 * |D| = rank(𝒯) + 1;
 * P_F ≅ Q := conv{χ(K ∩ D) : K ∈ 𝒯} ⊂ d^⊥ ∩ R^D, with K ∩ D a zero-sum pair or triple (w.r.t. d);
-* a face of Q whose span is non-regular in R^D gives a bad face of P_F.
+* a face of Q whose span is non-regular in R^D gives a bad face of STAB(G) above F.
 
 The last point holds because the elementary vectors of span(ℱ)^⊥ that are supported in D are exactly those of
 (span(ℱ|_D))^⊥ ∩ R^D.
@@ -78,6 +74,12 @@ Let ℱ be a facet of Q with normal h, and let span(ℱ)^⊥ = span(d, h) be reg
 * Each nonempty class has constant |d_k|.
 * Up to adding a multiple of d and rescaling, h can be taken in {0,±1}^D: vanishing on one class and equal to ±1 on
   the other two.
+
+To see the line assertion, all nonzero two-column determinants agree in absolute value.
+In a basis of two columns, Cramer’s rule gives coordinates in {0,±1}. The two diagonal
+directions cannot coexist because their determinant would have magnitude 2. A basis sign
+change makes the possible diagonal α+β. For the normal, use an elementary row vanishing
+on one occupied line, oriented to agree with h up to positive scaling modulo d.
 
 Vertices of Q relative to ℱ:
 * **On ℱ:** pairs inside one class with opposite signs, and triples with one element from each class (α + β − γ = 0).
@@ -94,28 +96,110 @@ Under Corollary M2 with K4-freeness (|K ∩ D| ∈ {2,3}), the absolute values o
 
 *Proof.*
 * Every facet has at least one vertex off it. Apply Lemma M3 to any facet: its classes partition D, so the set of
-  values of |d| is the set of class magnitudes {|x|, |y|, |x+y|}.
+  values of |d| is the set of magnitudes of the occupied lines. With two lines they differ.
+  With three, their sorted list is a, b, a+b since the representatives have a signed sum of zero.
 * An off-facet vertex needs a coincidence: two equal magnitudes on different classes, or one magnitude twice
   another.
 * Combined with d not being ±1-valued, the only possibilities are {t, 2t} and {t, 2t, 3t}. ∎
 
-## 4. The remaining statement
+## 4. The zero-sum classification (P_D) [PROVED]
 
-**(P_D) [OPEN; equivalent target].** Setting:
-* d ∈ R^D has full support, and |d| takes the values {1,2} or {1,2,3};
-* 𝒬 is a family of zero-sum 2- and 3-subsets of D whose indicator vectors span d^⊥ and lie on an affine hyperplane
-  missing 0.
+Let d have full support and nonconstant magnitude. The distinct zero-sum pairs and triples
+in 𝒬 have incidence vectors spanning d^⊥ and lying on an affine hyperplane missing zero.
+Suppose every facet of Q = conv χ(𝒬) has regular span.
 
-Claim: if every facet of Q = conv χ(𝒬) spans a regular subspace, then Q is a simplex (|𝒬| = |D| − 1).
+**Conclusion.** After scaling there is a unique t of magnitude 2. Every other coordinate
+has magnitude 1. Deleting t maps 𝒬 bijectively to the edges of a single odd cycle on
+N = D ∖ {t}. Thus |𝒬| = |D| − 1 and Q is a simplex.
 
-**(P_D) ⇒ (I).**
-* Let F be maximal bad. Every face above F is good, so the facets of P_F are good.
-* Corollary M2 gives a configuration (d, 𝒬) of the above type, with d bad and weights restricted by Lemma M4.
-* (P_D) then makes Q ≅ P_F a simplex. ∎
+**Proof.**
 
-**Stronger form (H1)** suggested by the data: every non-simplicial bad face has a bad face directly above it.
+1. **Every pair of indices separates somewhere.** For each facet choose one normal h
+   vanishing on the facet and positive on all remaining vertices. Together with d these
+   normals span ℝ^D. Indeed, the cone over Q is pointed since Q is on an affine hyperplane
+   missing zero. In d^⊥ its facet halfspaces are exactly the homogenised facet inequalities
+   of Q. A common annihilator in d^⊥ would belong to this cone together with its negative.
+   Consequently for i ≠ j some facet has dᵢhⱼ − dⱼhᵢ ≠ 0, since otherwise the nonzero
+   vector dᵢeⱼ − dⱼeᵢ would annihilate the whole spanning set.
+2. **Count the lines simultaneously across facets.** M3 and M4 apply to this abstract
+   setting. With three occupied lines their magnitudes, one per line in sorted order, are
+   a, b, a+b, where 0 < a ≤ b. With magnitudes {1,2,3}, every facet therefore has precisely
+   one line per magnitude. No two indices of the same magnitude can ever separate. Thus
+   |D| = 3, which permits no pair and at most one triple, short of rank two.
+   With {1,2}, a facet uses either two lines of different magnitudes or three of magnitudes
+   1,1,2. Again the magnitude-2 indices cannot separate. There is exactly one, called t.
+3. **Delete t.** A pair avoids t and a triple contains it. The projection of d^⊥ onto
+   ℝ^N is an isomorphism, with missing coordinate −(d_N · u)/d_t for u ∈ ℝ^N.
+   The projected rows are therefore distinct edges of a simple graph H and span ℝ^N.
+   H has an odd cycle, since a bipartition otherwise supplies a nonzero sign vector in
+   the kernel of the edge matrix.
+4. **Every odd cycle visits every vertex.** If one misses v, its lifted rows are all
+   in the face y_v = 0, which is proper by spanning. Take any facet containing this face.
+   The alternating sum of the lifted rows in cyclic order starting at i, with first
+   sign positive, projects to 2eᵢ. Hence it is 2eᵢ − (2dᵢ/d_t)e_t. Its magnitudes are
+   2 and 1. It is elementary in d^⊥ because full support of d excludes singleton supports.
+   It remains elementary in the facet span containing it, contradicting regularity.
+   The face y_v = 0 itself need not be a facet.
+5. An additional edge of a spanning odd cycle would be a chord, producing two shorter
+   cycles, one odd. This contradicts step 4. Thus H consists of the cycle alone. ∎
 
-## 5. Computations [COMPUTED]
+**H1, (I), (Q′) and Theorem K [PROVED].** For a bad full-support face with good covers,
+choose any bad elementary direction. M1 and M2 transport the problem to the setting above.
+The projected rows are independent, and each original clique meets N precisely in the
+corresponding cycle edge. Hence F is simplicial and its exact tight set is a clean odd
+clique cycle by Theorem S. Contrapositively every non-simplicial bad full-support face has
+a bad cover (H1). Maximal bad full-support faces have good covers, giving (I) and (Q′).
+Apply Theorem Q in [the reduction report](conjK_REPORT.md) for K. The proof in
+[paper §8](../paper/main.pdf) includes the regularity and zero-coordinate arguments.
+
+## 5. Checks of the proof [COMPUTED]
+
+Run from the project directory with Python 3.10+ and assertions enabled.
+
+    python3 code/I_PD_exact.py
+    python3 code/I_PD_exact.py --random 300
+    python3 code/I_K_exact.py
+
+The first script uses integer Laplace expansions. It computes ranks by marking supersets
+of independent row sets. Appending a column of ones after deleting the last column
+tests the affine condition, since d has full support. For each rank |D|−2 flat,
+cofactors give a normal, and the nonzero maximal minors test regularity. A family
+meets that flat in a facet exactly when the intersection has rank |D|−2 and all
+remaining rows lie on one side. Families are discarded on the first bad facet.
+No use is made of the classification to prune the search.
+
+| size | eligible | dependent | only regular facets |
+|---|---:|---:|---:|
+| 3 | 0 | 0 | 0 |
+| 4 | 2 | 0 | 2 |
+| 5 | 67 | 22 | 0 |
+| 6 | 4,820 | 3,586 | 30 |
+| 7 | 1,346,878 | 1,299,223 | 0 |
+| 8–10 sampled | 15,221 | 6,303 | 2 |
+
+Through seven, the test includes all subfamilies for each sorted d of magnitudes {1,2}
+or {1,2,3}, up to global sign and re-sorting. Families related by permutations of equal
+coordinates are counted separately. Smaller sizes cannot span. The last row counts
+eligible subfamilies across 300 sampled pools with seed 20261218, allowing repeats.
+All surviving families passed the single-heavy-coordinate and odd-cycle checks.
+
+The graph test uses the existing full-support face enumerator with integer elimination,
+recursive integer determinants and rational nullspaces. It counts nonempty proper
+full-support faces. It checks covers by ranks, enumerates all bad elementary directions
+on bad faces with good covers, and checks regularity after restricting each cover.
+
+| sample | faces | bad | dependent bad | bad with good covers | directions |
+|---|---:|---:|---:|---:|---:|
+| 725 nonempty K₄-free perfect graphs from the NetworkX atlas through 7 vertices | 26,479 | 21 | 1 | 12 | 36 |
+| 87 census obstructions | 29,241 | 87 | 0 | 87 | 263 |
+| 100 random extensions, seed 239 | 67,812 | 836 | 51 | 142 | 461 |
+
+All dependent bad faces had a bad cover. Every tested bad direction on the remaining
+faces with good covers gave the predicted odd cycle. On the atlas, 93,988 embeddings
+of proper full-support faces after deleting one coordinate preserved badness, including
+11 bad embeddings. The samples overlap.
+
+### Earlier experiments (historical)
 
 | check | result |
 |---|---|
@@ -135,5 +219,6 @@ Claim: if every facet of Q = conv χ(𝒬) spans a regular subspace, then Q is a
 * Weight-free linear-algebra version of (P_D): counterexample with weight-5 vectors.
 
 ## Files
-* Code: `code/I_explore.py`, `I_show.py`, `I_circuits.py`, `I_pure*.py`, `I_square.py`, `I_PD*.py`, `I_star*.py`,
+* New exact checks in `code/I_PD_exact.py` and `code/I_K_exact.py`.
+* Earlier code: `code/I_explore.py`, `I_show.py`, `I_circuits.py`, `I_pure*.py`, `I_square.py`, `I_PD*.py`, `I_star*.py`,
   `I_chk*.py`, `I_M1check.py`.

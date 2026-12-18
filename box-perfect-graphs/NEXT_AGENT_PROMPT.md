@@ -1,4 +1,7 @@
-# Prompt for the next research agent
+# Historical prompt for the next research agent
+
+> **[PROVED]** The task below is complete. For current work start with `RESUME.md`,
+> `notebook.md` §18 and `paper/main.tex` §8. The original prompt follows for context.
 
 Copy everything below the line into a new session (Claude Code or similar, with shell access and GitHub access).
 

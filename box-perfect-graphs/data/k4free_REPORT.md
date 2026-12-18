@@ -34,8 +34,8 @@ hypergraphs with edges of size ≤ 3. **[COMPUTED]** means an exact computer che
 
      The zigzag graphs are exactly the obstructions that are neither extensions nor unfoldings: 3 on 8 vertices and
      5 on 10.
-5. **Conjecture K [CONJ].** A K4-free perfect graph is box-perfect iff no induced subgraph has a clean odd clique
-   cycle. The ⇒ direction is proved (item 2). The ⇐ direction holds for n ≤ 10.
+5. **Theorem K [PROVED].** A K4-free perfect graph is box-perfect iff no induced subgraph has a clean odd clique
+   cycle. See §2 for ⇒ and the proof in paper §8 for ⇐.
 
 ## 1. Census (step 1) [COMPUTED]
 
@@ -207,11 +207,10 @@ The one caveat is that "split" was tested without the face condition.
 
 ## 5. Conjectures and what remains open (step 3)
 
-* **Conjecture K [CONJ].** For K4-free perfect G: box-perfect ⇔ no induced subgraph has a clean odd clique cycle.
-  - ⇒ is proved (§2).
-  - ⇐ holds for n ≤ 10: every one of the 87 minimal obstructions is clean.
-  - Equivalently, every minimal K4-free obstruction is a minimal graph carrying a clean odd clique cycle. The missing
-    step is "bad face ⇒ clean odd cycle in some face".
+* **Theorem K [PROVED].** The missing implication follows from (P_D) and the maximal
+  bad face theorem. See [the proof](I_REPORT.md) and [the graph reduction](conjK_REPORT.md).
+  The minimal obstructions are precisely the induced-subgraph-minimal graphs carrying
+  a clean odd clique cycle within the K₄-free perfect class.
 * **Infinite families (all [PROVED] non-box-perfect):**
   - 3-sun;
   - Σ_m;
@@ -222,10 +221,47 @@ The one caveat is that "split" was tested without the face condition.
 
   Minimality is only computed: up to n = 10 here, and up to n = 12 in earlier reports.
 * **(K4, C₄, odd-hole)-free graphs.** This natural class is automatically perfect. Its obstructions up to 10 vertices
-  are the 3-sun and the five C₆-graphs listed above, so it is not just {3-sun, Σ_m}. A proof would need the ⇐
-  direction of Conjecture K.
+  are the 3-sun and the five C₆-graphs listed above, so it is not just {3-sun, Σ_m}. An explicit family description is still open.
 * **Not done.** The n = 11 census. The Split-Lemma face condition for the reverse splits. An isomorphism grouping of
   the 36 + 39 non-zigzag graphs into parametrised families (beyond Σ₇ and [C₅|I₅]).
+
+## 6. A restriction on the extra columns [PROVED]
+
+Let F be a maximal bad full-support face of a K₄-free perfect graph. By Theorem K's
+local form (Q′), write its tight cliques in cycle order as K₁,…,Kₖ with cycle vertices X.
+For w outside X mark the rows containing w. If there are any marks, then either
+
+* all cyclic gaps (numbers of unmarked rows between successive marks) are even, so
+  the column has odd weight, or
+* exactly two consecutive rows are marked, so the column duplicates the column of
+  their common cycle vertex.
+
+**Proof.** No proper subfamily of the tight cliques can contain an odd clique cycle.
+Indeed, independence makes that cycle clean by Theorem S. Imposing its equalities
+gives a strictly larger face by the same theorem and a bad one by the Odd Cycle Face
+Lemma. If a gap between marks i and j has odd length g, follow the path of g unmarked
+rows from x_{i+1} to x_j. Close the path through w using K_j and K_i. Each of these
+two rows meets the new cycle vertices only in w and the corresponding endpoint,
+and none of the path rows contains w. This gives an odd clique cycle of length g+2.
+It must use all k rows, so there are exactly two marks, adjacent around the other
+side. Otherwise all gaps are even and the number of marks has the parity of k. ∎
+
+**[PROVED] Minimal obstructions.** In a minimally non-box-perfect K₄-free perfect graph,
+a bad face must have full support by the zero-coordinate argument. On a maximal bad
+face no vertex can have an unmarked column. Otherwise delete that vertex and restrict
+a positive relative-interior point. Every tight clique remains maximal. Any new maximal
+clique would have extended by the deleted vertex, so is strictly slack at the restricted
+point by positivity. All other slack cliques stay slack. The same clean cycle thus survives
+in a proper induced subgraph, a contradiction. Each row has room for at most one vertex
+outside X, giving **k < n ≤ 2k**. Equality n = k is impossible since the cycle equations
+alone on X would force every coordinate to be 1/2, whereas the nonempty face contains
+a stable set.
+
+**[COMPUTED]** In the three samples of `code/I_K_exact.py` described in
+`I_REPORT.md`, the gap test ran on respectively 12, 87 and 150 cycle presentations of
+bad faces with good covers. Among nonzero extra columns the counts (odd, duplicate)
+were (36,0), (263,0) and (461,16). Every census obstruction had all columns covered.
+**[OPEN]** Can the duplicate alternative occur in a minimal obstruction?
 
 ## Files
 
