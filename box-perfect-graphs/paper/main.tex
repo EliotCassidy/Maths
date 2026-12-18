@@ -236,6 +236,18 @@ graph6 & identification & bad-face type\\\midrule
 \end{center}
 So unit-vector extensions (Question~1) account for $5$ of the $9$ minimal obstructions on $8$ vertices, unfoldings~\cite{CGR21} of $S_3$ for $3$ of these $5$, and $4$ minimal obstructions are of neither kind.
 
+\paragraph{Splits, the four special graphs and zigzag graphs.} The census of Section~\ref{sec:census9} found four minimal obstructions on $8$ vertices that are not unit-vector extensions in the strict sense (\verb|GCpe^g|, \verb|GCpe^w|, \verb|GCZNNo|, \verb|GCrmt[|). Each has exactly one bad face, a $3$-simplex of rank $5$ with maximal minors $\{1,2\}$. For the first three the face-defining matrix is $[C_5\mid e_p\mid e_q\mid w]$ with a single column $w$ of weight $3$. \verb|GCrmt[| is a unit-vector extension $[A\mid I_3]$ in which $|\det A|=2$ but $A$ is not mnTU. These graphs arise from smaller obstructions by the following operation. \emph{Splitting} a vertex $v$ means replacing it by two non-adjacent vertices $x,y$ with $N(x)=X$ and $N(y)=Y$, where $X,Y\subseteq N(v)$.
+
+\begin{lemma}[Split Lemma]\label{lem:split}
+Let $F$ be a face of $\STAB(G)$ whose face-defining matrix has rows from a family $\mathcal K$ of tight cliques, and let $X,Y\subseteq N(v)$. Assume (i) every $K\in\mathcal K$ with $v\in K$ has $K\setminus v\subseteq X$ or $K\setminus v\subseteq Y$, and (ii) some $K_0\in\mathcal K$ with $v\in K_0$ has $K_0\setminus v\subseteq X\cap Y$. Then the split graph $G'$ has a face whose face-defining matrix has every nonzero maximal minor of the original among its own. In particular, if $G'$ is perfect and $G$ has a non-equimodular face satisfying (i)--(ii), then $G'$ is not box-perfect.
+\end{lemma}
+\begin{proof}[Sketch]
+Replace $v$ by $x$ in the rows $K$ with $K\setminus v\subseteq X$, and by $y$ in the others. Then add the row $K_0-v+y$. A stable set $S\ni v$ becomes $S-v+\{x,y\}$, which is stable because $X,Y\subseteq N(v)$; the other stable sets are unchanged. These sets meet every new row exactly once and remain affinely independent. The column operation $x\mapsto x+y$ recovers the old minors, as in the proof of~\cite[Lemma~6.4]{CGR21}.
+\end{proof}
+\verb|GCpe^g|, \verb|GCpe^w| and \verb|GCZNNo| are splits of the $3$-sun, and \verb|GCrmt[| is a split of the dominating vertex of $\bar S_3^+$. Equivalently, these graphs arise by reversing even-pair contractions, which links Question~1 to Question~2 of the proposal (``bad even pairs'').
+
+\emph{Zigzag graphs.} Let $Z_k$ consist of a path $a_1b_1a_2b_2\cdots a_kb_k$, a vertex $w$ adjacent to the whole path, a vertex $c$ adjacent to $a_1,\dots,a_k,b_k$ (not to $w$), and ears $p\sim\{a_1,c\}$, $q\sim\{b_k,c\}$. Let $Z'_k$ be $Z_k$ plus all edges $cb_i$. Then $Z_1$ is the $3$-sun, $Z_2=$\,\verb|GCpe^g| and $Z'_2=$\,\verb|GCpe^w|. The bad face is $[C_{2k+1}\mid e_p\mid e_q\mid w]$; its vertices are the stable sets $\{a_*,q\}$, $\{b_*,p\}$, $\{c,w\}$ and $\{w,p,q\}$. Every $Z_k$ is perfect (all holes are $C_4$'s) and not box-perfect (Lemma~\ref{lem:oddcycle}); $Z_k$ and $Z'_k$ are minimal for $k\le4$ (computed). More generally, for $M=[A\mid U\mid W]$ with $A$ nonsingular, $M$ is equimodular iff $A^{-1}[U\ W]$ is TU. So when $A$ is mnTU any unit column already destroys equimodularity, and the extra columns $W$ are needed only to make the matrix face-defining.
+
 \begin{conjecture}\label{conj:sigma}
 $\Sigma_m$ and the extension graphs of $F_3(t)$ are minimally non-box-perfect for all odd $m\ge5$ and all $t\ge2$.
 \end{conjecture}
@@ -350,17 +362,53 @@ So $k=3$, and $K_i=\{x_i,x_{i+1},w_i\}$ with distinct $w_i\not\sim x_{i+2}$. If 
 
 \paragraph{Census.} The numbers of minimally non-box-perfect $K_4$-free graphs are $1,0,6,0,80$ for $n=6,\dots,10$. Each of the $86$ obstructions on $8$ and $10$ vertices has exactly one bad face. All $87$ obstructions on $\le10$ vertices have a clean odd clique cycle, while none of $1726$ tested box-perfect graphs with non-TU $B_G$ has one. This supports:
 
-\begin{conjecture}
+\begin{conjecture}[Conjecture K]\label{conj:K}
 A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle.
 \end{conjecture}
-The ``if not box-perfect then a clean cycle exists'' direction is open. Theorem~\ref{thm:T} and Lemma~\ref{lem:oddcycle} were found by an AI research agent and checked by us line by line.
+The direction ``clean cycle $\Rightarrow$ not box-perfect'' is Lemma~\ref{lem:oddcycle}. For the converse we have a complete reduction to a local statement. Call a face \emph{full-support} if no coordinate vanishes on it, and \emph{simplicial} if the incidence vectors of its tight maximal cliques are linearly independent. For a family $\mathcal A$ of tight cliques of $F$, let $\mathrm{cl}(\mathcal A)$ be the set of maximal cliques tight on $F_{\mathcal A}=\STAB(G)\cap\{x(K)=1,\ K\in\mathcal A\}$.
+
+\begin{lemma}[Berge's criterion via Camion]\label{lem:B}
+A $0/1$ matrix whose rows have at most three ones and which is not TU has an odd-cycle submatrix.
+\end{lemma}
+\begin{proof}
+By Camion's theorem, a non-TU matrix has an Eulerian square submatrix $N$ whose entry sum is $\equiv2\pmod4$. Its rows have even weight $\le3$, so weight $0$ or $2$. Hence $N$ is the incidence matrix of an Eulerian multigraph with an odd number of edges, and this multigraph contains an odd cycle. The rows and columns of that cycle form an odd-cycle submatrix.
+\end{proof}
+
+\begin{theorem}[simplicial faces]\label{thm:S}
+Let $G$ be perfect and $F$ a full-support simplicial face with tight cliques $\mathcal T$. Then $\mathrm{cl}(\mathcal A)=\mathcal A$ for every $\mathcal A\subseteq\mathcal T$. In particular, every odd clique cycle formed by cliques of $\mathcal T$ is clean.
+\end{theorem}
+\begin{proof}
+$F_{\mathcal A}$ is the set of maximisers of $c=\sum_{K\in\mathcal A}\chi(K)$ over $\STAB(G)$, so $c$ lies in the relative interior of the normal cone of $F_{\mathcal A}$. That cone is $\mathrm{cone}\{\chi(K):K\in\mathrm{cl}(\mathcal A)\}$, because $F_{\mathcal A}\supseteq F$ has full support. It is simplicial, since $\mathrm{cl}(\mathcal A)\subseteq\mathcal T$ is independent. So the unique representation of $c$ must have every coefficient positive, which forces $\mathrm{cl}(\mathcal A)=\mathcal A$.
+\end{proof}
+
+\begin{theorem}[reduction of Conjecture K]\label{thm:Q}
+For $K_4$-free perfect graphs the following statements are equivalent, and each implies Conjecture~\ref{conj:K}:
+\begin{itemize}
+\item[(I)] every maximal bad face (every face strictly containing it is equimodular) is simplicial;
+\item[(Q)] every maximal bad face is $F_C$ for a clean odd clique cycle $C$ whose cliques are exactly the tight cliques.
+\end{itemize}
+Moreover, Conjecture~\ref{conj:K} is equivalent to: every non-box-perfect $K_4$-free perfect graph has an induced subgraph with a full-support simplicial bad face.
+\end{theorem}
+\begin{proof}
+(Q)$\Rightarrow$(I): odd-cycle rows are independent.
+
+(I)$\Rightarrow$(Q): a bad full-support face has a non-TU tight-clique matrix, so Lemma~\ref{lem:B} gives an odd clique cycle $C$ among the tight cliques. By Theorem~\ref{thm:S}, $\mathrm{cl}(C)=C$. The alternating cycle vector is elementary in $\mathrm{span}(C)$ and has entries $\pm2$ and odd (proof of Lemma~\ref{lem:oddcycle}), so $F_C\supseteq F$ is bad. Maximality gives $F_C=F$.
+
+(Q)$\Rightarrow$K: given a bad face, delete its zero set $Z$. Badness survives, because unit rows split off the maximal minors. Then move up to a maximal bad face of $\STAB(G-Z)$, which again has full support.
+
+The last equivalence combines Theorem~\ref{thm:S} with the determinant $\pm2$ of an odd-cycle submatrix.
+\end{proof}
+
+Two further facts guide the search for a proof of (I). First, if $F$ is a maximal bad face, $y$ a bad elementary vector of its row space and $y\in\mathrm{span}\{\chi(K):K\in\mathcal A\}$, then $\mathrm{cl}(\mathcal A)=\mathcal T$. Second, an elementary vector $d$ of $\mathrm{lin}(F)$ is a multiple of a $\{0,\pm1\}$-vector iff no tight triangle lies inside $\mathrm{supp}\,d$. In all examples examined, linear dependences among tight cliques come from a $C_4$ inside the neighbourhood of a single vertex.
+
+Statement~(I) held in every computed case: all $87$ minimal $K_4$-free obstructions have a unique bad face whose tight set is a single clean odd cycle (of length $3$, $5$ or $7$), and there were no failures on $323$ random $K_4$-free perfect graphs with bad faces on up to $12$ vertices. Three natural proof strategies are refuted by explicit examples: choosing a minimum-length odd cycle (false twins, e.g.\ \verb|H@hP~ws|), ``bad cycle face $\Rightarrow$ clean'' (\verb|IK@_oh]{W|), and ``a strictly shorter bad cycle exists'' (\verb|J@hP~w_G@o_|). Theorem~\ref{thm:T}, Lemma~\ref{lem:oddcycle}, Lemma~\ref{lem:B}, Theorems~\ref{thm:S} and~\ref{thm:Q}, and Lemma~\ref{lem:split} were found by AI research agents during this project and checked by us line by line.
 
 \section{All minimal obstructions on at most 9 vertices, and a structure conjecture}\label{sec:census9}
 
 An exhaustive search over all connected graphs, with exact box-perfection tests and two independent testers, gives the number of minimally non-box-perfect graphs: $1,1,9,27$ for $n=6,7,8,9$ and none for $n\le5$. That is $38$ graphs in all. Three operations preserve non-box-perfection:
 \begin{itemize}
 \item unfolding~\cite[Lemma~6.4]{CGR21};
-\item splitting a vertex into two non-adjacent copies under the Split Lemma condition (Section~\ref{sec:minimal});
+\item splitting a vertex into two non-adjacent copies under the condition of the Split Lemma (Lemma~\ref{lem:split});
 \item $G\mapsto\bar G^+$ (complement plus a universal vertex), by the weak box-perfect graph theorem~\cite{CG24}.
 \end{itemize}
 In addition, unit-vector extensions (Question~1) produce obstructions directly.
