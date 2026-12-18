@@ -576,3 +576,19 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
   three-operation conjecture holds (reverse splits checked without the face condition).
   **Conjecture K:** K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean odd
   clique cycle (true for n ≤ 10). Report: `data/k4free_REPORT.md`.
+
+## 16. Conjecture K: reduction (agent report `data/conjK_REPORT.md`; NOT yet checked line by line by me)
+* Not proved. Agent-proved reductions:
+  - **Theorem S:** a face with no zero coordinates and linearly independent tight cliques
+    makes every odd clique cycle among its tight cliques clean.
+  - **Lemma B:** Berge's criterion for rows of weight ≤ 3, via Camion.
+  - **Theorem E / Theorem Q:** Conjecture K ⇔ (I) every maximal bad face has linearly
+    independent tight cliques.
+  - **Lemma D:** non-±1 minimal-support directions ⇔ the support contains a tight triangle.
+* Computed: each of the 87 minimal obstructions has exactly one bad face, whose tight set is
+  one clean odd cycle (length 3, 5 or 7). (Q′) had 0 failures on 323 random K₄-free perfect
+  graphs (≤ 12 vertices) with bad faces.
+* Failed routes (with counterexamples in the report): minimum-length odd cycle (false twins,
+  e.g. H@hP~ws); "bad cycle face ⇒ clean" (IK@_oh]{W); "strictly shorter bad cycle exists"
+  (J@hP~w_G@o_).
+* NEXT: prove (I), or the alternative pair (A) + (U) stated in the report.

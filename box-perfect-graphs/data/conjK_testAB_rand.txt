@@ -1,0 +1,4 @@
+BFAIL rand IK@_oh]{W (2, 3, 5, 8, 9) (2, 4, 6, 7, 8) el True clean False
+BFAIL rand IK@_oh]{W (2, 3, 5, 8, 9) (0, 2, 4, 6, 7) el True clean False
+BFAIL rand J|ozC?oGT@_ (0, 1, 2, 7, 9) (4, 7, 8, 10, 11) el True clean False
+{'graphs': 400, 'B_cycles': 116, 'B_fail': 3, 'A_faces': 430, 'A_fail': 0}

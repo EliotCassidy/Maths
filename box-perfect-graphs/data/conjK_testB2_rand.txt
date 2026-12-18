@@ -1,0 +1,1 @@
+{'graphs': 600, 'badC': 54, 'unclean': 16, 'B2fail': 0} {2: 21}

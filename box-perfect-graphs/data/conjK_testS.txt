@@ -1,0 +1,1 @@
+{'graphs': 120, 'faces': 31868, 'indep': 28739, 'indep_cyc': 745, 'S_fail': 0}

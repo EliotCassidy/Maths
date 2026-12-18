@@ -6,7 +6,7 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–15), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–16), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
@@ -48,6 +48,8 @@ Start with `notebook.md` (the full research log, §0–15), then `paper/main.pdf
    - Theorem T (proved): K₄-free perfect graphs with no hole edge in a triangle are
      box-perfect ⇔ 3-sun-free ⇔ TU.
    - Census to n = 10 fits the structure conjecture.
+   - Reduction (agent, `data/conjK_REPORT.md`, not yet independently checked): Conjecture K ⇔ (I)
+     every maximal bad face has linearly independent tight cliques. (I) held in all tests.
    OPEN: Conjecture K, i.e. K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean
    odd clique cycle. The missing step: every bad face yields a clean odd cycle. Also the n = 11
    census.
@@ -60,7 +62,7 @@ Start with `notebook.md` (the full research log, §0–15), then `paper/main.pdf
 
 ## Environment notes
 - arXiv PDFs: the official mirror `https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/YYMM/ID vN.pdf`.
-  Downloaded third-party papers are NOT stored in this repo (copyright); `papers/sweep/REPORT.md`
-  lists them with exact references.
+  Context papers (PDF + extracted text) are in `papers/` and `papers/sweep/`, at the owner's request.
+  Most arXiv papers are not openly licensed for redistribution; consider making the repo private.
 - Tools: Python 3 + numpy, sympy, networkx, scipy, python-sat; nauty (`apt install nauty`); LaTeX for the paper.
 - Exact box-perfection tester: `code/boxperfect.py`. The faster one is in `code/special_*.py`.
