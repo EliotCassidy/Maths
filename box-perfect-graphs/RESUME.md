@@ -6,11 +6,9 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–14), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–15), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
-5. **Odd Cycle Face Lemma and Theorem T** (K₄-free; paper §"K4-free perfect graphs").
-
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
    - r(A) ∈ {0} ∪ [3, m];
    - r⁺(A) ≥ max(3, w_max − 1) and r⁺(A) ≤ m − 1 for m ≥ 4;
@@ -26,6 +24,7 @@ Start with `notebook.md` (the full research log, §0–14), then `paper/main.pdf
 3. **Chordal graphs with ω ≤ 3.** Box-perfect ⇔ 3-sun-free (via Berge's theorem).
 4. **Σ_m family.** Σ_m (odd m ≥ 5; Σ₅ = DZZ's Fig. 2.2 graph) is an infinite family of
    counterexamples to Ding–Zang–Zhao's Conjecture 1.4.
+5. **Odd Cycle Face Lemma and Theorem T** (K₄-free; paper §"K4-free perfect graphs").
 
 ## Computed data (`data/`)
 - **Minimal non-box-perfect graphs.**
