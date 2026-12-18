@@ -17,13 +17,13 @@
 \DeclareMathOperator{\wmax}{w_{\max}}
 
 \title{Unit-vector extensions of minimally non-totally unimodular matrices\\ to faces of stable set polytopes of perfect graphs}
-\author{Draft --- research notes (2026-12-18)}
+\author{Draft --- research notes (2026-12-19)}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\textbf{General perfect graphs [PROVED].} We give a forbidden induced subgraph characterisation using two families of sets and an incidence count modulo four. Its key step is a normal form for maximal bad faces at arbitrary clique number. We also give a ten-vertex minimal obstruction outside the proposed list of unit extensions witnessing bad faces, unfoldings, splits satisfying the Split Lemma and complements with a universal vertex added.
+\textbf{All graphs [PROVED].} We characterise box-perfection by excluding odd holes, odd antiholes and a configuration of cliques and stable transversals with an incidence count modulo four. Forced vertices give an intrinsic test for minimality. A single contraction can destroy box-perfection. We use a normal form for maximal bad faces at arbitrary clique number. We also give a ten-vertex minimal obstruction outside the proposed list of unit extensions witnessing bad faces, unfoldings, splits satisfying the Split Lemma and complements with a universal vertex added.
 
 \textbf{$K_4$-free graphs [PROVED].} A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle. More precisely, every maximal bad full-support face of the stable set polytope has exactly the cliques of such a cycle as its tight maximal cliques. We prove this by projecting the clique vectors onto the support of a bad elementary direction and comparing the normals of the resulting facets.
 
@@ -672,9 +672,6 @@ Put $A=B[:,C]$ and $b=A\one/2$, an integer vector. If $B$ were equimodular, ever
 The vector $b=A\one/2$ cannot be in the column space of $A$ modulo two. Otherwise $b=Az+2w$ for integer vectors $z,w$, forcing $\one/2=z+2A^{-1}w$ integral, since $|\det A|=2$. A vector in the left kernel modulo two distinguishing $b$ from the column space supplies exactly $\mathcal R$. This proves necessity. The last assertion follows by taking induced-subgraph-minimal graphs on both sides.
 \end{proof}
 
-\paragraph{Generating the minimal graphs [PROVED].}
-At each order, enumerate the set families of Definition~\ref{def:pattern} up to relabelling and complete the free pairs. Discard imperfect graphs, duplicates, and graphs containing a previously retained graph as a proper induced subgraph. Induction on the order using Theorem~\ref{thm:pattern} proves that this produces precisely the minimal obstructions. This is a finite procedure at each order. It does not give a polynomial recognition bound or assert that all completions are minimal.
-
 \begin{corollary}[A test using only a stable-set cover]\label{cor:coverparity}
 Equivalently, forbid induced subgraphs with a stable-set cover $\mathcal S$ and a marked set $C$ for which the third condition holds with $\mathcal B$ the family of \emph{all} maximal cliques meeting every member of $\mathcal S$. Here no cardinality or independence conditions are imposed.
 \end{corollary}
@@ -689,6 +686,136 @@ For $J$ use the five tight cliques and six stable sets displayed in Theorem~\ref
 
 \paragraph{Checks [COMPUTED].}
 The script \texttt{structure\_exact.py} enumerates all $13{,}263$ nonempty faces of $J$, checking both tight rows and stable-set differences. It finds exactly the face above. It also checks the normal form and the parity certificates on the $125$ graphs in the pooled census lists, the $1{,}105$ nonempty perfect graphs in the NetworkX atlas, and $100$ random perfect extensions. Details and sample boundaries are in \texttt{data/structure\_REPORT.md}. These computations are independent checks of the proofs. The counterexample and the general arguments in this section were developed with AI assistance.
+
+\subsection{Which completions are minimal? [PROVED]}
+
+We give a test in the completed graph itself. The key distinction is between vertices forced by one choice of marked cliques and vertices forced by \emph{every} such choice. Only the latter control minimality.
+
+\begin{definition}\label{def:admissible}
+In an $n$-vertex graph $G$, choose a marked set $C$ and a family $\mathcal R$ of cliques with
+\[
+                    3\le|\mathcal R|\le |C|\le n-3 .
+\]
+In the bipartite incidence graph between $\mathcal R$ and $C$ require positive even degrees on both sides and an edge count congruent to two modulo four. Require also that for each nonempty proper subfamily of $\mathcal R$ some mark occurs oddly often in that subfamily. Call this a \emph{parity pair}. Its incidence graph is connected, since a component would otherwise violate the subfamily condition.
+
+Call a clique $Q$ \emph{odd} if $|Q\cap C|$ is odd. For each such clique put
+\[
+ \mathcal T_Q=\{S\subseteq V(G): S\text{ stable},\ S\cap Q=\varnothing,\
+               S\cap K\ne\varnothing\ \text{for all }K\in\mathcal R\}.
+\]
+The pair is \emph{admissible} if every $\mathcal T_Q$ is nonempty. For an admissible pair put
+\[
+ D(C,\mathcal R)=\bigcup_{Q\ {\rm odd}}\ \bigcap_{S\in\mathcal T_Q} S .
+\]
+Thus $v\in D$ if a single odd clique forces every stable transversal avoiding it to use $v$.
+\end{definition}
+
+Every mark $c$ is forced. Indeed, take $K\in\mathcal R$ containing $c$ and use the odd clique $K\setminus\{c\}$. Also $D\subseteq\bigcup\mathcal R$, by trimming transversals to this union.
+
+\begin{theorem}[Containment and intrinsic minimality]\label{thm:forced}
+Let $G$ be perfect.
+\begin{enumerate}
+\item For any $W\subseteq V(G)$, $G[W]$ is non-box-perfect if and only if $G$ has a parity pair for which each $\mathcal T_Q$ has a member contained in $W$.
+\item $G$ is non-box-perfect if and only if it has an admissible pair. When it does, the intersection of the vertex sets of all its minimal induced obstructions is
+\[
+                  \bigcap_{(C,\mathcal R)\ {\rm admissible}} D(C,\mathcal R).
+\]
+In particular a completion retained in Definition~\ref{def:pattern} is minimal if and only if \emph{every} admissible pair forces every vertex.
+\item All these tests may restrict $\mathcal R$ to maximal cliques of $G$. For the avoidance tests it suffices to use odd maximal cliques and one $K\setminus\{c\}$ as above for each mark.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose first we have the choices in part 1. Take one $S_Q\subseteq W$ for each odd $Q$ and put $U=\bigcup_Q S_Q$. The argument forcing the marks gives $C\subseteq U$. In $G[U]$ the chosen sets form a stable-set cover. Every clique meeting the entire cover is maximal there, since a vertex enlarging it would belong to a stable set meeting it. Each $K\cap U$ for $K\in\mathcal R$ meets the entire cover. These cliques are distinct, since equal marked traces on two rows would violate the subfamily condition. Every clique meeting the entire cover has even trace, since an odd one would be missed by its own choice.
+
+This suffices for the converse proof of Corollary~\ref{cor:coverparity}, even if some additional common cliques have zero trace. Indeed, at the average of the cover all tight rows have even trace. Goodness would give an integral solution of $B[:,C]z=B[:,C]\one/2$ for a flag basis and hence for all tight rows. Summing on the rows $K\cap U$ gives an even left side and an odd right side. Thus $G[U]$ and hence $G[W]$ are non-box-perfect.
+
+Conversely, inside $G[W]$ take a minimal induced obstruction $H$ of order $m$. Use the necessity proof of Corollary~\ref{cor:coverparity} on $H$, with marked set $C_0$, selected rows $\mathcal R_0$ and spanning cover $\mathcal S$. Here $|C_0|\le m-3$. Indeed, the bad face has full support by minimality, and any face of dimension $d\le2$ is good. To see this, take the $d$ differences from one vertex in an affine basis. Flipping the columns where that vertex is one makes the differences binary. All nonzero maximal minors have magnitude one for $d\le2$, so the direction space and its orthogonal complement are regular.
+
+Whenever a proper nonempty subfamily has even degrees at all marks, split the rows into that subfamily and its complement. Both incidence counts are even, so exactly one is two modulo four. Keep that part and repeat until no split is possible. Write $\mathcal R$ for the remaining rows, $L=\bigcup\mathcal R$ and $C=C_0\cap L$. Removing unused marks preserves every remaining trace. One row is impossible, and two would have equal even traces and total divisible by four. Any $|\mathcal R|-1$ traces are independent modulo two in the even-weight subspace of dimension $|C|-1$. This proves all size bounds.
+
+For any $C$-odd clique $Q$ of $G$, the clique $Q\cap L$ of $H$ is $C_0$-odd. It cannot meet the entire cover, since it would then be maximal in $H$ and have even trace. Choose a member of $\mathcal S$ missing it and intersect that member with $L$. This is a stable transversal contained in $W$ and avoiding $Q$. Restricting to $L$ matters here because discarded marks could otherwise change the parity of the test clique.
+
+Each selected $K$ can now be extended to a maximal clique of $G$. No new mark can enter, since $K$ together with such a mark would be an unavoidable odd clique. Thus the traces stay distinct and all the choices remain valid. This proves part 1 even with the maximality restriction.
+
+Taking $W=V(G)$ gives existence. For fixed admissible data, $v\notin D$ means that the choices can all be made avoiding $v$, independently for each $Q$. By part 1 this is possible for some pair exactly when an induced obstruction misses $v$. Every obstruction contains a minimal one, proving part 2.
+
+Finally extend any odd $Q$ to a maximal clique $M$. If $M$ is odd, avoiding $M$ suffices. Otherwise there is a mark $c\in M\setminus Q$. A transversal containing $c$ avoids $Q$ by stability, and such transversals are precisely those avoiding the designated $K\setminus\{c\}$. This works with any prescribed $W$ and preserves the union of forced sets.
+\end{proof}
+
+\paragraph{A rule on the free pairs.}
+For a fixed template let $X$ be the free pairs selected as edges. Let $P(A)$ mean that every pair in $A$ is a prescribed edge or belongs to $X$, and let $E(A)$ mean that at least one pair in $A$ is such an edge. Take all label families $(C,\mathcal R)$ satisfying the size and incidence conditions of Definition~\ref{def:admissible}, before imposing adjacency. A perfect completion is minimal exactly when each such family and each label $v$ satisfy
+\[
+ \left(\bigwedge_{K\in\mathcal R} P(K)\right)
+ \quad\Longrightarrow\quad
+ \bigvee_{\substack{Q\subseteq V\\ |Q\cap C|\ {\rm odd}}}
+ \left(P(Q)\ \land\
+ \bigwedge_{\substack{S\subseteq V\setminus(Q\cup\{v\})\\
+                      |S\cap K|=1\ \forall K\in\mathcal R}} E(S)\right).
+\]
+Indeed, once the rows are cliques, every stable transversal meets each exactly once. The consequent says that for some odd clique no stable transversal avoids both it and $v$. This holds automatically for inadmissible pairs. For admissible pairs it says exactly $v\in D$. Theorem~\ref{thm:pattern} supplies non-box-perfection. All lists in the formula depend only on the labels and prescriptions. No previously generated obstructions are needed. This gives no polynomial bound.
+
+For fixed rows, one can also test avoidance of a set $A$ by assigning each vertex weight equal to its number of selected rows. A stable set disjoint from $A$ has weight at most $|\mathcal R|$, with equality precisely for a transversal. Thus the reduced tests use at most $(n+1)(|C|+t)$ maximum-weight stable-set queries per pair, where $t$ is the number of odd maximal cliques. Take $A=Q$ or $A=Q\cup\{v\}$ for each test clique $Q$.
+
+\paragraph{Example with four free pairs.}
+Take
+\[
+ \mathcal B=\mathcal R=\{015,126,237,34,40\},\qquad
+ \mathcal S=\{4567,036,147,245\},\qquad C=01234 .
+\]
+These satisfy Definition~\ref{def:pattern}. For independence eliminate the first three clique rows using $5,6,7$, then the last two using $3,0$. The last three stable sets have private coordinates $0,1,2$ respectively. Each marked degree and each trace size is two. Write $p,q,r,s$ for the edge indicators of $02,07,13,35$ respectively, the only free pairs. Then
+\[
+ \text{perfect}\iff p\lor r,\qquad
+ \text{retained and minimal}\iff
+ (p\lor r)\land\neg(p\land q)\land\neg(r\land s).
+\]
+
+Without $02,13$ the cycle $012340$ is an odd hole. By reversal $(0\,3)(1\,2)(5\,7)$ suppose $p=1$. Remove simplicial $6$ and, if $s=0$, simplicial $5$. Such removals preserve the perfection test by greedy colouring. Deleting $3$ from the remainder leaves a chordal graph with clique $012$ and simplicial remaining vertices. A hole of length at least five through $3$ needs at least two non-neighbours of $3$, so these must be $0,1$ in consecutive order. The cycle neighbour of $3$ on the $1$ side must see $1$ and miss $0$, impossible since both $2$ and $5$ see $0$. An antihole of length at least seven cannot use the degree-two vertex $4$, leaving too few vertices. Apply~\cite{SPGT}.
+
+The triangle list is $015,126,237$, with $012,123,027,135$ present under conditions $p,r,pq,rs$ respectively. There is no $K_4$. By Definition~\ref{def:admissible} and Theorem~\ref{thm:forced}, any non-box-perfect perfect graph of order at most seven with no $K_4$ contains a $3$-sun. Indeed the traces are edges, and their minimal even dependence is a simple cycle (take any cycle in the even graph). It is odd and has length at most four, hence three. The central triangle is odd, so some stable transversal misses it. This forces an outside vertex on each edge. They are distinct and each misses the opposite corner by $K_4$-freeness, and the transversal makes them independent.
+
+Only $012,123$ can be centres of a $3$-sun here, since every edge of a centre must be in a second triangle. For $012$ this requires $027$ and for $123$ it requires $135$. In each case $5,6,7$ supply independent ears. The $3$-sun is non-box-perfect by the same test, marking its centre and selecting its three ear triangles (use all ears or a corner and the opposite ear). This proves the formula, giving four imperfect, five minimal and seven other completions.
+
+Yet the original pair forces all eight vertices throughout. Indeed the equations for $34,40$ force $3,0$ to occur together, and the other three equations then give exactly the four stable transversals displayed above. They cover the marks and $4567$ misses both possible odd maximal triangles. The only other possible odd maximal cliques are $07,35$, missed by $245,147$ respectively. The occurrences of $0,1,2$ force $6,7,5$ respectively. Thus checking just the generating pair would miss the competing triangles.
+
+\paragraph{Why the two sides can have different sizes.}
+Consider the graph with maximal cliques
+\[
+ 145,\quad036,\quad146,\quad257,\quad0457,\quad0467 .
+\]
+Indeed, $2,3$ are simplicial and the remaining graph is the complete graph on $04567$ minus $56$, with $1$ adjacent just to $4,5,6$. This verifies the clique list. The remaining graph is cobipartite with clique parts $145,067$, so the graph is perfect. We show that it is minimal and that every admissible pair has four cliques and five marks. We can use maximal cliques by Theorem~\ref{thm:forced}, since extending rows preserves the two sizes.
+
+Neither $2$ nor $3$ can be marked. If $1$ is marked then both $145,146$ are required. Marking $4$ would give equal traces, so $4$ is unmarked and $5,6$ are marked. If exactly one of $0,7$ is marked, all available even traces are edges on four marks, impossible for an odd cycle spanning them. If neither is marked, $5$ occurs only once among available rows. If both are marked, $0$ occurs only once. This excludes $1$.
+
+For three marks the traces must realise all three pairs, as each has size two and every mark has even degree. No trace can contain $56$. A trace $05$ would exclude marks $4,7$, leaving only $6$ as third mark, impossible. By symmetry $(0\,7)(5\,6)(2\,3)$ the same holds for $67$. The triple $047$ cannot realise $07$. This leaves only $046$ and its image $457$. For $046$ the rows must be $036,146,0457$. Avoiding the odd clique $0467$ would require $3,1,5$ together, impossible. For four marks a trace of size four is necessary to avoid an even cycle, so by symmetry the marks are $0457$. Then only $0457$ among available rows contains $0$.
+
+For all five marks the traces are the four edges of the path $0,6,4,5,7$ and the two four-sets $0457,0467$. An odd number of path edges is required. Their symmetric difference must be one of the four-sets or $56$, the difference of the two. One edge cannot work. Three consecutive edges give $05$ or $67$, and the two remaining triples give the two four-sets. Thus up to symmetry the only possibility is
+\[
+                 \mathcal R=\{145,036,257,0467\}.
+\]
+It satisfies the subfamily condition since its three path edges are independent. According as the transversal chooses $0,4,6,7$ in the last clique, its only possibilities are $012,234,56,137$ respectively, by the other three rows and stability. Every mark occurs and there is no odd maximal clique. Moreover occurrences of $0$ and $7$ force all three unmarked vertices between them. Theorem~\ref{thm:forced} now proves minimality. Thus a square incidence requirement would lose a minimal obstruction already at clique number four.
+
+\subsection{All graphs and induced minors [PROVED]}
+
+\begin{corollary}\label{cor:allgraphs}
+A graph is box-perfect if and only if it has no odd hole, no odd antihole and no admissible pair. The minimal forbidden induced subgraphs are the odd holes and odd antiholes, together with the perfect completions passing the free-pair rule.
+\end{corollary}
+\begin{proof}
+Box-perfection implies perfection, so the first assertion follows from the strong perfect graph theorem~\cite{SPGT} and Theorem~\ref{thm:forced}. For minimality, proper induced subgraphs of odd holes are bipartite, hence box-perfect by total unimodularity (sign one vertex class in the edge rows). Proper induced subgraphs of odd antiholes are cobipartite. Such graphs are perfect by~\cite{SPGT}, since their complements are bipartite and neither an odd hole nor an odd antihole is bipartite.
+
+For a cobipartite graph partitioned into cliques $A,B$, take an affine basis of stable sets of any $d$-face. Each $d$-column minor of their differences from the first point equals up to sign the determinant on those columns with a column of ones appended to the original points. Subtract the selected $A$-columns from the ones column and negate the selected $B$-columns. Each row has one $+1$ and at most one $-1$. The determinant is $0,\pm1$ by expansion on sparse rows, or zero when every row sums to zero. Thus every face is good. The perfect part of the list follows from Theorems~\ref{thm:pattern} and~\ref{thm:forced}.
+\end{proof}
+
+\begin{proposition}\label{prop:contraction}
+No family of forbidden induced minors characterises box-perfection, even relative to perfect graphs.
+\end{proposition}
+\begin{proof}
+Every graph is an induced minor of its bipartite once-subdivision, by contracting one half of each subdivided edge. Even a single contraction between perfect graphs can fail. Take a triangle $abc$, add independent ears on $ab,ac$ and add the path $bxyc$, keeping $bc$ and adding no other edges. This graph is perfect. After removing the simplicial ears one has a triangle and a square glued on $bc$, and colourings agree on the shared clique after permuting colours, also in each induced subgraph.
+
+In a putative admissible pair using maximal cliques neither ear can be marked, since each belongs to just one maximal clique. As above, the traces form an odd cycle. On the remaining vertices the only possibilities are $abc$ and $abxyca$. In fact the size bound already excludes the five-cycle. The triangle would require a trace $bc$, impossible since the only maximal clique containing it is $abc$. Even without the size bound, on the five-cycle a stable transversal must meet $bx,xy,yc$ exactly once each, forcing it to contain $b$ or $c$. This makes the odd clique $abc$ unavoidable. Thus the graph is box-perfect. Contracting $xy$ produces the $3$-sun.
+\end{proof}
+
+\paragraph{Checks [COMPUTED].}
+The script \texttt{intrinsic\_check.py} compares Theorem~\ref{thm:forced} for every vertex subset against exact bad-face supports on the perfect graphs of the NetworkX atlas, the $125$ pooled census entries and $100$ random perfect extensions. It also checks all sixteen completions of the example and the single contraction. See \texttt{data/intrinsic\_REPORT.md} for counts and methods. The arguments and checks in this subsection and the preceding one were developed with AI assistance.
 
 \section{Computational results and a refuted conjecture}
 
@@ -717,7 +844,7 @@ has $G(A_\star)$ perfect, $\wmax=6$, and feasible sizes exactly $\{6,7,8\}$, so 
 
 \section{Open problems}
 \begin{enumerate}
-\item For the patterns of Theorem~\ref{thm:pattern}, which conditions on the free pairs force minimality? Does the weaker version of Conjecture~\ref{conj:structure} allowing arbitrary graph splits hold?
+\item Can the test of Theorem~\ref{thm:forced} be simplified to avoid enumerating parity pairs? Does the weaker version of Conjecture~\ref{conj:structure} allowing arbitrary graph splits hold?
 \item Determine $r$ exactly in terms of the structure of the maximum-weight rows. A two-clique version of the projection argument of Theorem~\ref{thm:lower} gives $r\ge|J_1\cup J_2|-1-c$, where $c$ is the number of components of the graph of realized pairs; this explains the violations but does not yet yield a closed formula.
 \item Is $r^+(A)\le\wmax(A)+1$ always? Is $r(A)=4$ impossible? Does $r^+=\max(3,\wmax-1)$ hold for odd $m$?
 \item Can $G(A)$ be an odd antihole of order at least $7$? This does not happen for $m\le8$.

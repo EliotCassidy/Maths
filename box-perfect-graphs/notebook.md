@@ -679,3 +679,28 @@ verify the example on all 13,263 nonempty faces and test the general results
 on the census lists, atlas and random extensions. See the report for the
 separate test populations. **[OPEN]** An intrinsic minimality criterion on the
 free pairs, the unrestricted operation conjecture and recognition complexity.
+
+## 20. Intrinsic minimality and arbitrary graphs (2026-12-19)
+
+**[PROVED]** Theorem 9.9 resolves the free-pair question left in §19.
+The new ingredient is to choose a stable transversal separately for each
+odd clique, so its support can be controlled. The union of the choices is
+covered automatically. Each mark occurs by omitting it from a selected row
+and avoiding the remainder. The common tight rows all have even trace,
+which suffices for the parity contradiction even with extra zero traces.
+Conversely trim an even dependence to a minimal one and restrict to its
+union before forgetting unused marks. This lets us lift the witness to
+maximal cliques of the ambient graph. A vertex is essential exactly when
+every admissible pair forces it. The paper gives the resulting Boolean rule.
+
+**[PROVED]** One generating pair is insufficient, as witnessed by the
+sixteen completions in the paper. A square restriction also fails on
+`GCrmt[`. Corollary 9.10 gives three forbidden structures for arbitrary
+graphs. Proposition 9.11 rules out induced minors even for a single
+contraction between perfect graphs.
+
+**[COMPUTED]** See [tests and reproduction](data/intrinsic_REPORT.md).
+`code/intrinsic_check.py` compares the result for every W with exact face
+supports. The census includes four minimal graphs with two admissible
+pairs using maximal cliques. Multiple pairs need not mean multiple bad
+faces. **[OPEN]** Recognition complexity and unrestricted graph splits.

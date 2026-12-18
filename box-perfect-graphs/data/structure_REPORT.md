@@ -1,8 +1,11 @@
 # General perfect graphs and Conjecture 9.1
 
-The complete proofs are in [Section 9](../paper/main.pdf) (pages 16–22,
+The complete proofs are in [Section 9](../paper/main.pdf) (pages 16–26,
 [source](../paper/main.tex)). This report distinguishes the versions of the conjecture
 and describes the exact tests. Nothing here assumes a bound on the clique number unless stated.
+
+For intrinsic minimality, the free-pair rule and the extension to all graphs,
+see [the follow-up report](intrinsic_REPORT.md).
 
 ## 1. Which conjecture?
 

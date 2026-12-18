@@ -6,7 +6,7 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–19), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–20), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
@@ -47,6 +47,15 @@ Start with `notebook.md` (the full research log, §0–19), then `paper/main.pdf
    - Run `python3 code/parity_obstruction.py 'Ilu]@_Wz_'` to find a smallest
      induced certificate, or `python3 code/structure_exact.py` for the checks.
 
+7. **Intrinsic minimality and all graphs [PROVED]** (paper pp. 22–26,
+   [report](data/intrinsic_REPORT.md)). Theorem 9.9 tests every perfect completion
+   of Definition 9.5 by asking whether every admissible pair forces every vertex.
+   It gives a Boolean condition on free pairs. Corollary 9.10 excludes admissible
+   pairs, odd holes and odd antiholes. Proposition 9.11 rules out induced minors.
+   - Run `python3 code/intrinsic.py 'GxfB@_' 'GxfBD_' 'GCrmt[' 'FxVD?'`.
+   - [COMPUTED] `code/intrinsic_check.py` compares all vertex subsets against
+     integer-minor face tests on the atlas, census entries and random extensions.
+
 ## Computed data (`data/`)
 - **Minimal non-box-perfect graphs.**
   - Counts 1, 1, 9, 27 for n = 6..9: `census_8.txt`, `cens9_minimal9.txt`;
@@ -63,8 +72,8 @@ Start with `notebook.md` (the full research log, §0–19), then `paper/main.pdf
 1. **K₄-free [OPEN].** Polynomial-time detection of a clean odd clique cycle in
    some induced subgraph, the n = 11 census and whether duplicate columns can occur
    in a maximal bad face of a minimal obstruction.
-2. **General structure [OPEN].** Determine which completions in Theorem 9.6 are
-   minimal without recursive exclusion. Investigate uniqueness of the bad face,
+2. **General structure [OPEN].** Find an efficient way to detect the admissible
+   pairs of Definition 9.8. Investigate uniqueness of the bad face,
    bounds on non-unit columns, and weaker versions allowing arbitrary splits.
 3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;
    find the explicit list (odd suns, S̄₃⁺, tree-house graphs; Caoduro–Neuwohner–Paat
