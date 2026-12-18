@@ -48,7 +48,7 @@ Start with `notebook.md` (the full research log, §0–16), then `paper/main.pdf
    - Theorem T (proved): K₄-free perfect graphs with no hole edge in a triangle are
      box-perfect ⇔ 3-sun-free ⇔ TU.
    - Census to n = 10 fits the structure conjecture.
-   - Reduction (agent, `data/conjK_REPORT.md`, not yet independently checked): Conjecture K ⇔ (I)
+   - Reduction (agent, `data/conjK_REPORT.md`, checked line by line): Conjecture K ⇔ (I)
      every maximal bad face has linearly independent tight cliques. (I) held in all tests.
    OPEN: Conjecture K, i.e. K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean
    odd clique cycle. The missing step: every bad face yields a clean odd cycle. Also the n = 11

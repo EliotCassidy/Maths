@@ -577,7 +577,7 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
   **Conjecture K:** K₄-free perfect G is box-perfect ⇔ no induced subgraph has a clean odd
   clique cycle (true for n ≤ 10). Report: `data/k4free_REPORT.md`.
 
-## 16. Conjecture K: reduction (agent report `data/conjK_REPORT.md`; NOT yet checked line by line by me)
+## 16. Conjecture K: reduction (agent report `data/conjK_REPORT.md`; all proofs CHECKED line by line by me)
 * Not proved. Agent-proved reductions:
   - **Theorem S:** a face with no zero coordinates and linearly independent tight cliques
     makes every odd clique cycle among its tight cliques clean.
@@ -592,3 +592,8 @@ contains no induced member of 𝓜_ch (the minimal chordal graphs with non-TU B_
   e.g. H@hP~ws); "bad cycle face ⇒ clean" (IK@_oh]{W); "strictly shorter bad cycle exists"
   (J@hP~w_G@o_).
 * NEXT: prove (I), or the alternative pair (A) + (U) stated in the report.
+* Verification (coordinator): Theorem S (normal-cone/simplicial argument), Lemma B (Camion ⇒
+  Eulerian multigraph with an odd edge count ⇒ odd cycle; replaces the Berge citation), Corollary 1,
+  Theorem E, Lemma R, Theorem Q (incl. the reduction G → G − Z, which preserves badness since
+  unit rows split off in maximal minors) and Lemma D are all correct. So Conjecture K ⇔ (I) is
+  established; (I) itself is open.
