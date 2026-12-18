@@ -1,0 +1,9 @@
+private n 10 chordal True cliques [[0, 1, 2, 3, 4], [0, 1, 2, 3, 9], [0, 1, 2, 4, 8], [0, 1, 5], [0, 3, 7], [1, 4, 6]]
+   leaf-analyse (g6,#mnTU,some A works,all work) ('I~~ASbg{?', 1, False, False)
+   box_perfect (False, ([np.int64(0), np.int64(1), np.int64(3), np.int64(4), np.int64(5)], [(0, 0, 0, 0, 0, 1, 1, 1, 1, 1), (0, 0, 0, 0, 1, 1, 0, 1, 0, 1), (0, 0, 0, 1, 0, 1, 1, 0, 1, 0), (0, 0, 1, 0, 0, 1, 1, 1, 0, 0), (0, 1, 0, 0, 0, 0, 0, 1, 0, 0), (1, 0, 0, 0, 0, 0, 1, 0, 0, 0)])) 11s
+leafward n 10 chordal True cliques [[0, 1, 2, 3, 4], [0, 1, 2, 3, 9], [0, 1, 2, 4, 8], [0, 1, 5, 8], [0, 3, 7, 9], [1, 4, 6]]
+   leaf-analyse (g6,#mnTU,some A works,all work) ('I~~ASbk{O', 4, True, False)
+   box_perfect (False, ([np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(9), np.int64(14)], [(0, 0, 0, 0, 1, 1, 0, 0, 0, 1), (0, 0, 1, 0, 0, 1, 1, 1, 0, 0), (0, 1, 0, 0, 0, 0, 0, 1, 0, 0), (1, 0, 0, 0, 0, 0, 1, 0, 0, 0)])) 6s
+leafward_only n 8 chordal True cliques [[0, 1, 2, 3, 4], [0, 1, 2, 3, 7], [0, 1, 2, 4, 5], [1, 4, 6]]
+   leaf-analyse (g6,#mnTU,some A works,all work) None
+   box_perfect (True, 1231) 0s

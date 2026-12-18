@@ -1,0 +1,7 @@
+m=6: 6 classes up to row/col permutation
+['111111', '111100', '111010', '110101', '101000', '100100'] det -2 half True GApf True r_strict 0 r_free 0 verified(face&perfect, equimodular) (True, True) 0.0s
+['111111', '111100', '110000', '101000', '010010', '001001'] det 2 half True GApf True r_strict 5 r_free 5 verified(face&perfect, equimodular) (True, False) 0.3s
+['111100', '111010', '111001', '100100', '010010', '001001'] det 2 half True GApf True r_strict 0 r_free 0 verified(face&perfect, equimodular) (True, True) 0.0s
+['111100', '111010', '110101', '110000', '100010', '100001'] det 2 half True GApf True r_strict 0 r_free 0 verified(face&perfect, equimodular) (True, True) 0.0s
+['111100', '111010', '110101', '101000', '010001', '001010'] det -2 half True GApf True r_strict 0 r_free 0 verified(face&perfect, equimodular) (True, True) 0.0s
+['111100', '110000', '101000', '100010', '000101', '000011'] det 2 half True GApf True r_strict 0 r_free 0 verified(face&perfect, equimodular) (True, True) 0.0s

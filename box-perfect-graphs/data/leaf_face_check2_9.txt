@@ -1,0 +1,1 @@
+n=9 graphs=1868 faces=3551 rank==k:3551 nonequimodular:3551

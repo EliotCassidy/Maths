@@ -1,0 +1,4 @@
+(wmax, r=0 feasible, r+, violates Conj1) = (4, False, 5, True) : 20
+(wmax, r=0 feasible, r+, violates Conj1) = (4, True, 5, True) : 18
+(wmax, r=0 feasible, r+, violates Conj1) = (6, False, 6, True) : 76
+(wmax, r=0 feasible, r+, violates Conj1) = (6, True, 6, True) : 36

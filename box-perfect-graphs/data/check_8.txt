@@ -1,0 +1,20 @@
+m=8 GApf=True wmax=4 exactcover(r=0)=False r+=5 interval=True verified=True equimodular=False inv_half=True : 20
+m=8 GApf=True wmax=4 exactcover(r=0)=True r+=3 interval=True verified=True equimodular=False inv_half=True : 717
+m=8 GApf=True wmax=4 exactcover(r=0)=True r+=5 interval=True verified=True equimodular=False inv_half=True : 18
+m=8 GApf=True wmax=6 exactcover(r=0)=False r+=5 interval=True verified=True equimodular=False inv_half=True : 875
+m=8 GApf=True wmax=6 exactcover(r=0)=False r+=6 interval=True verified=True equimodular=False inv_half=True : 76
+m=8 GApf=True wmax=6 exactcover(r=0)=True r+=5 interval=True verified=True equimodular=False inv_half=True : 445
+m=8 GApf=True wmax=6 exactcover(r=0)=True r+=6 interval=True verified=True equimodular=False inv_half=True : 36
+m=8 GApf=True wmax=8 exactcover(r=0)=False r+=7 interval=True verified=True equimodular=False inv_half=True : 98
+m=8 GApf=True wmax=8 exactcover(r=0)=True r+=7 interval=True verified=True equimodular=False inv_half=True : 12
+total 2297 violations: 150
+2 00111111 11001111 00001111 00010111 00110011 00010001 01000010 10001000
+2 00111111 11001111 00001111 00010111 00110011 01000001 00010010 10001000
+-2 00111111 11001111 00001111 01000111 11000011 00010001 01000010 00101000
+-2 00111111 11001111 00001111 01000111 11000011 01000001 00010010 00101000
+2 00111111 11001111 00001111 00000011 00010001 01000001 00100100 10001000
+2 00111111 11001111 00001111 00000011 00010001 01000001 10000100 00101000
+-2 00111111 11001111 00001111 00010001 01001110 11000110 00100010 01000100
+-2 00111111 11001111 00001111 00010001 01001110 11000110 01000010 00100100
+2 00111111 11001111 00001111 00010001 00000110 00100010 01000010 10001000
+2 00111111 11001111 00001111 00010001 01000010 00001100 00100100 10000100

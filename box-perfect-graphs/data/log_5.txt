@@ -1,0 +1,3 @@
+m=5: 2 classes up to row/col permutation
+['11110', '11101', '11000', '10010', '01001'] det 2 half True GApf True r_strict 3 r_free 3 verified(face&perfect, equimodular) (True, False) 0.1s
+['11000', '10100', '01010', '00101', '00011'] det 2 half True GApf False r_strict None r_free 3 verified(face&perfect, equimodular) (True, False) 0.0s

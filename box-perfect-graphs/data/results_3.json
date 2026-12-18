@@ -1,0 +1,40 @@
+[
+ {
+  "A": [
+   "110",
+   "101",
+   "011"
+  ],
+  "det": -2,
+  "inv_half": true,
+  "cols_even": true,
+  "sum_mod4": 2,
+  "GA_perfect": true,
+  "r_strict": 3,
+  "r_free": 3,
+  "free_R": [
+   0,
+   1,
+   2
+  ],
+  "free_H": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "verified": [
+   true,
+   false
+  ],
+  "transpose_canon_same": true
+ }
+]

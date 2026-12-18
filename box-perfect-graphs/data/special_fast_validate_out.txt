@@ -1,0 +1,2 @@
+candidates 7321 flagged 9 time 120s
+flagged == census: True ['G?qax{', 'G?qe|{', 'G?otQ{', 'G?qm`{', 'GCpe^g', 'GCpe^w', 'GCrr}{', 'GCrmt[', 'GCZNNo']

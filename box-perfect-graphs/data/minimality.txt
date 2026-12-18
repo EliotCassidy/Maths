@@ -1,0 +1,9 @@
+co-3-sun + dominating vertex: False
+C5 (r=3) |V(G)|=8 perfect: True -> MINIMALLY non-box-perfect [3s]
+C7 (r=3) |V(G)|=10 perfect: True -> MINIMALLY non-box-perfect [55s]
+F2(3) |V(G)|=7 perfect: True -> MINIMALLY non-box-perfect [1s]
+F3(2) |V(G)|=8 perfect: True -> MINIMALLY non-box-perfect [2s]
+F2(5) |V(G)|=11 perfect: True -> MINIMALLY non-box-perfect [161s]
+F3(3) |V(G)|=12 perfect: True -> MINIMALLY non-box-perfect [820s]
+
+[exited with code 0]

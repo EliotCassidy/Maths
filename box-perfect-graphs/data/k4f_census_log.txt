@@ -1,0 +1,10 @@
+m=1 {'total': 1, 'cand': 1, 'disc': 0, 'tu': 1, 'facetest': 0, 'minimal': 0, 'time': 0.0}
+m=2 {'total': 2, 'cand': 2, 'disc': 1, 'tu': 1, 'facetest': 0, 'minimal': 0, 'time': 0.0}
+m=3 {'total': 4, 'cand': 4, 'disc': 2, 'tu': 2, 'facetest': 0, 'minimal': 0, 'time': 0.0}
+m=4 {'total': 10, 'cand': 10, 'disc': 5, 'tu': 5, 'facetest': 0, 'minimal': 0, 'time': 0.0}
+m=5 {'total': 28, 'cand': 28, 'disc': 12, 'tu': 16, 'facetest': 0, 'minimal': 0, 'time': 0.0}
+m=6 {'total': 112, 'cand': 112, 'disc': 37, 'tu': 71, 'facetest': 4, 'minimal': 1, 'time': 0.0}
+m=7 {'total': 568, 'cand': 559, 'disc': 139, 'tu': 380, 'facetest': 40, 'minimal': 0, 'time': 0.2}
+m=8 {'total': 4184, 'cand': 4008, 'disc': 689, 'tu': 2644, 'facetest': 675, 'minimal': 6, 'time': 6.1}
+m=9 {'total': 37576, 'cand': 33685, 'disc': 0, 'tu': 22195, 'facetest': 11490, 'minimal': 0, 'time': 271.7}
+m=9 {'total': 42450, 'cand': 38367, 'disc': 4682, 'tu': 22195, 'facetest': 11490, 'minimal': 0, 'time': 277.5}

@@ -1,0 +1,67 @@
+7-vertex graphs from one split of the 3-sun: 76
+============================================================
+G?qax{ {'2 splits of 3-sun': 4, 'unfolding of 3-sun (CGR)': 3, 'unfolding of 3-sun (relaxed)': 3}
+   2 splits of 3-sun : 4 realisations, 0 with face condition at every step
+       ('FtEEo', 'step1 v=0 X=[1] Y=[1, 2, 4, 5] cond=False', 'step2 v=0 X=[1, 3, 5, 6] Y=[2, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+       ('FtFSo', 'step1 v=0 X=[1, 2, 4] Y=[1, 4, 5] cond=False', 'step2 v=0 X=[5, 6] Y=[1, 2, 3, 5, 6] cond=False', 'intermediate box-perfect=True')
+       ('FtFSo', 'step1 v=0 X=[1, 2, 4] Y=[1, 4, 5] cond=False', 'step2 v=3 X=[5, 6] Y=[0, 2, 4, 5, 6] cond=False', 'intermediate box-perfect=True')
+   unfolding of 3-sun (CGR) : 3 realisations, 3 with face condition at every step
+       ('v=0 X=[1, 2, 4] Y=[1, 4, 5]',)
+       ('v=1 X=[0, 2, 4] Y=[0, 3, 4]',)
+       ('v=4 X=[0, 1, 3] Y=[0, 1, 5]',)
+   unfolding of 3-sun (relaxed) : 3 realisations, 3 with face condition at every step
+       ('v=0 X=[1, 2, 4] Y=[1, 4, 5]',)
+       ('v=1 X=[0, 2, 4] Y=[0, 3, 4]',)
+       ('v=4 X=[0, 1, 3] Y=[0, 1, 5]',)
+============================================================
+G?otQ{ {'2 splits of 3-sun': 11, 'unfolding of 3-sun (CGR)': 6, 'unfolding of 3-sun (relaxed)': 6}
+   2 splits of 3-sun : 11 realisations, 0 with face condition at every step
+       ('FtEEo', 'step1 v=0 X=[1] Y=[1, 2, 4, 5] cond=False', 'step2 v=0 X=[1, 5, 6] Y=[2, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+       ('FtEEo', 'step1 v=0 X=[1] Y=[1, 2, 4, 5] cond=False', 'step2 v=0 X=[2, 3, 5] Y=[1, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+       ('FtFEO', 'step1 v=0 X=[1, 2] Y=[1, 2, 5] cond=False', 'step2 v=0 X=[1, 6] Y=[1, 2, 3, 5, 6] cond=False', 'intermediate box-perfect=True')
+   unfolding of 3-sun (CGR) : 6 realisations, 6 with face condition at every step
+       ('v=0 X=[1, 2] Y=[1, 4, 5]',)
+       ('v=0 X=[4, 5] Y=[1, 2, 4]',)
+       ('v=1 X=[0, 2] Y=[0, 3, 4]',)
+   unfolding of 3-sun (relaxed) : 6 realisations, 6 with face condition at every step
+       ('v=0 X=[1, 2] Y=[1, 4, 5]',)
+       ('v=0 X=[4, 5] Y=[1, 2, 4]',)
+       ('v=1 X=[0, 2] Y=[0, 3, 4]',)
+============================================================
+G?qe|{ {}
+============================================================
+G?qm`{ {'2 splits of 3-sun': 8, 'unfolding of 3-sun (CGR)': 6, 'unfolding of 3-sun (relaxed)': 6}
+   2 splits of 3-sun : 8 realisations, 0 with face condition at every step
+       ('FtEEo', 'step1 v=0 X=[1] Y=[1, 2, 4, 5] cond=False', 'step2 v=0 X=[1, 2, 3, 5] Y=[1, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+       ('FtEEo', 'step1 v=0 X=[1] Y=[1, 2, 4, 5] cond=False', 'step2 v=0 X=[1, 2, 5, 6] Y=[2, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+       ('FtFEO', 'step1 v=0 X=[1, 2] Y=[1, 2, 5] cond=False', 'step2 v=0 X=[1, 3, 6] Y=[1, 2, 3, 5, 6] cond=False', 'intermediate box-perfect=True')
+   unfolding of 3-sun (CGR) : 6 realisations, 6 with face condition at every step
+       ('v=0 X=[1, 2, 4] Y=[2, 4, 5]',)
+       ('v=0 X=[1, 2, 5] Y=[1, 4, 5]',)
+       ('v=1 X=[0, 2, 3] Y=[0, 3, 4]',)
+   unfolding of 3-sun (relaxed) : 6 realisations, 6 with face condition at every step
+       ('v=0 X=[1, 2, 4] Y=[2, 4, 5]',)
+       ('v=0 X=[1, 2, 5] Y=[1, 4, 5]',)
+       ('v=1 X=[0, 2, 3] Y=[0, 3, 4]',)
+============================================================
+GCpe^g {'2 splits of 3-sun': 2}
+   2 splits of 3-sun : 2 realisations, 2 with face condition at every step
+       ('FtFEo', 'step1 v=0 X=[1, 2] Y=[1, 2, 4, 5] cond=True', 'step2 v=0 X=[1, 2, 3, 5] Y=[1, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+       ('FtFUo', 'step1 v=0 X=[1, 2, 4] Y=[1, 2, 4, 5] cond=True', 'step2 v=0 X=[1, 5, 6] Y=[1, 2, 3, 5] cond=True', 'intermediate box-perfect=False')
+============================================================
+GCpe^w {'2 splits of 3-sun': 1}
+   2 splits of 3-sun : 1 realisations, 1 with face condition at every step
+       ('FtFUo', 'step1 v=0 X=[1, 2, 4] Y=[1, 2, 4, 5] cond=True', 'step2 v=0 X=[1, 2, 3, 5] Y=[1, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+============================================================
+GCrmt[ {'1 split of F@d^w': 3}
+   1 split of F@d^w : 3 realisations, 3 with face condition at every step
+       ('v=6 X=[0, 1, 3, 4, 5] Y=[0, 2, 3, 4, 5] cond=True',)
+       ('v=6 X=[0, 1, 3, 4, 5] Y=[1, 2, 3, 4, 5] cond=True',)
+       ('v=6 X=[0, 2, 3, 4, 5] Y=[1, 2, 3, 4, 5] cond=True',)
+============================================================
+GCZNNo {'2 splits of 3-sun': 2}
+   2 splits of 3-sun : 2 realisations, 2 with face condition at every step
+       ('FtFUo', 'step1 v=0 X=[1, 2, 4] Y=[1, 2, 4, 5] cond=True', 'step2 v=0 X=[1, 2, 3, 5] Y=[1, 2, 5, 6] cond=True', 'intermediate box-perfect=False')
+       ('FtFMo', 'step1 v=0 X=[1, 2, 5] Y=[1, 2, 4, 5] cond=True', 'step2 v=0 X=[1, 2, 3, 5] Y=[1, 3, 5, 6] cond=True', 'intermediate box-perfect=False')
+============================================================
+GCrr}{ {}

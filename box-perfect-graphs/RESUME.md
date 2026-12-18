@@ -1,0 +1,60 @@
+# How to resume this project
+
+Topic: Question 1 of the LAMSADE PhD proposal "Box-perfect graphs" (advisor D. Cornaz):
+"Given a minimally non-totally unimodular matrix, what is the minimum number of unit vectors
+to be added as new columns to obtain a matrix describing a face of the stable set polytope of
+some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
+of box-perfect graphs.
+
+Start with `notebook.md` (the full research log, §0–14), then `paper/main.pdf` (draft).
+
+## Proved results (see paper)
+1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
+   - r(A) ∈ {0} ∪ [3, m];
+   - r⁺(A) ≥ max(3, w_max − 1) and r⁺(A) ≤ m − 1 for m ≥ 4;
+   - exact values for odd cycles (3), an all-ones row (m − 1), and a row of weight m − 1 (m − 2);
+   - two infinite families, so r is unbounded.
+   - Conjecture r⁺ = max(3, w_max − 1) is FALSE (refuted at m = 8).
+2. **Main theorem (chordal graphs).** A chordal graph is box-perfect ⇔ its maximal-clique
+   matrix is TU ⇔ it has no induced minimal chordal graph with non-TU clique matrix.
+   Corollary: polynomial-time recognition.
+   - Proof: Theorem Y (exact covers by subtrees of a tree) plus the Chervet–Grappe–Robert
+     criterion. Theorem Y was found by an AI agent, checked line by line, and tested
+     independently (`code/my_thmY_random.py`, `code/verify_thmY.py`).
+3. **Chordal graphs with ω ≤ 3.** Box-perfect ⇔ 3-sun-free (via Berge's theorem).
+4. **Σ_m family.** Σ_m (odd m ≥ 5; Σ₅ = DZZ's Fig. 2.2 graph) is an infinite family of
+   counterexamples to Ding–Zang–Zhao's Conjecture 1.4.
+
+## Computed data (`data/`)
+- **Minimal non-box-perfect graphs.**
+  - Counts 1, 1, 9, 27 for n = 6..9: `census_8.txt`, `cens9_minimal9.txt`;
+    reports in `census9_REPORT.md` and `special_graphs_REPORT.md`.
+  - Minimal chordal obstructions: 1, 1, 1, 3, 7 for n = 6..10
+    (`minimal_nonTU_chordal_{9,10}.txt`).
+- **K₄-free perfect graphs (census finished, analysis NOT done).**
+  - Minimal obstructions: 1, 0, 6, 0 for n = 6..9 (`k4f_minimal_*.txt`).
+  - **80 on n = 10** (`k4f_minimal_10.txt`, from `k4f_c10_*.progress`, both halves complete).
+- **Structure conjecture (fits all 38 obstructions on ≤ 9 vertices).** Every minimal
+  obstruction is either a unit-vector extension [A | U] with |det A| = 2, or arises from a
+  smaller obstruction by one of:
+  - unfolding;
+  - split;
+  - G ↦ complement(G) + universal vertex.
+
+## Open threads (next steps)
+1. **K₄-free:** classify the 80 ten-vertex K₄-free minimal obstructions. Do they fit the
+   three-operation conjecture? Look for an infinite-family pattern (Σ_m, zigzag Z_k) and try
+   to prove a forbidden-subgraph theorem for a subclass (agent scripts: `code/k4f_*.py`).
+2. **Structure conjecture:** prove uniqueness of the bad face, the [A | U | W] shape, and the
+   three operations.
+3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;
+   find the explicit list (odd suns, S̄₃⁺, tree-house graphs; Caoduro–Neuwohner–Paat
+   Thm 1.4).
+4. **Proposal Q2/Q3:** bad even pairs (splits = reversed even-pair contractions).
+
+## Environment notes
+- arXiv PDFs: the official mirror `https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/YYMM/ID vN.pdf`.
+  Downloaded third-party papers are NOT stored in this repo (copyright); `papers/sweep/REPORT.md`
+  lists them with exact references.
+- Tools: Python 3 + numpy, sympy, networkx, scipy, python-sat; nauty (`apt install nauty`); LaTeX for the paper.
+- Exact box-perfection tester: `code/boxperfect.py`. The faster one is in `code/special_*.py`.

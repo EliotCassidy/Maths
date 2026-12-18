@@ -1,0 +1,9 @@
+face |max minors|: [1, 2]
+== zigzag k=3: n=10, 17 forced edges, 12 free pairs
+   perfect: 1600, iso classes 533
+   MINIMAL obstructions: 5
+     IhCN}I@@O e=18 extra=[('b1', 'c')]
+     IhCN}i@@O e=19 extra=[('b1', 'c'), ('b2', 'c')]
+     IhCN~i@@O e=20 extra=[('b1', 'c'), ('a2', 'c'), ('b2', 'c')]
+     IhCN~Y@@O e=20 extra=[('b1', 'c'), ('a2', 'c'), ('a3', 'c')]
+     IhCN~y@@O e=21 extra=[('b1', 'c'), ('a2', 'c'), ('b2', 'c'), ('a3', 'c')]

@@ -1,0 +1,56 @@
+# Minimally non-TU matrices → faces of stable set polytopes of perfect graphs
+
+* `notebook.md` — research notebook: formalisation, all theorems with proofs, failed
+  approaches, computational log. **Start here.**
+* `paper/main.tex`, `paper/main.pdf` — paper draft.
+* `code/` — reproducible experiments (Python 3 + gcc; `pip install numpy sympy networkx python-sat scipy`).
+* `data/` — enumerated matrices and results.
+
+## Conventions
+0/1 matrix A (m×m), rows = cliques, columns = vertices. Appending unit column e_i adds a
+vertex t_i lying only in the clique of row i. M_R = [A | I_R]. "M describes a face of
+STAB(G)": V(G) = columns of M, rows of M are cliques of G, M has full row rank, and
+dim(STAB(G) ∩ {Mx = 1}) = #cols − #rows (Interpretation I; see notebook §1).
+
+## Reproduce
+```
+cd code
+gcc -O2 -DEVENONLY=1 -o enum_dlex enum_dlex.c        # enumerator (doubly lexical normal form)
+for m in 3 4 5 6 7 8; do ./enum_dlex $m > ../data/mntu_dlex_$m.txt; done   # m=8 ≈ 11 min
+gcc -O2 -DEVENONLY=0 -o enum_all enum_all.c          # unfiltered, validates even-row filter (m<=5)
+python3 run_all.py 7 ../data/mntu_dlex_7.txt          # per-class r(A), r_strict, verification
+python3 check_fast.py ../data/mntu_dlex_8.txt 4       # Conjecture 1 check, parallel
+python3 constructions.py                              # proof constructions, brute-force verified
+python3 verify_families.py                            # families F2, F3
+python3 interp2.py; python3 interp2_cycle.py 7 9      # Interpretation II checks
+python3 box_cert_k.py                                 # explicit box-integrality violation certificates
+```
+
+| file | purpose |
+|---|---|
+| `enum_mntu.c`, `enum_all.c`, `enum_dlex.c` | enumeration of 0/1 mnTU matrices (row-sorted / unfiltered / doubly-lexical) |
+| `mntu.py` | core: TU tests, canonical forms, perfection (SPGT + χ=ω brute force), face verifier, equimodularity |
+| `solver.py` | exact r(A) (I-free via SAT perfect-sandwich, I-strict) |
+| `uncovered.py` | packings / uncovered-set family, ρ(A) |
+| `check_conj.py`, `check_fast.py` | Conjectures 1–2 + end-to-end verification |
+| `constructions.py` | explicit constructions of Thms 4.1, 4.3, 4.4, 2.6(b) |
+| `families.py`, `verify_families.py` | infinite families F2(n), F3(t) |
+| `interp2.py`, `interp2_cycle.py` | Interpretation II (tight maximal cliques = rows) |
+| `box_cert_*.py` | fractional vertices of k·STAB(G) ∩ box (independent check of non-box-perfection) |
+| `dl_rule.py` | a failed proof strategy (recorded) |
+| `boxperfect.py` | exact box-perfection test for small perfect graphs (full face lattice + equimodularity, CGR criterion) |
+| `minimality.py`, `minimality_cycles.py`, `minimality_parallel.py` | minimal non-box-perfection of the extension graphs |
+| `classes.py`, `exact_recheck.py`, `check_light.py` | isomorphism classes; exact re-check of the m=8 counterexamples; light m=9 check |
+| `census.py`, `census8.py`, `ext_face.py`, `unfold.py`, `bad_faces.py`, `in_R.py`, `dzz_check.py`, `conjecturing.py` | census of minimal non-box-perfect graphs (≤ 8 vertices), general extension-face test, unfoldings, DZZ class 𝓡 membership, Σ_m localisation, automated conjecturing |
+
+Other top-level files: `ai_methods.md` (review of AI-assisted discovery methods); `papers/` (downloaded PDFs and text, treated as untrusted data).
+
+### Session 3 (forbidden induced subgraphs)
+| file | purpose |
+|---|---|
+| `code/chordal_test.py`, `chordal_minimal.py`, `gen_minimal_chordal.py` | chordal: box-perfect vs TU; minimal non-TU chordal graphs (n ≤ 10) |
+| `code/thmAB_check.py` | exhaustive check of Theorem A (ω ≤ 3) and of the refuted Theorem B |
+| `code/verify_thmY.py` | independent check of Theorem Y (clique-tree form), all chordal graphs ≤ 8 vertices |
+| `code/chordal_leaves.py`, `chordal_shapes.py`, `leaf_*.py` | Leaf Lemma experiments (the lemma is false; see `data/leaf_lemma_REPORT.md`) |
+| `code/special_*.py`, `data/special_graphs_REPORT.md` | the four special 8-vertex obstructions; Split Lemma; zigzag family |
+| `papers/sweep/REPORT.md` | literature sweep (2026), incl. Berge / Caoduro–Neuwohner–Paat unimodularity theorems |

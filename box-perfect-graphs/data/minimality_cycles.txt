@@ -1,0 +1,1 @@
+C5 chord+3 ears |V(G)|=8 perfect: True -> MINIMALLY non-box-perfect [3s]

@@ -1,0 +1,10 @@
+graph6=G?qax{ e=13 chordal=False split=False extension-graph=True (5, 3) inR=False
+graph6=G?otQ{ e=12 chordal=False split=False extension-graph=True (5, 3) inR=False
+graph6=G?qe|{ e=15 chordal=True split=False extension-graph=True (5, 3) inR=False
+graph6=G?qm`{ e=13 chordal=False split=False extension-graph=False None inR=False
+graph6=GCpe^g e=14 chordal=False split=False extension-graph=False None inR=False
+graph6=GCpe^w e=15 chordal=False split=False extension-graph=False None inR=False
+graph6=GCrmt[ e=16 chordal=False split=False extension-graph=False None inR=False
+graph6=GCZNNo e=15 chordal=False split=False extension-graph=False None inR=False
+graph6=GCrr}{ e=18 chordal=False split=False extension-graph=False None inR=False
+done: 11117 connected 8-vertex graphs scanned

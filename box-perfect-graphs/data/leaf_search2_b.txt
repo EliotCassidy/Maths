@@ -1,0 +1,917 @@
+it 0 time 0
+it 2000 time 3
+    ('k', 4, 'L', 3, 'I', 1) 50
+    ('k', 5, 'L', 3, 'I', 2) 6
+    ('lemma,locmin,dominated', (True, False, False)) 26
+    ('lemma,locmin,dominated', (True, True, False)) 30
+    lemma!=E1 19
+it 4000 time 7
+    ('Wfail', False) 1
+    ('k', 4, 'L', 3, 'I', 1) 94
+    ('k', 5, 'L', 3, 'I', 2) 15
+    ('k', 5, 'L', 4, 'I', 1) 1
+    ('lemma,locmin,dominated', (True, False, False)) 48
+    ('lemma,locmin,dominated', (True, True, False)) 62
+    lemma!=E1 36
+FAIL {"k": 5, "nT": 10, "L": 4, "I": 1, "Sig": 5, "wL": [2, 2, 2, 4], "wI": [4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 2, 3, 4, 5], "spider": false, "locmin": false, "dom": [6], "minJ": [[6]], "Tedges": [[1, 2], [2, 12], [4, 10], [4, 11], [5, 14], [6, 11], [6, 14], [7, 12], [11, 12]], "rows": [1, 5, 6, 7, 10], "subs": [[5, 6, 11, 14], [4, 5, 6, 7, 10, 11, 12, 14], [1, 2, 7, 11, 12], [2, 6, 7, 11, 12], [1, 2, 4, 6, 7, 10, 11, 12]]}
+FAIL {"k": 5, "nT": 6, "L": 4, "I": 1, "Sig": 1, "wL": [2, 2, 2, 4], "wI": [4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": false, "locmin": true, "dom": [3], "minJ": [[3]], "Tedges": [[0, 3], [1, 3], [2, 7], [3, 7], [6, 7]], "rows": [0, 1, 2, 3, 6], "subs": [[0, 2, 3, 6, 7], [2, 6, 7], [0, 1, 3, 6, 7], [1, 3, 7], [3, 6, 7]]}
+FAIL {"k": 5, "nT": 9, "L": 3, "I": 2, "Sig": 4, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 4, 5, 5], "spider": true, "locmin": true, "dom": [2, 8], "minJ": [[2, 8]], "Tedges": [[2, 3], [2, 4], [4, 5], [5, 6], [5, 13], [6, 7], [8, 10], [8, 13]], "rows": [2, 3, 7, 8, 10], "subs": [[5, 8, 10, 13], [2, 3, 4, 5, 6, 13], [2, 3, 4, 5, 6, 7, 8, 13], [2, 4, 5, 6, 7, 8, 10, 13], [2, 4, 5, 6, 8, 13]]}
+it 6000 time 11
+    ('Wfail', False) 3
+    ('Wfail', True) 1
+    ('k', 4, 'L', 3, 'I', 1) 162
+    ('k', 5, 'L', 3, 'I', 2) 20
+    ('k', 5, 'L', 4, 'I', 1) 4
+    ('lemma,locmin,dominated', (False, False, True)) 1
+    ('lemma,locmin,dominated', (False, True, True)) 2
+    ('lemma,locmin,dominated', (True, False, False)) 85
+    ('lemma,locmin,dominated', (True, True, False)) 98
+    ('minJ subset of dominated', True, 'some minJ', True) 3
+    lemma!=E1 56
+it 8000 time 14
+    ('Wfail', False) 3
+    ('Wfail', True) 1
+    ('k', 4, 'L', 3, 'I', 1) 213
+    ('k', 5, 'L', 3, 'I', 2) 31
+    ('k', 5, 'L', 4, 'I', 1) 4
+    ('lemma,locmin,dominated', (False, False, True)) 1
+    ('lemma,locmin,dominated', (False, True, True)) 2
+    ('lemma,locmin,dominated', (True, False, False)) 111
+    ('lemma,locmin,dominated', (True, True, False)) 134
+    ('minJ subset of dominated', True, 'some minJ', True) 3
+    lemma!=E1 83
+FAIL {"k": 5, "nT": 9, "L": 4, "I": 1, "Sig": 4, "wL": [2, 2, 2, 4], "wI": [4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 2, 3, 5], "spider": true, "locmin": false, "dom": [7], "minJ": [[7]], "Tedges": [[1, 16], [2, 13], [6, 10], [7, 9], [7, 13], [9, 10], [13, 14], [13, 16]], "rows": [1, 2, 6, 7, 14], "subs": [[7, 9, 13, 14], [1, 2, 7, 13, 14, 16], [1, 13, 14, 16], [2, 6, 7, 9, 10, 13, 14], [6, 7, 9, 10, 13]]}
+it 10000 time 18
+    ('Wfail', False) 5
+    ('Wfail', True) 1
+    ('k', 4, 'L', 3, 'I', 1) 283
+    ('k', 5, 'L', 3, 'I', 2) 39
+    ('k', 5, 'L', 4, 'I', 1) 6
+    ('k', 6, 'L', 3, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 2
+    ('lemma,locmin,dominated', (False, True, True)) 2
+    ('lemma,locmin,dominated', (True, False, False)) 146
+    ('lemma,locmin,dominated', (True, True, False)) 179
+    ('minJ subset of dominated', True, 'some minJ', True) 4
+    lemma!=E1 110
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 4, 5], "spider": true, "locmin": true, "dom": [5, 7], "minJ": [[5, 7]], "Tedges": [[1, 6], [1, 15], [5, 8], [5, 13], [7, 9], [7, 15], [13, 15]], "rows": [5, 6, 7, 8, 9], "subs": [[1, 5, 6, 7, 9, 13, 15], [5, 7, 13, 15], [1, 5, 6, 7, 8, 13, 15], [5, 8, 13, 15], [1, 7, 9, 15]]}
+it 12000 time 21
+    ('Wfail', False) 6
+    ('Wfail', True) 1
+    ('k', 4, 'L', 3, 'I', 1) 345
+    ('k', 5, 'L', 3, 'I', 2) 48
+    ('k', 5, 'L', 4, 'I', 1) 7
+    ('k', 6, 'L', 3, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 2
+    ('lemma,locmin,dominated', (False, True, True)) 3
+    ('lemma,locmin,dominated', (True, False, False)) 171
+    ('lemma,locmin,dominated', (True, True, False)) 225
+    ('minJ subset of dominated', True, 'some minJ', True) 5
+    lemma!=E1 129
+FAIL {"k": 7, "nT": 8, "L": 4, "I": 3, "Sig": 1, "wL": [2, 2, 2, 4], "wI": [4, 4, 4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": true, "locmin": true, "dom": [4], "minJ": [[4]], "Tedges": [[2, 5], [2, 8], [3, 4], [4, 5], [5, 6], [5, 7], [8, 9]], "rows": [2, 3, 4, 6, 7, 8, 9], "subs": [[2, 8], [8, 9], [4, 5, 6], [2, 3, 4, 5, 6], [2, 5, 6, 7, 8], [3, 4, 5], [2, 4, 5, 6, 7, 8, 9]]}
+FAIL {"k": 5, "nT": 6, "L": 3, "I": 2, "Sig": 1, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": true, "locmin": true, "dom": [5, 7], "minJ": [[5, 7]], "Tedges": [[0, 7], [1, 5], [3, 7], [5, 12], [7, 12]], "rows": [0, 1, 3, 5, 7], "subs": [[3, 7, 12], [0, 1, 5, 7, 12], [0, 3, 5, 7, 12], [1, 5, 12], [5, 7, 12]]}
+it 14000 time 25
+    ('Wfail', False) 6
+    ('Wfail', True) 2
+    ('k', 4, 'L', 3, 'I', 1) 418
+    ('k', 5, 'L', 3, 'I', 2) 56
+    ('k', 5, 'L', 4, 'I', 1) 7
+    ('k', 6, 'L', 3, 'I', 3) 3
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 2
+    ('lemma,locmin,dominated', (False, True, True)) 5
+    ('lemma,locmin,dominated', (True, False, False)) 202
+    ('lemma,locmin,dominated', (True, True, False)) 276
+    ('minJ subset of dominated', True, 'some minJ', True) 7
+    lemma!=E1 159
+FAIL {"k": 6, "nT": 8, "L": 4, "I": 2, "Sig": 2, "wL": [2, 2, 4, 4], "wI": [4, 6], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": true, "sigw": [5, 5], "spider": false, "locmin": false, "dom": [8], "minJ": [[8]], "Tedges": [[1, 14], [5, 8], [5, 13], [5, 17], [8, 11], [12, 14], [14, 17]], "rows": [1, 5, 8, 11, 12, 13], "subs": [[5, 8, 11, 13], [5, 13, 14, 17], [5, 12, 14, 17], [1, 5, 8, 11, 12, 13, 14, 17], [1, 5, 8, 12, 14, 17], [5, 8, 12, 13, 14, 17]]}
+it 16000 time 29
+    ('Wfail', False) 7
+    ('Wfail', True) 2
+    ('k', 4, 'L', 3, 'I', 1) 477
+    ('k', 5, 'L', 3, 'I', 2) 59
+    ('k', 5, 'L', 4, 'I', 1) 7
+    ('k', 6, 'L', 3, 'I', 3) 5
+    ('k', 6, 'L', 4, 'I', 2) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 3
+    ('lemma,locmin,dominated', (False, True, True)) 5
+    ('lemma,locmin,dominated', (True, False, False)) 229
+    ('lemma,locmin,dominated', (True, True, False)) 313
+    ('minJ subset of dominated', True, 'some minJ', True) 8
+    lemma!=E1 179
+FAIL {"k": 5, "nT": 9, "L": 3, "I": 2, "Sig": 4, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 4, 4, 5], "spider": true, "locmin": false, "dom": [0, 3], "minJ": [[0, 3]], "Tedges": [[0, 12], [0, 14], [1, 7], [1, 9], [2, 3], [3, 10], [7, 10], [10, 12]], "rows": [0, 2, 3, 9, 14], "subs": [[2, 3, 10], [0, 1, 3, 7, 9, 10, 12, 14], [0, 1, 7, 9, 10, 12], [0, 3, 7, 10, 12], [0, 2, 3, 7, 10, 12, 14]]}
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 5], "spider": true, "locmin": true, "dom": [1, 4], "minJ": [[1, 4]], "Tedges": [[1, 2], [1, 7], [2, 5], [4, 7], [4, 8], [7, 9]], "rows": [1, 4, 5, 8, 9], "subs": [[4, 7, 8], [1, 2, 4, 7], [1, 2, 4, 5, 7, 9], [1, 2, 4, 7, 8, 9], [1, 2, 5, 7]]}
+it 18000 time 33
+    ('Wfail', False) 7
+    ('Wfail', True) 2
+    ('k', 4, 'L', 3, 'I', 1) 548
+    ('k', 5, 'L', 3, 'I', 2) 65
+    ('k', 5, 'L', 4, 'I', 1) 7
+    ('k', 6, 'L', 3, 'I', 3) 5
+    ('k', 6, 'L', 4, 'I', 2) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 4
+    ('lemma,locmin,dominated', (False, True, True)) 6
+    ('lemma,locmin,dominated', (True, False, False)) 259
+    ('lemma,locmin,dominated', (True, True, False)) 358
+    ('minJ subset of dominated', True, 'some minJ', True) 10
+    lemma!=E1 205
+FAIL {"k": 6, "nT": 8, "L": 4, "I": 2, "Sig": 2, "wL": [2, 2, 2, 4], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5, 5], "spider": false, "locmin": true, "dom": [2, 9], "minJ": [[2, 9]], "Tedges": [[0, 2], [2, 3], [2, 7], [4, 5], [5, 8], [5, 9], [7, 9]], "rows": [0, 2, 3, 4, 8, 9], "subs": [[2, 3, 4, 5, 7, 9], [4, 5, 8], [0, 2, 7], [4, 5, 7, 9], [0, 2, 3, 5, 7, 9], [2, 4, 5, 7, 8, 9]]}
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 5], "spider": true, "locmin": true, "dom": [3, 5], "minJ": [[3, 5]], "Tedges": [[0, 3], [1, 3], [3, 7], [4, 9], [5, 7], [5, 9]], "rows": [0, 1, 3, 4, 5], "subs": [[4, 5, 7, 9], [1, 3, 7], [3, 5, 7, 9], [0, 1, 3, 5, 7], [0, 3, 4, 5, 7, 9]]}
+it 20000 time 36
+    ('Wfail', False) 7
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 614
+    ('k', 5, 'L', 3, 'I', 2) 72
+    ('k', 5, 'L', 4, 'I', 1) 7
+    ('k', 6, 'L', 3, 'I', 3) 5
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 4
+    ('lemma,locmin,dominated', (False, True, True)) 8
+    ('lemma,locmin,dominated', (True, False, False)) 284
+    ('lemma,locmin,dominated', (True, True, False)) 405
+    ('minJ subset of dominated', True, 'some minJ', True) 12
+    lemma!=E1 232
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 4, 5], "spider": true, "locmin": false, "dom": [0, 3], "minJ": [[0, 3]], "Tedges": [[0, 9], [0, 12], [2, 13], [3, 6], [3, 12], [6, 8], [6, 13]], "rows": [0, 2, 3, 8, 9], "subs": [[0, 2, 3, 6, 8, 12, 13], [0, 3, 6, 8, 9, 12], [0, 9, 12], [2, 3, 6, 12, 13], [0, 3, 6, 12]]}
+FAIL {"k": 6, "nT": 9, "L": 3, "I": 3, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 3, 5], "spider": true, "locmin": false, "dom": [1, 3], "minJ": [[1, 3]], "Tedges": [[0, 10], [1, 9], [1, 10], [2, 3], [2, 5], [3, 4], [3, 9], [4, 8]], "rows": [0, 1, 3, 4, 5, 8], "subs": [[1, 2, 3, 4, 5, 9], [2, 3, 4, 5, 8, 9], [0, 1, 3, 4, 9, 10], [1, 2, 3, 9, 10], [0, 1, 9, 10], [4, 8]]}
+it 22000 time 40
+    ('Wfail', False) 8
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 668
+    ('k', 5, 'L', 3, 'I', 2) 77
+    ('k', 5, 'L', 4, 'I', 1) 8
+    ('k', 6, 'L', 3, 'I', 3) 7
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 6
+    ('lemma,locmin,dominated', (False, True, True)) 8
+    ('lemma,locmin,dominated', (True, False, False)) 303
+    ('lemma,locmin,dominated', (True, True, False)) 446
+    ('minJ subset of dominated', True, 'some minJ', True) 14
+    lemma!=E1 250
+FAIL {"k": 5, "nT": 6, "L": 3, "I": 2, "Sig": 1, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": true, "locmin": true, "dom": [5, 8], "minJ": [[5, 8]], "Tedges": [[0, 1], [0, 5], [0, 8], [2, 8], [5, 6]], "rows": [1, 2, 5, 6, 8], "subs": [[0, 1, 5, 6, 8], [0, 2, 8], [0, 1, 2, 5, 8], [0, 5, 6], [0, 5, 8]]}
+it 24000 time 43
+    ('Wfail', False) 8
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 730
+    ('k', 5, 'L', 3, 'I', 2) 89
+    ('k', 5, 'L', 4, 'I', 1) 8
+    ('k', 6, 'L', 3, 'I', 3) 7
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 6
+    ('lemma,locmin,dominated', (False, True, True)) 9
+    ('lemma,locmin,dominated', (True, False, False)) 339
+    ('lemma,locmin,dominated', (True, True, False)) 483
+    ('minJ subset of dominated', True, 'some minJ', True) 15
+    lemma!=E1 274
+it 26000 time 46
+    ('Wfail', False) 8
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 788
+    ('k', 5, 'L', 3, 'I', 2) 98
+    ('k', 5, 'L', 4, 'I', 1) 8
+    ('k', 6, 'L', 3, 'I', 3) 8
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 6
+    ('lemma,locmin,dominated', (False, True, True)) 9
+    ('lemma,locmin,dominated', (True, False, False)) 363
+    ('lemma,locmin,dominated', (True, True, False)) 527
+    ('minJ subset of dominated', True, 'some minJ', True) 15
+    lemma!=E1 308
+FAIL {"k": 6, "nT": 8, "L": 3, "I": 3, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 5], "spider": true, "locmin": false, "dom": [4, 10], "minJ": [[4, 10]], "Tedges": [[0, 1], [0, 12], [1, 4], [1, 10], [2, 11], [4, 6], [10, 11]], "rows": [0, 2, 4, 6, 10, 12], "subs": [[0, 12], [1, 2, 10, 11], [0, 1, 4, 10, 12], [1, 4, 6], [0, 1, 2, 4, 10, 11], [0, 1, 4, 6, 10, 11]]}
+it 28000 time 50
+    ('Wfail', False) 9
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 829
+    ('k', 5, 'L', 3, 'I', 2) 104
+    ('k', 5, 'L', 4, 'I', 1) 9
+    ('k', 6, 'L', 3, 'I', 3) 9
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 7
+    ('lemma,locmin,dominated', (False, True, True)) 9
+    ('lemma,locmin,dominated', (True, False, False)) 381
+    ('lemma,locmin,dominated', (True, True, False)) 557
+    ('minJ subset of dominated', True, 'some minJ', True) 16
+    lemma!=E1 328
+it 30000 time 54
+    ('Wfail', False) 9
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 907
+    ('k', 5, 'L', 3, 'I', 2) 112
+    ('k', 5, 'L', 4, 'I', 1) 9
+    ('k', 6, 'L', 3, 'I', 3) 10
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 7
+    ('lemma,locmin,dominated', (False, True, True)) 9
+    ('lemma,locmin,dominated', (True, False, False)) 418
+    ('lemma,locmin,dominated', (True, True, False)) 607
+    ('minJ subset of dominated', True, 'some minJ', True) 16
+    lemma!=E1 353
+it 32000 time 57
+    ('Wfail', False) 9
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 974
+    ('k', 5, 'L', 3, 'I', 2) 118
+    ('k', 5, 'L', 4, 'I', 1) 9
+    ('k', 6, 'L', 3, 'I', 3) 11
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 7
+    ('lemma,locmin,dominated', (False, True, True)) 9
+    ('lemma,locmin,dominated', (True, False, False)) 454
+    ('lemma,locmin,dominated', (True, True, False)) 645
+    ('minJ subset of dominated', True, 'some minJ', True) 16
+    lemma!=E1 381
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 4, 5], "spider": true, "locmin": true, "dom": [7, 8], "minJ": [[7, 8]], "Tedges": [[0, 2], [0, 7], [3, 8], [6, 7], [6, 8], [6, 9], [9, 12]], "rows": [2, 3, 7, 8, 12], "subs": [[0, 3, 6, 7, 8, 9, 12], [3, 6, 8, 9], [6, 7, 8, 9], [0, 2, 6, 7], [0, 2, 6, 7, 8, 9, 12]]}
+it 34000 time 60
+    ('Wfail', False) 9
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1039
+    ('k', 5, 'L', 3, 'I', 2) 125
+    ('k', 5, 'L', 4, 'I', 1) 9
+    ('k', 6, 'L', 3, 'I', 3) 11
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 7
+    ('lemma,locmin,dominated', (False, True, True)) 10
+    ('lemma,locmin,dominated', (True, False, False)) 486
+    ('lemma,locmin,dominated', (True, True, False)) 685
+    ('minJ subset of dominated', True, 'some minJ', True) 17
+    lemma!=E1 404
+FAIL {"k": 5, "nT": 6, "L": 3, "I": 2, "Sig": 1, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": true, "locmin": true, "dom": [9, 10], "minJ": [[9, 10]], "Tedges": [[0, 6], [1, 9], [4, 10], [6, 9], [6, 10]], "rows": [0, 1, 4, 9, 10], "subs": [[1, 6, 9], [0, 4, 6, 9, 10], [0, 1, 6, 9, 10], [6, 9, 10], [4, 6, 10]]}
+it 36000 time 64
+    ('Wfail', False) 9
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1105
+    ('k', 5, 'L', 3, 'I', 2) 132
+    ('k', 5, 'L', 4, 'I', 1) 9
+    ('k', 6, 'L', 3, 'I', 3) 11
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 7
+    ('lemma,locmin,dominated', (False, True, True)) 11
+    ('lemma,locmin,dominated', (True, False, False)) 510
+    ('lemma,locmin,dominated', (True, True, False)) 733
+    ('minJ subset of dominated', True, 'some minJ', True) 18
+    lemma!=E1 434
+it 38000 time 68
+    ('Wfail', False) 10
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1168
+    ('k', 5, 'L', 3, 'I', 2) 136
+    ('k', 5, 'L', 4, 'I', 1) 10
+    ('k', 6, 'L', 3, 'I', 3) 11
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 7
+    ('lemma,locmin,dominated', (False, True, True)) 11
+    ('lemma,locmin,dominated', (True, False, False)) 541
+    ('lemma,locmin,dominated', (True, True, False)) 770
+    ('minJ subset of dominated', True, 'some minJ', True) 18
+    lemma!=E1 455
+FAIL {"k": 5, "nT": 9, "L": 4, "I": 1, "Sig": 4, "wL": [2, 2, 2, 4], "wI": [4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 4, 4, 5], "spider": false, "locmin": false, "dom": [3], "minJ": [[3]], "Tedges": [[0, 3], [2, 3], [2, 9], [3, 8], [5, 7], [7, 8], [7, 12], [11, 12]], "rows": [0, 3, 5, 9, 11], "subs": [[2, 3, 8, 9], [0, 2, 3, 5, 7, 8, 9, 12], [3, 5, 7, 8, 12], [5, 7, 8, 11, 12], [0, 2, 3, 5, 7, 8, 11, 12]]}
+it 40000 time 71
+    ('Wfail', False) 12
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1224
+    ('k', 5, 'L', 3, 'I', 2) 142
+    ('k', 5, 'L', 4, 'I', 1) 12
+    ('k', 6, 'L', 3, 'I', 3) 12
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 8
+    ('lemma,locmin,dominated', (False, True, True)) 11
+    ('lemma,locmin,dominated', (True, False, False)) 570
+    ('lemma,locmin,dominated', (True, True, False)) 805
+    ('minJ subset of dominated', True, 'some minJ', True) 19
+    lemma!=E1 475
+it 42000 time 75
+    ('Wfail', False) 13
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1277
+    ('k', 5, 'L', 3, 'I', 2) 150
+    ('k', 5, 'L', 4, 'I', 1) 13
+    ('k', 6, 'L', 3, 'I', 3) 15
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 8
+    ('lemma,locmin,dominated', (False, True, True)) 11
+    ('lemma,locmin,dominated', (True, False, False)) 598
+    ('lemma,locmin,dominated', (True, True, False)) 842
+    ('minJ subset of dominated', True, 'some minJ', True) 19
+    lemma!=E1 498
+it 44000 time 78
+    ('Wfail', False) 13
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1333
+    ('k', 5, 'L', 3, 'I', 2) 150
+    ('k', 5, 'L', 4, 'I', 1) 13
+    ('k', 6, 'L', 3, 'I', 3) 15
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 8
+    ('lemma,locmin,dominated', (False, True, True)) 11
+    ('lemma,locmin,dominated', (True, False, False)) 621
+    ('lemma,locmin,dominated', (True, True, False)) 875
+    ('minJ subset of dominated', True, 'some minJ', True) 19
+    lemma!=E1 511
+it 46000 time 82
+    ('Wfail', False) 14
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1382
+    ('k', 5, 'L', 3, 'I', 2) 164
+    ('k', 5, 'L', 4, 'I', 1) 14
+    ('k', 6, 'L', 3, 'I', 3) 15
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 8
+    ('lemma,locmin,dominated', (False, True, True)) 11
+    ('lemma,locmin,dominated', (True, False, False)) 648
+    ('lemma,locmin,dominated', (True, True, False)) 912
+    ('minJ subset of dominated', True, 'some minJ', True) 19
+    lemma!=E1 531
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 4, 5], "spider": true, "locmin": true, "dom": [0, 3], "minJ": [[0, 3]], "Tedges": [[0, 2], [0, 7], [1, 4], [2, 3], [3, 9], [4, 7], [5, 7]], "rows": [0, 1, 3, 5, 9], "subs": [[0, 2, 3, 4, 5, 7, 9], [0, 2, 3, 4, 7], [2, 3, 9], [0, 1, 2, 3, 4, 5, 7], [0, 1, 2, 4, 7]]}
+it 48000 time 86
+    ('Wfail', False) 14
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1450
+    ('k', 5, 'L', 3, 'I', 2) 170
+    ('k', 5, 'L', 4, 'I', 1) 14
+    ('k', 6, 'L', 3, 'I', 3) 16
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 8
+    ('lemma,locmin,dominated', (False, True, True)) 12
+    ('lemma,locmin,dominated', (True, False, False)) 677
+    ('lemma,locmin,dominated', (True, True, False)) 957
+    ('minJ subset of dominated', True, 'some minJ', True) 20
+    lemma!=E1 560
+it 50000 time 89
+    ('Wfail', False) 14
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1521
+    ('k', 5, 'L', 3, 'I', 2) 175
+    ('k', 5, 'L', 4, 'I', 1) 14
+    ('k', 6, 'L', 3, 'I', 3) 16
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 8
+    ('lemma,locmin,dominated', (False, True, True)) 12
+    ('lemma,locmin,dominated', (True, False, False)) 699
+    ('lemma,locmin,dominated', (True, True, False)) 1011
+    ('minJ subset of dominated', True, 'some minJ', True) 20
+    lemma!=E1 588
+it 52000 time 93
+    ('Wfail', False) 15
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1565
+    ('k', 5, 'L', 3, 'I', 2) 180
+    ('k', 5, 'L', 4, 'I', 1) 15
+    ('k', 6, 'L', 3, 'I', 3) 17
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 8
+    ('lemma,locmin,dominated', (False, True, True)) 12
+    ('lemma,locmin,dominated', (True, False, False)) 721
+    ('lemma,locmin,dominated', (True, True, False)) 1040
+    ('minJ subset of dominated', True, 'some minJ', True) 20
+    lemma!=E1 607
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 5], "spider": true, "locmin": false, "dom": [0, 13], "minJ": [[0, 13]], "Tedges": [[0, 2], [0, 9], [2, 13], [3, 9], [8, 13], [12, 13]], "rows": [0, 3, 8, 12, 13], "subs": [[0, 2, 3, 9], [0, 2, 8, 12, 13], [2, 8, 13], [0, 2, 13], [0, 2, 3, 9, 12, 13]]}
+FAIL {"k": 5, "nT": 8, "L": 4, "I": 1, "Sig": 3, "wL": [2, 2, 2, 4], "wI": [4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 4, 5], "spider": true, "locmin": false, "dom": [2], "minJ": [[2]], "Tedges": [[0, 7], [2, 3], [2, 11], [3, 7], [4, 8], [6, 7], [7, 8]], "rows": [0, 2, 4, 6, 11], "subs": [[4, 6, 7, 8], [2, 3, 7, 11], [2, 3, 6, 7, 8], [0, 2, 3, 6, 7, 8, 11], [0, 2, 3, 4, 6, 7, 8]]}
+it 54000 time 96
+    ('Wfail', False) 17
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1624
+    ('k', 5, 'L', 3, 'I', 2) 185
+    ('k', 5, 'L', 4, 'I', 1) 17
+    ('k', 6, 'L', 3, 'I', 3) 17
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 10
+    ('lemma,locmin,dominated', (False, True, True)) 12
+    ('lemma,locmin,dominated', (True, False, False)) 744
+    ('lemma,locmin,dominated', (True, True, False)) 1081
+    ('minJ subset of dominated', True, 'some minJ', True) 22
+    lemma!=E1 629
+it 56000 time 100
+    ('Wfail', False) 17
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1696
+    ('k', 5, 'L', 3, 'I', 2) 194
+    ('k', 5, 'L', 4, 'I', 1) 17
+    ('k', 6, 'L', 3, 'I', 3) 17
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 10
+    ('lemma,locmin,dominated', (False, True, True)) 12
+    ('lemma,locmin,dominated', (True, False, False)) 782
+    ('lemma,locmin,dominated', (True, True, False)) 1124
+    ('minJ subset of dominated', True, 'some minJ', True) 22
+    lemma!=E1 650
+it 58000 time 104
+    ('Wfail', False) 18
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1748
+    ('k', 5, 'L', 3, 'I', 2) 197
+    ('k', 5, 'L', 4, 'I', 1) 18
+    ('k', 6, 'L', 3, 'I', 3) 17
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 10
+    ('lemma,locmin,dominated', (False, True, True)) 12
+    ('lemma,locmin,dominated', (True, False, False)) 803
+    ('lemma,locmin,dominated', (True, True, False)) 1159
+    ('minJ subset of dominated', True, 'some minJ', True) 22
+    lemma!=E1 669
+FAIL {"k": 5, "nT": 9, "L": 3, "I": 2, "Sig": 4, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 3, 4, 5], "spider": true, "locmin": false, "dom": [5, 8], "minJ": [[5, 8]], "Tedges": [[0, 9], [1, 11], [4, 5], [5, 14], [8, 9], [8, 14], [11, 12], [12, 14]], "rows": [0, 1, 4, 5, 8], "subs": [[1, 8, 11, 12, 14], [5, 8, 14], [4, 5, 12, 14], [0, 4, 5, 8, 9, 11, 12, 14], [0, 1, 5, 8, 9, 11, 12, 14]]}
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 5], "spider": true, "locmin": true, "dom": [2, 6], "minJ": [[2, 6]], "Tedges": [[1, 2], [2, 5], [2, 10], [6, 9], [6, 13], [10, 13]], "rows": [1, 2, 5, 6, 9], "subs": [[1, 2, 5, 6, 10, 13], [1, 2, 6, 9, 10, 13], [2, 6, 10, 13], [2, 5, 10], [6, 9, 10, 13]]}
+it 60000 time 107
+    ('Wfail', False) 18
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1797
+    ('k', 5, 'L', 3, 'I', 2) 208
+    ('k', 5, 'L', 4, 'I', 1) 18
+    ('k', 6, 'L', 3, 'I', 3) 17
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 11
+    ('lemma,locmin,dominated', (False, True, True)) 13
+    ('lemma,locmin,dominated', (True, False, False)) 828
+    ('lemma,locmin,dominated', (True, True, False)) 1192
+    ('minJ subset of dominated', True, 'some minJ', True) 24
+    lemma!=E1 690
+FAIL {"k": 6, "nT": 10, "L": 3, "I": 3, "Sig": 4, "wL": [2, 2, 2], "wI": [4, 4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 2, 3, 5], "spider": true, "locmin": false, "dom": [3, 7], "minJ": [[3, 7]], "Tedges": [[0, 3], [1, 6], [1, 7], [2, 9], [3, 5], [3, 8], [4, 5], [6, 9], [7, 8]], "rows": [0, 1, 2, 3, 4, 7], "subs": [[0, 3, 8], [1, 6, 7, 8], [1, 3, 4, 5, 7, 8], [1, 2, 6, 9], [1, 2, 3, 6, 7, 8, 9], [0, 3, 4, 5, 7, 8]]}
+it 62000 time 111
+    ('Wfail', False) 19
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1841
+    ('k', 5, 'L', 3, 'I', 2) 219
+    ('k', 5, 'L', 4, 'I', 1) 19
+    ('k', 6, 'L', 3, 'I', 3) 18
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 12
+    ('lemma,locmin,dominated', (False, True, True)) 13
+    ('lemma,locmin,dominated', (True, False, False)) 849
+    ('lemma,locmin,dominated', (True, True, False)) 1227
+    ('minJ subset of dominated', True, 'some minJ', True) 25
+    lemma!=E1 709
+it 64000 time 114
+    ('Wfail', False) 19
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1902
+    ('k', 5, 'L', 3, 'I', 2) 228
+    ('k', 5, 'L', 4, 'I', 1) 19
+    ('k', 6, 'L', 3, 'I', 3) 18
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 12
+    ('lemma,locmin,dominated', (False, True, True)) 13
+    ('lemma,locmin,dominated', (True, False, False)) 882
+    ('lemma,locmin,dominated', (True, True, False)) 1264
+    ('minJ subset of dominated', True, 'some minJ', True) 25
+    lemma!=E1 728
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 5], "spider": true, "locmin": true, "dom": [6, 8], "minJ": [[6, 8]], "Tedges": [[0, 7], [2, 5], [2, 6], [2, 8], [6, 7], [8, 9]], "rows": [0, 5, 6, 8, 9], "subs": [[0, 2, 6, 7], [2, 5, 6, 7, 8, 9], [0, 2, 5, 6, 7, 8], [2, 6, 7, 8], [2, 8, 9]]}
+it 66000 time 118
+    ('Wfail', False) 20
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 1967
+    ('k', 5, 'L', 3, 'I', 2) 231
+    ('k', 5, 'L', 4, 'I', 1) 20
+    ('k', 6, 'L', 3, 'I', 3) 18
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 12
+    ('lemma,locmin,dominated', (False, True, True)) 14
+    ('lemma,locmin,dominated', (True, False, False)) 905
+    ('lemma,locmin,dominated', (True, True, False)) 1309
+    ('minJ subset of dominated', True, 'some minJ', True) 26
+    lemma!=E1 752
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 5], "spider": true, "locmin": true, "dom": [8, 9], "minJ": [[8, 9]], "Tedges": [[2, 9], [3, 6], [4, 10], [6, 8], [8, 10], [9, 10]], "rows": [2, 3, 4, 8, 9], "subs": [[3, 6, 8, 10], [6, 8, 9, 10], [3, 4, 6, 8, 9, 10], [2, 4, 8, 9, 10], [2, 9, 10]]}
+it 68000 time 122
+    ('Wfail', False) 20
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 2041
+    ('k', 5, 'L', 3, 'I', 2) 238
+    ('k', 5, 'L', 4, 'I', 1) 20
+    ('k', 6, 'L', 3, 'I', 3) 19
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 12
+    ('lemma,locmin,dominated', (False, True, True)) 15
+    ('lemma,locmin,dominated', (True, False, False)) 933
+    ('lemma,locmin,dominated', (True, True, False)) 1362
+    ('minJ subset of dominated', True, 'some minJ', True) 27
+    lemma!=E1 784
+it 70000 time 125
+    ('Wfail', False) 22
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 2106
+    ('k', 5, 'L', 3, 'I', 2) 241
+    ('k', 5, 'L', 4, 'I', 1) 22
+    ('k', 6, 'L', 3, 'I', 3) 19
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 12
+    ('lemma,locmin,dominated', (False, True, True)) 15
+    ('lemma,locmin,dominated', (True, False, False)) 964
+    ('lemma,locmin,dominated', (True, True, False)) 1401
+    ('minJ subset of dominated', True, 'some minJ', True) 27
+    lemma!=E1 808
+FAIL {"k": 6, "nT": 9, "L": 3, "I": 3, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 2, 5], "spider": true, "locmin": false, "dom": [2, 9], "minJ": [[2, 9]], "Tedges": [[0, 10], [1, 6], [2, 3], [2, 10], [2, 11], [3, 7], [6, 9], [9, 11]], "rows": [0, 1, 2, 7, 9, 10], "subs": [[2, 3, 7, 9, 10, 11], [1, 6, 9, 11], [0, 10], [2, 9, 11], [0, 2, 3, 7, 10, 11], [1, 2, 6, 9, 10, 11]]}
+it 72000 time 128
+    ('Wfail', False) 22
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 2157
+    ('k', 5, 'L', 3, 'I', 2) 246
+    ('k', 5, 'L', 4, 'I', 1) 22
+    ('k', 6, 'L', 3, 'I', 3) 20
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 13
+    ('lemma,locmin,dominated', (False, True, True)) 15
+    ('lemma,locmin,dominated', (True, False, False)) 991
+    ('lemma,locmin,dominated', (True, True, False)) 1430
+    ('minJ subset of dominated', True, 'some minJ', True) 28
+    lemma!=E1 834
+it 74000 time 132
+    ('Wfail', False) 23
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 2215
+    ('k', 5, 'L', 3, 'I', 2) 253
+    ('k', 5, 'L', 4, 'I', 1) 23
+    ('k', 6, 'L', 3, 'I', 3) 20
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 13
+    ('lemma,locmin,dominated', (False, True, True)) 15
+    ('lemma,locmin,dominated', (True, False, False)) 1021
+    ('lemma,locmin,dominated', (True, True, False)) 1466
+    ('minJ subset of dominated', True, 'some minJ', True) 28
+    lemma!=E1 852
+it 76000 time 135
+    ('Wfail', False) 23
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 2272
+    ('k', 5, 'L', 3, 'I', 2) 256
+    ('k', 5, 'L', 4, 'I', 1) 23
+    ('k', 6, 'L', 3, 'I', 3) 20
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 13
+    ('lemma,locmin,dominated', (False, True, True)) 15
+    ('lemma,locmin,dominated', (True, False, False)) 1049
+    ('lemma,locmin,dominated', (True, True, False)) 1498
+    ('minJ subset of dominated', True, 'some minJ', True) 28
+    lemma!=E1 869
+it 78000 time 139
+    ('Wfail', False) 25
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 2334
+    ('k', 5, 'L', 3, 'I', 2) 264
+    ('k', 5, 'L', 4, 'I', 1) 24
+    ('k', 6, 'L', 3, 'I', 3) 20
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 13
+    ('lemma,locmin,dominated', (False, True, True)) 15
+    ('lemma,locmin,dominated', (True, False, False)) 1081
+    ('lemma,locmin,dominated', (True, True, False)) 1538
+    ('minJ subset of dominated', True, 'some minJ', True) 28
+    lemma!=E1 891
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 3, 5], "spider": true, "locmin": false, "dom": [1, 9], "minJ": [[1, 9]], "Tedges": [[0, 1], [1, 11], [1, 13], [3, 8], [3, 9], [6, 13], [9, 11]], "rows": [0, 1, 6, 8, 9], "subs": [[1, 3, 6, 8, 9, 11, 13], [0, 1, 3, 6, 9, 11, 13], [3, 8, 9, 11], [0, 1, 11], [1, 9, 11]]}
+FAIL {"k": 5, "nT": 7, "L": 4, "I": 1, "Sig": 2, "wL": [2, 2, 2, 4], "wI": [4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 5], "spider": false, "locmin": false, "dom": [3], "minJ": [[3]], "Tedges": [[0, 6], [1, 3], [3, 8], [3, 11], [5, 11], [6, 11]], "rows": [0, 1, 3, 5, 8], "subs": [[0, 5, 6, 11], [1, 3, 5, 6, 8, 11], [3, 5, 11], [1, 3, 6, 11], [0, 3, 5, 6, 8, 11]]}
+it 80000 time 142
+    ('Wfail', False) 27
+    ('Wfail', True) 3
+    ('k', 4, 'L', 3, 'I', 1) 2395
+    ('k', 5, 'L', 3, 'I', 2) 269
+    ('k', 5, 'L', 4, 'I', 1) 26
+    ('k', 6, 'L', 3, 'I', 3) 22
+    ('k', 6, 'L', 4, 'I', 2) 2
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 15
+    ('lemma,locmin,dominated', (False, True, True)) 15
+    ('lemma,locmin,dominated', (True, False, False)) 1110
+    ('lemma,locmin,dominated', (True, True, False)) 1577
+    ('minJ subset of dominated', True, 'some minJ', True) 30
+    lemma!=E1 912
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 5], "spider": true, "locmin": true, "dom": [1, 2], "minJ": [[1, 2]], "Tedges": [[0, 9], [1, 5], [1, 11], [2, 7], [2, 9], [2, 11]], "rows": [0, 1, 2, 5, 7], "subs": [[0, 1, 2, 5, 9, 11], [1, 2, 11], [2, 7, 9, 11], [1, 5, 11], [0, 1, 2, 7, 9, 11]]}
+FAIL {"k": 6, "nT": 9, "L": 4, "I": 2, "Sig": 3, "wL": [2, 2, 2, 2], "wI": [4, 6], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 5, 6], "spider": false, "locmin": true, "dom": [5], "minJ": [[5]], "Tedges": [[0, 9], [1, 8], [3, 9], [4, 5], [4, 9], [4, 10], [5, 8], [6, 10]], "rows": [0, 1, 3, 5, 6, 9], "subs": [[1, 4, 5, 6, 8, 9, 10], [1, 3, 4, 5, 8, 9, 10], [0, 4, 5, 6, 9, 10], [4, 5, 8, 9, 10], [3, 4, 9, 10], [0, 4, 9]]}
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 4, 5], "spider": true, "locmin": true, "dom": [2, 7], "minJ": [[2, 7]], "Tedges": [[1, 12], [2, 9], [2, 14], [5, 8], [7, 8], [7, 9], [7, 12]], "rows": [1, 2, 5, 7, 14], "subs": [[1, 2, 5, 7, 8, 9, 12], [2, 7, 8, 9, 12], [2, 9, 14], [2, 5, 7, 8, 9, 12, 14], [1, 7, 8, 9, 12]]}
+it 82000 time 146
+    ('Wfail', False) 27
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2452
+    ('k', 5, 'L', 3, 'I', 2) 278
+    ('k', 5, 'L', 4, 'I', 1) 26
+    ('k', 6, 'L', 3, 'I', 3) 23
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 15
+    ('lemma,locmin,dominated', (False, True, True)) 18
+    ('lemma,locmin,dominated', (True, False, False)) 1142
+    ('lemma,locmin,dominated', (True, True, False)) 1610
+    ('minJ subset of dominated', True, 'some minJ', True) 33
+    lemma!=E1 924
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 5, 5], "spider": true, "locmin": true, "dom": [2, 9], "minJ": [[2, 9]], "Tedges": [[2, 4], [2, 14], [3, 9], [4, 11], [7, 9], [9, 10], [10, 14]], "rows": [2, 3, 7, 9, 11], "subs": [[2, 4, 7, 9, 10, 11, 14], [2, 4, 9, 10, 14], [2, 4, 10, 11, 14], [2, 3, 4, 7, 9, 10, 14], [3, 9, 10, 14]]}
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 3, 5], "spider": true, "locmin": false, "dom": [8, 13], "minJ": [[8, 13]], "Tedges": [[0, 5], [0, 8], [0, 13], [2, 17], [3, 5], [6, 8], [13, 17]], "rows": [2, 3, 6, 8, 13], "subs": [[0, 8, 13], [0, 3, 5, 8], [0, 2, 6, 8, 13, 17], [0, 3, 5, 6, 8, 13, 17], [0, 2, 13, 17]]}
+it 84000 time 150
+    ('Wfail', False) 27
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2523
+    ('k', 5, 'L', 3, 'I', 2) 286
+    ('k', 5, 'L', 4, 'I', 1) 26
+    ('k', 6, 'L', 3, 'I', 3) 23
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 16
+    ('lemma,locmin,dominated', (False, True, True)) 19
+    ('lemma,locmin,dominated', (True, False, False)) 1167
+    ('lemma,locmin,dominated', (True, True, False)) 1662
+    ('minJ subset of dominated', True, 'some minJ', True) 35
+    lemma!=E1 953
+it 86000 time 153
+    ('Wfail', False) 27
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2575
+    ('k', 5, 'L', 3, 'I', 2) 296
+    ('k', 5, 'L', 4, 'I', 1) 26
+    ('k', 6, 'L', 3, 'I', 3) 24
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 16
+    ('lemma,locmin,dominated', (False, True, True)) 19
+    ('lemma,locmin,dominated', (True, False, False)) 1186
+    ('lemma,locmin,dominated', (True, True, False)) 1706
+    ('minJ subset of dominated', True, 'some minJ', True) 35
+    lemma!=E1 976
+it 88000 time 157
+    ('Wfail', False) 28
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2649
+    ('k', 5, 'L', 3, 'I', 2) 299
+    ('k', 5, 'L', 4, 'I', 1) 27
+    ('k', 6, 'L', 3, 'I', 3) 25
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 16
+    ('lemma,locmin,dominated', (False, True, True)) 19
+    ('lemma,locmin,dominated', (True, False, False)) 1217
+    ('lemma,locmin,dominated', (True, True, False)) 1754
+    ('minJ subset of dominated', True, 'some minJ', True) 35
+    lemma!=E1 1006
+it 90000 time 160
+    ('Wfail', False) 28
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2713
+    ('k', 5, 'L', 3, 'I', 2) 302
+    ('k', 5, 'L', 4, 'I', 1) 27
+    ('k', 6, 'L', 3, 'I', 3) 25
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 16
+    ('lemma,locmin,dominated', (False, True, True)) 19
+    ('lemma,locmin,dominated', (True, False, False)) 1245
+    ('lemma,locmin,dominated', (True, True, False)) 1793
+    ('minJ subset of dominated', True, 'some minJ', True) 35
+    lemma!=E1 1021
+it 92000 time 164
+    ('Wfail', False) 28
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2775
+    ('k', 5, 'L', 3, 'I', 2) 305
+    ('k', 5, 'L', 4, 'I', 1) 27
+    ('k', 6, 'L', 3, 'I', 3) 25
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 16
+    ('lemma,locmin,dominated', (False, True, True)) 19
+    ('lemma,locmin,dominated', (True, False, False)) 1270
+    ('lemma,locmin,dominated', (True, True, False)) 1833
+    ('minJ subset of dominated', True, 'some minJ', True) 35
+    lemma!=E1 1043
+it 94000 time 168
+    ('Wfail', False) 28
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2830
+    ('k', 5, 'L', 3, 'I', 2) 310
+    ('k', 5, 'L', 4, 'I', 1) 27
+    ('k', 6, 'L', 3, 'I', 3) 25
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 16
+    ('lemma,locmin,dominated', (False, True, True)) 19
+    ('lemma,locmin,dominated', (True, False, False)) 1294
+    ('lemma,locmin,dominated', (True, True, False)) 1869
+    ('minJ subset of dominated', True, 'some minJ', True) 35
+    lemma!=E1 1061
+it 96000 time 171
+    ('Wfail', False) 28
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2881
+    ('k', 5, 'L', 3, 'I', 2) 313
+    ('k', 5, 'L', 4, 'I', 1) 27
+    ('k', 6, 'L', 3, 'I', 3) 26
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 16
+    ('lemma,locmin,dominated', (False, True, True)) 19
+    ('lemma,locmin,dominated', (True, False, False)) 1321
+    ('lemma,locmin,dominated', (True, True, False)) 1897
+    ('minJ subset of dominated', True, 'some minJ', True) 35
+    lemma!=E1 1078
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5, 5, 5], "spider": true, "locmin": true, "dom": [1, 6], "minJ": [[1, 6]], "Tedges": [[0, 7], [1, 2], [1, 9], [5, 6], [6, 8], [7, 8], [7, 9]], "rows": [0, 1, 2, 5, 6], "subs": [[1, 6, 7, 8, 9], [0, 1, 2, 6, 7, 8, 9], [0, 1, 7, 8, 9], [5, 6, 7, 8, 9], [1, 2, 5, 6, 7, 8, 9]]}
+FAIL {"k": 5, "nT": 8, "L": 3, "I": 2, "Sig": 3, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 5, 5], "spider": true, "locmin": false, "dom": [6, 11], "minJ": [[6, 11]], "Tedges": [[0, 6], [1, 11], [3, 6], [3, 11], [3, 13], [4, 15], [13, 15]], "rows": [0, 1, 4, 6, 11], "subs": [[3, 4, 11, 13, 15], [1, 3, 4, 6, 11, 13, 15], [3, 6, 11, 13], [0, 1, 3, 6, 11, 13], [0, 3, 6, 13]]}
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 5], "spider": true, "locmin": true, "dom": [0, 13], "minJ": [[0, 13]], "Tedges": [[0, 3], [0, 11], [2, 13], [4, 13], [6, 11], [6, 13]], "rows": [0, 2, 3, 4, 13], "subs": [[0, 2, 3, 6, 11, 13], [0, 2, 4, 6, 11, 13], [0, 6, 11, 13], [4, 6, 13], [0, 3, 6, 11]]}
+it 98000 time 176
+    ('Wfail', False) 28
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 2933
+    ('k', 5, 'L', 3, 'I', 2) 323
+    ('k', 5, 'L', 4, 'I', 1) 27
+    ('k', 6, 'L', 3, 'I', 3) 26
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 17
+    ('lemma,locmin,dominated', (False, True, True)) 21
+    ('lemma,locmin,dominated', (True, False, False)) 1346
+    ('lemma,locmin,dominated', (True, True, False)) 1931
+    ('minJ subset of dominated', True, 'some minJ', True) 38
+    lemma!=E1 1098
+it 100000 time 179
+    ('Wfail', False) 29
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 3000
+    ('k', 5, 'L', 3, 'I', 2) 327
+    ('k', 5, 'L', 4, 'I', 1) 28
+    ('k', 6, 'L', 3, 'I', 3) 26
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 17
+    ('lemma,locmin,dominated', (False, True, True)) 21
+    ('lemma,locmin,dominated', (True, False, False)) 1380
+    ('lemma,locmin,dominated', (True, True, False)) 1969
+    ('minJ subset of dominated', True, 'some minJ', True) 38
+    lemma!=E1 1119
+FAIL {"k": 5, "nT": 6, "L": 3, "I": 2, "Sig": 1, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": true, "locmin": true, "dom": [5, 8], "minJ": [[5, 8]], "Tedges": [[1, 5], [5, 11], [6, 8], [8, 11], [8, 13]], "rows": [1, 5, 6, 8, 13], "subs": [[5, 6, 8, 11, 13], [1, 5, 11], [5, 8, 11], [6, 8, 11], [1, 5, 8, 11, 13]]}
+it 102000 time 183
+    ('Wfail', False) 30
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 3062
+    ('k', 5, 'L', 3, 'I', 2) 332
+    ('k', 5, 'L', 4, 'I', 1) 29
+    ('k', 6, 'L', 3, 'I', 3) 26
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 17
+    ('lemma,locmin,dominated', (False, True, True)) 22
+    ('lemma,locmin,dominated', (True, False, False)) 1408
+    ('lemma,locmin,dominated', (True, True, False)) 2008
+    ('minJ subset of dominated', True, 'some minJ', True) 39
+    lemma!=E1 1143
+it 104000 time 187
+    ('Wfail', False) 31
+    ('Wfail', True) 4
+    ('k', 4, 'L', 3, 'I', 1) 3123
+    ('k', 5, 'L', 3, 'I', 2) 337
+    ('k', 5, 'L', 4, 'I', 1) 30
+    ('k', 6, 'L', 3, 'I', 3) 26
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 17
+    ('lemma,locmin,dominated', (False, True, True)) 22
+    ('lemma,locmin,dominated', (True, False, False)) 1436
+    ('lemma,locmin,dominated', (True, True, False)) 2047
+    ('minJ subset of dominated', True, 'some minJ', True) 39
+    lemma!=E1 1164
+FAIL {"k": 5, "nT": 7, "L": 4, "I": 1, "Sig": 2, "wL": [2, 2, 2, 4], "wI": [4], "npack": 4, "dimspan": 3, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [3, 5], "spider": false, "locmin": true, "dom": [9], "minJ": [[9]], "Tedges": [[1, 14], [2, 9], [4, 7], [7, 9], [9, 14], [12, 14]], "rows": [1, 2, 4, 9, 12], "subs": [[9, 12, 14], [1, 2, 7, 9, 12, 14], [4, 7, 9, 14], [1, 12, 14], [2, 4, 7, 9, 12, 14]]}
+FAIL {"k": 5, "nT": 6, "L": 3, "I": 2, "Sig": 1, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": true, "locmin": true, "dom": [0, 3], "minJ": [[0, 3]], "Tedges": [[0, 4], [0, 7], [2, 3], [3, 7], [5, 7]], "rows": [0, 2, 3, 4, 5], "subs": [[2, 3, 7], [0, 3, 7], [0, 3, 4, 5, 7], [0, 2, 3, 5, 7], [0, 4, 7]]}
+FAIL {"k": 5, "nT": 6, "L": 3, "I": 2, "Sig": 1, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [5], "spider": true, "locmin": true, "dom": [3, 5], "minJ": [[3, 5]], "Tedges": [[0, 3], [1, 7], [3, 7], [4, 5], [5, 7]], "rows": [0, 1, 3, 4, 5], "subs": [[0, 3, 7], [3, 5, 7], [1, 5, 7], [0, 3, 4, 5, 7], [1, 3, 4, 5, 7]]}
+it 106000 time 190
+    ('Wfail', False) 31
+    ('Wfail', True) 5
+    ('k', 4, 'L', 3, 'I', 1) 3189
+    ('k', 5, 'L', 3, 'I', 2) 346
+    ('k', 5, 'L', 4, 'I', 1) 31
+    ('k', 6, 'L', 3, 'I', 3) 27
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 17
+    ('lemma,locmin,dominated', (False, True, True)) 25
+    ('lemma,locmin,dominated', (True, False, False)) 1467
+    ('lemma,locmin,dominated', (True, True, False)) 2090
+    ('minJ subset of dominated', True, 'some minJ', True) 42
+    lemma!=E1 1196
+it 108000 time 194
+    ('Wfail', False) 32
+    ('Wfail', True) 5
+    ('k', 4, 'L', 3, 'I', 1) 3236
+    ('k', 5, 'L', 3, 'I', 2) 349
+    ('k', 5, 'L', 4, 'I', 1) 32
+    ('k', 6, 'L', 3, 'I', 3) 28
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 17
+    ('lemma,locmin,dominated', (False, True, True)) 25
+    ('lemma,locmin,dominated', (True, False, False)) 1493
+    ('lemma,locmin,dominated', (True, True, False)) 2116
+    ('minJ subset of dominated', True, 'some minJ', True) 42
+    lemma!=E1 1216
+it 110000 time 197
+    ('Wfail', False) 32
+    ('Wfail', True) 5
+    ('k', 4, 'L', 3, 'I', 1) 3282
+    ('k', 5, 'L', 3, 'I', 2) 359
+    ('k', 5, 'L', 4, 'I', 1) 32
+    ('k', 6, 'L', 3, 'I', 3) 28
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 1
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('lemma,locmin,dominated', (False, False, True)) 17
+    ('lemma,locmin,dominated', (False, True, True)) 25
+    ('lemma,locmin,dominated', (True, False, False)) 1522
+    ('lemma,locmin,dominated', (True, True, False)) 2143
+    ('minJ subset of dominated', True, 'some minJ', True) 42
+    lemma!=E1 1238
+FAIL {"k": 5, "nT": 7, "L": 3, "I": 2, "Sig": 2, "wL": [2, 2, 2], "wI": [4, 4], "npack": 3, "dimspan": 2, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [4, 5], "spider": true, "locmin": true, "dom": [5, 9], "minJ": [[5, 9]], "Tedges": [[2, 8], [4, 9], [5, 6], [5, 7], [7, 8], [7, 9]], "rows": [2, 4, 5, 6, 9], "subs": [[4, 5, 6, 7, 8, 9], [5, 7, 8, 9], [4, 7, 9], [2, 5, 6, 7, 8, 9], [2, 5, 7, 8]]}
+FAIL {"k": 7, "nT": 11, "L": 5, "I": 2, "Sig": 4, "wL": [2, 2, 2, 4, 4], "wI": [4, 4], "npack": 2, "dimspan": 1, "lemma": false, "E1": false, "t": -0.0, "a": false, "b": false, "sigw": [2, 4, 6, 6], "spider": false, "locmin": false, "dom": [10, 12], "minJ": [[10, 12]], "Tedges": [[0, 8], [1, 5], [2, 11], [5, 12], [5, 13], [6, 12], [8, 10], [9, 13], [10, 13], [11, 12]], "rows": [0, 1, 2, 6, 9, 10, 12], "subs": [[0, 8, 10, 13], [1, 2, 5, 6, 11, 12, 13], [5, 8, 9, 10, 13], [1, 2, 5, 9, 11, 12, 13], [5, 6, 12], [0, 1, 5, 8, 9, 10, 13], [1, 5, 8, 9, 10, 12, 13]]}
+it 112000 time 200
+    ('Wfail', False) 33
+    ('Wfail', True) 5
+    ('k', 4, 'L', 3, 'I', 1) 3343
+    ('k', 5, 'L', 3, 'I', 2) 366
+    ('k', 5, 'L', 4, 'I', 1) 32
+    ('k', 6, 'L', 3, 'I', 3) 29
+    ('k', 6, 'L', 4, 'I', 2) 3
+    ('k', 6, 'L', 5, 'I', 1) 1
+    ('k', 7, 'L', 3, 'I', 4) 2
+    ('k', 7, 'L', 4, 'I', 3) 1
+    ('k', 7, 'L', 5, 'I', 2) 1
+    ('lemma,locmin,dominated', (False, False, True)) 18
+    ('lemma,locmin,dominated', (False, True, True)) 26
+    ('lemma,locmin,dominated', (True, False, False)) 1549
+    ('lemma,locmin,dominated', (True, True, False)) 2185
+    ('minJ subset of dominated', True, 'some minJ', True) 44
+    lemma!=E1 1276

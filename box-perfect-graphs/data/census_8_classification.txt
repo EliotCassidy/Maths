@@ -1,0 +1,11 @@
+G?qax{   e=13  extension-face=True   unfolding of 3-sun=True
+G?otQ{   e=12  extension-face=True   unfolding of 3-sun=True
+G?qe|{   e=15  extension-face=True   unfolding of 3-sun=False
+G?qm`{   e=13  extension-face=True   unfolding of 3-sun=True
+GCpe^g   e=14  extension-face=False  unfolding of 3-sun=False
+GCpe^w   e=15  extension-face=False  unfolding of 3-sun=False
+GCrmt[   e=16  extension-face=False  unfolding of 3-sun=False
+GCZNNo   e=15  extension-face=False  unfolding of 3-sun=False
+GCrr}{   e=18  extension-face=True   unfolding of 3-sun=False
+
+[exited with code 0]

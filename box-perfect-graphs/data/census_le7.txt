@@ -1,0 +1,2 @@
+n=6 e=9 graph6=EyuG chordal=True split=True extension-graph=True (3, 3)
+n=7 e=12 graph6=F~MQ_ chordal=True split=True extension-graph=True (4, 3)

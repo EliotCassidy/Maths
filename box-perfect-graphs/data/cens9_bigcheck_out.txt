@@ -1,0 +1,7 @@
+IhCN}I@@O n=10 #bad=1 rank=7 dim=3 nverts=4 simplex=True minors=[1, 2] classmult=[3, 3, 1, 1, 1, 1] | minW=1 det=2 units=2 Wweights=[5] trunc=False  0s
+IhCN}i@@O n=10 #bad=1 rank=7 dim=3 nverts=4 simplex=True minors=[1, 2] classmult=[3, 3, 1, 1, 1, 1] | minW=1 det=2 units=2 Wweights=[5] trunc=False  0s
+IhCN~i@@O n=10 #bad=1 rank=7 dim=3 nverts=4 simplex=True minors=[1, 2] classmult=[3, 3, 1, 1, 1, 1] | minW=1 det=2 units=2 Wweights=[5] trunc=False  1s
+IhCN~Y@@O n=10 #bad=1 rank=7 dim=3 nverts=4 simplex=True minors=[1, 2] classmult=[3, 3, 1, 1, 1, 1] | minW=1 det=2 units=2 Wweights=[5] trunc=False  1s
+IhCN~y@@O n=10 #bad=1 rank=7 dim=3 nverts=4 simplex=True minors=[1, 2] classmult=[3, 3, 1, 1, 1, 1] | minW=1 det=2 units=2 Wweights=[5] trunc=False  1s
+KhCGGF~is?_I n=12 #bad=1 rank=9 dim=3 nverts=4 simplex=True minors=[1, 2] classmult=[4, 4, 1, 1, 1, 1] | minW=1 det=2 units=2 Wweights=[7] trunc=False  5s
+KhCGGF~~s?_I n=12 #bad=1 rank=9 dim=3 nverts=4 simplex=True minors=[1, 2] classmult=[4, 4, 1, 1, 1, 1] | minW=1 det=2 units=2 Wweights=[7] trunc=False  9s

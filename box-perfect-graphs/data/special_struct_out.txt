@@ -1,0 +1,84 @@
+### GCpe^g  (n=8, e=14)
+edges: [(0, 3), (0, 4), (0, 6), (0, 7), (1, 4), (1, 5), (1, 6), (1, 7), (2, 5), (2, 7), (3, 7), (4, 6), (5, 6), (5, 7)]
+degrees: {0: 4, 1: 4, 2: 2, 3: 2, 4: 3, 5: 4, 6: 4, 7: 5}
+maximal cliques: [(0, 3, 7), (0, 4, 6), (1, 4, 6), (1, 5, 6), (1, 5, 7), (2, 5, 7)]  omega = 3
+complement: graph6 GzMX_S edges [(0, 1), (0, 2), (0, 5), (1, 2), (1, 3), (2, 3), (2, 4), (2, 6), (3, 4), (3, 5), (3, 6), (4, 5), (4, 7), (6, 7)]
+perfect: True
+chordal: False | co-chordal: False | weakly chordal: True
+holes (len>=5) in G: False | in complement: False | induced C4 in G: True
+comparability: False | co-comparability: False
+parity graph: False | even pairs: [(0, 1), (1, 2), (6, 7)] | odd pairs: [(2, 4)]
+complement: parity: False | even pairs of complement: [(0, 3), (2, 5), (2, 7), (3, 7), (4, 6)]
+clique cutsets: [(0, 7), (5, 7), (1, 5, 7)]
+modules (homogeneous sets, 2<=|M|<n): none
+minimal star cutsets: [(0, 7), (5, 7), (1, 6, 7), (0, 1, 6)]
+2-joins of G: [((0, 3, 7), (0,), (7,), (1, 2, 4, 5, 6), (4, 6), (1, 2, 5))]
+2-joins of complement: none
+universal vertex: none | complete join (complement disconnected): False
+simplicial vertices: [2, 3]
+complement box-perfect: True (complement is perfect by Lovasz)
+diameter: 3 | bipartite: False | planar: True
+
+### GCpe^w  (n=8, e=15)
+edges: [(0, 3), (0, 4), (0, 6), (0, 7), (1, 4), (1, 5), (1, 6), (1, 7), (2, 5), (2, 7), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)]
+degrees: {0: 4, 1: 4, 2: 2, 3: 2, 4: 4, 5: 4, 6: 4, 7: 6}
+maximal cliques: [(0, 3, 7), (0, 4, 6), (0, 4, 7), (1, 4, 6), (1, 4, 7), (1, 5, 6), (1, 5, 7), (2, 5, 7)]  omega = 3
+complement: graph6 GzMX_C edges [(0, 1), (0, 2), (0, 5), (1, 2), (1, 3), (2, 3), (2, 4), (2, 6), (3, 4), (3, 5), (3, 6), (4, 5), (6, 7)]
+perfect: True
+chordal: False | co-chordal: False | weakly chordal: True
+holes (len>=5) in G: False | in complement: False | induced C4 in G: True
+comparability: False | co-comparability: False
+parity graph: False | even pairs: [(0, 1), (1, 2), (3, 4), (4, 5), (6, 7)] | odd pairs: []
+complement: parity: False | even pairs of complement: [(0, 3), (1, 6), (2, 5), (2, 7), (3, 7), (4, 6)]
+clique cutsets: [(0, 7), (5, 7), (0, 4, 7), (1, 5, 7)]
+modules (homogeneous sets, 2<=|M|<n): none
+minimal star cutsets: [(0, 7), (5, 7), (1, 6, 7), (4, 6, 7)]
+2-joins of G: none
+2-joins of complement: none
+universal vertex: none | complete join (complement disconnected): False
+simplicial vertices: [2, 3]
+complement box-perfect: True (complement is perfect by Lovasz)
+diameter: 2 | bipartite: False | planar: True
+
+### GCZNNo  (n=8, e=15)
+edges: [(0, 3), (0, 5), (0, 6), (0, 7), (1, 4), (1, 5), (1, 6), (1, 7), (2, 4), (2, 6), (2, 7), (3, 7), (4, 5), (4, 7), (5, 6)]
+degrees: {0: 4, 1: 4, 2: 3, 3: 2, 4: 4, 5: 4, 6: 4, 7: 5}
+maximal cliques: [(0, 3, 7), (0, 5, 6), (1, 4, 5), (1, 4, 7), (1, 5, 6), (2, 4, 7), (2, 6)]  omega = 3
+complement: graph6 GzcooK edges [(0, 1), (0, 2), (0, 4), (1, 2), (1, 3), (2, 3), (2, 5), (3, 4), (3, 5), (3, 6), (4, 6), (5, 7), (6, 7)]
+perfect: True
+chordal: False | co-chordal: False | weakly chordal: False
+holes (len>=5) in G: False | in complement: True | induced C4 in G: True
+comparability: False | co-comparability: False
+parity graph: False | even pairs: [(0, 1), (1, 2)] | odd pairs: []
+complement: parity: False | even pairs of complement: [(0, 3), (2, 4), (3, 7), (5, 6)]
+clique cutsets: [(0, 7)]
+modules (homogeneous sets, 2<=|M|<n): none
+minimal star cutsets: [(0, 7), (1, 5, 6, 7), (1, 4, 6, 7)]
+2-joins of G: [((0, 3, 7), (0,), (7,), (1, 2, 4, 5, 6), (5, 6), (1, 2, 4))]
+2-joins of complement: none
+universal vertex: none | complete join (complement disconnected): False
+simplicial vertices: [3]
+complement box-perfect: True (complement is perfect by Lovasz)
+diameter: 2 | bipartite: False | planar: False
+
+### GCrmt[  (n=8, e=16)
+edges: [(0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (1, 4), (1, 5), (1, 6), (2, 5), (2, 7), (3, 6), (4, 5), (4, 6), (4, 7), (5, 7), (6, 7)]
+degrees: {0: 5, 1: 3, 2: 2, 3: 2, 4: 5, 5: 5, 6: 5, 7: 5}
+maximal cliques: [(0, 3, 6), (0, 4, 5, 7), (0, 4, 6, 7), (1, 4, 5), (1, 4, 6), (2, 5, 7)]  omega = 4
+complement: graph6 GzKPI_ edges [(0, 1), (0, 2), (1, 2), (1, 3), (1, 7), (2, 3), (2, 4), (2, 6), (3, 4), (3, 5), (3, 7), (5, 6)]
+perfect: True
+chordal: False | co-chordal: False | weakly chordal: True
+holes (len>=5) in G: False | in complement: False | induced C4 in G: True
+comparability: False | co-comparability: False
+parity graph: False | even pairs: [(0, 1), (0, 2), (1, 7), (2, 4), (3, 4), (3, 7), (5, 6)] | odd pairs: []
+complement: parity: False | even pairs of complement: [(0, 3), (0, 6), (1, 4), (2, 5), (2, 7), (3, 6), (5, 7)]
+clique cutsets: [(0, 6), (5, 7), (0, 4, 6), (0, 5, 7), (0, 6, 7), (4, 5, 7), (0, 4, 5, 7), (0, 4, 6, 7)]
+modules (homogeneous sets, 2<=|M|<n): none
+minimal star cutsets: [(0, 6), (5, 7), (4, 5, 6), (0, 1, 4, 7)]
+2-joins of G: none
+2-joins of complement: none
+universal vertex: none | complete join (complement disconnected): False
+simplicial vertices: [2, 3]
+complement box-perfect: False (complement is perfect by Lovasz)
+diameter: 3 | bipartite: False | planar: False
+

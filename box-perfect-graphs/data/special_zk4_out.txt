@@ -1,0 +1,6 @@
+Z_4: n=12 e=24 graph6=KhCGGF~is?_I perfect=True face |max minors|=[1, 2]
+    deletions non-box-perfect: []  -> MINIMAL  [597s]
+Z'_4: n=12 e=27 graph6=KhCGGF~~s?_I perfect=True face |max minors|=[1, 2]
+    deletions non-box-perfect: []  -> MINIMAL  [512s]
+Z"_4: n=12 e=27 graph6=KhCGGF~is?ii perfect=False face |max minors|=[1, 2]
+Z'"_4: n=12 e=30 graph6=KhCGGF~~s?ii perfect=True face |max minors|=[1, 2]

@@ -1,0 +1,4 @@
+n=9 minimal non-TU chordal graphs: 3
+   H?bBEn~ edges 18 #maxcliques 6 #simplicial 3 split False degseq [2, 2, 2, 4, 4, 4, 4, 6, 8]
+   H?`enNZ edges 18 #maxcliques 6 #simplicial 3 split False degseq [2, 2, 2, 4, 4, 4, 6, 6, 6]
+   HCOffVf edges 18 #maxcliques 6 #simplicial 3 split False degseq [2, 2, 2, 4, 4, 4, 6, 6, 6]

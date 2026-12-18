@@ -1,0 +1,17 @@
+GCpe^g: min #non-unit columns outside a |det|=2 block (with [A|units] non-equimodular) = 1; A mnTU: True
+    rows [(0, 3, 7), (0, 4, 6), (1, 4, 6), (1, 5, 6), (2, 5, 7)] A-cols [0, 1, 4, 5, 7] units [2, 3] W [6] A = ['10001', '10100', '01100', '01010', '00011']
+GCpe^w: min #non-unit columns outside a |det|=2 block (with [A|units] non-equimodular) = 1; A mnTU: True
+    rows [(0, 3, 7), (0, 4, 6), (1, 4, 6), (1, 5, 6), (2, 5, 7)] A-cols [0, 1, 4, 5, 7] units [2, 3] W [6] A = ['10001', '10100', '01100', '01010', '00011']
+GCZNNo: min #non-unit columns outside a |det|=2 block (with [A|units] non-equimodular) = 1; A mnTU: True
+    rows [(0, 3, 7), (0, 5, 6), (1, 4, 5), (1, 5, 6), (2, 4, 7)] A-cols [0, 1, 4, 6, 7] units [2, 3] W [5] A = ['10001', '10010', '01100', '01010', '00101']
+GCrmt[: min #non-unit columns outside a |det|=2 block (with [A|units] non-equimodular) = 0; A mnTU: False
+    rows [(0, 3, 6), (0, 4, 5, 7), (0, 4, 6, 7), (1, 4, 5), (2, 5, 7)] A-cols [0, 4, 5, 6, 7] units [1, 2, 3] W [] A = ['10010', '11101', '11011', '01100', '00101']
+    proper |det|=2 submatrices of A (row idx, col idx): [((2, 3, 4), (1, 2, 4)), ((0, 2, 3, 4), (0, 1, 2, 4)), ((0, 2, 3, 4), (1, 2, 3, 4))] ... total 3
+GCpe^g even-pair contractions: [((0, 1), "NON-bp, contains ['3-sun']"), ((1, 2), 'box-perfect'), ((6, 7), 'box-perfect')]
+GCpe^w even-pair contractions: [((0, 1), "NON-bp, contains ['3-sun']"), ((1, 2), 'box-perfect'), ((3, 4), 'box-perfect'), ((4, 5), "NON-bp, contains ['3-sun']"), ((6, 7), 'box-perfect')]
+GCZNNo even-pair contractions: [((0, 1), "NON-bp, contains ['3-sun']"), ((1, 2), 'box-perfect')]
+GCrmt[ even-pair contractions: [((0, 1), 'box-perfect'), ((0, 2), 'box-perfect'), ((1, 7), 'box-perfect'), ((2, 4), 'box-perfect'), ((3, 4), 'box-perfect'), ((3, 7), 'box-perfect'), ((5, 6), "NON-bp, contains ['co3sun+dom']")]
+GCpe^g complement GzMX_S box-perfect: True 
+GCpe^w complement GzMX_C box-perfect: True 
+GCZNNo complement GzcooK box-perfect: True 
+GCrmt[ complement GzKPI_ box-perfect: False contains ['3-sun']
