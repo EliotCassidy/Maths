@@ -743,3 +743,34 @@ grows in the reduction. In particular the K₄-free case remains open.
 for exact comparisons of the two verifiers and forced sets, face tests,
 oracle checks, and exhaustive and random formula tests. The proof and
 regressions were developed with AI assistance.
+
+## 22. Hardness with four triangles (2026-12-19)
+
+**[PROVED]** Theorem 10.6 resolves the bounded clique question from §21.
+For perfect graphs the complexity changes from trivial at clique bound
+two to coNP-complete at three. Detecting a clean odd clique cycle is
+NP-complete even without taking an induced subgraph. Lemma 10.7 gives
+two sharp thresholds within the K₄-free class. Any obstruction needs at
+least four triangles and no vertex can meet all its triangles. The hard
+graphs have four triangles and deleting two vertices makes them bipartite.
+
+The construction replaces the large clique by two bipartite chains.
+Triangle cst must be missed by a transversal. This forces p and q, and
+q forbids the right vertices of the variable chain. Alternation changes
+at the row abr. Before that row the path is confined to the clause chain,
+and afterwards it cannot revisit any of its junctions. Conflict edges
+must be a matching. Allowing a common endpoint for occurrences of one
+sign failed on the formula consisting of all four binary clauses on two
+variables. This is now a regression case.
+
+The second converse proof uses only a tight odd cycle and the face
+criterion. If cst were also tight, two row differences identify p with t
+and q with s. Clearing the resulting sparse columns gives bipartite
+incidence rows and hence a TU basis. Corollary 10.8 identifies all
+minimal induced obstruction supports from the satisfying choices.
+
+**[COMPUTED]** See [the report](data/k4_hard_REPORT.md) for path checks
+on 1,870 formula instances, SAT checks, face tests and comparisons with
+the census. The proof and tests were developed with AI assistance.
+**[OPEN]** Does hardness persist at bounded maximum degree? Only q has
+unbounded degree in the reduction.

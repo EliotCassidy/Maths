@@ -114,5 +114,5 @@ All 100 are nonminimal as expected from the construction.
 **[PROVED]** [Section 10](recognition_REPORT.md) now distinguishes
 polynomial verification of a proposed pair from NP-complete detection
 in a perfect graph. Theorem 10.2 computes the forced set of each pair
-without enumerating maximal cliques. The complexity for bounded clique
-number and the unrestricted split question remain **[OPEN]**.
+without enumerating maximal cliques. Theorem 10.6 gives [hardness at clique
+number three](k4_hard_REPORT.md). Unrestricted splits remain **[OPEN]**.

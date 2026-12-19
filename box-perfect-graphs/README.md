@@ -11,10 +11,17 @@
 **[PROVED]** [Section 10](paper/main.pdf) characterises the incidence
 graphs and gives a polynomial test for a supplied pair on a perfect
 graph. Finding a pair is NP-complete even on a class of weakly chordal
-graphs. Recognising box-perfection is coNP-complete. The fixed clique
-bound case remains open. See the [proof guide and tests](data/recognition_REPORT.md).
+graphs. Recognising box-perfection is coNP-complete. See the
+[proof guide and tests](data/recognition_REPORT.md).
+
+**[PROVED]** A separate reduction in §10.4 shows coNP-completeness on
+K₄-free perfect graphs with just four triangles. At most three triangles
+guarantee box-perfection in this class. See the
+[K₄-free proof guide and checks](data/k4_hard_REPORT.md).
 
 ```sh
+python3 code/k4_hard.py 'EyuG' 'FxVD?'   # K4-free graph6 examples
+python3 code/k4_hard_check.py            # four-triangle reduction tests
 python3 code/ear_conflicts.py        # examples with a matching outside a clique
 python3 code/incidence_check.py      # realisation, verification and forced sets
 python3 code/ear_conflicts_check.py  # host characterisation and 3-SAT reduction

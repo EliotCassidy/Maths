@@ -1,6 +1,6 @@
 # Incidence graphs, verification and the complexity of recognition
 
-See [Section 10 of the paper](../paper/main.pdf), pp. 26–31, and the
+See [Sections 10.1–10.3 of the paper](../paper/main.pdf), pp. 26–31, and the
 [proofs in TeX](../paper/main.tex). The terminology is from
 [Definition 9.8](intrinsic_REPORT.md). The complexity statements concern
 graphs of unbounded clique number. The proofs are research drafts.
@@ -85,9 +85,11 @@ in advance. That length grows with the input. The number of maximal
 cliques of H is at most 1 + |E(J)| + |M|. The coNP upper bound for
 box-perfection also appears in [Ding, Zang and Zhao, Theorem 1.5](../papers/1608.04572v2.pdf).
 
-**[OPEN]** The reduction uses an unbounded core clique. It leaves detection
-on perfect graphs with a fixed clique bound, in particular K₄-free graphs,
-unresolved. It does not show hardness for a single constant cycle length.
+**[PROVED]** The reduction here uses an unbounded core clique.
+[Section 10.4](k4_hard_REPORT.md) gives a different reduction for K₄-free
+perfect graphs. The specified cycle length above is allowed to grow.
+For a constant length in the K₄-free class, enumerating all candidate
+cycles and testing them is polynomial.
 
 ## [COMPUTED] Reproduction
 

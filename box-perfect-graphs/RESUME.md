@@ -6,7 +6,7 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–21), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–22), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
@@ -69,6 +69,17 @@ Start with `notebook.md` (the full research log, §0–21), then `paper/main.pdf
    - [COMPUTED] Run `python3 code/incidence_check.py` and
      `python3 code/ear_conflicts_check.py` for the regression suites.
 
+9. **K₄-free recognition [PROVED]** (paper §10.4, pp. 31–34,
+   [proof guide and tests](data/k4_hard_REPORT.md)).
+   - Theorem 10.6 gives coNP-completeness on K₄-free perfect graphs with
+     four triangles and NP-completeness of clean odd clique cycle detection,
+     in the graph or in an induced subgraph. Only q has unbounded degree.
+   - Lemma 10.7 shows that fewer than four triangles or a common vertex
+     of all triangles guarantees box-perfection in this class. Corollary
+     10.8 describes all minimal obstruction supports in the reduction.
+   - [COMPUTED] Run `python3 code/k4_hard.py 'EyuG' 'FxVD?'` for examples
+     and `python3 code/k4_hard_check.py` for the checks.
+
 ## Computed data (`data/`)
 - **Minimal non-box-perfect graphs.**
   - Counts 1, 1, 9, 27 for n = 6..9: `census_8.txt`, `cens9_minimal9.txt`;
@@ -82,11 +93,10 @@ Start with `notebook.md` (the full research log, §0–21), then `paper/main.pdf
   vertices. The ten-vertex graph in Theorem 9.2 lies outside those lists.
 
 ## Open threads (next steps)
-1. **K₄-free [OPEN].** Polynomial-time detection of a clean odd clique cycle in
-   some induced subgraph, the n = 11 census and whether duplicate columns can occur
+1. **K₄-free [OPEN].** Hardness at bounded maximum degree, the n = 11
+   census and whether duplicate columns can occur
    in a maximal bad face of a minimal obstruction.
-2. **General structure [OPEN].** Determine the complexity of detection for
-   each fixed clique bound. Investigate uniqueness of the bad face,
+2. **General structure [OPEN].** Investigate uniqueness of the bad face,
    bounds on non-unit columns, and weaker versions allowing arbitrary splits.
 3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;
    find the explicit list (odd suns, S̄₃⁺, tree-house graphs; Caoduro–Neuwohner–Paat

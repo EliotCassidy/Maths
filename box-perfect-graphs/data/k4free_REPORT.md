@@ -37,6 +37,10 @@ hypergraphs with edges of size ≤ 3. **[COMPUTED]** means an exact computer che
 5. **Theorem K [PROVED].** A K4-free perfect graph is box-perfect iff no induced subgraph has a clean odd clique
    cycle. See §2 for ⇒ and the proof in paper §8 for ⇐.
 
+6. **Recognition [PROVED].** [Theorem 10.6 and checks](k4_hard_REPORT.md)
+   show coNP-completeness even with exactly four triangles. At most three triangles
+   suffice for box-perfection. A common vertex of all triangles also suffices.
+
 ## 1. Census (step 1) [COMPUTED]
 
 **Method** (`k4f_census.py`, `k4f_census10.py`, `k4f_lib.py`).
