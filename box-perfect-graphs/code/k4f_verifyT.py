@@ -2,8 +2,9 @@
 Class T: no edge of a hole lies in a triangle.  Claim: for G in T,  box-perfect <=> 3-sun-free <=> B_G TU.
 Box-perfection status comes from the census (k4f_good_<n>.txt for n<=9, k4f_c10_*.progress for n=10)."""
 import itertools, subprocess, sys, os
+from pathlib import Path
 from k4f_lib import *
-DATA = "/home/user/research/data"
+DATA = str(Path(__file__).resolve().parents[1] / "data")
 
 
 def comp_reach(n, adj, a, b, banned):

@@ -2,12 +2,13 @@
 Output: ../data/k4f_classify_out.txt (one block per graph) and a summary."""
 import itertools, sys, json
 import numpy as np, networkx as nx
+from pathlib import Path
 from k4f_lib import *
 from k4f_clean import clean_cycles
 from k4f_verifyT import in_T
 from k4f_analyze import holes
 from mntu import is_perfect
-DATA = "/home/user/research/data"
+DATA = str(Path(__file__).resolve().parents[1] / "data")
 
 OBS = [l.split()[0] for f in ("cens9_small_obs.txt", "cens9_minimal9.txt") for l in open("%s/%s" % (DATA, f)) if l.strip()]
 OBS_C = set(canon_batch(OBS))

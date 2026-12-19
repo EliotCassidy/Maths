@@ -8,9 +8,10 @@ A graph is a candidate iff all its vertex-deleted subgraphs are good.  Candidate
 clique matrix TU (Cameron) -> good; otherwise exact test of clique-equality faces (k4f_lib.bad_clique_faces).
 """
 import sys, os, time, subprocess
+from pathlib import Path
 from k4f_lib import *
 
-DATA = "/home/user/research/data"
+DATA = str(Path(__file__).resolve().parents[1] / "data")
 
 
 def level(m, good_prev, connected_only=False, res=None, mod=None, log=None):

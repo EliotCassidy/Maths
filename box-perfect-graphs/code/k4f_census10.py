@@ -2,8 +2,9 @@
 usage: python3 k4f_census10.py N res mod
 Writes ../data/k4f_c<N>_<res>.progress (one line per processed candidate: g6 status) so it can resume."""
 import sys, os, time, subprocess
+from pathlib import Path
 from k4f_lib import *
-DATA = "/home/user/research/data"
+DATA = str(Path(__file__).resolve().parents[1] / "data")
 N, res, mod = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 good_prev = set(open(os.path.join(DATA, "k4f_good_%d.txt" % (N - 1))).read().split())
 prog = os.path.join(DATA, "k4f_c%d_%d.progress" % (N, res))

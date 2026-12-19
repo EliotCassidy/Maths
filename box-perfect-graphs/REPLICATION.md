@@ -1,0 +1,77 @@
+# Reproducing the enumerations
+
+Work in a fresh copy of the archived project. Some original scripts write into
+`data/`, cache intermediate levels, or resume a previous search. Keep the
+distributed files for comparison. The census labels depend on the version of
+nauty. Regenerate all lower levels with the same version if labels differ.
+
+## Checks on archived data
+
+From `box-perfect-graphs/`, with Python 3, NetworkX and a C++17 compiler, run
+
+```sh
+sh audit/check.sh
+sh audit/second/check.sh
+python3 code/audit/pools.py
+```
+
+The first command regenerates the doubly ordered matrices through order
+eight, classifies them by exhaustive row permutations and sorted columns,
+and checks the original graph lists and small reduction examples. See
+[audit](audit/README.md) for the scope of each test. The second runs the
+[second suite](audit/second/README.md). Neither regenerates all graphs.
+
+The third compares graph6 encodings by exact graph isomorphism. The first
+pool consists of 11 entries through order eight, 27 of order nine, 80
+K₄-free entries of order ten and seven chordal entries of order ten.
+The second comprises 38 small entries, 86 K₄-free entries, twelve further
+test cases and J. It contains 115 singleton classes and 11 classes occurring
+twice. The two pools share 118 isomorphism classes.
+
+## Generators
+
+For the original programs change to `code/`. Install NumPy, SymPy, SciPy,
+NetworkX and python-sat. Put nauty's `geng` and `labelg` on PATH under
+the names `nauty-geng` and `nauty-labelg`. The quiet option suppresses
+diagnostics and the connectivity option restricts the final level.
+Use a scratch data directory in the copied project for regenerated files.
+
+* Through seven vertices use the NetworkX graph atlas. For order eight
+  `python3 census8.py` calls `nauty-geng -c -q 8`. The archived inputs
+  for order nine include `data/census_8.txt`. Run `python3 cens9_levels.py`
+  to generate all lower levels with `nauty-geng -q k` for k from 2 to 8
+  and the connected top level with `nauty-geng -c -q 9`. For each i in
+  {0,1} run `python3 cens9_run.py i 2` with that digit substituted.
+  The two candidate slices together give the [nine-vertex list](data/census9_REPORT.md).
+* For K₄-free perfect graphs, `python3 k4f_census.py 10` uses
+  `nauty-geng -kPq k` below the last level and adds `-c` at the last
+  level. To regenerate from scratch start without the cached
+  `k4f_good_*.txt`. The resumable top-level alternative uses those
+  caches through nine. Run `python3 k4f_census10.py i 2` for i in {0,1}
+  with no existing progress files. It calls `nauty-geng -ckPq 10 i/2`.
+  Collect the first fields of records ending in BAD in both progress files.
+  Compare with the [K₄-free census](data/k4free_REPORT.md) up to isomorphism.
+* For chordal inputs use `python3 chordal_minimal.py n` for orders 6–9.
+  One can regenerate the connected chordal inputs of order nine by filtering
+  `nauty-geng -c -q 9` with `networkx.is_chordal` after graph6 decoding.
+  The supplied file has 11,911 graphs. Run
+  `python3 gen_minimal_chordal.py 10 ../data/chordal_conn_9.txt 2`.
+  This extends each of the 10,043 TU parents at each nonempty nonmaximal
+  clique, tests deletions, and deduplicates with `nauty-labelg -q`.
+  The original screening program uses floating-point determinants with
+  cutoff 1.5. The checks on the stored witnesses do not by themselves
+  certify exhaustiveness of that search.
+
+## Recorded times
+
+These are elapsed times from the original logs. The graph timings cover
+the candidate loops, excluding input generation. Neither total CPU time
+nor machine specifications were recorded for all runs.
+
+| Stage | Seconds | Logs under data/ |
+|---|---:|---|
+| Order nine, slices 0 and 1 | 2744 and 2713 | cens9_run_0.log, cens9_run_1.log |
+| K₄-free order ten, slices 0 and 1 | 7455 and 7957 | k4f_c10_0.out, k4f_c10_1.out |
+| Order-eight doubly ordered matrices | 675.846 | enum8.log |
+
+The chordal parent log `gen10.log` records counts only.

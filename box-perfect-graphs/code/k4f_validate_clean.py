@@ -1,9 +1,10 @@
 """(a) Sanity check of the Odd Cycle Face Lemma: box-perfect graphs (census, n<=8 all, n=9 sample) have no clean odd
 clique cycle.  (b) Which minimal obstructions (file of g6) have a clean odd clique cycle."""
 import sys, random
+from pathlib import Path
 from k4f_lib import *
 from k4f_clean import clean_cycles
-DATA = "/home/user/research/data"
+DATA = str(Path(__file__).resolve().parents[1] / "data")
 mode = sys.argv[1]
 if mode == "lemma":
     tot = 0; bad = 0
