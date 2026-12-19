@@ -1,10 +1,20 @@
-# Minimally non-TU matrices → faces of stable set polytopes of perfect graphs
+# Characterisation and recognition complexity of box-perfect graphs
 
 * `notebook.md` — research notebook: formalisation, all theorems with proofs, failed
   approaches, computational log. **Start here.**
-* `paper/main.tex`, `paper/main.pdf` — paper draft.
+* [Preprint](paper/main.pdf) by Eliot Cassidy, Université Paris Dauphine–PSL. [LaTeX source](paper/main.tex) and [BibTeX database](paper/references.bib).
 * `code/` — reproducible experiments (Python 3 + gcc; `pip install numpy sympy networkx python-sat scipy`).
 * `data/` — enumerated matrices and results.
+
+## Building the preprint
+
+From `paper/`, run `tectonic --keep-intermediates main.tex` to regenerate the PDF
+and `main.bbl`. The three illustrations use TikZ. No external graphics or
+shell escape are required. The source archive can be rebuilt in the same directory.
+
+```sh
+zip box-perfect-arxiv.zip main.tex references.bib main.bbl figures/j.tex figures/contraction.tex figures/forks.tex
+```
 
 ## Recognition and admissible pairs
 

@@ -1,0 +1,40 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+  % A connector is two edges. The edge next to the terminal is matched.
+  \newcommand{\connector}[2]{%
+    \path (#1) -- coordinate[midway] (mid) (#2);
+    \draw[emphatic] (#1) -- (mid);
+    \draw (mid) -- (#2);
+    \node[junction] at (mid) {};
+  }
+  \newcommand{\innerpath}[3]{%
+    \draw (#1) -- node[above=1pt] {#3} (#2);
+  }
+  \foreach \id/\x/\y in {u/0/0,v/5.8/0,a/1.25/1.1,b/4.55/1.1,c/1.25/-1.1,d/4.55/-1.1,
+     U/7.1/0,V/14.65/0,A/8.35/1.1,B/13.4/1.1,C/8.35/-.8,D/13.4/-.8,
+     E/9.55/-.22,F/12.2/-.22,G/9.55/-1.55,H/12.2/-1.55}
+    \coordinate (\id) at (\x,\y);
+  \foreach \i/\j in {u/a,u/c,v/b,v/d,U/A,U/C,V/B,V/D,C/E,C/G,D/F,D/H}
+    {\connector{\i}{\j}}
+  \innerpath{a}{b}{true, $2b+4$}
+  \innerpath{c}{d}{false, $2b+4$}
+  \innerpath{A}{B}{literal 1, $8$}
+  \innerpath{E}{F}{literal 2, $4$}
+  \innerpath{G}{H}{literal 3, $4$}
+  \foreach \id in {a,b,c,d,A,B,E,F,G,H} \node[junction] at (\id) {};
+  \foreach \id in {u,v,U,V,C,D} \node[junction,fill=accent,draw=accent,minimum size=5.5pt] at (\id) {};
+  \foreach \i/\j in {u/v,U/V}{
+    \node[left=1pt] at (\i) {$u$};
+    \node[right=1pt] at (\j) {$v$};
+  }
+  \node at (2.9,-2.16) {\textbf{(a)} Variable fork};
+  \node at (10.875,-2.16) {\textbf{(b)} Clause fork};
+\end{tikzpicture}
+\caption{Forks in the reduction of Theorem~\ref{thm:hard}. Each labelled
+horizontal segment represents a path of the indicated length. Each sloping
+connector has two edges. At each filled vertex the two thick edges form a
+pair in $M$. The pairs linking a literal to the assignment that makes it
+false are omitted.}
+\label{fig:forks}
+\end{figure}

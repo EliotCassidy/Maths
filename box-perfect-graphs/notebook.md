@@ -774,3 +774,20 @@ on 1,870 formula instances, SAT checks, face tests and comparisons with
 the census. The proof and tests were developed with AI assistance.
 **[OPEN]** Does hardness persist at bounded maximum degree? Only q has
 unbounded degree in the reduction.
+
+## 23. Preprint preparation
+
+The [preprint](paper/main.pdf) now carries the title *Characterisation and
+recognition complexity of box-perfect graphs* and the author affiliation
+Université Paris Dauphine–PSL. The introduction gives a roadmap. The three
+TikZ figures illustrate Theorem 9.2, Proposition 9.11 and Theorem 10.5.
+Section 12 retains the bounded-degree problem. The final unnumbered section
+consolidates the disclosures of AI assistance.
+
+The typesetting comparison with the preceding source covered 52 formal
+statements and 46 proofs, including the extended construction in the proof
+of Theorem 10.6. It allowed for heading changes, incidence-vector notation
+and typesetting. All numbered results kept their numbers. The six-file
+source archive rebuilt offline with Tectonic and BibTeX, with matching
+renderings on all 36 pages. These checks concern preservation and layout.
+The mathematical results have not undergone independent peer review here.

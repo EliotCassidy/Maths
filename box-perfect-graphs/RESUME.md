@@ -6,7 +6,8 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–22), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–23), then the [preprint](paper/main.pdf).
+The [build instructions](README.md#building-the-preprint) cover BibTeX and the three TikZ inputs.
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:

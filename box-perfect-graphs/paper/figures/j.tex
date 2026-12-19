@@ -1,0 +1,29 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+  % Each edge of J is listed once.
+  \foreach \i/\x/\y in {0/-3.2/2.1,1/-3.2/-2,2/.85/-2,3/3.2/2.1,4/.95/-.05,
+                        5/-.05/1.35,6/-2.38/.05,7/3.2/-2,8/1.48/1.18,9/-1.1/.05}
+    \coordinate (v\i) at (\x,\y);
+  \foreach \i/\j in {0/1,0/3,0/4,0/5,0/6,0/9,1/2,1/4,1/6,1/9,2/3,2/7,2/9,
+                     3/4,3/5,3/7,3/8,4/5,4/8,4/9,5/9,6/9}
+    \draw (v\i) -- (v\j);
+  \foreach \i in {0,...,4} \node[markvertex] at (v\i) {$\i$};
+  \foreach \i in {5,...,9} \node[vertex] at (v\i) {$\i$};
+  \node at (0,-2.94) {\textbf{(a)} The graph $J$};
+  \begin{scope}[shift={(8,-.12)}]
+    \foreach \i/\q in {0/1,1/4,2/5,3/6,4/3}{
+      \node[markvertex] (m\i) at ({126+72*\i}:2.22) {$\i$};
+      \node[clique] (q\i) at ({162+72*\i}:2.22) {$Q_{\q}$};
+    }
+    \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}
+      \draw (m\i) -- (q\i) -- (m\j);
+    \node at (0,-2.82) {\textbf{(b)} Incidences on $I\times C$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The counterexample of Theorem~\ref{thm:ten}. Filled circles indicate
+the vertices in $C=\{0,1,2,3,4\}$. Restricting the clique matrix to these
+columns and the rows indexed by $I=\{1,3,4,5,6\}$ gives the incidence cycle
+on the right.}
+\label{fig:j}
+\end{figure}

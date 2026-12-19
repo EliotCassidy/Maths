@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[graph]
+  \foreach \s/\p in {0/L,8/R}{
+    \begin{scope}[xshift=\s cm]
+      \foreach \i/\x/\y in {a/0/1.8,b/-1.2/0,c/1.2/0,u/-2.25/1.6,v/2.25/1.6}
+        \node[vertex] (\p\i) at (\x,\y) {$\i$};
+      \foreach \i/\j in {a/b,b/c,c/a,a/u,b/u,a/v,c/v}
+        \draw (\p\i) -- (\p\j);
+    \end{scope}
+  }
+  \node[markvertex] (x) at (-1.2,-1.55) {$x$};
+  \node[markvertex] (y) at (1.2,-1.55) {$y$};
+  \draw (Lb) -- (x) (y) -- (Lc);
+  \draw[emphatic] (x) -- (y);
+  \draw[-{Stealth[length=2.3mm]},line width=.85pt] (2.9,0) -- node[above] {contract $xy$} (5.1,0);
+  \node[markvertex] (z) at (8,-1.55) {$z$};
+  \draw (Rb) -- (z) -- (Rc);
+\end{tikzpicture}
+\caption{A single contraction in Proposition~\ref{prop:contraction}.
+The edge $bc$ remains in both graphs. Identifying $x$ and $y$ gives
+a third ear $z$ on the central triangle, producing the $3$-sun.}
+\label{fig:contraction}
+\end{figure}
