@@ -6,6 +6,20 @@
 * `code/` — reproducible experiments (Python 3 + gcc; `pip install numpy sympy networkx python-sat scipy`).
 * `data/` — enumerated matrices and results.
 
+## Recognition and admissible pairs
+
+**[PROVED]** [Section 10](paper/main.pdf) characterises the incidence
+graphs and gives a polynomial test for a supplied pair on a perfect
+graph. Finding a pair is NP-complete even on a class of weakly chordal
+graphs. Recognising box-perfection is coNP-complete. The fixed clique
+bound case remains open. See the [proof guide and tests](data/recognition_REPORT.md).
+
+```sh
+python3 code/ear_conflicts.py        # examples with a matching outside a clique
+python3 code/incidence_check.py      # realisation, verification and forced sets
+python3 code/ear_conflicts_check.py  # host characterisation and 3-SAT reduction
+```
+
 ## General perfect graphs
 
 **[PROVED]** [Paper Section 9](paper/main.pdf) gives a parity characterisation

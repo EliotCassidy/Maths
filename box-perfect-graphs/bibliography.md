@@ -43,3 +43,14 @@ full: refs 1–5 above, plus the AI-methods papers listed in `ai_methods.md`.
 Searches on 2026-12-18 (Google-type web search, several phrasings) found no publication
 that defines or determines the quantity r(A) in this question. The question appears open
 in the literature, but full texts (including the proposal itself) could not be read.
+
+## Recognition complexity (paper §10)
+
+* [V] M. Grötschel, L. Lovász and A. Schrijver,
+  [Polynomial algorithms for perfect graphs](https://www.zib.de/userpage/groetschel/pubnew/paper/groetschellovaszschrijver1984b.pdf),
+  Annals of Discrete Mathematics 21 (1984), 325–356. Section 6 gives
+  the polynomial weighted stable-set algorithm used in Theorem 10.2.
+* [V] R. M. Karp,
+  [Reducibility among combinatorial problems](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf),
+  Complexity of Computer Computations (1972), 85–103. Problem 11 and
+  the reduction from SAT concern clauses of at most three literals.

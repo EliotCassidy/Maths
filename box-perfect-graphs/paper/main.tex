@@ -23,11 +23,13 @@
 \maketitle
 
 \begin{abstract}
+\textbf{Recognition [PROVED].} Recognising box-perfect graphs is coNP-complete even for weakly chordal graphs consisting of a clique and a matching with possible isolated vertices outside the clique. Verifying a proposed parity pair in a perfect graph is polynomial.
+
 \textbf{All graphs [PROVED].} We characterise box-perfection by excluding odd holes, odd antiholes and a configuration of cliques and stable transversals with an incidence count modulo four. Forced vertices give an intrinsic test for minimality. A single contraction can destroy box-perfection. We use a normal form for maximal bad faces at arbitrary clique number. We also give a ten-vertex minimal obstruction outside the proposed list of unit extensions witnessing bad faces, unfoldings, splits satisfying the Split Lemma and complements with a universal vertex added.
 
 \textbf{$K_4$-free graphs [PROVED].} A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle. More precisely, every maximal bad full-support face of the stable set polytope has exactly the cliques of such a cycle as its tight maximal cliques. We prove this by projecting the clique vectors onto the support of a bad elementary direction and comparing the normals of the resulting facets.
 
-\textbf{Main result.} A chordal graph is box-perfect if and only if its maximal-clique matrix is totally unimodular. So box-perfect chordal graphs are characterised by forbidding the minimal chordal graphs with non-TU clique matrix, and they can be recognised in polynomial time. This extends the Ding--Zang--Zhao theorem for split graphs. For chordal graphs with $\omega\le3$ the only forbidden induced subgraph is the $3$-sun. The proof rests on a new theorem on exact covers by subtrees of a tree.
+\textbf{Chordal graphs [PROVED].} A chordal graph is box-perfect if and only if its maximal-clique matrix is totally unimodular. So box-perfect chordal graphs are characterised by forbidding the minimal chordal graphs with non-TU clique matrix, and they can be recognised in polynomial time. This extends the Ding--Zang--Zhao theorem for split graphs. For chordal graphs with $\omega\le3$ the only forbidden induced subgraph is the $3$-sun. The proof rests on a new theorem on exact covers by subtrees of a tree.
 
 
 A question raised in a LAMSADE PhD proposal on box-perfect graphs asks: \emph{given a minimally non-totally unimodular matrix, what is the minimum number of unit vectors to be added as new columns to obtain a matrix describing a face of the stable set polytope of some perfect graph?}
@@ -817,6 +819,126 @@ In a putative admissible pair using maximal cliques neither ear can be marked, s
 \paragraph{Checks [COMPUTED].}
 The script \texttt{intrinsic\_check.py} compares Theorem~\ref{thm:forced} for every vertex subset against exact bad-face supports on the perfect graphs of the NetworkX atlas, the $125$ pooled census entries and $100$ random perfect extensions. It also checks all sixteen completions of the example and the single contraction. See \texttt{data/intrinsic\_REPORT.md} for counts and methods. The arguments and checks in this subsection and the preceding one were developed with AI assistance.
 
+\section{Incidence graphs and the complexity of recognition [PROVED]}\label{sec:complex}
+
+The abstract incidence graphs have a short description. Verifying a proposed pair in a perfect graph is also polynomial, even when there are exponentially many maximal cliques. Finding a pair is NP-hard even if we prescribe a single cycle as its incidence graph and the host has only linearly many maximal cliques. The hardness proof below uses a direct reduction from 3-SAT and a face analysis independent of the normal form in Section~\ref{sec:census9}.
+
+\subsection{Realisation and verification}
+
+\begin{theorem}[All possible incidence graphs]\label{thm:incidence}
+Label the clique side $1,\ldots,k$ with $k\ge3$. The possible marked neighbourhoods, listed with repetitions, are exactly the nonempty even subsets $N_1,\ldots,N_m$ of $[k]$ such that
+\[
+  \mathop{\triangle}_{j=1}^m N_j=\varnothing,\qquad
+  \sum_j |N_j|\equiv 2\pmod4,\qquad
+  \operatorname{rank}_{\mathbb F_2}[\chi(N_1)\ \cdots\ \chi(N_m)]=k-1 .
+\]
+Every such list occurs with maximal cliques in a split graph on $m+k$ vertices. This describes admissible pairs in general, without requiring the host to be minimal.
+\end{theorem}
+\begin{proof}
+The even columns lie in the even-weight hyperplane. Spanning it says precisely that the only binary row dependencies are zero and the full sum. Thus the rank condition is the proper-subfamily condition, and no row vanishes. The first equation makes all row degrees even. Since the columns sum to zero, $m\ge k$.
+
+Make the $m$ marks a clique. Add $k$ independent vertices $a_i$, joining $a_i$ to mark $j$ exactly when $i\in N_j$. Select the maximal cliques consisting of $a_i$ and its neighbours. All the $a_i$ together form a stable transversal. For each mark $j$, replace the $a_i$ with $i\in N_j$ by $j$ to get another. These transversals cover the graph. Every maximal clique is a selected row or the whole marked clique, and the latter is missed by the first transversal. Thus the pair is admissible by the reduced tests of Theorem~\ref{thm:forced}. The construction is split, hence perfect.
+\end{proof}
+
+Equivalently, start with any binary basis of the even-weight hyperplane, append any number of nonzero even columns, and append their total symmetric difference as the last column. Discard zero last columns and totals other than two modulo four. If all marks have degree two, suppressing them gives exactly the connected loopless Eulerian multigraphs with an odd number of edges on $k\ge3$ vertices. Indeed, the row dependencies then correspond to unions of components. Requiring degree two on both sides leaves the cycles of length $2\bmod 4$.
+
+\begin{theorem}[Polynomial verification]\label{thm:verify}
+Let $(C,\mathcal R)$ be a parity pair in a perfect graph. It is admissible exactly when $C$ is the symmetric difference of an even number of stable transversals of $\mathcal R$. At most $n+1$ transversals suffice. Admissibility can be decided with at most $2n+1$ maximum-weight stable-set calls and polynomial additional bit complexity. The entire forced set can be computed with at most $(n-|C|+1)(2n+1)$ calls.
+\end{theorem}
+\begin{proof}
+If an odd clique met all the indicated transversals, it would meet each exactly once. Counting modulo two contradicts oddness. Conversely let $\mathcal T$ be all stable transversals. If empty, reject. Otherwise they give the vertices of the face $F$ obtained by tightening $\mathcal R$. Let $d=\dim F$ and let $U$ be their union. Admissibility implies $C\subseteq U$ and every tight clique meets $C$ evenly. On $G[U]$ the face has full support. By Lemma~\ref{lem:flag} there are $|U|-d$ independent tight rows modulo two and $d+1$ affinely independent stable points modulo two. Adding the missing coordinate rows gives $n-d$ independent equations. Thus the span modulo two of all differences of transversals equals the binary kernel of these rows, and contains $\chi(C)$. Expressing it in the differences from the initial point of that affine basis gives the assertion.
+
+For the algorithm give a vertex weight equal to its number of memberships in $\mathcal R$. The optimum is $|\mathcal R|$ exactly when $\mathcal T$ is nonempty. Optimise any integer objective $h$ over $\mathcal T$ by multiplying the initial weights by $1+\|h\|_1$ and adding $h$. Negative weights can be handled by deleting the corresponding vertices. These calls are polynomial by~\cite[Section~6]{GLS84}.
+
+Fix one optimal point $s$. Maintain two initially zero rational spaces $D$ and $Z$. The space $D$ is spanned by differences of transversals from $s$, and $Z$ consists of objectives already proved constant on $\mathcal T$. In particular $Z\subseteq D^\perp$. While $\dim D+\dim Z<n$, choose $h$ from a basis of $D^\perp$ outside $Z$, clear denominators and optimise both signs over $\mathcal T$. If either optimum is attained at a point $t$ with $h\cdot(t-s)\ne0$, adjoin $t-s$ to $D$. Otherwise adjoin $h$ to $Z$. The dimension sum increases by one each time. At termination $D$ is the direction space, since it is contained in that space and its orthogonal complement consists of constant objectives. The initial call and at most two per step give the stated bound. Compute the candidate basis from the $0,\pm1$ differences alone, so elimination and clearing denominators require only polynomially many bits.
+
+Simply reducing an arbitrary rational basis modulo two can lose rank. Instead, while the integral difference rows are dependent modulo two, replace one row of a nonempty binary dependence by half the sum of its participating rows. The new row is integral, remains in the direction space and halves any fixed nonzero full-row minor in absolute value. Initially its magnitude is at most $n^{n/2}$, so there are $O(n\log n)$ steps. Each increases bit lengths by at most $O(\log n)$. The final rows reduce to $d$ independent vectors annihilated by all tight equations. They therefore span exactly the binary kernel identified above, even when the pair is inadmissible. Test membership of $\chi(C)$ by binary elimination.
+
+For the forced set, all marks are forced. For each $v\notin C$, repeat the test restricting the transversals to those avoiding $v$, which can be done by assigning $v$ weight $-1$ on every call. This restriction gives the additional face equation $x_v=0$. The same binary criterion applies because the argument uses no size bound on the new support. If the restricted family is empty or fails the membership test, some odd clique cannot be avoided together with $v$. This is precisely $v\in D(C,\mathcal R)$.
+\end{proof}
+
+\subsection{A clique with a matching outside it}
+
+Let $J$ be a simple graph with vertex set $X$ and let $M$ be a matching on the set $E(J)$. The two edges in a matched pair may share an endpoint in $J$. A set of edges is \emph{compatible} if it contains no matched pair. Construct $H(J,M)$ by making $X$ a clique and placing one vertex $a_e$ outside it for each edge $e$ of $J$. Join $a_e$ to the two endpoints of $e$ and join $a_e$ to $a_f$ precisely for $\{e,f\}\in M$.
+
+These hosts are weakly chordal. An induced cycle of length at least five could contain at most two core vertices, necessarily consecutive if both occur, leaving three consecutive outside vertices, impossible. In an antihole of length $\ell\ge5$ at most $\lfloor\ell/2\rfloor$ vertices can be in the core. For $\ell\ge7$ at least four must be outside. Four outside vertices would induce minimum degree at least two in the complementary cycle, impossible on a proper subset. The five-antihole is a five-hole. For $\ell=6$ the only remaining case has three core vertices alternating around the complementary cycle, leaving an outside triangle in the host. This too is impossible. In particular $H(J,M)$ is perfect by~\cite{SPGT}.
+
+\begin{theorem}[Cycles and claws]\label{thm:ears}
+$H(J,M)$ is non-box-perfect exactly when $J$ contains a compatible odd cycle or a compatible set of three edges at a common vertex. The edges need not induce the cycle or claw in $J$.
+\end{theorem}
+\begin{proof}
+A compatible odd cycle gives an induced odd sun on its vertices and their corresponding outside vertices. Mark the cycle vertices and take its ear triangles. This is the split construction of Theorem~\ref{thm:incidence}. A compatible claw gives a four-vertex clique and three independent ears on the three edges of the claw. Mark the four vertices and select the core and the three ear triangles. The four traces have total size ten and the three edge traces are independent with sum the full core modulo two. Each choice of one core vertex together with all ears missing it gives a stable transversal. These cover the graph and every maximal clique has even trace. Thus both induced graphs are obstructions by Theorem~\ref{thm:forced}. Alternatively, their tight clique matrices have maximal minors of magnitudes one and two, using the ear columns and the marked block. For the claw the marked determinant has magnitude two by subtracting the three edge rows from the core row. The displayed transversals affinely span the equalities in both cases.
+
+For the converse assume neither configuration exists. We give a TU row basis for the tight constraints at a relative interior point $(x,y)$ of any nonempty face, with $x$ on $X$ and $y_e$ on $a_e$. Besides nonnegativity the following inequalities suffice, since they include every maximal clique.
+\[
+ x(X)\le1,\quad A_e:\ x(e)+y_e\le1,\quad
+ B_{ef}:\ x(e\cap f)+y_e+y_f\le1\quad(\{e,f\}\in M).
+\]
+Here $x(S)=\sum_{i\in S}x_i$. Remove zero coordinates, retaining their unit rows separately. A TU basis after restriction lifts by zero padding and adjoining those unit rows, since the zero-coordinate entries can be cleared. Write $P=\{i:x_i>0\}$ and let $D$ consist of the edges $e$ with $A_e$ tight, $y_e>0$ and $e\subseteq P$.
+
+\emph{Eliminating matched rows.}
+If $y_e=0$ and $A_e$ is tight then the core is tight and the restricted row equals the core row. If $B_{ef}$ is tight with $y_f=0$, then $A_e$ is tight and $x(e\setminus f)=0$, so the restricted rows coincide. For a matched pair with both outside coordinates positive there are the following cases.
+\begin{itemize}
+\item If both $A_e,A_f$ are tight, feasibility gives
+\[
+             1\ge x(e\cap f)+y_e+y_f=2-x(e\cup f)\ge1.
+\]
+Thus the core is tight, $P\subseteq e\cup f$, and $B_{ef}$ is the sum of the two tight rows minus the core row after restriction.
+\item If just $A_e$ is tight and $B_{ef}$ is tight, replace $B_{ef}$ by $B_{ef}-A_e$. Its equation is $y_f-x(e\setminus f)=0$. Its core part has size at most one or is the negative of a two-entry row already present on $e$.
+\item If neither is tight, a tight $B_{ef}$ has at most one core entry. Slack rows need no treatment.
+\end{itemize}
+Each remaining outside column now has at most one nonzero entry, of magnitude one. On the core, up to row signs, singleton rows, zeros and duplicates, we have just the edge rows of $(P,D)$ and possibly the all-ones core row. Thus TU of this core matrix suffices by expansion. We may also add multiples of a tight core row to the other rows before this test, since we only need a basis of the same row space.
+
+\emph{Slack core.}
+The displayed inequality for two tight matched rows shows that $D$ is compatible. It has no odd cycle, so its vertex incidence matrix is TU by signing a bipartition.
+
+\emph{Tight core.}
+For $|P|\le3$ subtract the core row from each two-entry core part, after signing rows appropriately. All such parts now have size at most one, so TU follows. For $|P|\ge4$ no adjacent edges of $D$ can be matched, since their union has size three and would have to contain $P$. Hence three edges at one vertex would be a compatible claw. Also every triangle would be compatible. On any odd cycle of length at least five, two matched edges would force $|P|\le4$, impossible. Consequently $(P,D)$ has maximum degree at most two and is bipartite.
+
+Its edge rows together with the ones row are TU. For a square minor using the ones row, expand away edge rows with at most one entry, or obtain zero. With $h$ columns left there are $h-1$ full edges. A cycle makes the rows dependent by alternating signs. Otherwise the edges form a spanning tree, necessarily a path, including the case $h=1$. The cofactors along the ones row alternate with magnitude one, as seen by leaf elimination after deleting any vertex column. Their sum has magnitude at most one.
+
+This proves TU in all cases for a spanning family after the indicated row operations. Taking independent rows gives a good face. The face criterion~\cite[Theorem~1.4]{CGR21} completes the converse.
+\end{proof}
+
+\begin{corollary}\label{cor:earfpt}
+Given $J,M$, detection on $H(J,M)$ takes $O(2^{|M|}\operatorname{poly}(|V(J)|+|E(J)|))$ time.
+\end{corollary}
+\begin{proof}
+Check all triples at each vertex. Then choose one edge to delete from each matched pair in all possible ways and test bipartiteness. Every compatible set survives some such choice and all surviving sets are compatible.
+\end{proof}
+
+\subsection{The reduction}
+
+\begin{theorem}[Recognition]\label{thm:hard}
+Recognising box-perfect graphs is coNP-complete, even on the weakly chordal hosts $H(J,M)$ with $J$ triangle-free and subcubic. Deciding existence of an admissible pair on these hosts is NP-complete. The latter remains NP-complete if a cycle of specified input length is required as the incidence graph.
+\end{theorem}
+\begin{proof}
+Membership of box-perfection in coNP is recorded in~\cite[Theorem~1.5]{DZZ18}. It also follows from odd holes, odd antiholes and the short certificates of Theorems~\ref{thm:forced} and~\ref{thm:verify}. The parity and transversal certificate cannot hold in any box-perfect graph, since such a graph is perfect. For the restricted problems we take the representation $J,M$ as input, or equivalently promise hosts of that form. For a certificate of existence the representation can also be guessed and checked. Certify the cliques, marks and the even list of transversals of Theorem~\ref{thm:verify}, checking the prescribed cycle if requested.
+
+Reduce from 3-SAT~\cite[problem 11]{Karp72}, repeating literals to fill short nonempty clauses. We may assume at least one clause. First build a two-terminal undirected graph $B$ with terminals $s,t$ in which every simple $s$--$t$ path has the same even length. We use distinct new vertices except at specified joins. A \emph{fork} between terminals $u,v$ is the parallel composition of two arms. Each arm consists of a length-two path from $u$ to the start of its own two-terminal network, that network, and a length-two path from its end to $v$. Match the two first edges at $u$ to each other, and the two last edges at $v$ to each other. These pairs belong to $M$ and leave the graph edges unchanged.
+
+Put one network for each variable and then one for each clause in series, with a path of length two between successive networks and also from $s$ to the first and from the last to $t$.
+\begin{itemize}
+\item For variable $z$, let $b$ be the larger of its positive and negative occurrence counts. Use a fork whose two inner networks are paths of length $2b+4$, representing true and false. On each path reserve a separate interior edge for every occurrence made false by that choice. Thus each occurrence has one reserved edge on exactly one of the two paths.
+\item For a clause use a fork. Its first inner network is a path of length eight for literal one. Its second is another fork whose two inner networks are paths of length four for literals two and three. Each of the three routes therefore has length twelve. On each literal path match one interior edge to the reserved variable edge for this occurrence.
+\end{itemize}
+Finally form $J$ by adding a new return path of length three between $s,t$, with no further matches. The size is linear in the formula size before forming the clique of the host. Distinct connectors and occurrence edges ensure that $M$ is a matching on the edge set. Every degree-three vertex is an end of a fork with two incident edges matched together. All other degrees are at most two. Thus no compatible claw exists.
+
+The graph $B$ is bipartite, since each component network has a bipartition with its terminals on the same side, by induction on the construction. In particular $J$ is triangle-free, since any cycle using the return path uses all three of its edges and a nonempty path in $B$. Every odd cycle in $J$ consists of the return path and a simple $s$--$t$ path in $B$, and conversely. The serial connectors are bridges of $B$. A simple terminal path traverses just one arm at each fork it visits, since the arms intersect only at their terminals. Thus its length is fixed, and the common odd cycle length is
+\[
+                            L=3+\operatorname{dist}_B(s,t).
+\]
+
+A path chooses one truth value per variable and one occurrence per clause. It never uses both edges of a local fork pair. It uses both edges of an occurrence pair precisely when the chosen occurrence is false. Therefore a compatible odd cycle exists exactly for a satisfiable formula. Theorem~\ref{thm:ears} proves the hardness of recognising non-box-perfection. The host has at most $1+|E(J)|+|M|$ maximal cliques by the displayed description of its stable set polytope.
+
+For a yes instance take the $L$ cycle vertices as marks and their $L$ ear triangles as rows. These triangles are maximal even in the entire host, since an outside vertex sees just two core vertices and different edges have different endpoints as sets. The incidence graph is a cycle of length $2L$. The transversals used on the induced sun still work. Any odd test clique intersects the sun in an odd clique and a transversal inside the sun missing that intersection suffices. For a no instance the entire host is box-perfect and has no admissible pair at all. This proves hardness even for the specified incidence cycle, whose length varies with the input.
+\end{proof}
+
+Thus a polynomial-time detector on all perfect graphs would imply $\mathrm P=\mathrm{NP}$. The core clique grows with the formula, so the argument leaves the bounded-clique-number problem open.
+
+\paragraph{Independent tests [COMPUTED].}
+The script \texttt{incidence\_check.py} compares the binary description with the subfamily condition and checks the verifier and forced sets with a brute-force stable-set oracle on small inputs. The script \texttt{ear\_conflicts\_check.py} checks the characterisation on $313$ hosts with $2{,}768{,}759$ nonempty faces and on another $150$ random inputs using the pair test. It verifies the path construction against truth tables on $1{,}770$ formula multisets and $100$ random formulas. See \texttt{data/recognition\_REPORT.md} for scope and counts. These proofs and tests were developed with AI assistance.
+
 \section{Computational results and a refuted conjecture}
 
 We enumerated all $0/1$ mnTU matrices of order $m\le8$ in doubly lexical normal form~\cite{Lub87}, obtaining $1,1,4,40,263,2297$ representatives for $m=3,\dots,8$. Up to row and column permutations there are $1,1,2,6,21,111$ classes. For $m\le7$ these counts come from brute-force canonical forms; for $m=8$ they come from bipartite-graph isomorphism, which reproduces the count $21$ at $m=7$. Lemma~\ref{lem:camion} was used only to restrict rows to even weight. Unfiltered enumeration for $m\le5$ and a row-symmetry-only enumeration for $m\le6$ give identical class sets.
@@ -844,7 +966,7 @@ has $G(A_\star)$ perfect, $\wmax=6$, and feasible sizes exactly $\{6,7,8\}$, so 
 
 \section{Open problems}
 \begin{enumerate}
-\item Can the test of Theorem~\ref{thm:forced} be simplified to avoid enumerating parity pairs? Does the weaker version of Conjecture~\ref{conj:structure} allowing arbitrary graph splits hold?
+\item For which fixed clique bounds does the hardness in Theorem~\ref{thm:hard} persist? Does the weaker version of Conjecture~\ref{conj:structure} allowing arbitrary graph splits hold?
 \item Determine $r$ exactly in terms of the structure of the maximum-weight rows. A two-clique version of the projection argument of Theorem~\ref{thm:lower} gives $r\ge|J_1\cup J_2|-1-c$, where $c$ is the number of components of the graph of realized pairs; this explains the violations but does not yet yield a closed formula.
 \item Is $r^+(A)\le\wmax(A)+1$ always? Is $r(A)=4$ impossible? Does $r^+=\max(3,\wmax-1)$ hold for odd $m$?
 \item Can $G(A)$ be an odd antihole of order at least $7$? This does not happen for $m\le8$.
@@ -869,6 +991,8 @@ has $G(A_\star)$ perfect, $\wmax=6$, and feasible sizes exactly $\{6,7,8\}$, so 
 \bibitem{Cook86} W.~Cook, On box totally dual integral polyhedra, \emph{Math.\ Program.} 34 (1986) 48--61.
 \bibitem{Cor01} G.~Cornu\'ejols, \emph{Combinatorial Optimization: Packing and Covering}, SIAM, 2001.
 \bibitem{DZZ18} G.~Ding, W.~Zang, Q.~Zhao, On box-perfect graphs, \emph{J.\ Combin.\ Theory Ser.\ B} 128 (2018) 17--46. arXiv:1608.04572.
+\bibitem{GLS84} M.~Gr\"otschel, L.~Lov\'asz, A.~Schrijver, Polynomial algorithms for perfect graphs, \emph{Ann. Discrete Math.} 21 (1984) 325--356.
+\bibitem{Karp72} R.~M. Karp, Reducibility among combinatorial problems, in \emph{Complexity of Computer Computations} (1972), 85--103.
 \bibitem{Lov72} L.~Lov\'asz, Normal hypergraphs and the perfect graph conjecture, \emph{Discrete Math.} 2 (1972) 253--267.
 \bibitem{Lub87} A.~Lubiw, Doubly lexical orderings of matrices, \emph{SIAM J.\ Comput.} 16 (1987) 854--879.
 \bibitem{Sch86} A.~Schrijver, \emph{Theory of Linear and Integer Programming}, Wiley, 1986.

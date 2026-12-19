@@ -111,7 +111,8 @@ choosing from the first file with replacement and adding one vertex
 with a uniformly sampled neighbourhood, rejecting imperfect outcomes.
 All 100 are nonminimal as expected from the construction.
 
-**[OPEN]** Efficient detection of admissible pairs. For given rows,
-maximum-weight stable sets test the existence of transversals avoiding
-specified vertices. Both candidate pairs and maximal cliques may be numerous.
-The new characterization is independent of the unrestricted split question.
+**[PROVED]** [Section 10](recognition_REPORT.md) now distinguishes
+polynomial verification of a proposed pair from NP-complete detection
+in a perfect graph. Theorem 10.2 computes the forced set of each pair
+without enumerating maximal cliques. The complexity for bounded clique
+number and the unrestricted split question remain **[OPEN]**.

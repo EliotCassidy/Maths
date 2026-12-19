@@ -704,3 +704,42 @@ contraction between perfect graphs.
 supports. The census includes four minimal graphs with two admissible
 pairs using maximal cliques. Multiple pairs need not mean multiple bad
 faces. **[OPEN]** Recognition complexity and unrestricted graph splits.
+
+## 21. Incidence graphs and recognition complexity (2026-12-19)
+
+**[PROVED]** Section 10 resolves the general recognition question from
+§20. The parity condition on proper subfamilies is just rank k − 1
+on the k-clique side over the binary field. All allowed incidence graphs
+occur in split graphs, by a clique of marks with one independent vertex
+per row. This is a realisation result for unrestricted hosts.
+
+A supplied parity pair in a perfect graph is admissible precisely when
+its marks are the symmetric difference of an even number of stable
+transversals. Compute the direction space of the transversal face by
+growing two spaces, differences and certified constant objectives.
+Each new query direction increases the sum of their dimensions. At most
+2n + 1 weighted stable-set calls suffice, followed by integral row
+halving and binary elimination. The same test with one vertex forbidden
+computes its forced status. The flag lemma justifies the binary dimension.
+
+**[PROVED]** Theorem 10.3 gives a separate route to hardness. Put a
+clique on V(J), one ear per edge and a matching M on the ears. A compatible
+odd cycle gives an odd sun. A compatible three-edge star gives the
+complement of the 3-sun with a universal vertex. Conversely the matched
+rows of every face can be eliminated, leaving a bipartite incidence
+matrix, possibly with the ones row on paths and even cycles, or a core
+of at most three supported vertices when the core is tight. This gives
+a TU basis. The full proof handles zero coordinates and both types of
+matched pairs.
+
+Theorem 10.5 uses local matches to block the three-edge stars and distant
+matches to forbid choosing a false literal. The remaining compatible odd
+cycles encode 3-SAT. All odd cycles have the same input-dependent length.
+This proves NP-completeness of detection on the represented hosts and
+coNP-completeness of recognising box-perfection. **[OPEN]** Clique number
+grows in the reduction. In particular the K₄-free case remains open.
+
+**[COMPUTED]** See [the recognition report](data/recognition_REPORT.md)
+for exact comparisons of the two verifiers and forced sets, face tests,
+oracle checks, and exhaustive and random formula tests. The proof and
+regressions were developed with AI assistance.

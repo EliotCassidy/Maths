@@ -6,7 +6,7 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–20), then `paper/main.pdf` (draft).
+Start with `notebook.md` (the full research log, §0–21), then `paper/main.pdf` (draft).
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
@@ -56,6 +56,19 @@ Start with `notebook.md` (the full research log, §0–20), then `paper/main.pdf
    - [COMPUTED] `code/intrinsic_check.py` compares all vertex subsets against
      integer-minor face tests on the atlas, census entries and random extensions.
 
+8. **Incidence graphs and recognition [PROVED]** (paper §10, pp. 26–31,
+   [report and reproduction](data/recognition_REPORT.md)).
+   - Theorem 10.1 realises every allowed incidence graph in a split graph.
+     Theorem 10.2 verifies a proposed pair in at most 2n + 1 maximum-weight
+     stable-set calls on perfect inputs and also computes forced vertices
+     in polynomial time.
+   - Theorem 10.3 characterises the hosts H(J,M) by compatible odd cycles
+     and three-edge stars. Theorem 10.5 reduces 3-SAT to finding an
+     admissible pair, even a cycle of given input length. Box-perfection
+     recognition is coNP-complete even on weakly chordal graphs.
+   - [COMPUTED] Run `python3 code/incidence_check.py` and
+     `python3 code/ear_conflicts_check.py` for the regression suites.
+
 ## Computed data (`data/`)
 - **Minimal non-box-perfect graphs.**
   - Counts 1, 1, 9, 27 for n = 6..9: `census_8.txt`, `cens9_minimal9.txt`;
@@ -72,8 +85,8 @@ Start with `notebook.md` (the full research log, §0–20), then `paper/main.pdf
 1. **K₄-free [OPEN].** Polynomial-time detection of a clean odd clique cycle in
    some induced subgraph, the n = 11 census and whether duplicate columns can occur
    in a maximal bad face of a minimal obstruction.
-2. **General structure [OPEN].** Find an efficient way to detect the admissible
-   pairs of Definition 9.8. Investigate uniqueness of the bad face,
+2. **General structure [OPEN].** Determine the complexity of detection for
+   each fixed clique bound. Investigate uniqueness of the bad face,
    bounds on non-unit columns, and weaker versions allowing arbitrary splits.
 3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;
    find the explicit list (odd suns, S̄₃⁺, tree-house graphs; Caoduro–Neuwohner–Paat
