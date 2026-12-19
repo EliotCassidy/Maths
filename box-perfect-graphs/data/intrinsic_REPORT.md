@@ -1,6 +1,6 @@
 # Intrinsic minimality and graphical forbidden structures
 
-Full arguments in [the paper](../paper/main.pdf), pp. 22–26,
+Full arguments in [the paper](../paper/main.pdf),
 [TeX source](../paper/main.tex), Definition 9.8 through Proposition 9.11.
 The proof starts from [Corollary 9.7](structure_REPORT.md).
 

@@ -5,16 +5,29 @@
 * [Preprint](paper/main.pdf) by Eliot Cassidy, Université Paris Dauphine–PSL. [LaTeX source](paper/main.tex) and [BibTeX database](paper/references.bib).
 * `code/` — reproducible experiments (Python 3 + gcc; `pip install numpy sympy networkx python-sat scipy`).
 * `data/` — enumerated matrices and results.
+* [arXiv source ZIP](paper/box-perfect-arxiv.zip) and [internal review and replication checks](audit/README.md).
+
+## Scope of the result
+
+The preprint answers the 1982 Cameron–Edmonds question by a forbidden-configuration
+characterisation. The introduction states it using only cliques, stable sets,
+marks and parity, alongside the odd-hole and odd-antihole exclusions.
+Corollary 9.10 and Theorem 10.2 give the proof. The result does not imply
+a finite obstruction list or polynomial-time recognition.
+
+Theorem 6.4 proves minimality for the specified Σₘ and F₃(t) constructions.
+Proposition 6.5 gives an optimal three-ear extension of C₉ containing a proper
+induced 3-sun. See [the revision notes](audit/README.md) for the corrected
+extension conventions and order-eight counts.
 
 ## Building the preprint
 
-From `paper/`, run `tectonic --keep-intermediates main.tex` to regenerate the PDF
-and `main.bbl`. The three illustrations use TikZ. No external graphics or
-shell escape are required. The source archive can be rebuilt in the same directory.
-
-```sh
-zip box-perfect-arxiv.zip main.tex references.bib main.bbl figures/j.tex figures/contraction.tex figures/forks.tex
-```
+From `box-perfect-graphs/`, run `sh code/build_preprint.sh` with Tectonic,
+Zip and UnZip installed. Pass `--only-cached` for an offline build with
+a populated cache. The script builds the PDF and BibTeX output, creates
+a fresh ZIP with the three TikZ inputs, then extracts and recompiles it
+and compares its bibliography and cross-references. The archive excludes
+the review material.
 
 ## Recognition and admissible pairs
 

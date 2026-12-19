@@ -1,6 +1,6 @@
 # Recognition on K₄-free perfect graphs
 
-Full proofs in [§10.4 of the paper](../paper/main.pdf), pp. 31–34, and
+Full proofs in [§10.4 of the paper](../paper/main.pdf), and
 [TeX source](../paper/main.tex). These results are research drafts.
 
 ## [PROVED] Theorem 10.6 and Lemma 10.7

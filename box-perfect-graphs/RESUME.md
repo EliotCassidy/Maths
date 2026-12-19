@@ -6,14 +6,18 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–23), then the [preprint](paper/main.pdf).
+Start with `notebook.md` (the full research log, §0–24), then the [preprint](paper/main.pdf).
 The [build instructions](README.md#building-the-preprint) cover BibTeX and the three TikZ inputs.
+
+The [revision notes](audit/README.md) distinguish the historical AI-assisted review
+from the revised results. The 1982 question is answered in the forbidden-configuration
+sense via Corollary 9.10 and Theorem 10.2. The broader split question is open.
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
    - r(A) ∈ {0} ∪ [3, m];
    - r⁺(A) ≥ max(3, w_max − 1) and r⁺(A) ≤ m − 1 for m ≥ 4;
-   - exact values for odd cycles (3), an all-ones row (m − 1), and a row of weight m − 1 (m − 2);
+   - r = r⁺ = 3 for odd cycles, r⁺ = m − 1 for an all-ones row, and r = r⁺ = m − 2 for a row of weight m − 1 when m is odd and at least five.
    - two infinite families, so r is unbounded.
    - Conjecture r⁺ = max(3, w_max − 1) is FALSE (refuted at m = 8).
 2. **Main theorem (chordal graphs).** A chordal graph is box-perfect ⇔ its maximal-clique
@@ -24,7 +28,9 @@ The [build instructions](README.md#building-the-preprint) cover BibTeX and the t
      independently (`code/my_thmY_random.py`, `code/verify_thmY.py`).
 3. **Chordal graphs with ω ≤ 3.** Box-perfect ⇔ 3-sun-free (via Berge's theorem).
 4. **Σ_m family.** Σ_m (odd m ≥ 5; Σ₅ = DZZ's Fig. 2.2 graph) is an infinite family of
-   counterexamples to Ding–Zang–Zhao's Conjecture 1.4.
+   counterexamples to the forbidden-family assertion of Ding–Zang–Zhao, arXiv v2, Conjecture 1.4.
+   Theorem 6.4 proves minimality of Σₘ and the specified F₃(t) graphs.
+   Proposition 6.5 disproves minimality for general optimal extensions under Interpretation II.
 5. **Theorem K [PROVED]** (paper §8, formerly Conjecture K). A K₄-free perfect graph
    is box-perfect iff no induced subgraph has a clean odd clique cycle. Every maximal
    bad full-support face has exactly the cliques of such a cycle as its tight set.
@@ -48,7 +54,7 @@ The [build instructions](README.md#building-the-preprint) cover BibTeX and the t
    - Run `python3 code/parity_obstruction.py 'Ilu]@_Wz_'` to find a smallest
      induced certificate, or `python3 code/structure_exact.py` for the checks.
 
-7. **Intrinsic minimality and all graphs [PROVED]** (paper pp. 22–26,
+7. **Intrinsic minimality and all graphs [PROVED]** (paper §9.4–9.5,
    [report](data/intrinsic_REPORT.md)). Theorem 9.9 tests every perfect completion
    of Definition 9.5 by asking whether every admissible pair forces every vertex.
    It gives a Boolean condition on free pairs. Corollary 9.10 excludes admissible
@@ -57,7 +63,7 @@ The [build instructions](README.md#building-the-preprint) cover BibTeX and the t
    - [COMPUTED] `code/intrinsic_check.py` compares all vertex subsets against
      integer-minor face tests on the atlas, census entries and random extensions.
 
-8. **Incidence graphs and recognition [PROVED]** (paper §10, pp. 26–31,
+8. **Incidence graphs and recognition [PROVED]** (paper §10.1–10.3,
    [report and reproduction](data/recognition_REPORT.md)).
    - Theorem 10.1 realises every allowed incidence graph in a split graph.
      Theorem 10.2 verifies a proposed pair in at most 2n + 1 maximum-weight
@@ -70,7 +76,7 @@ The [build instructions](README.md#building-the-preprint) cover BibTeX and the t
    - [COMPUTED] Run `python3 code/incidence_check.py` and
      `python3 code/ear_conflicts_check.py` for the regression suites.
 
-9. **K₄-free recognition [PROVED]** (paper §10.4, pp. 31–34,
+9. **K₄-free recognition [PROVED]** (paper §10.4,
    [proof guide and tests](data/k4_hard_REPORT.md)).
    - Theorem 10.6 gives coNP-completeness on K₄-free perfect graphs with
      four triangles and NP-completeness of clean odd clique cycle detection,

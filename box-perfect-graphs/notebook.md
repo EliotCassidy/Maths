@@ -791,3 +791,33 @@ and typesetting. All numbered results kept their numbers. The six-file
 source archive rebuilt offline with Tectonic and BibTeX, with matching
 renderings on all 36 pages. These checks concern preservation and layout.
 The mathematical results have not undergone independent peer review here.
+
+## 24. Corrections following internal review
+
+The [AI-assisted assessment](audit/README.md) records issues in revision
+`6b7451e`. Its original section and item references are historical. The
+current manuscript uses published Chervet–Grappe–Robert numbering and
+the specified Ding–Zang–Zhao preprint version.
+
+**[PROVED]** Proposition 4.2 bounds the size of a positive extension with
+two prescribed rows outside R. Theorem 6.4 proves minimality of Σₘ and
+the specified F₃(t) construction by single deletions. Proposition 6.5
+settles the former universal optimality question negatively. The C₉
+extension has three simplicial ears and exactly the required tight maximal
+cliques, yet its six x,z vertices induce a 3-sun. Added core edges matter.
+
+**[PROVED]** The answer to Cameron and Edmonds is the forbidden-configuration
+criterion in the introduction, combining Corollary 9.10 and Theorem 10.2.
+Theorem 9.2 refutes the face-conditioned witness conjecture.
+
+**[COMPUTED]** `sh audit/check.sh` runs the independent implementations
+in `code/audit/`. In Table 2 there are four distinct-unit witnesses, one
+requiring repeated units and four with no such mnTU block. For the 86
+listed K₄-free graphs, 39 have determinant-two unit witnesses. The matrix
+enumeration gives six exceptional classes at (6,6) and two at (4,5)
+for (maximum row weight, r⁺), comprising 112 and 38 arrays. These numbers
+supersede any earlier conflicting entries. The audit checks the supplied
+graph lists without independently regenerating the full censuses.
+
+**[OPEN]** Section 12 retains arbitrary splitting and recognition at bounded
+maximum degree. The internal checks do not replace independent peer review.

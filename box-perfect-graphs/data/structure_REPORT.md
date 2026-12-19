@@ -1,6 +1,6 @@
 # General perfect graphs and Conjecture 9.1
 
-The complete proofs are in [Section 9](../paper/main.pdf) (pages 16–26,
+The complete proofs are in [Section 9](../paper/main.pdf) (see
 [source](../paper/main.tex)). This report distinguishes the versions of the conjecture
 and describes the exact tests. Nothing here assumes a bound on the clique number unless stated.
 
@@ -11,7 +11,7 @@ see [the follow-up report](intrinsic_REPORT.md).
 
 **[PROVED] The witness version of Conjecture 9.1 is false.** This is the formulation
 of the amended conjecture in [the nine-vertex census](census9_REPORT.md) §2.
-A unit extension must describe a bad face. A split must satisfy the Split Lemma
+A unit extension uses a basis of tight binary clique rows on a bad face, with a square block of determinant magnitude two and at least one unit column. Units may repeat. A split must satisfy the Split Lemma
 for a bad face of the smaller perfect graph. The other operations are CGR unfolding
 and complement followed by adjoining a universal vertex.
 

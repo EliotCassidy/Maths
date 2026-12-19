@@ -1,0 +1,4 @@
+Atlas Counter({'graphs': 1105, 'admissible': 39, 'nonbox': 18})
+J 1 Counter({(5, 5, 10): 1})
+unequal 2 Counter({(4, 5, 8): 2})
+Perfect free pair examples 12

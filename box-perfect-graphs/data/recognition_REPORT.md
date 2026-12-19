@@ -1,6 +1,6 @@
 # Incidence graphs, verification and the complexity of recognition
 
-See [Sections 10.1–10.3 of the paper](../paper/main.pdf), pp. 26–31, and the
+See [Sections 10.1–10.3 of the paper](../paper/main.pdf), and the
 [proofs in TeX](../paper/main.tex). The terminology is from
 [Definition 9.8](intrinsic_REPORT.md). The complexity statements concern
 graphs of unbounded clique number. The proofs are research drafts.

@@ -32,7 +32,9 @@ P.~Chervet, R.~Grappe, and L.-H. Robert.
 \newblock Box-total dual integrality, box-integrality, and equimodular
   matrices.
 \newblock {\em Mathematical Programming}, 188(1):319--349, 2021.
-\newblock \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
+\newblock
+  \href{https://www.lamsade.dauphine.fr/~rgrappe/papers/box-tdi.pdf}{Published
+  version}, \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
 
 \bibitem{SPGT}
 M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas.
@@ -78,6 +80,11 @@ L.~Lov{\'a}sz.
 A.~Lubiw.
 \newblock Doubly lexical orderings of matrices.
 \newblock {\em SIAM Journal on Computing}, 16:854--879, 1987.
+
+\bibitem{Sch86}
+A.~Schrijver.
+\newblock {\em Theory of Linear and Integer Programming}.
+\newblock Wiley, 1986.
 
 \bibitem{Sey80}
 P.~D. Seymour.

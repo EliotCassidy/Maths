@@ -1,0 +1,4 @@
+Matching hosts, by existence of obstruction Counter({False: 40, True: 35})
+((1,),) 11 72427 True 3
+((1,), (-1,)) 13 679455 False 0
+((1, -1),) 12 267895 True 18

@@ -1,0 +1,9 @@
+3 1 same as archived up to bit order? True
+4 1 same as archived up to bit order? True
+5 4 same as archived up to bit order? True
+6 40 same as archived up to bit order? True
+7 263 same as archived up to bit order? True
+8 2297 same as archived up to bit order? True
+r distribution by order [((3, 3), 1), ((4, 0), 1), ((5, 3), 2), ((6, 0), 5), ((6, 5), 1), ((7, 3), 10), ((7, 5), 11), ((8, 0), 57), ((8, 5), 42), ((8, 6), 4), ((8, 7), 8)]
+exceptions by (w,r+) Counter({(6, 6): 6, (4, 5): 2}) Counter({(6, 6): 112, (4, 5): 38})
+A* [6, 7, 8]
