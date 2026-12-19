@@ -1,5 +1,8 @@
 # Incidence graphs, verification and the complexity of recognition
 
+The preprint now writes Γ(X₀,M) for the host denoted H(J,M) below.
+The restricted complexity claims in Theorem 10.5 assume the host promise.
+
 Theorem A in §1.1 also gives a direct proof of the graphical criterion.
 Theorem 10.2 decides admissibility and computes forced vertices. Its
 elimination procedure does not by itself extract a list of transversals.
@@ -7,7 +10,7 @@ elimination procedure does not by itself extract a list of transversals.
 See [Sections 10.1–10.3 of the paper](../paper/main.pdf), and the
 [proofs in TeX](../paper/main.tex). The terminology is from
 [Definition 9.8](intrinsic_REPORT.md). The complexity statements concern
-graphs of unbounded clique number. The proofs are research drafts.
+graphs of unbounded clique number.
 
 ## [PROVED] Three different questions
 

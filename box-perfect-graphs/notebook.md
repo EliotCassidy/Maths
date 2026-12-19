@@ -853,3 +853,18 @@ These checks concern the supplied lists. They do not establish completeness.
 **[OPEN]** See §12 for unrestricted splits, whether maximum rows determine
 r⁺, r = 4 at odd order, feasible sizes and bounds, minimal positive extensions,
 and bounded-degree recognition in the K₄-free perfect class.
+
+## 26. Editorial revision of 78c505e
+
+The [response](audit/revision.md) records checks on the AI report.
+Section 1.1 supplies the core argument used by Section 9. Appendix A
+contains the longer extension proofs. Theorem A supplies short negative
+certificates. By Theorem 10.5 short, polynomially verifiable certificates
+of membership would imply NP = coNP. The two questions are distinct.
+
+**[COMPUTED]** The [exact chordal rerun](audit/chordal.log) generated
+connected parents up to order nine from a single vertex and tested
+simplicial extensions with integer signings. The numbers of minimal
+classes at orders six through ten are 1, 1, 1, 3 and 7. The main and
+second audit pools share 118 isomorphism classes. See the [replication
+guide](REPLICATION.md) for the counts, timings and limitations.

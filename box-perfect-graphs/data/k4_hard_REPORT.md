@@ -1,5 +1,7 @@
 # Recognition on K₄-free perfect graphs
 
+The preprint calls the two parts V₀ and V₁. This report retains the original labels.
+
 The [second replication](../audit/second/chains.log) compares the actual
 minimal supports with truth-table choices on nine small formulas using
 [chains.py](../code/audit/second/chains.py). The bounded-maximum-degree

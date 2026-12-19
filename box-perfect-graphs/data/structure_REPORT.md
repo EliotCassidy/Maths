@@ -1,5 +1,8 @@
 # General perfect graphs and Conjecture 9.1
 
+The [pool comparison](../code/audit/pools.py) finds 125 distinct classes in
+the original lists and 126 in the 137 entries of the second audit, with 118 in common.
+
 The [second review checks](../audit/second/README.md) include all eight
 face-conditioned split certificates needed for the 86 K₄-free entries.
 Theorem 9.2 still refutes the general conjecture. Section 12 asks what

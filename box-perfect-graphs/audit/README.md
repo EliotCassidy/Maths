@@ -1,5 +1,7 @@
 # Internal review and revision notes
 
+See the [editorial revision](revision.md) and the [replication guide](../REPLICATION.md) for the latest changes.
+
 See also the [second internal review](second/README.md) of revision 77352c1,
 including the short proof and the checks added in the subsequent revision.
 

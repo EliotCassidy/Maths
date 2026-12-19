@@ -9,12 +9,18 @@
 
 ## Scope of the result
 
-Theorem A answers the forbidden-structure question attributed to Cameron and
-Edmonds (1982) by excluding configurations. The introduction states it using only cliques, stable sets,
-marks and parity, alongside the odd-hole and odd-antihole exclusions.
-Section 1.1 proves it directly by a single change of determinant magnitude.
-Corollary 9.10 and Theorem 10.2 give a second proof. The result does not imply
-a finite obstruction list or polynomial-time recognition.
+Theorem A addresses the characterisation problem attributed to Cameron
+and Edmonds (1982) by giving short certificates of non-box-perfection
+using cliques, stable sets and parity alongside the odd-hole and
+odd-antihole exclusions. Section 1.1 proves it directly. Sections 9–10
+use this proof for the structure, minimality and recognition results.
+Theorem 10.5 implies that polynomially checkable certificates for both
+answers would force NP = coNP.
+
+See the [editorial revision notes](audit/revision.md) and
+[replication guide](REPLICATION.md) for the source snapshot, census
+generators, exact chordal rerun and test populations. Appendix A of the
+preprint collects detailed extension proofs and enumeration methods.
 
 Theorem 6.4 proves minimality for the specified Σₘ and F₃(t) constructions.
 Proposition 6.5 gives an optimal three-ear extension of C₉ containing a proper

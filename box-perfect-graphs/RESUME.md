@@ -6,13 +6,15 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–25), then the [preprint](paper/main.pdf).
+Start with `notebook.md` (the full research log, §0–26), then the [preprint](paper/main.pdf).
 The [build instructions](README.md#building-the-preprint) cover BibTeX and the three TikZ inputs.
 
 See the [first](audit/README.md) and [second](audit/second/README.md)
-internal reviews. Theorem A answers the question attributed to Cameron and
+internal reviews and [editorial revision](audit/revision.md).
+Theorem A addresses the question attributed to Cameron and
 Edmonds (1982) by a forbidden-configuration criterion. Section 1.1 gives
-the short proof. Corollary 9.10 and Theorem 10.2 give the structural route.
+the short proof used in Section 9. See [replication](REPLICATION.md)
+for the exact chordal rerun and the two test pools.
 Run `sh audit/second/check.sh` to replicate the second review checks.
 
 ## Proved results (see paper)
@@ -72,7 +74,7 @@ Run `sh audit/second/check.sh` to replicate the second review checks.
      Theorem 10.2 verifies a proposed pair in at most 2n + 1 maximum-weight
      stable-set calls on perfect inputs and also computes forced vertices
      in polynomial time.
-   - Theorem 10.3 characterises the hosts H(J,M) by compatible odd cycles
+   - Theorem 10.3 characterises the hosts Γ(X₀,M) by compatible odd cycles
      and three-edge stars. Theorem 10.5 reduces 3-SAT to finding an
      admissible pair, even a cycle of given input length. Box-perfection
      recognition is coNP-complete even on weakly chordal graphs.

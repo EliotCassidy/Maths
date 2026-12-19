@@ -20,12 +20,20 @@ K.~Cameron.
 M.~Caoduro, M.~Neuwohner, and J.~Paat.
 \newblock Characterizing unimodular laminar hypergraphs via forbidden
   subhypergraphs, 2024.
-\newblock \href{https://arxiv.org/abs/2411.10593v3}{arXiv:2411.10593v3} (2026).
+\newblock \href{https://arxiv.org/abs/2411.10593v3}{arXiv:2411.10593v3},
+  revised September 2026.
 
 \bibitem{CG24}
 P.~Chervet and R.~Grappe.
 \newblock A weak box-perfect graph theorem.
 \newblock {\em Journal of Combinatorial Theory, Series B}, 169:367--372, 2024.
+
+\bibitem{CGLPC23}
+P.~Chervet, R.~Grappe, M.~Lacroix, F.~Pisanu, and R.~Wolfler~Calvo.
+\newblock Hard problems on box-totally dual integral polyhedra.
+\newblock {\em Discrete Optimization}, 50:100810, 2023.
+\newblock \href{https://doi.org/10.1016/j.disopt.2023.100810}{Published
+  version}.
 
 \bibitem{CGR21}
 P.~Chervet, R.~Grappe, and L.-H. Robert.
@@ -45,6 +53,13 @@ M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas.
 V.~Chv{\'a}tal.
 \newblock On certain polytopes associated with graphs.
 \newblock {\em Journal of Combinatorial Theory, Series B}, 18:138--154, 1975.
+
+\bibitem{Cook86}
+W.~Cook.
+\newblock On box totally dual integral polyhedra.
+\newblock {\em Mathematical Programming}, 34:48--61, 1986.
+\newblock \href{https://www.math.uwaterloo.ca/~bico/papers/boxtdi.pdf}{Author's
+  copy}.
 
 \bibitem{DZZ18}
 G.~Ding, W.~Zang, and Q.~Zhao.
