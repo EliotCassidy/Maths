@@ -1,5 +1,9 @@
 # Incidence graphs, verification and the complexity of recognition
 
+Theorem A in §1.1 also gives a direct proof of the graphical criterion.
+Theorem 10.2 decides admissibility and computes forced vertices. Its
+elimination procedure does not by itself extract a list of transversals.
+
 See [Sections 10.1–10.3 of the paper](../paper/main.pdf), and the
 [proofs in TeX](../paper/main.tex). The terminology is from
 [Definition 9.8](intrinsic_REPORT.md). The complexity statements concern

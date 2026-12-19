@@ -9,16 +9,23 @@
 
 ## Scope of the result
 
-The preprint answers the 1982 Cameron–Edmonds question by a forbidden-configuration
-characterisation. The introduction states it using only cliques, stable sets,
+Theorem A answers the forbidden-structure question attributed to Cameron and
+Edmonds (1982) by excluding configurations. The introduction states it using only cliques, stable sets,
 marks and parity, alongside the odd-hole and odd-antihole exclusions.
-Corollary 9.10 and Theorem 10.2 give the proof. The result does not imply
+Section 1.1 proves it directly by a single change of determinant magnitude.
+Corollary 9.10 and Theorem 10.2 give a second proof. The result does not imply
 a finite obstruction list or polynomial-time recognition.
 
 Theorem 6.4 proves minimality for the specified Σₘ and F₃(t) constructions.
 Proposition 6.5 gives an optimal three-ear extension of C₉ containing a proper
 induced 3-sun. See [the revision notes](audit/README.md) for the corrected
 extension conventions and order-eight counts.
+
+The [second internal review](audit/second/README.md) includes the report on
+77352c1 and its reproducible checks. Lemma 2.3 excludes long odd antiholes
+as column-intersection graphs of binary mnTU matrices. Proposition 3.2 rules
+out r⁺ = 4 in even order. Proposition 5.8 shows that maximum rows alone
+do not determine r. Section 12 lists the remaining questions.
 
 ## Building the preprint
 

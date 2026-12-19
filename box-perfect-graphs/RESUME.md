@@ -6,16 +6,19 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–24), then the [preprint](paper/main.pdf).
+Start with `notebook.md` (the full research log, §0–25), then the [preprint](paper/main.pdf).
 The [build instructions](README.md#building-the-preprint) cover BibTeX and the three TikZ inputs.
 
-The [revision notes](audit/README.md) distinguish the historical AI-assisted review
-from the revised results. The 1982 question is answered in the forbidden-configuration
-sense via Corollary 9.10 and Theorem 10.2. The broader split question is open.
+See the [first](audit/README.md) and [second](audit/second/README.md)
+internal reviews. Theorem A answers the question attributed to Cameron and
+Edmonds (1982) by a forbidden-configuration criterion. Section 1.1 gives
+the short proof. Corollary 9.10 and Theorem 10.2 give the structural route.
+Run `sh audit/second/check.sh` to replicate the second review checks.
 
 ## Proved results (see paper)
 1. **Question 1.** For 0/1 minimally non-TU (mnTU) matrices A of order m:
-   - r(A) ∈ {0} ∪ [3, m];
+   - r(A) ∈ {0} ∪ [3, m]. For even order, r⁺ ≠ 4 and r is zero or at least five.
+   - The only imperfect cores G(A) are odd holes. Maximum rows alone do not determine r (Proposition 5.8).
    - r⁺(A) ≥ max(3, w_max − 1) and r⁺(A) ≤ m − 1 for m ≥ 4;
    - r = r⁺ = 3 for odd cycles, r⁺ = m − 1 for an all-ones row, and r = r⁺ = m − 2 for a row of weight m − 1 when m is odd and at least five.
    - two infinite families, so r is unbounded.
@@ -108,7 +111,9 @@ sense via Corollary 9.10 and Theorem 10.2. The broader split question is open.
 3. **Disjoint big cliques:** chordal graphs whose cliques of size ≥ 4 are pairwise disjoint;
    find the explicit list (odd suns, S̄₃⁺, tree-house graphs; Caoduro–Neuwohner–Paat
    Thm 1.4).
-4. **Proposal Q2/Q3:** bad even pairs. General splits need not invert even-pair contractions.
+4. **Extensions [OPEN].** See §12 on r⁺ for fixed maximum rows, r = 4 in odd
+   order, feasible sizes, sharp bounds and minimality of optimal extensions.
+5. **Proposal Q2/Q3:** bad even pairs. General splits need not invert even-pair contractions.
 
 ## Environment notes
 - arXiv PDFs: the official mirror `https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/YYMM/ID vN.pdf`.

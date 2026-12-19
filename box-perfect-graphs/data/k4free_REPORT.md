@@ -199,15 +199,17 @@ The full per-graph data is in `k4f_classify_out.txt` (JSON lines) and `k4f_class
 
 * 77 of the 86 are strict CGR unfoldings of a perfect non-box-perfect graph with n − 2 vertices.
 * All 86 are reverse splits of a perfect non-box-perfect graph with n − 1 vertices. Here splits are taken in the
-  sense of `census9_REPORT.md`: merge two non-adjacent vertices into v with N(v) ⊇ N(x) ∪ N(y). The Split-Lemma face
-  condition was **not** checked.
+  sense of `census9_REPORT.md`. This original test merges two non-adjacent vertices into v
+  with N(v) ⊇ N(x) ∪ N(y) without imposing the face condition.
 
-**Structure conjecture.** The amended three-operation conjecture of `census9_REPORT.md` holds for all 86:
-* operation 1 (unit extension) covers 39;
-* operation 2 (split or unfolding) covers all 86;
-* operation 3 never applies.
-
-The one caveat is that "split" was tested without the face condition.
+**Face-conditioned alternatives.** The [second check](../audit/second/README.md)
+verifies a construction for every one of these 86 entries. There are 38 with
+both a unit extension and an unfolding, one with only a unit extension among
+these two tests, and 39 with only an unfolding. For the remaining eight it
+checks a split on the required parent face. See the K4free rows marked S in
+[verify.log](../audit/second/verify.log) and the certificate table in the
+[preprint](../paper/main.pdf). The eight witnesses suffice for the disjunction.
+The existence of a face-conditioned split for each of the other 78 was not tested.
 
 ## 5. Conjectures and what remains open (step 3)
 
@@ -223,10 +225,11 @@ The one caveat is that "split" was tested without the face condition.
   - [odd cycle with chords | private ears];
   - CGR unfoldings and Split-Lemma splits of all of these.
 
-  Minimality is only computed: up to n = 10 here, and up to n = 12 in earlier reports.
+  Theorem 6.4 of the preprint proves minimality for Σₘ and the specified F₃(t)
+  family. The finite computations alone do not prove minimality in general.
 * **(K4, C₄, odd-hole)-free graphs.** This natural class is automatically perfect. Its obstructions up to 10 vertices
   are the 3-sun and the five C₆-graphs listed above, so it is not just {3-sun, Σ_m}. An explicit family description is still open.
-* **Not done.** The n = 11 census. The Split-Lemma face condition for the reverse splits. An isomorphism grouping of
+* **Not done.** The n = 11 census. An isomorphism grouping of
   the 36 + 39 non-zigzag graphs into parametrised families (beyond Σ₇ and [C₅|I₅]).
 
 ## 6. A restriction on the extra columns [PROVED]

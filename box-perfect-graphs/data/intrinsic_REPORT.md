@@ -1,5 +1,11 @@
 # Intrinsic minimality and graphical forbidden structures
 
+Theorem A gives the graphical characterisation in the introduction.
+Section 1.1 proves it directly. The structural route below also identifies
+the vertices forced by a pair, which yields the minimality test.
+The [second checks](../audit/second/circuits.log) test the shorter proof on
+137 entries with overlaps, including 446 primitive bad directions up to sign.
+
 Full arguments in [the paper](../paper/main.pdf),
 [TeX source](../paper/main.tex), Definition 9.8 through Proposition 9.11.
 The proof starts from [Corollary 9.7](structure_REPORT.md).

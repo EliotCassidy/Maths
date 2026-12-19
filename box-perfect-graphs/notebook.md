@@ -821,3 +821,35 @@ graph lists without independently regenerating the full censuses.
 
 **[OPEN]** Section 12 retains arbitrary splitting and recognition at bounded
 maximum degree. The internal checks do not replace independent peer review.
+
+## 25. Second internal review and shorter proof
+
+[Report on 77352c1 and replication instructions](audit/second/README.md).
+The following results supersede the corresponding questions in earlier entries.
+
+**[PROVED]** Theorem A in the [preprint](paper/main.pdf) states the
+forbidden-configuration answer to the question attributed to Cameron and
+Edmonds in 1982. Section 1.1 takes the first change of determinant magnitude
+along a basis exchange path. The resulting elementary direction and the
+good covers of the bad face give the parity certificate. This route uses the
+flag lemma and bypasses the normal form. Sections 8–10 retain the stronger
+local results, the test for minimality and the recognition reductions.
+
+**[PROVED]** Lemma 2.3 excludes long odd antiholes by an odd maximal clique.
+For a perfect core use the affine packing test, and for an imperfect core
+use the odd-cycle theorem. Proposition 3.2 excludes r⁺ = 4 in even order.
+When zero occurs among the four-unit vectors, a triangle on the uncovered
+pairs would give a three-unit extension. Full dimension then forces a star
+and the all-ones vector, contradicting the half-inverse formula. In
+Proposition 5.8 two matrices with the same unique maximum row have r = 0
+and r = 5, both with r⁺ = 5. The proof uses a pivot and interval orders.
+
+**[COMPUTED]** The second checks cover 137 graph entries with overlaps,
+446 primitive bad directions up to sign, and nine small formulas in the
+four-triangle construction. Of 86 K₄-free entries, 78 have a unit or
+unfolding witness and the other eight have face-conditioned split witnesses.
+These checks concern the supplied lists. They do not establish completeness.
+
+**[OPEN]** See §12 for unrestricted splits, whether maximum rows determine
+r⁺, r = 4 at odd order, feasible sizes and bounds, minimal positive extensions,
+and bounded-degree recognition in the K₄-free perfect class.

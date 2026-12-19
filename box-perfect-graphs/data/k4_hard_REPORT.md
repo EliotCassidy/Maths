@@ -1,7 +1,12 @@
 # Recognition on K₄-free perfect graphs
 
+The [second replication](../audit/second/chains.log) compares the actual
+minimal supports with truth-table choices on nine small formulas using
+[chains.py](../code/audit/second/chains.py). The bounded-maximum-degree
+question remains open in §12.
+
 Full proofs in [§10.4 of the paper](../paper/main.pdf), and
-[TeX source](../paper/main.tex). These results are research drafts.
+[TeX source](../paper/main.tex).
 
 ## [PROVED] Theorem 10.6 and Lemma 10.7
 

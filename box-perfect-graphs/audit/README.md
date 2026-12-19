@@ -1,5 +1,8 @@
 # Internal review and revision notes
 
+See also the [second internal review](second/README.md) of revision 77352c1,
+including the short proof and the checks added in the subsequent revision.
+
 The [PDF](report.pdf) and [text](report.md) record an AI-assisted referee-style
 assessment of [6b7451e](https://github.com/EliotCassidy/Maths/tree/6b7451efa67ebe9c2da5a1d7f5b5231e3e855fed/box-perfect-graphs).
 The recommendation and original numbering refer to that earlier manuscript.

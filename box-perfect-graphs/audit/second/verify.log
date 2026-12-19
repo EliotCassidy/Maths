@@ -1,0 +1,141 @@
+small EyuG 3 4 U None
+small F@d^w 4 4 U None
+small G?qax{ 5 4 UF (4, 5, 0)
+small G?otQ{ 5 4 UF (5, 6, 2)
+small G?qe|{ 5 4 U None
+small G?qm`{ 5 4 UF (4, 6, 1)
+small GCpe^g 5 4 S (0, 1, (), [0, 4, 6])
+small GCpe^w 5 4 S (0, 1, (), [0, 4, 6])
+small GCrmt[ 5 4 U None
+small GCZNNo 5 4 S (0, 1, (), [0, 5, 6])
+small GCrr}{ 3 6 U None
+small H?DH\n] 6 4 UF (7, 8, 0)
+small H?DPS~~ 6 4 U None
+small H?DSP^n 6 4 UF (4, 5, 3)
+small H?IOy^j 6 4 UF (5, 8, 0)
+small H?Isy|z 6 4 U None
+small H?MZBuv 6 4 S (2, 3, (), [2, 4, 7])
+small H?MZJuv 6 4 S (2, 3, (), [2, 4, 7])
+small H?O\`^\ 6 4 UF (6, 8, 0)
+small H?cQHNn 6 4 UF (4, 5, 3)
+small H?d@G~f 6 4 UF (4, 8, 0)
+small H@?|Y~~ 4 6 U None
+small H@@Ls|^ 6 4 U None
+small H@Dq\Uz 6 4 S (2, 4, (), [2, 3, 8])
+small H@EIZm} 6 4 S (2, 4, (), [2, 3, 8])
+small H@EJa]| 6 4 S (2, 4, (), [2, 3, 8])
+small H@MQW~^ 6 4 U None
+small H@Mi}^~ 4 6 C 8
+small H@h]^vv 3 8 U None
+small HAGX|Z^ 6 4 U None
+small HAJe|~z 3 8 U None
+small HBfHz^~ 4 6 C 8
+small HCOcy{~ 6 4 U None
+small HCXHg}~ 6 4 U None
+small HHbIx~~ 4 6 C 8
+small H`EbY~~ 4 6 U None
+small H`GRY~~ 4 6 U None
+small HoDPr^~ 4 6 U None
+small total Counter({'U': 18, 'UF': 9, 'S': 8, 'C': 3})
+K4free G?Su\[ 5 4 UF (4, 5, 3)
+K4free G?hPm[ 5 4 UF (4, 6, 2)
+K4free G?Lsu[ 5 4 UF (4, 5, 2)
+K4free G@YP}w 5 4 S (2, 5, (), [2, 3, 6])
+K4free G@hP~w 5 4 S (2, 5, (), [2, 3, 6])
+K4free GQDh~o 5 4 S (2, 4, (), [2, 5, 6])
+K4free I?B@dJGFw 7 4 UF (5, 8, 1)
+K4free I?B@dIWRW 7 4 UF (6, 7, 2)
+K4free I?B@dIWRw 7 4 UF (6, 7, 2)
+K4free I?B@dHYRo 7 4 UF (6, 7, 2)
+K4free I?B@cZ_Fo 7 4 UF (5, 8, 1)
+K4free I?B@cZ_Fw 7 4 UF (5, 8, 1)
+K4free I?B@cXaFO 7 4 UF (5, 8, 1)
+K4free I?B@cXaFg 7 4 UF (5, 8, 1)
+K4free I?B@cZaFO 7 4 UF (5, 8, 1)
+K4free I?B@cWmSw 7 4 UF (5, 9, 1)
+K4free I?B@cXdeg 7 4 UF (6, 8, 2)
+K4free I?B@cXdFg 7 4 UF (6, 8, 2)
+K4free I?B@`YQRw 7 4 UF (5, 8, 0)
+K4free I?B@`ZHdo 7 4 UF (5, 8, 1)
+K4free I?B@`YRRw 7 4 UF (5, 8, 0)
+K4free I?B@c]iTW 7 4 UF (6, 9, 3)
+K4free I?B@c[mTW 7 4 UF (6, 9, 3)
+K4free I?B@c\mFo 5 8 U None
+K4free I?bB@bEfO 7 4 F (6, 7, 2)
+K4free I?bB@bEuo 7 4 F (6, 7, 2)
+K4free I?bB@bEfo 7 4 F (6, 7, 2)
+K4free I?bB@bEvo 7 4 F (6, 7, 2)
+K4free I?bB@b`mO 7 4 UF (0, 1, 5)
+K4free I?bB@b`}O 7 4 UF (0, 1, 5)
+K4free I?bB@bBuo 7 4 UF (6, 7, 2)
+K4free I?bB@axxO 7 4 F (1, 2, 6)
+K4free I?bB@axwo 7 4 F (0, 1, 5)
+K4free I?bB@axho 7 4 F (5, 6, 1)
+K4free I?bB@axxo 7 4 S (0, 1, (), [0, 5, 9])
+K4free I?bB@bd}O 7 4 F (1, 2, 6)
+K4free I?bB@bd~O 7 4 F (1, 2, 6)
+K4free I?bB@bb}O 7 4 F (0, 1, 5)
+K4free I?bB@bbuo 7 4 F (0, 1, 5)
+K4free I?bB@bb}o 7 4 F (0, 1, 5)
+K4free I?bB@bxxo 7 4 S (0, 1, (), [0, 5, 9])
+K4free I?bB@bf~O 7 4 S (0, 1, (), [0, 5, 8])
+K4free I?bB@bf}o 7 4 S (0, 1, (), [0, 5, 8])
+K4free I?bB@bf~o 7 4 S (0, 1, (), [0, 5, 8])
+K4free I?bBErE{_ 7 4 F (7, 9, 3)
+K4free I?bBErE|_ 7 4 F (7, 9, 3)
+K4free I?bBCzE|_ 7 4 F (7, 9, 3)
+K4free I?bBEN[|_ 7 4 F (8, 9, 3)
+K4free I?bBENqv_ 7 4 F (8, 9, 3)
+K4free I?bBENuv_ 7 4 F (8, 9, 3)
+K4free I?`eKpsow 7 4 F (7, 8, 3)
+K4free I?`eHq\bo 7 4 F (5, 7, 2)
+K4free I?`eNFW|? 7 4 F (8, 9, 3)
+K4free I?aJCpThg 7 4 F (6, 8, 1)
+K4free I?qadQkN_ 7 4 F (4, 6, 1)
+K4free I?qadOuj? 7 4 F (4, 6, 1)
+K4free I?qadOuj_ 7 4 F (4, 6, 1)
+K4free I?qachkRo 7 4 F (6, 7, 3)
+K4free I?BDA_mFW 7 4 UF (5, 6, 0)
+K4free I?BDA_mFw 7 4 UF (5, 6, 0)
+K4free I?BDA_jEw 7 4 UF (5, 6, 0)
+K4free I?BDA_jFw 7 4 UF (5, 6, 0)
+K4free I?BDA_nFw 7 4 UF (5, 6, 0)
+K4free I?BD?pSJw 7 4 UF (5, 6, 0)
+K4free I?BD?pPIw 7 4 UF (5, 6, 0)
+K4free I?BD?pPJw 7 4 UF (5, 6, 0)
+K4free I?BD?pUJw 7 4 UF (5, 6, 0)
+K4free I?BD?pTJg 7 4 UF (5, 6, 0)
+K4free I?BDApUJw 7 4 UF (5, 6, 0)
+K4free I?BDAorRg 7 4 UF (5, 6, 0)
+K4free I?BD?|UJw 7 4 UF (5, 6, 0)
+K4free I?BD?|]Lo 7 4 UF (5, 6, 0)
+K4free I?BDIpUJW 7 4 UF (6, 9, 2)
+K4free I?b@b`bm_ 7 4 F (0, 1, 5)
+K4free I?b@b`b}_ 7 4 F (0, 1, 5)
+K4free I?b@bE[pO 7 4 F (6, 8, 3)
+K4free I?b@bEYbo 7 4 F (5, 7, 1)
+K4free I?b@bF`ug 7 4 F (0, 1, 5)
+K4free I?b@bF`mg 7 4 F (0, 1, 5)
+K4free I?b@bF`}g 7 4 F (0, 1, 5)
+K4free I?b@bFDvO 7 4 F (6, 9, 3)
+K4free I?bBbNWpg 7 4 F (6, 8, 3)
+K4free I?`adIYbo 7 4 F (5, 6, 1)
+K4free I?`adILf_ 7 4 F (5, 6, 1)
+K4free I?`adMYbo 7 4 F (5, 6, 1)
+K4free I?`adM]bo 7 4 F (5, 6, 1)
+K4free total Counter({'F': 39, 'UF': 38, 'S': 8, 'U': 1})
+larger IhCN}I@@O 7 4 S (0, 2, (5,), [0, 1, 6])
+larger IhCN}i@@O 7 4 S (0, 2, (), [0, 1, 6])
+larger IhCN~i@@O 7 4 S (0, 2, (), [0, 1, 6])
+larger IhCN~Y@@O 7 4 S (0, 2, (), [0, 1, 6])
+larger IhCN~y@@O 7 4 S (0, 2, (), [0, 1, 6])
+larger KhCGGF~is?_I 9 4 S (0, 2, (), [0, 1, 8])
+larger KhCGGF~~s?_I 9 4 S (0, 2, (), [0, 1, 8])
+larger I}plf?_~w 4 8 U None
+larger I}U`_GG~w 7 4 U None
+larger I|veAc_~w 4 8 U None
+larger I|sXA?C~w 7 4 U None
+larger IzeuV@?~w 4 8 U None
+larger total Counter({'S': 7, 'U': 5})
+J Ilu]@_Wz_ 5 6 NONE None
+J total Counter({'': 1})

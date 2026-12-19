@@ -44,7 +44,8 @@
 
 \newtheorem{theorem}{Theorem}[section]
 
-\newtheorem*{mainresult}{Graphical characterisation}
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{A}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -70,12 +71,14 @@
 \begin{abstract}
 A graph is box-perfect if its clique and nonnegativity inequalities remain
 totally dual integral after arbitrary rational bounds are imposed on the
-variables. We answer the characterisation question posed by Cameron and
-Edmonds in 1982 by giving a forbidden-configuration characterisation
-in terms of cliques, stable sets and parity. We exclude odd holes, odd antiholes
-and configurations of cliques and marks satisfying incidence parity
-conditions in which the marks are the symmetric difference of an even
-list of stable sets meeting every selected clique. We use vertices forced into these stable sets
+variables. We answer the characterisation question attributed to Cameron
+and Edmonds (1982) by giving a forbidden-configuration criterion using only
+cliques, stable sets and parity. Besides odd holes and odd antiholes, we
+exclude families of cliques whose incidences with marked vertices satisfy
+parity conditions, where the marks form the symmetric difference of an
+even list of stable sets meeting every selected clique. We use vertices
+forced into stable transversals
+
 to characterise minimal obstructions. For chordal graphs, box-perfection is
 equivalent to total unimodularity of the maximal-clique matrix and can be
 recognised in polynomial time. For $K_4$-free perfect graphs, the obstruction
@@ -101,21 +104,26 @@ it remains TDI after adjoining arbitrary rational lower and upper bounds on
 the variables. A graph is \emph{box-perfect} if its clique inequalities,
 together with $x\ge 0$, form a box-TDI system.
 
-In 1982, Cameron and Edmonds asked for a characterisation of box-perfect
-graphs~\cite{Cam82,Cam89,DZZ18,CG24}. Two questions arise. What information
+Ding, Zang and Zhao~\cite{DZZ18} and Chervet and Grappe~\cite{CG24}
+trace the characterisation question to Cameron and Edmonds in 1982
+\cite{Cam82,Cam89}. Two questions arise. What information
+
 about a graph certifies failure of box-perfection? How difficult is it to
 find such a certificate? The distinction matters even for perfect graphs
 of clique number at most three. We call an obstruction minimal if
 every proper induced subgraph is box-perfect.
 
-Chervet and Grappe~\cite[Theorem~2]{CG24} characterised box-perfection
-in perfect graphs by the equimodularity of face-defining pairs of cliques
-and stable sets. Our criterion replaces real independence and determinant
-tests with incidence and parity conditions. A hole is an induced cycle
-of length at least four. Its complement is an antihole.
+Chervet and Grappe~\cite[Theorem~2]{CG24} already characterise
+box-perfection in perfect graphs using cliques and stable sets. Their
+face-defining pairs require linear independence of the clique rows,
+affine independence of the stable sets and a dimension count. Their criterion requires
+equimodularity of the clique matrix of every such pair. We replace these
+real independence and determinant tests by the following incidence and
+parity conditions. A hole is an induced cycle of length at least four.
+Its complement is an antihole.
 
 \begin{samepage}
-\begin{mainresult}
+\begin{mainresult}[Graphical characterisation]\label{thm:graphical}
 An $n$-vertex graph is box-perfect if and only if it has no odd hole, no
 odd antihole and no configuration of the following kind. Choose a set $C$
 of marked vertices and a family $\mathcal R$ of $k$ distinct cliques, with
@@ -131,11 +139,15 @@ stable sets, each meeting every clique in $\mathcal R$.
 \end{mainresult}
 \end{samepage}
 
-By the strong perfect graph theorem~\cite{SPGT}, excluding the first two
-obstructions reduces the problem to perfect graphs. There the first two
-conditions define a parity pair (Definition~\ref{def:admissible}), and the
-last condition is equivalent to admissibility by Theorem~\ref{thm:verify}.
-Thus the result follows from Corollary~\ref{cor:allgraphs}.
+We give a direct proof of Theorem~\ref{thm:graphical} in
+Section~\ref{sec:direct}. A second route follows from
+Corollary~\ref{cor:allgraphs} and Theorem~\ref{thm:verify}. Once odd holes
+and odd antiholes are excluded, the graph is perfect~\cite{SPGT}.
+Conditions (1) and (2) define a parity pair
+(Definition~\ref{def:admissible}), and (3) is then equivalent to
+admissibility. A stable set meeting every selected clique is called
+a \emph{stable transversal}.
+
 Tracking the vertices forced into stable transversals gives an intrinsic
 criterion for induced-subgraph minimality (Theorem~\ref{thm:forced}).
 A single edge contraction can destroy box-perfection even between perfect
@@ -188,6 +200,156 @@ respectively. Section~\ref{sec:census9} gives the general characterisation
 and minimality criterion. Section~\ref{sec:complex} studies incidence
 graphs, verification and recognition. Section~\ref{sec:computations} reports
 the matrix enumeration, and Section~\ref{sec:open} lists open problems.
+
+\subsection{A direct proof of Theorem~\ref{thm:graphical}}\label{sec:direct}
+
+The argument uses a single exchange of columns that changes the
+absolute determinant. It does not require the classification of all
+maximal minors in Theorem~\ref{thm:normal}.
+
+\paragraph{Two facts about faces.}
+Write $\chi(S)$ for the incidence vector of a set $S$. On a full-support
+face $F$ of codimension $r$ in the stable-set polytope of an $m$-vertex
+perfect graph, let $L$ be the direction space, spanned by differences of
+points of $F$. By the two flag arguments of Lemma~\ref{lem:flag}, proved
+independently below, there is a basis $B$ of tight maximal-clique rows
+with an integer right inverse, and there are $m-r+1$ stable vertices
+of $F$ affinely independent modulo two. In particular $B$ has rank $r$
+over $\mathbb F_2$ and some $r$ columns have odd determinant. The
+differences from the first of the chosen vertices span the binary kernel
+of $B$, since they lie in it and have rank $m-r$. Over the reals
+$L=\ker B$.
+
+Call a nonzero vector in a subspace \emph{elementary} if its support
+is inclusion-minimal there. A space is \emph{regular} if all elementary
+vectors have constant magnitude on their support. A face is good
+precisely when its direction space is regular. We recall the elementary
+linear algebra behind this assertion in Section~\ref{sec:k4free}.
+Equimodularity of a row basis is equivalent to regularity, and the
+property passes to the orthogonal complement by complementary minors.
+
+\begin{proof}[Proof of Theorem~\ref{thm:graphical}]
+A box-perfect graph is perfect~\cite{DZZ18}. By the strong perfect graph
+theorem~\cite{SPGT} it therefore suffices to work in perfect graphs.
+
+\emph{Finding an exchange.}
+In a non-box-perfect perfect graph choose a minimal induced obstruction
+$H$ of order $m$ and an inclusion-maximal bad face $F$ of $\STAB(H)$.
+A coordinate vanishing throughout $F$ would give a bad face after
+deleting that vertex, since adjoining a zero coordinate preserves
+the elementary directions. Thus $F$ has full support. All its covers
+are good. Use $B,L,r$ as above. We have $r\ge3$, since a binary matrix
+of rank at most two with independent rows is equimodular. Also $m-r\ge3$.
+Indeed, subtracting one stable vertex of an affine basis from the others
+and reversing signs in the columns where the base vertex has a one gives a binary
+matrix. In dimension at most two this would make $L$ regular.
+
+Starting at an odd-determinant column basis of $B$, make single basis
+exchanges to reach a basis with different absolute determinant. Such a
+path exists by badness and basis exchange. Stop at the first change.
+Write $E$ for the indices of the preceding basis and $f$ for the entering
+index. The basis indexed by $E$ still has odd determinant. Let $d$ be the primitive integer relation on
+$E\cup\{f\}$, extended by zeros, and put $D=\supp d$. The relation
+space on those columns has dimension one. Hence
+$L\cap\mathbb R^D=\mathbb R d$, where $\mathbb R^D$ denotes vectors
+supported on $D$. The absolute ratio of the coefficients at the leaving
+and entering indices is the ratio of the new and old absolute determinants.
+Thus $d$ is elementary with unequal nonzero magnitudes.
+
+\emph{Comparing the covers.}
+Let $L_i$ be the direction spaces of the covers of $F$. Their images
+span $\mathbb R^m/L$. Indeed the tangent cone at a relative-interior
+point of $F$, modulo its lineality $L$, is full-dimensional and pointed.
+The active inequalities at a relative-interior point describe the
+tangent cone and, locally, the polytope after translation. Thus the
+one-dimensional faces of the quotient cone correspond exactly to the
+covers. These rays span the quotient. Each $L_i$ has
+dimension $\dim L+1$ and is regular. Therefore
+\[
+                        U_i=L_i\cap\mathbb R^D
+                  \quad\text{has dimension two}.
+\]
+It contains $d$ and has dimension at most two. If it had dimension one,
+$d$ would remain elementary in $L_i$, a contradiction. Consequently
+$L_i=L+U_i$ and $L+\mathbb R^D=\mathbb R^m$. Counting dimensions gives
+$|D|=r+1$, so $D=E\cup\{f\}$. Moreover the $U_i$ span $\mathbb R^D$,
+since their sum already contains $L\cap\mathbb R^D$.
+
+On $D$ write $d,h_i$ as a row basis of $U_i$. This plane is regular
+because an elementary vector in it remains elementary in $L_i$ by zero
+extension. All nonzero two-column determinants thus agree in absolute
+value. In a basis of two columns, each column has coordinates in
+$\{0,\pm1\}$ by Cramer's rule. The two diagonal lines cannot both occur
+since their representatives would have determinant magnitude two.
+Hence up to sign there are two basis columns and at most one diagonal.
+Every pair of indices $a,b$ is separated onto distinct lines in some
+plane, since otherwise $d_a e_b-d_b e_a$ would annihilate the sum of
+the planes.
+
+There are at least four indices and at most three magnitudes of $d$ on
+$D$. Separate two indices of equal magnitude. Since another magnitude
+occurs, this plane has three occupied lines. Their representatives
+satisfy a signed three-term relation, so the absolute first coordinates
+are $a,b,a+b$ for $0<a\le b$. Repetition gives $a=b$. Now in every
+plane the larger magnitude occupies only one line, whether there are
+two lines or three. Separation forces exactly one index $t$ of that
+magnitude. Primitivity gives $|d_t|=2$ and $|d_j|=1$ on $D\setminus\{t\}$.
+
+\emph{Extracting the configuration.}
+By Cramer's rule the determinant on $E$ clears all denominators
+in the expansion of $B_f$ in that basis. Hence $d_f$ divides this odd
+determinant, so $t\in E$.
+Put $C=D\setminus\{t\}$. The columns on $D$ have binary rank $r$, and
+their unique nonzero binary dependence is $\chi(C)$ restricted to $D$.
+Thus column $B_t$ lies outside the binary span of the columns on $C$.
+Choose a binary row functional $\lambda$ annihilating the latter columns
+and taking value one on $B_t$. Using its zero-one lift, put
+$u=\lambda^\top B$ over the integers. Since $ud=0$,
+\[
+       \sum_{j\in C}u_j
+       \equiv \sum_{j\in C}u_jd_j
+       =-u_td_t\equiv2\pmod4 .
+\]
+The first congruence uses evenness of $u_j$ on $C$. Every row of $B$
+meets $C$ evenly by $Bd=0$, and positively since $B[:,C]$ is nonsingular
+over the reals. The binary kernel description expresses $\chi(C)$ as
+the symmetric difference of an even list of at most $m-r+1$ stable
+sets on $F$. Indeed, expand in the differences and include the base
+vertex precisely when an odd number of differences are used.
+
+Keep just the rows selected by $\lambda$. If a proper nonempty subfamily
+has even degrees at all marks, so does its complement. Exactly one part
+has total incidence count two modulo four. Keep that part and repeat.
+Delete unused marks and intersect every listed stable set with the union
+of the surviving rows. This preserves all hits and trims the symmetric
+difference to the remaining marks. A single row cannot have all marked
+degrees even. Two rows would have identical even traces, giving a total
+divisible by four. Thus $k\ge3$ rows survive, and any $k-1$ of their
+traces are independent in the even-weight space on the remaining marks.
+There are therefore at least $k$ marks and at most $r\le m-3$.
+The same cliques and stable sets work in the original graph,
+since the selected cliques need not be maximal and $m\le n$.
+
+\emph{Why the configuration obstructs box-perfection.}
+Conversely, restrict to the union of the listed stable sets. All marks
+survive. At the average of these sets every coordinate is positive.
+Each tight clique meets every set exactly once, so meets the marks
+evenly. Let $B$ be the flag basis of the minimal face containing the
+average. If that face were good, every nonzero maximal minor of $B$
+would have magnitude one by its integer right inverse and Cauchy--Binet.
+Extend independent marked columns spanning $B[:,C]$ to a column basis.
+The integer vector $B[:,C]\one/2$ has integer coordinates in this
+basis, with zero coefficients on the supplementary columns. Thus
+\[
+                         B[:,C]z=B[:,C]\one/2
+\]
+has an integer solution even if the marked columns are dependent. The
+same equalities hold for all tight clique rows by real linearity, in
+particular for the selected cliques restricted to the union. Sum their
+equations. The left side is even by the marked degrees and the right
+side odd by the incidence count. Hence the face is bad. Heredity of
+box-perfection~\cite{DZZ18} completes the proof.
+\end{proof}
 
 \subsection{Unit-vector extensions}
 
@@ -250,6 +412,7 @@ perfect graph that is not box-perfect. For the positive minimum we prove
   r^+(A)\ge\max(3,\wmax(A)-1),\qquad
   r^+(A)\le m-1\quad(m\ge4).
 \]
+In even order the positive minimum cannot be four.
 We obtain $r=3$ for odd cycle matrices, $r^+=m-1$ for matrices with an
 all-ones row and $r=m-2$ for matrices of odd order $m\ge5$ with a row of weight $m-1$.
 Two infinite families show that there is no universal upper bound.
@@ -281,12 +444,28 @@ In a minimal counterexample $Q$, each $Q\setminus q$ has a common row $i_q\not\n
 \end{proof}
 
 \begin{lemma}\label{lem:omega}
-Let $A$ be a $0/1$ mnTU matrix of order $m\ge4$. (a) If $G(A)$ is complete, then $A$ has an all-ones row. (b) $\omega(G(A))=\wmax(A)$. (c) Every proper induced subgraph of $G(A)$ is perfect. Hence $G(A)$ is perfect unless it is an odd hole or an odd antihole on all $m$ columns, and in the odd hole case $A$ is the odd cycle matrix $C_m$.
+Let $A$ be a $0/1$ mnTU matrix of order $m\ge4$. (a) If $G(A)$ is complete, then $A$ has an all-ones row. (b) $\omega(G(A))=\wmax(A)$. (c) Every proper induced subgraph of $G(A)$ is perfect. If $G(A)$ is imperfect, it is an odd hole on all $m$ columns
+and $A$ is the odd cycle matrix $C_m$ up to permutations.
 \end{lemma}
 \begin{proof}
 (a) For each column $q$, Lemma~\ref{lem:helly} applied to $A_{-q}$ gives a row $i_q$ containing all columns except possibly $q$. If no $i_q$ is all-ones, $A=J-I$ up to permutation and $m-1=|\det A|=2$.
 (b) A clique of $G(A)$ that is not the whole column set lies in a TU column-submatrix, hence in a row; otherwise use (a).
-(c) The empty restriction is perfect. For a nonempty proper column subset $Q$, the polytope $\{x\ge0: A_Qx\le\one\}$ is integral by Hoffman--Kruskal and equals $\mathrm{QSTAB}(G(A)[Q])$ by Lemma~\ref{lem:helly}. Hence $G(A)[Q]$ is perfect by Chv\'atal~\cite{Chv75} and Lov\'asz~\cite{Lov72}. A minimally imperfect graph is an odd hole or antihole~\cite{SPGT}. In the odd hole case all rows have weight $2$, so $A$ is the incidence matrix of a connected unicyclic Eulerian graph, which is an odd cycle.
+(c) The empty restriction is perfect. For a nonempty proper column subset $Q$, the polytope $\{x\ge0: A_Qx\le\one\}$ is integral by Hoffman--Kruskal and equals $\mathrm{QSTAB}(G(A)[Q])$ by Lemma~\ref{lem:helly}. Hence $G(A)[Q]$ is perfect by Chv\'atal~\cite{Chv75} and Lov\'asz~\cite{Lov72}. A minimally imperfect graph is an odd hole or antihole~\cite{SPGT}.
+
+Suppose $G(A)=\overline{C}_{2k+1}$ with $k\ge3$. Every maximal
+clique is a proper subset of the columns, so by (b) and its proof it
+is contained in a row. Maximality gives equality. Every maximal clique
+therefore has even size by Lemma~\ref{lem:camion}. Yet in $C_{2k+1}$
+any set with successive cyclic gaps of length two or three is independent
+and dominating, hence maximal independent. For odd $k$ choose one gap
+of three and $k-1$ of two. For even $k\ge4$ choose three gaps of three
+and $k-4$ of two. The gaps sum to $2k+1$ and give odd cardinality $k$
+or $k-1$, respectively. This yields an odd maximal clique in the
+complement, a contradiction.
+
+The five-antihole is a five-hole. In the odd hole case all rows have
+weight two, so all columns have weight two as well. The rows are the
+edges of the hole, each occurring once by nonsingularity.
 \end{proof}
 
 \section{Reduction and first bounds}
@@ -325,13 +504,52 @@ Let $A$ be a $0/1$ mnTU matrix of order $m$.
 \begin{enumerate}
 \item[(a)] $r(A)\le m$, using a split graph (true for every $0/1$ matrix of full row rank).
 \item[(b)] $r(A)=0$ if and only if $A^{-1}\one\in\{0,1\}^m$; in that case $m$ is even.
-\item[(c)] $r(A)\notin\{1,2\}$. If $m$ is odd then $r(A)\ge3$. If $m$ is even and $A^{-1}\one\notin\{0,1\}^m$ then $r(A)\ge4$.
+\item[(c)] $r(A)\notin\{1,2\}$. If $m$ is odd then $r(A)\ge3$. If $m$ is even then $r^+(A)\ne4$ and either $r(A)=0$ or $r(A)\ge5$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 (a) Take $R=[m]$ and $H$ complete. The points $s=\one$ and $s=\one-Ae_j$ affinely span $\mathbb R^m$ because $A$ is nonsingular. For a rectangular matrix the stable points with empty or singleton core choices are affinely independent by their core projections, giving the required dimension as well. The resulting $G$ is a split graph; for $A=C_3$ it is the $3$-sun.
 (b) If $R=\emptyset$, the face is the single point $A^{-1}\one$. Conversely, use the complete split graph whose stable side is $\supp(A^{-1}\one)$.
 (c) If $x_s$ is integral, then $\sum_jc_jx_j=\one^\top Ax_s=m-|s|$ with all column weights $c_j$ even, so $|s|\equiv m\pmod 2$. For $r>0$, a parity class in $\{0,1\}^r$ affinely spans $\mathbb R^r$ only if $r\ge3$. For $r=3$ all four of its points are needed, and for $m$ even these include $s=000$, i.e.\ an exact cover.
+
+Suppose now that $m$ is even and $r^+(A)=4$. Fix a feasible set of
+four units indexed by $R=\{1,2,3,4\}$ after relabelling. Write $a_i=A^{-1}e_i$.
+
+First suppose $s=0$ does not occur. Encode each stable vertex of the face by the subset $P$ of $R$ covered by old
+columns. These indicators are the vectors $\one-s$ and hence affinely span $\mathbb R^4$. Each $|P|$ is even.
+The choice $P=R$ is excluded. Thus the
+empty set occurs, since pairs alone lie on a hyperplane. At least
+four distinct pairs must occur. A triangle-free graph on four vertices
+with at least four edges must be a four-cycle. Its edge vectors satisfy
+the additional linear equation equating the sums on its two parts,
+also satisfied by zero. Hence the realised pairs contain a triangle,
+say $12,13,23$.
+
+Let $y_P$ be the old-column vector. Then
+$y_{\{i,j\}}-y_\varnothing=a_i+a_j$. Choose any column $\ell$ in row
+four. In all four choices $\varnothing,12,13,23$, the fourth row is
+covered by its new vertex, so $(y_P)_\ell=0$. All three pair sums of
+$(a_1)_\ell,(a_2)_\ell,(a_3)_\ell$ vanish, forcing all three numbers
+to be zero. This contradicts Lemma~\ref{lem:camion}.
+
+Now suppose $s=0$ occurs. Form a graph on $R$ whose edges are the
+pairs of \emph{uncovered} rows realised by $s$. A triangle would give
+a feasible extension with three units. Indeed, zero and the three edge
+vectors still occur on deleting the unused unit, with the same core
+$H$ in Lemma~\ref{lem:red}. They span affinely in dimension three
+since the triangle matrix has determinant of magnitude two.
+This contradicts minimality of the positive size.
+
+Besides zero and the edge vectors, only $\one$ is possible. Thus at
+least three edges are needed. A triangle-free graph on four vertices
+with at least three edges is a four-cycle, a path or a star. In the
+first two cases even $\one$ satisfies the equation equating the sums
+on the two parts, precluding full dimension. In the star case $\one$
+must occur. Label the centre $1$ and choose a column $\ell$ in row $1$
+with $(x_0)_\ell=1$. At each $s=e_1+e_j$ the first row is uncovered,
+so $(x_s)_\ell=0$ and $(a_1)_\ell+(a_j)_\ell=1$ for $j=2,3,4$.
+By Lemma~\ref{lem:camion} all four entries are $1/2$. For $s=\one$ this
+gives $(x_s)_\ell=1-4/2=-1$, a contradiction.
 \end{proof}
 
 \begin{proposition}[Box-perfection]\label{prop:box}
@@ -369,28 +587,33 @@ The column parts of the vertices of $F$ affinely span $L=\{A^{-1}(\one-I_Rs):s\i
 \end{proof}
 
 \begin{proposition}[Two prescribed rows]\label{prop:tworows}
-In the setting of Theorem~\ref{thm:lower}, take distinct rows outside
-$R$ with supports $J_1,J_2$. Form a bipartite graph on
-$J_1\setminus J_2$ and $J_2\setminus J_1$, joining two columns if some
-stable set of the face contains both. If it has $c$ connected components,
-then
+In the setting of Theorem~\ref{thm:lower}, take distinct rows $i,j$
+with old supports $J_i,J_j$. Let $\widehat J_h$ be $J_h$ with its
+private vertex $t_h$ added if $h\in R$. On the two parts
+$\widehat J_i\setminus\widehat J_j$ and
+$\widehat J_j\setminus\widehat J_i$ join two vertices if some stable
+set of the face contains both. If this graph has $c$ components, then
 \[
-                     |R|\ge |J_1\cup J_2|-1-c.
+ |R|\ge |J_i\cup J_j|+|R\cap\{i,j\}|-1-c .
 \]
 \end{proposition}
 \begin{proof}
-Every stable set of the face meets both rows exactly once. Its projection
-on their union is either a unit vector on the intersection or the incidence
-vector of a realised pair. Every column occurs by Theorem~\ref{thm:lower}
-and its proof. The pair vectors have rank equal to the number of exclusive
-columns minus $c$, since signing one part gives oriented edge vectors
-whose orthogonal complement consists of functions constant on components.
-The singleton vectors add $|J_1\cap J_2|$ independent directions.
-All projected points take value one against $\chi(J_1)$, so their affine
-dimension is their linear rank minus one. The face has dimension $|R|$.
+Every stable set of the face meets both augmented rows exactly once.
+Its projection on their union is a unit vector on the intersection or
+the incidence vector of a realised pair. Every old coordinate varies
+by the proof of Theorem~\ref{thm:lower}, and each new one varies by
+the affine projection in Lemma~\ref{lem:red}. Thus every common vertex
+gives a unit vector and every exclusive vertex occurs on an edge.
+The edge vectors have rank equal to the number of exclusive vertices
+minus $c$, since signing one part gives oriented edge vectors whose
+orthogonal complement consists of functions constant on components.
+The singleton vectors add $|J_i\cap J_j|$ independent directions.
+All projected points take value one against $\chi(\widehat J_i)$,
+so their affine dimension is their linear rank minus one. The face has
+dimension $|R|$, which proves the bound.
 \end{proof}
-This bounds the size of the specified positive extension. To bound a
-minimum one must also account for extensions that add a unit to either row.
+The component count depends on the realisation. When neither row
+receives a unit, the bound reduces to $|J_i\cup J_j|-1-c$.
 
 \section{Upper bounds and exact values}\label{sec:upper}
 
@@ -412,7 +635,14 @@ Combine Theorems~\ref{thm:lower} and~\ref{thm:m-1} with $\wmax=m$. Every packing
 If $m\ge5$ is odd and $\wmax(A)=m-1$, then $r(A)=r^+(A)=m-2$.
 \end{theorem}
 \begin{proof}
-The lower bound follows from Theorem~\ref{thm:lower}, and $r\ne0$ since $m$ is odd. For the upper bound, let $l_0$ be the unique column outside the heavy row $k$. The closed neighbourhood $N[l_0]$ is a clique because $N(l_0)\subseteq J$. It is a proper subset of the columns by Lemma~\ref{lem:omega}(a), so by Lemma~\ref{lem:helly} some row $d\ne k$ contains it. With $D=\{k,d\}$, the packings $\{j\}$ ($j\in J\cap d$) and $\{j,l_0\}$ ($j\in J\setminus d$) cover $D$ exactly. Their $J$-projections are distinct unit vectors, so these $m-1$ points span the $(m-2)$-dimensional space $\{A_Dx=\one\}$. Take $H=K_m$ minus the star $\{l_0j: j\in J\setminus d\}$.
+The lower bound follows from Theorem~\ref{thm:lower}, and $r\ne0$ since $m$ is odd. For the upper bound, let $l_0$ be the unique column outside the heavy row $k$. Write $J$ for the support of $k$. The closed neighbourhood $N[l_0]$ is a clique because $N(l_0)\subseteq J$. It is a proper subset of the columns by Lemma~\ref{lem:omega}(a), so by Lemma~\ref{lem:helly} some row $d\ne k$ contains it.
+Identify $d$ with its support in the following set operations. With $D=\{k,d\}$, the packings $\{j\}$ ($j\in J\cap d$) and $\{j,l_0\}$ ($j\in J\setminus d$) cover $D$ exactly. Their $J$-projections are distinct unit vectors, so these $m-1$ points span the $(m-2)$-dimensional space $\{A_Dx=\one\}$. Take $H=K_m$ minus the star $\{l_0j: j\in J\setminus d\}$.
+
+Its complement is a star with possible isolated vertices, so $H$
+is perfect. The deleted edges avoid $G(A)$ and the displayed packings
+are stable in $H$. With $R=[m]\setminus D$ the affine isomorphism
+$x\mapsto\one-A_Rx$ transports their span to $\mathbb R^R$.
+Apply Lemma~\ref{lem:red}.
 \end{proof}
 
 \begin{theorem}[Odd cycles]\label{thm:cycles}
@@ -447,6 +677,38 @@ clique through a new vertex is its prescribed row.
 \begin{remark}[Transposition]
 $A^\top$ is mnTU whenever $A$ is, but $r$ is not invariant under transposition: $r(F_2(5))=5$ while $r(F_2(5)^\top)=0$.
 \end{remark}
+
+\begin{proposition}\label{prop:maxrows}
+The maximum-weight rows of a binary mnTU matrix do not determine $r$,
+even at fixed order and with the column labels specified.
+\end{proposition}
+\begin{proof}
+Consider these order-six matrices, with each row written as a string.
+\[
+\begin{array}{c|c}
+A_0&A_1\\\hline
+111111&111111\\
+001111&001111\\
+010111&000011\\
+101011&000101\\
+000101&010010\\
+001001&100100
+\end{array}
+\]
+With rows and columns numbered from one, $A_1$ is $F_2(5)$ with path $2,5,6,4,1$ and extra column $3$.
+For $A_0$, pivot on the last entry of the first row. The Schur
+complement is $-F_3(2)$ up to permutations, with path $3,1,2,4$ and
+extra column $5$. By Theorem~\ref{thm:families} the full determinant
+has magnitude two and every proper square minor through this pivot
+has magnitude at most one. After deleting the last column the rows
+are intervals in column order $1,3,5,4,2$. After deleting the first
+row the columns are intervals in row order $6,4,2,3,5$. Both
+deletions are TU, proving minimal non-total-unimodularity.
+
+Both matrices have the same unique maximum row. Only $A_0$ has
+an all-ones column, so Theorem~\ref{thm:allones} gives $r(A_0)=0$
+and $r(A_1)=5$, while $r^+(A_0)=r^+(A_1)=5$.
+\end{proof}
 
 \section{Extensions, splits and the Ding--Zang--Zhao class \texorpdfstring{$\mathcal R$}{R}}\label{sec:minimal}
 
@@ -510,7 +772,7 @@ For odd $m\ge5$ let $\Sigma_m$ be $C_m$ (vertices $0,\dots,m-1$) plus the chord 
 \begin{proof}
 Perfection and non-box-perfection follow from Theorem~\ref{thm:cycles} and Proposition~\ref{prop:box}.
 
-Let $K$ be an induced subgraph of $\Sigma_m$ belonging to $\mathcal R$, built from $(U,V)$. In a member of $\mathcal R$, every $u\in U$ is simplicial with $\deg u\ge2$, since rows of a $0/1$ mnTU matrix have even nonzero weight (Lemma~\ref{lem:camion}). Every $v\in V$ has a neighbour in $U$, since columns have weight $\ge2$ and at most one row is deleted. The path vertices $4,\dots,m-1$ have two non-adjacent neighbours, so they cannot lie in $U$. If a path vertex were in $V$, its surviving neighbour in $U$
+Let $K$ be an induced subgraph of $\Sigma_m$ belonging to $\mathcal R$, built from $(U,V)$. In a member of $\mathcal R$, every surviving $u\in U$ is simplicial with $\deg u\ge2$, since rows of a $0/1$ mnTU matrix have even nonzero weight (Lemma~\ref{lem:camion}). Every $v\in V$ has a neighbour in $U$, since columns have weight $\ge2$ and at most one row is deleted. The path vertices $4,\dots,m-1$ have two non-adjacent neighbours, so they cannot lie in $U$. If a path vertex were in $V$, its surviving neighbour in $U$
 would have to be $0$ or $3$. Neither can have a clique neighbourhood
 of size at least two containing that path vertex. Thus $K$ lies in
 $W=\Sigma_m[\{0,1,2,3,t_a,t_b,t_c\}]$. Its four maximal cliques are
@@ -692,7 +954,7 @@ Let $G$ be a chordal graph with $\omega(G)\le3$. The following are equivalent:
 \begin{proof}
 (iii)$\Rightarrow$(i) is Cameron's theorem. (i)$\Rightarrow$(ii) holds because the $3$-sun is not box-perfect (Proposition~\ref{prop:box} with Theorem~\ref{thm:cycles}) and box-perfection is closed under induced subgraphs~\cite{DZZ18}.
 
-(ii)$\Rightarrow$(iii). All hyperedges of the clique hypergraph $(V,\{K: K\text{ maximal clique}\})$ have size $\le3$. By Berge's theorem~\cite[\S5.3]{Berge}, quoted as~\cite[Thm.~1.1]{CNP}, $B_G$ is TU unless the hypergraph contains an odd cycle as a partial subhypergraph. That means there are odd $k\ge3$, distinct maximal cliques $K_1,\dots,K_k$ and distinct vertices $v_1,\dots,v_k$ with $K_i\cap U=\{v_i,v_{i+1}\}$ (indices mod $k$), where $U=\{v_1,\dots,v_k\}$. Choose such a configuration with $k$ minimum.
+(ii)$\Rightarrow$(iii). All hyperedges of the clique hypergraph $(V,\{K: K\text{ maximal clique}\})$ have size $\le3$. By Lemma~\ref{lem:B}, equivalently by Berge's theorem~\cite[\S5.3]{Berge}, quoted as~\cite[Thm.~1.1]{CNP}, $B_G$ is TU unless the hypergraph contains an odd cycle as a partial subhypergraph. That means there are odd $k\ge3$, distinct maximal cliques $K_1,\dots,K_k$ and distinct vertices $v_1,\dots,v_k$ with $K_i\cap U=\{v_i,v_{i+1}\}$ (indices mod $k$), where $U=\{v_1,\dots,v_k\}$. Choose such a configuration with $k$ minimum.
 
 Suppose $k\ge5$. The graph $G[U]$ is chordal and is not complete, since $\omega\le3<k$. So it has a simplicial vertex $v_s$, and its neighbours $v_{s-1},v_{s+1}$ are adjacent. Now $v_{s+1},v_{s+2},\dots,v_{s-1}$ is a cycle of $G[U]$ of length $k-1\ge4$ containing the edge $v_{s-1}v_{s+1}$. In a chordal graph every edge of a cycle lies in a triangle with a third vertex of that cycle (induction on the cycle length, splitting along a chord). So some $v_m$ with $m\ne s$ is adjacent to $v_{s-1}$ and $v_{s+1}$. As $\omega\le3$, the triangle $t'=\{v_{s-1},v_{s+1},v_m\}$ is a maximal clique, and $t'\cap\{v_{s-1},v_s,v_{s+1}\}=\{v_{s-1},v_{s+1}\}$. Then $K_{s-1},K_s,t'$ and $v_{s-1},v_s,v_{s+1}$ form an odd cycle with $k=3$, contradicting minimality.
 
@@ -773,7 +1035,7 @@ Let $v=\sum_i(-1)^i\chi(K_i)$, and let $v'\in W$ be $v$ with its $Z$-entries set
 
 If $w\in W\setminus\{0\}$ has $\mathrm{supp}\,w\subseteq\mathrm{supp}\,v'$, then $w(x_j)=0$ for $j\ge2$ forces the clique coefficients of $w$ to alternate, so $w$ is a multiple of $v'$. Hence $v'$ is an elementary (support-minimal) vector of $W$.
 
-In the row space of an equimodular matrix, elementary vectors are multiples of $\{0,\pm1\}$-vectors: by Cramer's rule their entries are $\pm$ maximal minors. Since $v'$ has entries $-2$ and odd, it is not such a multiple. So no face-defining matrix of $F_C$ is equimodular, and $G$ is not box-perfect by~\cite[Theorem~2]{CGR21}.
+In the row space of an equimodular matrix, elementary vectors are multiples of $\{0,\pm1\}$-vectors. By Cramer's rule their entries are proportional to signed maximal minors. Since $v'$ has entries $-2$ and odd, it is not such a multiple. So no face-defining matrix of $F_C$ is equimodular, and $G$ is not box-perfect by~\cite[Theorem~2]{CGR21}.
 \end{proof}
 
 The lemma gives a uniform proof that the $3$-sun, every $\Sigma_m$ and every zigzag graph $Z_k$ are not box-perfect.
@@ -843,7 +1105,7 @@ Put $W=\mathrm{span}\{\chi(K):K\in\mathcal T\}$, $L=W^\perp=\mathrm{lin}(F)$ (th
 Let $\mathcal T\subset\mathbb R^V$ be finite, lying on $\bar x\cdot y=1$, and write $W=\mathrm{span}\,\mathcal T$, $r=\dim W$, $L=W^\perp$. Suppose $\dim P\ge1$ for $P=\mathrm{conv}\,\mathcal T$, and every facet of $P$ spans a regular subspace. Let $d$ be a bad elementary vector of $L$, meaning that its nonzero entries do not all have the same absolute value. For $D=\supp d$, restriction to $D$ maps $W$ isomorphically onto $d_D^\perp$ in $\mathbb R^D$. In particular $W\cap\mathbb R^{V\setminus D}=0$ and $|D|=r+1$.
 \end{lemma}
 \begin{proof}
-For each facet choose $g$ vanishing on the facet and positive on all remaining points of $\mathcal T$. The facet span has dimension $r-1$ since the affine hull of the facet misses zero. Thus its orthogonal complement is $L+\mathbb Rg$. As $L\cap\mathbb R^D=\mathbb Rd$ by minimal support, if $g\notin L+\mathbb R^D$ the same intersection with $L+\mathbb Rg$ is still $\mathbb Rd$. This would keep $d$ elementary in a regular space, a contradiction.
+For each facet choose $g$ vanishing on the facet and positive on all remaining points of $\mathcal T$. The facet span has dimension $r-1$ since the affine hull of the facet misses zero. Thus its orthogonal complement is $L+\mathbb Rg$. As $L\cap\mathbb R^D=\mathbb R d$ by minimal support, if $g\notin L+\mathbb R^D$ the same intersection with $L+\mathbb Rg$ is still $\mathbb R d$. This would keep $d$ elementary in a regular space, a contradiction.
 
 The chosen normals together with $L$ span $\mathbb R^V$. Indeed, $\mathrm{cone}(\mathcal T)$ is pointed with base $P$, so in $W$ it is cut out by these facet inequalities. A vector in $W$ annihilated by all of them would belong to the cone together with its negative and hence vanish. Therefore $L+\mathbb R^D=\mathbb R^V$. Taking orthogonal complements gives injectivity, and the dimension formula gives $|D|-1=r$. Since the image annihilates $d_D$, this gives surjectivity as well.
 \end{proof}
@@ -953,16 +1215,41 @@ both for the matrix and for splitting.
 
 \paragraph{Computational evidence.} The witness version holds for all $38$ obstructions on $\le9$ vertices. Exactly three of them ($9$ vertices) need the third operation: they are $\bar H^+$ for the three unfoldings $H$ of the $3$-sun. It also holds for twelve further known obstructions on $10$ and $12$ vertices.
 
-\paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free perfect graphs on $8$ and $10$ vertices (Section~\ref{sec:k4free}). The $80$ on $10$ vertices are new data beyond the general census above. The findings:
+\paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free perfect graphs on $8$ and $10$ vertices (Section~\ref{sec:k4free}). The $80$ on $10$ vertices are new data beyond the general census above. The counts are as follows.
 \begin{itemize}
 \item every one of the $86$ has \emph{exactly one} bad face;
 \item for $85$ of them this face is a $3$-simplex; the exception \verb|I?B@c\mFo|, the extension $[C_5\mid I_5]$, has a $5$-dimensional bad face;
 \item $39$ have bad-face witnesses $[A\mid U]$ as in Conjecture~\ref{conj:structure} with $|\det A|=2$;
-\item $77$ are unfoldings~\cite[Lemma~8]{CGR21} of a smaller non-box-perfect graph;
-\item the $8$ that are neither are exactly the zigzag realisations ($Z_2$, $Z'_2$, \verb|GCZNNo| and the five realisations with $k=3$), each a split of a smaller obstruction;
+\item $77$ are unfoldings~\cite[Lemma~8]{CGR21} of a smaller non-box-perfect perfect graph;
+\item the $8$ that are neither are exactly the zigzag realisations ($Z_2$, $Z'_2$, \verb|GCZNNo| and the five realisations with $k=3$), each obtained by a split satisfying Lemma~\ref{lem:split};
 \item none has a universal vertex, so the operation $G\mapsto\bar G^+$ is never needed.
 \end{itemize}
-For these reverse splits the graph operation was tested without verifying the Split Lemma condition. Thus the census alone does not establish the face-conditioned assertion for all $86$. The following results are proved independently of the census.
+There are $38$ entries with both a unit witness and an unfolding, $39$
+with an unfolding alone and one with a unit witness alone. For the other
+eight the following certificates use the zero-based graph6 labels of
+\texttt{k4f\_classify\_out.txt}. Merge $y$ into $x$ with the union of
+their neighbourhoods, keeping the other labels. The last column gives
+the parent clique required in Lemma~\ref{lem:split}(ii).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\texttt{graph6} & $x$ & $y$ & $K_0$\\\midrule
+\verb|G@YP}w|, \verb|G@hP~w| & 2 & 5 & $236$\\
+\verb|GQDh~o| & 2 & 4 & $256$\\
+\verb|I?bB@axxo|, \verb|I?bB@bxxo| & 0 & 1 & $059$\\
+\verb|I?bB@bf~O|, \verb|I?bB@bf}o|, \verb|I?bB@bf~o| & 0 & 1 & $058$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Map the tight maximal cliques of the unique bad face to the parent
+graph by replacing $y$ with $x$ and dropping duplicates. In each case
+\texttt{code/audit/second/verify.py} checks perfection of the parent,
+a rank drop of one, unequal absolute nonzero maximal minors in a row
+basis, and the required affine dimension by enumerating the parent
+stable transversals. Every mapped row through $x$ comes from one side
+of the split. The indicated $K_0$ works on both sides and extends to
+a basis of these rows. Thus the face condition holds in all eight cases.
+The general results below are independent of these finite checks.
 
 \subsection{A ten-vertex counterexample}
 
@@ -1117,7 +1404,11 @@ $2A^{-1}=(2A^{-1}B)P$, integral by the column description. A vector in the left 
 \end{proof}
 
 \begin{corollary}[A test using only a stable-set cover]\label{cor:coverparity}
-Equivalently, forbid induced subgraphs with a stable-set cover $\mathcal S$ and a marked set $C$ for which the third condition holds with $\mathcal B$ the family of \emph{all} maximal cliques meeting every member of $\mathcal S$. Here no cardinality or independence conditions are imposed.
+A perfect graph is box-perfect if and only if it has no induced
+subgraph with a stable-set cover $\mathcal S$, a marked set $C$ and a
+subfamily $\mathcal R\subseteq\mathcal B$ satisfying condition (3) of
+Definition~\ref{def:pattern}, where $\mathcal B$ consists of \emph{all}
+maximal cliques of the subgraph meeting every member of $\mathcal S$. Here no cardinality or independence conditions are imposed.
 \end{corollary}
 \begin{proof}
 For necessity use the spanning stable sets from the preceding proof. Every maximal clique meeting them is tight on $F$, so its row is a linear combination of the chosen basis rows. The same signed half-column identity holds on that row, giving an even trace on $C$. Its trace cannot vanish because projection on the basis columns is injective on the row space.
@@ -1130,6 +1421,15 @@ For $J$ use the five tight cliques and six stable sets displayed in Theorem~\ref
 
 \paragraph{Computational checks.}
 The script \texttt{structure\_exact.py} enumerates all $13{,}263$ nonempty faces of $J$, checking both tight rows and stable-set differences. It finds exactly the face above. It also checks the normal form and the parity certificates on the $125$ graphs in the pooled census lists, the $1{,}105$ nonempty perfect graphs in the NetworkX atlas, and $100$ random perfect extensions. Details and sample boundaries are in \texttt{data/structure\_REPORT.md}. These computations are independent checks of the proofs.
+
+A separate test in \texttt{code/audit/second/circuits.py} uses the $38$
+small entries, $86$ entries from the $K_4$-free list, twelve additional
+examples and $J$. These $137$ entries include overlaps. On their unique
+bad faces the test found $446$ primitive bad directions up to sign,
+counting each entry separately. All had the shape in
+Theorem~\ref{thm:normal}(1). Each entry gave an odd-determinant
+basis exchange as in Section~\ref{sec:direct} and passed the binary
+span test before and after reduction of the row family.
 
 \subsection{Which completions are minimal?}
 
@@ -1292,6 +1592,11 @@ Equivalently, start with any binary basis of the even-weight hyperplane, append 
 \begin{theorem}[Polynomial verification]\label{thm:verify}
 Let $(C,\mathcal R)$ be a parity pair in a perfect graph. It is admissible exactly when $C$ is the symmetric difference of an even number of stable transversals of $\mathcal R$. At most $n+1$ transversals suffice. Admissibility can be decided with at most $2n+1$ maximum-weight stable-set calls and polynomial additional bit complexity. For an admissible pair the entire forced set can be computed with at most $(n-|C|+1)(2n+1)$ calls.
 \end{theorem}
+
+The algorithm decides admissibility and computes forced vertices.
+The integral rows produced by the elimination below need not themselves
+be differences of stable sets. Extracting a witnessing list from those
+rows is a separate task.
 \begin{proof}
 If an odd clique met all the indicated transversals, it would meet each exactly once. Counting modulo two contradicts oddness. Conversely let $\mathcal T$ be all stable transversals. If empty, reject. Otherwise they give the vertices of the face $F$ obtained by tightening $\mathcal R$. Let $d=\dim F$ and let $U$ be their union. Admissibility implies $C\subseteq U$ and every tight clique meets $C$ evenly. On $G[U]$ the face has full support. By Lemma~\ref{lem:flag} there are $|U|-d$ independent tight rows modulo two and $d+1$ affinely independent stable points modulo two. Adding the missing coordinate rows gives $n-d$ independent equations. Thus the span modulo two of all differences of transversals equals the binary kernel of these rows, and contains $\chi(C)$. Expressing it in the differences from the initial point of that affine basis gives the assertion.
 
@@ -1365,7 +1670,10 @@ Recognising box-perfect graphs is coNP-complete, even on the weakly chordal host
 
 The restricted statements are promise problems. The reduction supplies $J,M$ and does not require an algorithm recovering them from an unlabelled host.
 \begin{proof}
-Membership of box-perfection in coNP is recorded in~\cite[Theorem~1.5]{DZZ18}. It also follows from odd holes, odd antiholes and the short certificates of Theorems~\ref{thm:forced} and~\ref{thm:verify}. The parity and transversal certificate cannot hold in any box-perfect graph, since such a graph is perfect. For the restricted problems we take the representation $J,M$ as input, or equivalently promise hosts of that form. For a certificate of existence the representation can also be guessed and checked. Certify the cliques, marks and the even list of transversals of Theorem~\ref{thm:verify}, checking the prescribed cycle if requested.
+Membership of box-perfection in coNP is recorded in~\cite[Theorem~1.5]{DZZ18}. It also follows from odd holes, odd antiholes and the short certificates of Theorems~\ref{thm:forced} and~\ref{thm:verify}. The parity and transversal certificate cannot hold in any box-perfect graph, since such a graph is perfect. The reduction produces the representation $J,M$ and hence also
+the underlying graph, proving hardness for both the represented and
+the promised inputs. On a promised host the upper bounds use the graph
+alone. Certify the cliques, marks and the even list of transversals of Theorem~\ref{thm:verify}, checking the prescribed cycle if requested.
 
 Reduce from 3-SAT~\cite[problem 11]{Karp72}, repeating literals to fill short nonempty clauses. We may assume at least one clause. First build a two-terminal undirected graph $B$ with terminals $s,t$ in which every simple $s$--$t$ path has the same even length. We use distinct new vertices except at specified joins. A \emph{fork} between terminals $u,v$ is the parallel composition of two arms. Each arm consists of a length-two path from $u$ to the start of its own two-terminal network, that network, and a length-two path from its end to $v$. Match the two first edges at $u$ to each other, and the two last edges at $v$ to each other. These pairs belong to $M$ and leave the graph edges unchanged.
 
@@ -1473,14 +1781,26 @@ For $K_4$-free perfect inputs use an even list of $2\lfloor (|V|+1)/2\rfloor$ st
 \paragraph{Computational checks.}
 The scripts \texttt{k4\_hard.py} and \texttt{k4\_hard\_check.py} check the reduction and its witnesses, including a failed construction in which multiple occurrences shared a conflict endpoint. The corrected path search agrees with truth tables on $1{,}770$ formula multisets and $100$ random formulas. Both SAT modes agree with the census on $87$ minimal obstructions and $4{,}717$ box-perfect graphs. See \texttt{data/k4\_hard\_REPORT.md} for methods and sample boundaries.
 
+The script \texttt{code/audit/second/chains.py} tested nine small
+formulas with repeated literals or contradictory clauses among them.
+It compared the minimal
+bad-face supports with all supports obtained from truth tables and
+choices of true occurrences. They agreed in each case. The largest
+graph had $18$ vertices. For the clause $(x\lor\neg x\lor x)$ there
+were $918$ bad faces but only three minimal supports.
+
 \section{Computational results and a refuted conjecture}\label{sec:computations}
 
 We enumerated all $0/1$ mnTU matrices of order $m\le8$ in doubly lexical normal form~\cite{Lub87}, obtaining $1,1,4,40,263,2297$ arrays for $m=3,\dots,8$. Up to row and column permutations there are $1,1,2,6,21,111$ classes. For $m\le7$ these counts come from brute-force canonical forms; for $m=8$ they come from bipartite-graph isomorphism, which reproduces the count $21$ at $m=7$. Lemma~\ref{lem:camion} was used only to restrict rows to even weight. Unfiltered enumeration for $m\le5$ and a row-symmetry-only enumeration for $m\le6$ give identical class sets.
 
-For each matrix we computed $r$ exactly, using equation~\eqref{eq:rho} or, when $G(A)$ is imperfect, a SAT encoding of the perfect sandwich problem. Each optimum was re-verified by building $G$, enumerating all of its stable sets, computing the exact face dimension, and checking perfection. Every optimal extension with $r\ge1$ is non-equimodular. Table~\ref{tab:minima} gives the distribution of the minima.
+For each matrix we computed $r$ exactly, using equation~\eqref{eq:rho} or, when $G(A)$ is imperfect, a SAT encoding of the perfect sandwich problem. By Lemma~\ref{lem:omega} and Theorem~\ref{thm:cycles}, the only
+imperfect cores are odd holes with $r=r^+=3$. Thus the affine test for
+perfect cores and the odd-cycle formula suffice at every order, without
+a sandwich solver. Each optimum was re-verified by building $G$, enumerating all of its stable sets, computing the exact face dimension, and checking perfection. Every optimal extension with $r\ge1$ is non-equimodular. Table~\ref{tab:minima} gives the distribution of the minima.
 
-An independent enumeration in the accompanying \texttt{audit/}
-directory checks both stages. A lexicographically largest representative
+The independent enumeration in \texttt{code/audit/} checks both
+stages. Its logs are in \texttt{audit/}. A lexicographically largest representative
+
 has sorted rows and columns. Generate doubly ordered arrays with even
 row weights, independent proper row sets modulo two and final row the
 binary sum of the others. These restrictions follow from the odd
@@ -1523,18 +1843,27 @@ $(\wmax,r^+)=(6,6)$ and two ($38$ arrays) have $(\wmax,r^+)=(4,5)$.
 These counts concern the positive optimum $r^+$, which can violate the
 formula even if the unrestricted optimum $r$ is zero. In all violating classes, two or three maximum-weight rows together cover every column.
 
-\paragraph{Observations for $m\le8$.} (i) $\wmax-1\le r^+\le\wmax+1$. (ii) The feasible sizes $|R|\ge1$ form the interval $[r^+,m]$. (iii) The value $r=4$ never occurs. (iv) For odd $m\le7$, $r^+=\max(3,\wmax-1)$. These are recorded as questions, not conjectures, given the failure above.
+\paragraph{Observations for $m\le8$.} (i) $\wmax-1\le r^+\le\wmax+1$. (ii) The feasible sizes $|R|\ge1$ form the interval $[r^+,m]$. (iii) The value $r=4$ never occurs. (iv) For odd $m\le7$, $r^+=\max(3,\wmax-1)$. Proposition~\ref{prop:basic}(c) explains (iii) at all even orders.
+The script \texttt{code/audit/second/maxima.py} independently recovers
+the distribution of $r$ for the $111$ supplied order-eight classes.
+The corresponding log is \texttt{audit/second/maxima.log}.
 
 \section{Open problems}\label{sec:open}
+
+In the questions on extensions, $A$ is a binary mnTU matrix of order $m$.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
 \item Does Conjecture~\ref{conj:structure} hold if the split may use
 arbitrary $X,Y\subseteq N(v)$ with no face condition and all other
 requirements unchanged?
-\item Can maximum-weight rows determine $r$ and $r^+$? Extend
-Proposition~\ref{prop:tworows} to allow units on the chosen rows.
-\item Is $r^+(A)\le\wmax(A)+1$ always? Is $r(A)=4$ impossible? Does $r^+=\max(3,\wmax-1)$ hold for odd $m$?
-\item Can $G(A)$ be an odd antihole of order at least $7$? This does not happen for $m\le8$.
+\item For binary mnTU matrices of fixed order, do the maximum-weight
+rows determine $r^+$? Proposition~\ref{prop:maxrows} settles the
+corresponding question for $r$ negatively.
+\item Can $r(A)=4$ occur for a binary mnTU matrix of odd order?
+\item Is $r^+(A)\le\wmax(A)+1$ always? For odd $m$, is
+$r^+(A)=\max(3,\wmax(A)-1)$? Do the feasible positive sizes always
+form an interval?
+
 \item For which binary mnTU matrices are all optimal positive extensions
 minimal obstructions (cf.\ Proposition~\ref{prop:nonminimal})?
 
@@ -1559,6 +1888,14 @@ the $C_9$ counterexample in Proposition~\ref{prop:nonminimal},
 corrections to the tables and counts, and independent implementations
 of the matrix and small-graph checks. The review tested archived graph
 lists without regenerating the full graph censuses.
+
+A second AI-assisted review contributed the direct proof of
+Theorem~\ref{thm:graphical}, the exclusion of long odd antiholes as
+column-intersection graphs, the even-order argument in
+Proposition~\ref{prop:basic}, the augmented bound in
+Proposition~\ref{prop:tworows}, the example and proof in
+Proposition~\ref{prop:maxrows}, and the additional tests and split
+certificates. Both reviews were internal.
 
 \medskip
 \noindent\textbf{Computational material.}

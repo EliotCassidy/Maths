@@ -1,5 +1,10 @@
 # General perfect graphs and Conjecture 9.1
 
+The [second review checks](../audit/second/README.md) include all eight
+face-conditioned split certificates needed for the 86 K₄-free entries.
+Theorem 9.2 still refutes the general conjecture. Section 12 asks what
+happens if the split condition is relaxed.
+
 The complete proofs are in [Section 9](../paper/main.pdf) (see
 [source](../paper/main.tex)). This report distinguishes the versions of the conjecture
 and describes the exact tests. Nothing here assumes a bound on the clique number unless stated.
