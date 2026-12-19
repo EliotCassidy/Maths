@@ -13,6 +13,7 @@ From `box-perfect-graphs/`, with Python 3, NetworkX and a C++17 compiler, run
 sh audit/check.sh
 sh audit/second/check.sh
 python3 code/audit/pools.py
+python3 code/audit/chordal.py
 ```
 
 The first command regenerates the doubly ordered matrices through order
@@ -27,6 +28,20 @@ K₄-free entries of order ten and seven chordal entries of order ten.
 The second comprises 38 small entries, 86 K₄-free entries, twelve further
 test cases and J. It contains 115 singleton classes and 11 classes occurring
 twice. The two pools share 118 isomorphism classes.
+
+The fourth command regenerates connected chordal graphs from a single
+vertex by adjoining a simplicial vertex on each nonempty clique. Each
+connected chordal graph of order at least two has a simplicial vertex
+whose removal preserves connectivity. Isomorphism testing removes
+duplicates. Stored graphs are used only for comparison. The check tests
+total unimodularity by exact Ghouila–Houri signings. For a TU parent,
+an extension at a maximal clique preserves TU. At a proper subclique the
+new row is added to the old rows and the new vertex column is a unit.
+Column expansion reduces the test to adjoining that row on the parent
+columns. On deletion of an old vertex, use the inclusion-maximal nonempty
+traces of the enlarged clique family. The [counts](audit/chordal.log)
+include all regenerated parent classes and agree with the archived
+obstructions at orders nine and ten.
 
 ## Generators
 
@@ -74,4 +89,8 @@ nor machine specifications were recorded for all runs.
 | K₄-free order ten, slices 0 and 1 | 7455 and 7957 | k4f_c10_0.out, k4f_c10_1.out |
 | Order-eight doubly ordered matrices | 675.846 | enum8.log |
 
-The chordal parent log `gen10.log` records counts only.
+The original chordal parent log `gen10.log` records counts only. With
+Python 3.13 and NetworkX 3.7 the new exact chordal rerun took 19.7 seconds.
+The two audit shell scripts took 86.6 and 47.4 seconds in separate local
+runs. These are elapsed times, with no expectation of identical performance
+on other machines.
