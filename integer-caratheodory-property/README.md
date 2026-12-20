@@ -1,0 +1,57 @@
+# Integer Carathéodory for rooted trees and common matroid bases
+
+Research report • 20 December 2026
+
+**Rooted arborescences admit an affirmative proof.** The unrestricted two-matroid assertion fails on six elements. The question actually posed for two strongly base orderable matroids remains unresolved in this investigation. The arguments here are research drafts. They have been checked internally and have not undergone outside peer review. No priority claim is made.
+
+| Formulation | Outcome | Evidence |
+|---|---|---|
+| Rooted spanning arborescences, all finite digraphs and all dilations | Yes | [Direct constructive proof](theory/branchings.md) and [short argument combining published results](theory/short_proof.md) |
+| Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
+| Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |
+| Strongly base orderable pairs, common bases | Yes through degree eight, all ranks and sizes. General case unresolved here | [Parity and circuit proof](low_degree.md) |
+| Sparse paving pairs, common bases | Yes in every degree for rank or corank at most three, and rank four on eight elements | [Finite certificates](matroids/README.md) and [general reduction](matroids/extension.md) |
+
+See the [initial plan and execution record](RESEARCH_PLAN.md) and [literature review](LITERATURE.md), including source scope and three recent AI-assisted proof methods.
+
+## What was proved
+
+For these 0–1 polytopes, affine ICP asks for every integral $w\in kP$ to have
+$$
+  (k,w)=\sum_i m_i(1,v_i),\quad m_i\in\mathbb Z_{>0},
+$$
+with linearly independent columns $(1,v_i)$. Dropping independence gives IDP. The [2012 paper, Questions 1 and 2](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=8) specifies **base** polytopes of **strongly base orderable** matroids for the first question. This means that for each pair of bases of either individual matroid there is a bijection between them allowing every subset to be exchanged with its image while retaining two bases.
+
+### 1. Why the branching proof works
+
+Treat unfinished trees as labelled forests. Each label has a root set and an integer demand. Grow one label along an arc for the maximum amount permitted by the label demand, the arc capacity and the cut slacks. Uncrossing tight cuts proves some positive move exists.
+
+The crucial step comes when the move stops at a cut. That cut is now tight in the residual packing, so every residual forest attains its own lower bound there. Restoring the arc raises the cut count by one exactly for the forests that took this move. Subtracting the old label-dependent lower bound from the restored cut count recovers the indicator of the new label. The other stopping conditions recover it from an arc or the original label. These integer row operations compose to an integer left inverse for the final matrix of positive columns. This proves independence and integrality simultaneously.
+
+A separate route uses the packing bound $m-n+2$ for a complete rooted digraph, where it equals the column rank. A congruence-preserving perturbation turns a uniform rank bound into independent support. This explains why the older support literature matters even when an abstract does not mention affine independence.
+
+### 2. Why the unrestricted intersection fails
+
+Take the graphic matroid of $K_4$ and the partition matroid allowing one edge from each pair of opposite edges. Their common bases are exactly the four stars. The average star is $\mathbf1/2$, yet two stars always share an edge. Total size forces any degree-two decomposition of $\mathbf1$ into independent sets to use two bases. This gives a degree-two Hilbert basis element in the ambient lattice and rules out IDP. The graphic matroid fails strong base orderability.
+
+### 3. What remains for the restricted question
+
+The [degree-eight argument](low_degree.md) applies to every 0–1 IDP polytope. In a minimum-support decomposition, any subset of distinct columns summing to zero modulo two must contain at least half repeated columns. Otherwise halving its sum, decomposing by IDP and doubling again saves support. Classifying the remaining small circuits and reapplying minimality after a tie proves the result.
+
+For an arbitrary strongly base orderable pair, a smallest-degree counterexample must therefore have $k\ge9$. It must also have **no integer endpoint** of the following kind. For a common base vector $v$, maximize $a\in[0,k]$ subject to $w-av\in(k-a)P$. If the maximum is a positive integer less than $k$, the residual lies on a defining hyperplane excluding $v$. Apply smaller-degree ICP to the residual. Its positive vertices lie on that hyperplane, so adjoining $v$ preserves independence. An endpoint $k$ is trivial. In particular every nonzero slack of an integer valid inequality scaled to $(k,w)$ must be at least two. Indeed slack one forces exactly one summand of slack one in any IDP decomposition and gives an endpoint of one.
+
+The unresolved step is to force an independent decomposition when all positive endpoints are fractional. Strong exchange bijections for individual matroids need not agree. The proof for branchings uses a cut invariant that distinguishes every split class, and the same invariant has not been supplied for arbitrary simultaneous exchanges. Within sparse paving pairs, a smallest-ground-set failure would have rank and corank differing by one, both at least four. That reduction does not extend to all strongly base orderable pairs.
+
+## Reproducible checks
+
+Run from the repository root with Python 3.10+ and assertions enabled. All arithmetic relevant to certificates is integral. Standard-library code implements exact feasibility searches without an external solver.
+
+| Command | Checked result |
+|---|---|
+| `python3 integer-caratheodory-property/audit.py` | [15,293 distinct sums](audit.txt) of one to six rooted trees on four vertices and 500 seeded labelled-forest instances with parallel arcs. Checks reachability, indegrees, aggregate and the full matrix identity $LC=I$. |
+| `python3 integer-caratheodory-property/theory/check_triangulation.py` | All 11,440 seven-element subsets of the 16 trees. Exactly 34 maximal lower simplices, all normalized volume one. |
+| `python3 integer-caratheodory-property/circuits.py` | [All primitive coefficient patterns](circuits.txt) on at most six minimally dependent binary columns. |
+| `python3 integer-caratheodory-property/matroids/verify.py` | [Degree-two search and triangulation checks](matroids/results.txt) covering 15 pairings and 36 exceptional seven-element forbidden unions with 7,449 certified simplices. |
+| [C++17 reproduction commands](trees/README.md) | 433,297,426 filtered weight matrices, including possible isomorphic repetitions. No unresolved case in the specified finite ranges. |
+
+The tree search uses exact parent-choice feasibility with inductive reductions. It checks a sufficient peeling condition. The matroid search compares all points and sums at degree two for the indicated family. Neither enumerates arbitrary matroid pairs. The all-degree sparse paving result relies on verified triangulations and the written reduction. The all-degree branching proof is independent of every computation.

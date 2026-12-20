@@ -1,0 +1,8 @@
+n=4 k=1: 16 sums
+n=4 k=2: 108 sums
+n=4 k=3: 462 sums
+n=4 k=4: 1491 sums
+n=4 k=5: 3976 sums
+n=4 k=6: 9240 sums
+tiny steps {'group': 89708, 'arc': 33791, 'cut': 6356}
+500 labelled forest cases with parallel arcs {'arc': 5413, 'group': 10953, 'cut': 110}

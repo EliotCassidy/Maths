@@ -1,0 +1,4 @@
+nonroots k rows visited filtered tree_checks second_pass unresolved
+6 4 15 51889 2972 3274 0 0
+6 5 30 726932 30671 44262 0 0
+6 6 65 51172007 6509998 7130682 0 0

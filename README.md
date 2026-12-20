@@ -22,3 +22,13 @@ Investigates the structure, recognition complexity, and unit-vector extensions a
   - *$`K_4`$-free perfect graphs:* Characterized box-perfection via the absence of clean odd clique cycles (with a sharp 3- vs. 4-triangle threshold).
 - **Combinatorial certificate (Theorem A):** Replaced real-space equimodularity conditions with a purely combinatorial parity and binary rank certificate.
 - **Counterexamples & enumerations:** Found a 10-vertex counterexample $J$ refuting the witness version of Conjecture 9.1, refuted small-order formulas on $`r^+(A)`$ for binary mnTU matrices at order $m = 8$, and completed exhaustive enumerations (general connected perfect graphs up to $`n = 9`$; $`K_4`$-free and chordal up to $`n = 10`$; mnTU binary matrices up to $`m = 8`$).
+
+### [`integer-caratheodory-property/`](./integer-caratheodory-property/) — `[STILL OPEN]`
+
+Studies the integer Carathéodory property for rooted arborescences and intersections of matroid base polytopes.
+
+- **Rooted arborescences** — A [constructive proof](./integer-caratheodory-property/theory/branchings.md) and a [second argument from published results](./integer-caratheodory-property/theory/short_proof.md) establish affine independence in every dilation. The proofs await independent review.
+- **Unrestricted matroid pairs** — The [classical six-edge example](./integer-caratheodory-property/matroids/README.md) fails integer decomposition already at $k=2$.
+- **Strongly base orderable pairs** — The general question remains open here. The [parity argument](./integer-caratheodory-property/low_degree.md) covers $k \le 8$ in every rank. [Sparse paving results](./integer-caratheodory-property/matroids/extension.md) cover every dilation when rank or corank is at most three.
+
+See the [research plan](./integer-caratheodory-property/RESEARCH_PLAN.md), [literature review](./integer-caratheodory-property/LITERATURE.md) and [reproduction instructions](./integer-caratheodory-property/README.md#reproducible-checks).

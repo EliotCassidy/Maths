@@ -1,0 +1,26 @@
+# Integer Carathéodory research plan
+
+## Questions and conventions
+
+1. For a finite digraph with distinguished root r, let P be the convex hull of incidence vectors of spanning out-arborescences rooted at r. Does P have ICP?
+2. For two matroids on one ground set, let Q be the intersection of their independent-set polytopes. Does Q have ICP? Check the source wording, the common-base face and any normality hypothesis separately.
+
+Use the affine version of ICP. For every integer k ≥ 1 and integer w in kP, seek distinct vertices v_i with positive integer multiplicities m_i summing to k, sum m_i v_i = w, and linearly independent columns (1,v_i). Track IDP (drop independence) and the dimension-plus-one support bound separately. Verify whether the historical questions use different conventions.
+
+## Work sequence
+
+- [x] **Sources.** Trace the questions to their original formulations. Search arXiv, journal records including JCTB and Mathematical Programming, and forward citations for solutions and related obstructions. Record stable links, dates, exact scope and gaps. Look for recent AI-assisted proofs with a transferable, verifiable method.
+- [x] **Exact search, in parallel.** Enumerate tiny matroid intersections, rooted trees and their faces. Form the integer system A m = (k,w), m ≥ 0, A_v = (1,v). Enumerate integer fibers by exact recursion or dynamic programming. Compare with lattice points in the cone to locate low-degree Hilbert-basis holes. For IDP fibers retain independent supports, prune supersets of dependent supports, and check rank exactly. Prioritize small faces with nonunimodular circuits. Record search limits, counts and commands.
+- [x] **Theory, in parallel.** Test the IDP prerequisite first. Analyze minimal supports, exchanges, tight cuts, contractions, and affine circuits. Seek an inductive split that preserves affine independence or a face forcing a dependent support. Prove restricted cases if the general statement resists.
+- [x] **Verification.** Recheck witnesses independently of discovery code. A hole needs a rational membership certificate and an integer impossibility proof. An ICP-only failure needs a proof covering every decomposition. Audit any positive proof for quantifiers, lattice issues, and circular uses of ICP.
+- [x] **Synthesis.** Report status by formulation, distinguish literature from new deductions and finite evidence, preserve reproducible code and outputs, and identify the first unresolved step.
+
+## Decision rules
+
+A verified counterexample settles its stated universal claim. If a source already resolves one question, reconstruct its proof or witness and focus further work on the remaining question. Treat failed heuristics as inconclusive. Keep each finite test explicitly bounded. Update this plan with outcomes and deviations.
+
+## Execution record
+
+The original questions above preceded the searches. [Source checking](LITERATURE.md) added the strongly base orderable common-base formulation and separated the older support question. The parallel work produced two proofs for arborescences, a reconstructed unrestricted obstruction, and partial results for the restricted matroid question. See [the report](README.md) for precise scopes.
+
+The exact searches used degree-two integer fibers, a binary parent-choice search with cut bounds, and exact independent-support certificates. Once the branching proof emerged, the computational work shifted from looking for full counterexamples to testing its integer left inverse and the proposed triangulation. For matroids, all-degree triangulation certificates replaced a bounded scan of sparse paving examples. A fresh run reproduced the saved numerical results. Completion of these tracks does not mean the general strongly base orderable question was solved.

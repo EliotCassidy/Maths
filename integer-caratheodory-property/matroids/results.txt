@@ -1,0 +1,4 @@
+K4 independence degree-2 points 3072 holes [([(0, 5), (1, 4), (2, 3)], (1, 1, 1, 1, 1, 1))]
+K4 base degree-2 points 309 holes [([(0, 5), (1, 4), (2, 3)], (1, 1, 1, 1, 1, 1))]
+rank 3 on 7, families 5596 orbits 14 pairs checked 78344 no apex 7280 exceptional unions up to isomorphism 36
+unimodular simplices per exceptional representative (size, frequency) [(183, 1), (190, 2), (197, 4), (204, 12), (211, 11), (218, 4), (225, 1), (232, 1)] total 7449
