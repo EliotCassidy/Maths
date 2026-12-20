@@ -24,3 +24,10 @@ A verified counterexample settles its stated universal claim. If a source alread
 The original questions above preceded the searches. [Source checking](LITERATURE.md) added the strongly base orderable common-base formulation and separated the older support question. The parallel work produced two proofs for arborescences, a reconstructed unrestricted obstruction, and partial results for the restricted matroid question. See [the report](README.md) for precise scopes.
 
 The exact searches used degree-two integer fibers, a binary parent-choice search with cut bounds, and exact independent-support certificates. Once the branching proof emerged, the computational work shifted from looking for full counterexamples to testing its integer left inverse and the proposed triangulation. For matroids, all-degree triangulation certificates replaced a bounded scan of sparse paving examples. A fresh run reproduced the saved numerical results. Completion of these tracks does not mean the general strongly base orderable question was solved.
+
+## Continuation from degree nine
+
+- [x] Prove an all-degree support restriction by maximizing Hamming distance, and settle the six-column case using exact four-dimensional projections.
+- [x] Test degree ten by tracking rank and compatible coordinate rows through forced IDP replacements. Rerun with a different elimination order and rank implementation.
+- [x] Record unresolved degree-eleven seven-column patterns and restrictions for the eight-column case in the [higher-degree proof](higher/README.md).
+- [ ] Resolve the residual cases at eleven and find an all-degree argument or a realizable counterexample for strongly base orderable pairs.

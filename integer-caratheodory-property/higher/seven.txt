@@ -1,0 +1,9 @@
+rank-five row choices excluded: 1050
+initial states, surviving direct replacements: 368 68
+remaining states and row types: 17 105
+remaining states and row types: 2 17
+remaining states and row types: 2 17
+joint elimination ((-2, -1, -1, 0, 1, 1, 2), (1, 1, 2, 2, 1, 2, 1)) row sets: 4
+remaining states and row types: 0 0
+remaining states and row types: 0 0
+All checks passed.

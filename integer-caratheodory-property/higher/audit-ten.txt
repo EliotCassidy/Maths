@@ -1,0 +1,23 @@
+rank-five row choices excluded: 1050
+initial states, surviving direct replacements: 1141 70
+remaining states and row types: 16 119
+remaining states and row types: 11 83
+remaining states and row types: 9 73
+remaining states and row types: 9 73
+joint elimination ((-3, -2, 0, 1, 1, 1, 2), (1, 1, 1, 1, 2, 3, 1)) row sets: 2
+remaining states and row types: 8 68
+joint elimination ((-2, -1, -1, 0, 1, 1, 2), (1, 1, 2, 1, 1, 2, 2)) row sets: 2
+remaining states and row types: 7 58
+joint elimination ((-2, -1, -1, 0, 1, 1, 2), (1, 1, 2, 1, 1, 3, 1)) row sets: 0
+remaining states and row types: 6 48
+joint elimination ((-4, -2, -2, 1, 1, 3, 3), (1, 1, 2, 1, 2, 1, 2)) row sets: 2
+remaining states and row types: 5 43
+joint elimination ((-3, -2, 0, 1, 1, 1, 2), (1, 1, 2, 1, 2, 2, 1)) row sets: 4
+remaining states and row types: 4 37
+joint elimination ((-2, -1, -1, 0, 1, 1, 2), (1, 1, 2, 2, 1, 2, 1)) row sets: 4
+remaining states and row types: 2 19
+remaining states and row types: 2 18
+remaining states and row types: 1 5
+remaining states and row types: 0 0
+remaining states and row types: 0 0
+All checks passed.

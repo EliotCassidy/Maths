@@ -1,0 +1,4 @@
+(-3, -2, 1, 1, 1, 2) lexicographic certificates 4 type reductions 0
+(-2, -1, -1, 1, 1, 2) lexicographic certificates 48 type reductions 0
+(-3, -1, -1, 1, 2, 2) lexicographic certificates 6 type reductions 2
+All checks passed.
