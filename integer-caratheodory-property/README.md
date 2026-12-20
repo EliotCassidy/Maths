@@ -1,6 +1,6 @@
 # Integer Carathéodory for rooted trees and common matroid bases
 
-Research report • 20 December 2026
+Research report • Updated 21 December 2026
 
 **Rooted arborescences admit an affirmative proof.** The unrestricted two-matroid assertion fails on six elements. The question actually posed for two strongly base orderable matroids remains unresolved in this investigation. The arguments here are research drafts. They have been checked internally and have not undergone outside peer review. No priority claim is made.
 
@@ -9,7 +9,8 @@ Research report • 20 December 2026
 | Rooted spanning arborescences, all finite digraphs and all dilations | Yes | [Direct constructive proof](theory/branchings.md) and [short argument combining published results](theory/short_proof.md) |
 | Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
 | Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |
-| Strongly base orderable pairs, common bases | Through degree ten in all ranks. Degree eleven on faces of dimension at most five. General case unresolved here | [Computer-assisted proof](higher/README.md) |
+| Strongly base orderable pairs, common bases | Through degree ten in all ranks. Degree eleven on faces of dimension at most five. General case unresolved here | [Proof through ten](higher/README.md) and [degree-eleven verification](higher/eleven/README.md) |
+| Binary IDP polytopes with affine circuits of size at most six | Yes in every degree | [Proof draft](higher/short_circuits.md) and [verification script](higher/short_circuits.py) |
 | Sparse paving pairs, common bases | Yes in every degree for rank or corank at most three, and rank four on eight elements | [Finite certificates](matroids/README.md) and [general reduction](matroids/extension.md) |
 
 See the [initial plan and execution record](RESEARCH_PLAN.md) and [literature review](LITERATURE.md), including source scope and three recent AI-assisted proof methods.
