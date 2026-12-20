@@ -2,6 +2,8 @@
 
 ## Result and scope
 
+**Continuation.** The [degree-eleven analysis](eleven/README.md) rules out seven-vertex minimum supports and eight-vertex minimum supports of rank six. A separate [all-degree proof](short_circuits.md) covers binary IDP polytopes whose affine circuits have size at most six.
+
 **Theorem (computer-assisted research draft).** Let $P$ be a 0–1 polytope with the integer decomposition property (IDP). Every integral $w$ in $kP$, for $1\le k\le 10$, is a sum of $k$ vertices whose distinct members are affinely independent. The dimension is unrestricted.
 
 **Application.** Let $P=B(M_1)\cap B(M_2)$ for two strongly base orderable matroids on the same finite set. The matroid intersection theorem gives the common-base hull. The IDP theorem for this class is recalled immediately before Question 1 in [Gijswijt–Regts, JCTB 102 (2012), p. 69](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=8). Consequently the theorem applies to this question, including **degrees nine and ten**. No additional hypothesis on representability, rank, corank or number of elements enters. The all-degree question remains unresolved here.
@@ -141,9 +143,9 @@ For a second computation run `python3 seven.py --audit`. This switches the rank 
 
 ## 4. What survives at degree eleven
 
-This section is exploratory and separate from the theorem.
+These results are separate from the theorem through degree ten. The remaining search is exploratory.
 
-**Seven distinct vertices.** Run `python3 seven.py --degree 11`. The rank and coefficient bounds remain valid. Of 1,113 initial states, 233 survive direct reductions. Row compatibility and shared pair decompositions leave [ten patterns](eleven.txt), with their possible normalized row types. A normalized type may repeat, its complement may occur, and constant coordinates may be restored. These are necessary tests only. In particular there is no demonstration that the surviving rows can arise from two strongly base orderable matroids with no other decomposition of the same target. Some states have no tied move of the tested forms. Enlarging the support temporarily could still give an independent representation.
+**Seven distinct vertices.** Run `python3 seven.py --degree 11`. Of 1,113 initial states, 233 survive direct reductions. Row compatibility and shared pair decompositions leave [ten intermediate patterns](eleven.txt). The [iterated split argument](eleven/README.md#seven-distinct-vertices) rules out all ten. It allows representations with more than seven vertices when looking for independence.
 
 **Eight distinct vertices.** The following further reduction works whenever $k-s=3$. The *extra copies* are the three columns left after taking one copy of each distinct member. Choose a minimum support maximizing the number of spatial coordinates at which the three extras are not all equal. If the target fails ICP, this maximizer has **three distinct doubled columns**.
 
@@ -151,4 +153,4 @@ Indeed one quadrupled vertex is excluded by the parity restriction. If there are
 
 With three distinct doubles, restrict all mod-two relations to their three positions. This map is injective by the parity restriction. Every nonzero image has weight at least two, so the kernel of the column matrix over $\mathbb F_2$ has dimension at most two. If the dimension is two, its three nonzero images must be $110,101,011$ up to order. Each relation then uses two doubles and two singles. The three pairs of singletons must form a triangle, since the symmetric difference of two is the third. There is also a row constraint. Whenever a pair of doubles agrees and its associated two singles both have the opposite bit, the remaining double must have that opposite bit. Otherwise the pair replacement would create a new mixed coordinate without losing any already mixed one. At least one coordinate of this kind exists for each such relation, since equal pair sums would reduce support directly.
 
-These restrictions leave both support sizes open at degree eleven. In particular the strict distance increase for two extras need not increase the number of mixed coordinates for three extras when the third already has the opposite bit.
+The [rank-six exclusion](eleven/README.md#eight-vertices-of-rank-six) leaves only eight-vertex minimum supports of homogenized rank seven. The [63 remaining profiles](eleven/triples.txt) constrain a maximizing decomposition. The degree-eleven question is still open here in general. The rank bound proves the degree-eleven assertion on faces of affine dimension at most five.

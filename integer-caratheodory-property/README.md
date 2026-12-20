@@ -9,7 +9,7 @@ Research report • 20 December 2026
 | Rooted spanning arborescences, all finite digraphs and all dilations | Yes | [Direct constructive proof](theory/branchings.md) and [short argument combining published results](theory/short_proof.md) |
 | Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
 | Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |
-| Strongly base orderable pairs, common bases | Through degree ten, all ranks and sizes. General case unresolved here | [Computer-assisted proof](higher/README.md) |
+| Strongly base orderable pairs, common bases | Through degree ten in all ranks. Degree eleven on faces of dimension at most five. General case unresolved here | [Computer-assisted proof](higher/README.md) |
 | Sparse paving pairs, common bases | Yes in every degree for rank or corank at most three, and rank four on eight elements | [Finite certificates](matroids/README.md) and [general reduction](matroids/extension.md) |
 
 See the [initial plan and execution record](RESEARCH_PLAN.md) and [literature review](LITERATURE.md), including source scope and three recent AI-assisted proof methods.
@@ -38,7 +38,9 @@ Take the graphic matroid of $K_4$ and the partition matroid allowing one edge fr
 
 The [degree-eight argument](low_degree.md) applies to every 0–1 IDP polytope. In a minimum-support decomposition, any subset of distinct columns summing to zero modulo two must contain at least half repeated columns. Otherwise halving its sum, decomposing by IDP and doubling again saves support. Classifying the remaining small circuits and reapplying minimality after a tie proves the result.
 
-The [degree-ten proof](higher/README.md) extends this argument using Hamming distance, four-dimensional cube projections and exact tests of related decompositions. For a failure at any degree, the minimum number $s$ of distinct vertices must satisfy $7\le s\le k-3$. At degree eleven, [ten seven-vertex patterns](higher/eleven.txt) survive the tests. Whether any of them yields a counterexample remains unknown. The [eight-vertex case](higher/README.md#4-what-survives-at-degree-eleven) is also unresolved.
+The [degree-ten proof](higher/README.md) extends this argument using Hamming distance, four-dimensional cube projections and exact tests of related decompositions. For a failure at any degree, the minimum number $s$ of distinct vertices must satisfy $7\le s\le k-3$. At degree eleven, [iterated IDP splits](higher/eleven/README.md) exclude all ten seven-vertex patterns. Only minimum supports of eight vertices and homogenized rank seven remain. The [63 surviving profiles](higher/eleven/triples.txt) are necessary conditions for a maximizing decomposition.
+
+An [all-degree argument](higher/short_circuits.md) proves affine ICP for binary IDP polytopes in which every affine circuit of vertices has size at most six. This gives another sufficient condition for strongly base orderable pairs. Even two identical partition matroids can exceed this circuit bound.
 
 For an arbitrary strongly base orderable pair, a smallest-degree counterexample must therefore have $k\ge11$. It must also have **no integer endpoint** of the following kind. For a common base vector $v$, maximize $a\in[0,k]$ subject to $w-av\in(k-a)P$. If the maximum is a positive integer less than $k$, the residual lies on a defining hyperplane excluding $v$. Apply smaller-degree ICP to the residual. Its positive vertices lie on that hyperplane, so adjoining $v$ preserves independence. An endpoint $k$ is trivial. In particular every nonzero slack of an integer valid inequality scaled to $(k,w)$ must be at least two. Indeed slack one forces exactly one summand of slack one in any IDP decomposition and gives an endpoint of one.
 
@@ -55,7 +57,12 @@ Run from the repository root with Python 3.10+ and assertions enabled. All arith
 | `python3 integer-caratheodory-property/higher/six.py` | [Six-column reduction](higher/six.txt) for all multiplicities. |
 | `python3 integer-caratheodory-property/higher/seven.py` | [Degree ten](higher/seven.txt) with no surviving patterns. |
 | `python3 integer-caratheodory-property/higher/seven.py --audit` | [Second degree-ten run](higher/audit-ten.txt) with modular ranks and fewer initial exclusions. |
-| `python3 integer-caratheodory-property/higher/seven.py --degree 11` | [Exploratory degree-eleven search](higher/eleven.txt) for seven distinct vertices. |
+| `python3 integer-caratheodory-property/higher/seven.py --degree 11` | [Ten intermediate profiles](higher/eleven.txt) consumed by the iterated split verifier. |
+| `python3 integer-caratheodory-property/higher/eleven/splits.py` | [Excludes all ten profiles](higher/eleven/splits.txt) by successive degree-three and degree-two splits. |
+| `python3 integer-caratheodory-property/higher/eleven/rank_six.py` | [Excludes rank six](higher/eleven/rank_six.txt) on eight distinct vertices. |
+| `python3 integer-caratheodory-property/higher/eleven/eight.py` | [Search for remaining rank-seven profiles](higher/eleven/README.md), requires C++17 with 128-bit integer support. |
+| `python3 integer-caratheodory-property/higher/eleven/triples.py` | [Additional triple tests](higher/eleven/triples.txt) on the 82 intermediate profiles, with the same compiler requirement. |
+| `python3 integer-caratheodory-property/higher/short_circuits.py` | [All-degree short-circuit checks](higher/short_circuits.txt), used with `six.py`. |
 | `python3 integer-caratheodory-property/circuits.py` | [All primitive coefficient patterns](circuits.txt) on at most six minimally dependent binary columns. |
 | `python3 integer-caratheodory-property/matroids/verify.py` | [Degree-two search and triangulation checks](matroids/results.txt) covering 15 pairings and 36 exceptional seven-element forbidden unions with 7,449 certified simplices. |
 | [C++17 reproduction commands](trees/README.md) | 433,297,426 filtered weight matrices, including possible isomorphic repetitions. No unresolved case in the specified finite ranges. |
