@@ -10,6 +10,7 @@ Research report • Updated 21 December 2026
 | Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
 | Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |
 | Strongly base orderable pairs, common bases | Through degree eleven in every rank and through degree fifteen on faces of dimension at most six. All degrees on faces of dimension at most five or ground sets of size at most seven. General case unresolved here | [Degree bound](higher/README.md), [dimension six](higher/dimension_six.md), [all degrees through dimension five](higher/dimension_five.md) and [seven-element proof](matroids/seven_elements.md) |
+| Two simple strongly base orderable matroids of rank three | All degrees, including the dual case and the extension to identical parallel classes | [Line and exchange proof](matroids/simple_rank_three.md) |
 | One gammoid and one strongly base orderable matroid | All degrees for rank or corank at most three, and extensions by 2-sums with gammoids | [Matching proof](matroids/rank_three_network.md) and [reductions](matroids/two_networks.md) |
 | Binary IDP polytopes with affine circuits of size at most six | Yes in every degree | [Proof draft](higher/short_circuits.md) and [verification script](higher/short_circuits.py) |
 | Sparse paving pairs, common bases | Yes in every degree for arbitrary rank and corank | [Finite certificates](matroids/README.md) and [proof by induction](matroids/extension.md) |
@@ -66,6 +67,12 @@ The [network proof](matroids/rank_three_network.md) keeps the edge counts of a b
 
 The [two-sided version](matroids/two_networks.md) allows a gammoid factor of a 2-sum to be moved into the graph. It also shows why the general problem remains difficult. A path exchange may violate the matroid constraint at the other end. Even with a partition matroid, [splitting at the uniquely lightest coordinate](matroids/split_obstruction.md) can give an interval with only fractional endpoints. The example itself satisfies ICP.
 
+### 6. Two simple rank-three matroids
+
+The [simple rank-three argument](matroids/simple_rank_three.md) works even if neither partner is a gammoid. A line is critical when removing the intended number of copies of a base missing the line would violate its rank bound. With at most one critical line on each side, two incidence counts suffice to select the copies. With several critical lines on a side, their intersection and the two points outside their union restrict the possible choices.
+
+The result extends to identical parallel classes. For arbitrary rank-three SBO pairs, a minimal failure would require [at least three competing lines](matroids/simple_rank_three.md#at-least-three-competing-lines-are-necessary-with-parallel-elements), with constraints from both matroids. A [separate bound](matroids/paired_ports.md) applies to minimal failures in the more general matching model.
+
 ## Reproducible checks
 
 Run from the repository root with Python 3.10+ and assertions enabled. All arithmetic relevant to certificates is integral. Standard-library code implements exact feasibility searches without an external solver.
@@ -92,6 +99,7 @@ Run from the repository root with Python 3.10+ and assertions enabled. All arith
 | `python3 integer-caratheodory-property/higher/binary_obstruction.py` | [Checks IDP, failure at degree 20 and all five coordinate charts](higher/binary_obstruction.txt) for the comparison example. |
 | `python3 integer-caratheodory-property/higher/short_circuits.py` | [All-degree short-circuit checks](higher/short_circuits.txt), used with `six.py`. |
 | `python3 integer-caratheodory-property/circuits.py` | [All primitive coefficient patterns](circuits.txt) on at most six minimally dependent binary columns. |
+| `python3 integer-caratheodory-property/matroids/paired_ports.py` | [Count vectors, contraction colors, arm partitions and 15,120 paired-port tests](matroids/paired_ports.txt). |
 | `python3 integer-caratheodory-property/matroids/rank_three_check.py` | [Checks 1,056 local path pairings](matroids/rank_three_check.txt), the seven-element split example and its eleven-element extension. |
 | `python3 integer-caratheodory-property/matroids/seven_elements.py` | [Checks the reduction on seven elements](matroids/seven_elements.txt). The 43 exceptional pairs are covered by the next verifier. |
 | `python3 integer-caratheodory-property/matroids/verify.py` | [Degree-two search and triangulation checks](matroids/results.txt) covering 15 pairings and 36 exceptional seven-element forbidden unions with 7,449 certified simplices. |

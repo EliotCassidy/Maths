@@ -4,6 +4,10 @@
 
 The [seven-element proof](seven_elements.md) combines the sparse paving certificates below with the [dimension-five argument](../higher/dimension_five.md) to cover **all strongly base orderable pairs on at most seven elements** in every degree.
 
+## Simple rank-three pairs
+
+The [line argument](simple_rank_three.md) covers two simple rank-three SBO matroids on any number of elements, and the same result holds for identical parallel classes. With different parallel classes there are [necessary conditions](simple_rank_three.md#parallel-elements-and-a-restriction-on-a-remaining-failure) for a minimal failure. The [paired-port argument](paired_ports.md) gives a separate bound in the network model. Run `python3 paired_ports.py` to reproduce [the recorded checks](paired_ports.txt).
+
 ## Matching networks and the rank-three case
 
 The [matching proof](rank_three_network.md) gives all degrees for one gammoid and one SBO matroid of rank or corank at most three on arbitrarily many elements. The [two-sided reduction](two_networks.md) extends this to some pairs of unbounded rank and corank. The [split example](split_obstruction.md) shows that the lightest original coordinate can fail the integer vertex test even for a pair satisfying ICP. Run `python3 rank_three_check.py` here to reproduce [the local checks](rank_three_check.txt).

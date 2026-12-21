@@ -1,0 +1,5 @@
+Consecutive decreasing upper segments 170
+Ordered color pairs and pairs requiring the witness 144 2
+Pairs of arm partitions and cases without a perfect matching 74718 1402
+Seven-point systems and first-side representatives 420 4
+Tests passing with one choice or using two 14780 340

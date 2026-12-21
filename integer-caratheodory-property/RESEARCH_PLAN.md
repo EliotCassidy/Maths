@@ -45,6 +45,8 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] Derive an [all-degree coordinate splitting criterion](higher/splitting.md) and apply it to paving pairs admitting a deletion order.
 - [x] Prove [the rank-three case with a gammoid partner](matroids/rank_three_network.md) by working with prescribed matching edge counts. Verify the local line and exchange argument and the [failure of the lightest-coordinate test](matroids/split_obstruction.md).
 - [x] [Reduce two port matroids](matroids/two_networks.md) by principal extensions, duality and removal of gammoid summands or 2-sum factors.
-- [ ] Control the two simultaneous port constraints when neither side can be removed. In rank three, test whether the same alternating paths can meet the demands of both line systems.
+- [x] Prove [the simple rank-three case](matroids/simple_rank_three.md) in all degrees and exclude two-demand failures with different parallel classes.
+- [x] Check [paired paths in the rank-three matching problem](matroids/paired_ports.md) when every varying bit and its complement have counts greater than a third of the degree.
+- [ ] Control simultaneous constraints with different parallel classes. A minimal failure for two rank-three SBO matroids needs at least three competing lines from the two families together.
 - [ ] Resolve the eight- and nine-vertex cases at degree twelve in dimension seven and above. Test simultaneous splits on the 1,091 remaining eight-vertex profiles.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
