@@ -52,8 +52,8 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [ ] Resolve the eight- and nine-vertex cases at degree twelve in dimension seven and above. Test simultaneous splits on the 1,091 remaining eight-vertex profiles.
 - [x] Prove [ICP on at most eight elements](matroids/eight_elements.md) in every degree, as the base case for rank four.
 - [x] [Classify two critical flats in rank four](matroids/rank_four.md). They meet modularly on at least 20 elements.
-- [x] Prove [ICP for a rank-three matroid plus a two-element class](matroids/twin_classes.md) on each side, on at most ten elements or if the classes meet.
-- [ ] Extend this to disjoint two-element classes on eleven or more elements.
+- [x] Prove [ICP for a rank-three matroid plus a two-element class](matroids/twin_classes.md) on each side, for every ground set. Eleven or more elements reduce to a relaxation with two named elements.
+- [ ] Extend the relaxation to a rank-three matroid plus a larger parallel class, or plus a matroid of rank one with several classes.
 - [ ] Extend peeling to rank four. See the next steps below.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
 

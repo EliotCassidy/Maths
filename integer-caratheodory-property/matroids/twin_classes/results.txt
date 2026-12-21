@@ -7,9 +7,9 @@ pairs 32208 reducible 19226 covered 12982 needing two bases 0 unresolved 0 nodes
 == all pairs on 9 elements
 q=5 positions 9757, modulo swap 4980, representatives 180
 pairs 896400 reducible 283122 covered 613278 needing two bases 5 unresolved 0 nodes 647344 max 131
+TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 1,2 3,3
 TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 3,3 1,2 3,1
 TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 1,2 3,1
-TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 1,2 3,3
 TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 3,1 1,3
 TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 3,2 1,3
 == all pairs on 10 elements
@@ -19,6 +19,21 @@ pairs 33319720 reducible 4923041 covered 28396679 needing two bases 0 unresolved
 q=7 positions 2120986, modulo swap 1062563, representatives 1456
 pairs 1583513 reducible 103672 covered 1479841 needing two bases 0 unresolved 0 nodes 2215055 max 97
 == audit by z3, independent of grid.cpp
-seed 1 basis sets agree 3055 inequalities agree 318 {('listed', 'sat'): 5, (10, 'reducible'): 18, (10, 'unsat'): 972, (11, 'reducible'): 9, (11, 'unsat'): 1063, (9, 'reducible'): 62, (9, 'sat, listed'): 1, (9, 'unsat'): 1023}
-seed 2 basis sets agree 3155 inequalities agree 315 {('listed', 'sat'): 5, (10, 'reducible'): 18, (10, 'unsat'): 1047, (11, 'reducible'): 7, (11, 'unsat'): 1028, (9, 'reducible'): 59, (9, 'unsat'): 1006}
-seed 3 basis sets agree 3070 inequalities agree 340 {('listed', 'sat'): 5, (10, 'reducible'): 33, (10, 'unsat'): 943, (11, 'reducible'): 7, (11, 'unsat'): 988, (9, 'reducible'): 65, (9, 'unsat'): 969}
+seed 1 basis sets agree 3887 inequalities agree 400 {('listed', 'sat'): 5, (10, 'reducible'): 26, (10, 'unsat'): 1267, (11, 'reducible'): 12, (11, 'unsat'): 1339, (9, 'reducible'): 83, (9, 'sat, listed'): 1, (9, 'unsat'): 1305}
+seed 2 basis sets agree 3904 inequalities agree 395 {('listed', 'sat'): 5, (10, 'reducible'): 25, (10, 'unsat'): 1309, (11, 'reducible'): 8, (11, 'unsat'): 1288, (9, 'reducible'): 70, (9, 'unsat'): 1246}
+seed 3 basis sets agree 3845 inequalities agree 423 {('listed', 'sat'): 5, (10, 'reducible'): 37, (10, 'unsat'): 1167, (11, 'reducible'): 7, (11, 'unsat'): 1228, (9, 'reducible'): 77, (9, 'unsat'): 1207}
+== eleven or more elements: bound on critical lines, then all 190 cases of the relaxation
+side 0 special 0 six extra critical lines: unsat
+side 0 special 1 six extra critical lines: unsat
+side 1 special 0 six extra critical lines: unsat
+side 1 special 1 six extra critical lines: unsat
+q 7 extra lines 5 cases 190 {'unsat': 190} slowest 12s total 59s
+== exact decisions on random concrete pairs, and the concrete data inside the relaxation
+seed 1 {(5, 'unsat'): 932, (6, 'unsat'): 946, (7, 'unsat'): 1829, (8, 'unsat'): 853, (9, 'unsat'): 787}
+seed 2 {(5, 'unsat'): 844, (6, 'unsat'): 943, (7, 'unsat'): 1773, (8, 'unsat'): 899, (9, 'unsat'): 739}
+seed 3 {(5, 'unsat'): 887, (6, 'unsat'): 867, (7, 'unsat'): 1729, (8, 'unsat'): 808, (9, 'unsat'): 821}
+seed 4 {(5, 'unsat'): 923, (6, 'unsat'): 893, (7, 'unsat'): 1742, (8, 'unsat'): 813, (9, 'unsat'): 809}
+seed 1 targets 2602 embedded 129 extra critical lines {0: 504, 1: 12}
+seed 2 targets 2719 embedded 126 extra critical lines {0: 493, 1: 11}
+seed 3 targets 2340 embedded 126 extra critical lines {0: 492, 1: 12}
+seed 4 targets 2429 embedded 126 extra critical lines {0: 490, 1: 14}

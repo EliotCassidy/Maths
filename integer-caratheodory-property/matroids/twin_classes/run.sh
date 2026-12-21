@@ -1,6 +1,6 @@
 #!/bin/sh
 # Reproduce results.txt. Needs a C++17 compiler with 128-bit integers and a Python with z3-solver (set PY).
-# The ten-element check takes several minutes on 8 threads, everything else about two minutes.
+# The ten-element check takes several minutes on 8 threads, everything else about six minutes.
 # Programs and lists are left in a new temporary directory, whose name goes to standard error.
 here=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-python3}
@@ -28,3 +28,10 @@ echo "== audit by z3, independent of grid.cpp"
 "$PY" "$here/audit.py" 80 3 list two9 >audit3 &
 wait
 cat audit1 audit2 audit3
+echo "== eleven or more elements: bound on critical lines, then all 190 cases of the relaxation"
+"$PY" "$here/general_bound.py"
+"$PY" "$here/general_cases.py" 7 5 8
+echo "== exact decisions on random concrete pairs, and the concrete data inside the relaxation"
+for s in 1 2 3 4; do "$PY" "$here/general_decide.py" 60 $s 0 >decide$s & done; wait
+for s in 1 2 3 4; do "$PY" "$here/general_embed.py" 60 $s 0.05 >embed$s & done; wait
+cat decide1 decide2 decide3 decide4 embed1 embed2 embed3 embed4

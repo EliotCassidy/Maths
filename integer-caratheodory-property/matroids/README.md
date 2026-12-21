@@ -10,7 +10,7 @@ The [general rank-three proof draft](rank_three.md) covers every pair of SBO mat
 
 ## Eight elements and rank four
 
-The [eight-element theorem](eight_elements.md) covers every SBO pair on at most eight elements in all degrees, by an [exact finite check](eight/results.txt). The [rank-four note](rank_four.md) classifies pairs of critical flats. It does not prove ICP in rank four. The [note on two-element classes](twin_classes.md) proves it when each matroid is a rank-three matroid plus a two-element class, on at most ten elements or if the classes meet.
+The [eight-element theorem](eight_elements.md) covers every SBO pair on at most eight elements in all degrees, by an [exact finite check](eight/results.txt). The [rank-four note](rank_four.md) classifies pairs of critical flats. It does not prove ICP in rank four. The [note on two-element classes](twin_classes.md) proves it when each matroid is a rank-three matroid plus a two-element class, for every ground set.
 
 ## Simple rank-three pairs
 
