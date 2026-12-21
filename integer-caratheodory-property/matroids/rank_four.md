@@ -47,7 +47,7 @@ In rank three only pairs of lines occur. The [rank-three draft](rank_three.md#2-
 The [eight-element check](eight_elements.md) shows more than ICP. On eight elements, in ranks three and four, every irreducible target has a single base whose removal ends on a facet of slack one. This is false in general.
 
 * On **seven** elements in rank three it fails. An example is $w=(1,\dots,1)$, $k=7/3$, with three-point lines $078,568,248,257,046$ in $M_1$ and $078,468,267,457,025$ in $M_2$, on the elements $0,2,4,5,6,7,8$. Multiply by three for an integral target. This is the obstruction behind the [exceptional pairs](seven_elements.md#rank-three).
-* On **nine** elements in rank four it fails for pairs built from these. In both examples found, each matroid is the direct sum of a rank-three matroid on seven elements and a class of two elements. In one of them the two-element classes differ. A mixture of two bases with a unimodular slack matrix covers all targets for both pairs, checked exactly.
+* On **nine** elements in rank four it fails for pairs built from these. In both examples found, each matroid is the direct sum of a rank-three matroid on seven elements and a class of two elements. In one of them the two-element classes differ. A mixture of two bases with a unimodular slack matrix covers all targets for both pairs, checked exactly. The [note on two-element classes](twin_classes.md) proves ICP for all pairs of this shape on nine and ten elements. On ten, one base always suffices.
 
 [`rank_four_examples.py`](rank_four_examples.py) lists these three targets and [checks](rank_four_examples.txt) that no single base is removable.
 
@@ -59,4 +59,4 @@ The [eight-element check](eight_elements.md) shows more than ICP. On eight eleme
 
 1. Treat the modular rows, where critical flats of one matroid are closed under uncrossing as far as Proposition 2 says. Here $n$ is unbounded, as in rank three.
 2. Reduce the nonmodular rows with $9\le n\le19$. A direct enumeration is out of reach, so this needs further restrictions from the second matroid.
-3. Treat a rank-three matroid on seven elements plus a two-element class on each side. This is the first family where two bases are necessary.
+3. Extend the [result on two-element classes](twin_classes.md) beyond ten elements when the classes are disjoint, and to larger classes. It covers a rank-three matroid on seven elements plus a two-element class on each side, the first family where two bases are necessary.

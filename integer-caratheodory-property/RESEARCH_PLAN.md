@@ -52,6 +52,8 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [ ] Resolve the eight- and nine-vertex cases at degree twelve in dimension seven and above. Test simultaneous splits on the 1,091 remaining eight-vertex profiles.
 - [x] Prove [ICP on at most eight elements](matroids/eight_elements.md) in every degree, as the base case for rank four.
 - [x] [Classify two critical flats in rank four](matroids/rank_four.md). They meet modularly on at least 20 elements.
+- [x] Prove [ICP for a rank-three matroid plus a two-element class](matroids/twin_classes.md) on each side, on at most ten elements or if the classes meet.
+- [ ] Extend this to disjoint two-element classes on eleven or more elements.
 - [ ] Extend peeling to rank four. See the next steps below.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
 
@@ -73,6 +75,6 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 **Next steps, in order.**
 
 1. Rank four. Treat families of critical flats that meet modularly, where the number of elements is unbounded. Then reduce the nonmodular cases on 9 to 19 elements. See the [table of positions](matroids/rank_four.md#two-critical-flats-in-rank-four).
-2. Look for a rule choosing two bases with a tight flat between them that does not depend on rank. The mixtures in the rank-three proof are the test cases, together with a seven-element rank-three matroid plus a two-element class on each side.
+2. Look for a rule choosing two bases with a tight flat between them that does not depend on rank. The mixtures in the rank-three proof are the test cases, together with the [five exceptional pairs of grids](matroids/twin_classes.md#where-two-bases-are-needed) on nine elements.
 3. Extend the cover search in rank and corank at least four to climbs that keep both matroids nongammoids. The current runs do not enforce this.
 4. Finish degree twelve on eight and nine vertices, and dimension six in all degrees.

@@ -1,0 +1,24 @@
+== control with the M(K4) pattern admitted, some pairs must stay unresolved
+q=4 positions 930, modulo swap 491, representatives 67
+pairs 32897 reducible 19459 covered 13421 needing two bases 17 unresolved 17 nodes 13588 max 3
+== all pairs on 8 elements
+q=4 positions 924, modulo swap 488, representatives 66
+pairs 32208 reducible 19226 covered 12982 needing two bases 0 unresolved 0 nodes 13107 max 2
+== all pairs on 9 elements
+q=5 positions 9757, modulo swap 4980, representatives 180
+pairs 896400 reducible 283122 covered 613278 needing two bases 5 unresolved 0 nodes 647344 max 131
+TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 3,3 1,2 3,1
+TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 1,2 3,1
+TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 1,2 3,3
+TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 3,1 1,3
+TWO | 1,1 1,2 2,1 2,3 3,2 | 1,1 2,2 2,3 3,2 1,3
+== all pairs on 10 elements
+q=6 positions 130303, modulo swap 65590, representatives 508
+pairs 33319720 reducible 4923041 covered 28396679 needing two bases 0 unresolved 0 nodes 34392260 max 123
+== evenly spaced sample on 11 elements, not a proof
+q=7 positions 2120986, modulo swap 1062563, representatives 1456
+pairs 1583513 reducible 103672 covered 1479841 needing two bases 0 unresolved 0 nodes 2215055 max 97
+== audit by z3, independent of grid.cpp
+seed 1 basis sets agree 3055 inequalities agree 318 {('listed', 'sat'): 5, (10, 'reducible'): 18, (10, 'unsat'): 972, (11, 'reducible'): 9, (11, 'unsat'): 1063, (9, 'reducible'): 62, (9, 'sat, listed'): 1, (9, 'unsat'): 1023}
+seed 2 basis sets agree 3155 inequalities agree 315 {('listed', 'sat'): 5, (10, 'reducible'): 18, (10, 'unsat'): 1047, (11, 'reducible'): 7, (11, 'unsat'): 1028, (9, 'reducible'): 59, (9, 'unsat'): 1006}
+seed 3 basis sets agree 3070 inequalities agree 340 {('listed', 'sat'): 5, (10, 'reducible'): 33, (10, 'unsat'): 943, (11, 'reducible'): 7, (11, 'unsat'): 988, (9, 'reducible'): 65, (9, 'unsat'): 969}

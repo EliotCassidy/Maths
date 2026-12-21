@@ -76,7 +76,7 @@ The [general rank-three argument](matroids/rank_three.md) allows unrelated paral
 
 The restriction to rank three is used when bounding the number of classes outside two critical lines. Critical flats of higher rank have no such bound.
 
-For rank four, the [eight-element theorem](matroids/eight_elements.md) supplies the base case by checking 815,527,357 labelled pairs with no bound on the degree. The [classification of two critical flats](matroids/rank_four.md) shows that on at least 20 elements critical flats of one matroid always meet modularly. The remaining cases are open.
+For rank four, the [eight-element theorem](matroids/eight_elements.md) supplies the base case by checking 815,527,357 labelled pairs with no bound on the degree. The [classification of two critical flats](matroids/rank_four.md) shows that on at least 20 elements critical flats of one matroid always meet modularly. If each matroid is a rank-three matroid plus a two-element class, [ICP holds](matroids/twin_classes.md) on at most ten elements, and on any number if the classes meet. Nine-element pairs of this kind can need two bases removed at once. The remaining cases are open.
 
 ### 7. Search for a counterexample
 
@@ -84,7 +84,7 @@ For rank four, the [eight-element theorem](matroids/eight_elements.md) supplies 
 
 ## Reproducible checks
 
-Run from the repository root with Python 3.10+ and assertions enabled. All arithmetic relevant to certificates is integral. Standard-library code implements exact feasibility searches without an external solver, except for `rank_three_finite.py` and the eight-element check, which need `z3-solver`, and `rank_three_search.py`, which needs `ortools`.
+Run from the repository root with Python 3.10+ and assertions enabled. All arithmetic relevant to certificates is integral. Standard-library code implements exact feasibility searches without an external solver, except for `rank_three_finite.py` and the checks on eight to ten elements, which need `z3-solver`, and `rank_three_search.py`, which needs `ortools`.
 
 | Command | Checked result |
 |---|---|
@@ -113,6 +113,7 @@ Run from the repository root with Python 3.10+ and assertions enabled. All arith
 | `python3 integer-caratheodory-property/matroids/rank_three_finite.py` | [Finite part of the rank-three proof](matroids/rank_three_finite.txt), with no bound on the degree. Requires `z3-solver`. |
 | `python3 integer-caratheodory-property/matroids/rank_three_search.py 50 222x222` | [Bounded end-to-end test](matroids/rank_three_search.txt) of the rank-three claim, not part of the proof. Requires `ortools`. |
 | `integer-caratheodory-property/matroids/eight/run.sh` | [Eight-element proof](matroids/eight/results.txt) with controls, about two minutes on eight threads. Requires C++17 with 128-bit integers and `z3-solver`. |
+| `integer-caratheodory-property/matroids/twin_classes/run.sh` | [Two-element classes](matroids/twin_classes/results.txt) with control and audit, about ten minutes on eight threads. Same requirements. |
 | [C++17 rank-four search](matroids/rank_four.md#which-targets-need-more-than-one-base) | [Time-limited search](matroids/rank_four_search.txt) for targets without a removable base. Evidence only. |
 | [C++17 cover searches](cover/README.md) | [Time-limited searches](cover/results.txt) for uncovered points. Evidence only. |
 | `python3 integer-caratheodory-property/matroids/seven_elements.py` | [Checks the reduction on seven elements](matroids/seven_elements.txt). The 43 exceptional pairs are covered by the next verifier. |
