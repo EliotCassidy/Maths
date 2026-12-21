@@ -91,10 +91,10 @@ int walk(const Geo&G,const vector<int>&bas,const vector<double>&x0,int maxs,doub
     if(s%60==59){ // refresh
       vector<double> p(G.d,0);for(int i=0;i<G.d;i++)for(int k=0;k<G.d;k++)p[i]+=G.A[i][T.bas[k]]*T.x[k]; vector<int> b=T.bas; vector<double> x=T.x; Tab Z;build(G,b,Z);Z.x=x;T=Z;}
   } return -1;}
-int main(int c,char**v){ ll seed=atoll(v[1]);double secs=atof(v[2]);int n0=atoi(v[3]),n1=atoi(v[4]);rng.seed(seed);auto t0=chrono::steady_clock::now();
+int main(int c,char**v){ ll seed=atoll(v[1]);double secs=atof(v[2]);int n0=atoi(v[3]),n1=atoi(v[4]);int r0=c>5?atoi(v[5]):3;rng.seed(seed);auto t0=chrono::steady_clock::now();
   ll pairs=0,big=0,walks=0;int worst=0;map<int,int> hd;map<int,ll> dims; double maxdet=0;
   while(chrono::duration<double>(chrono::steady_clock::now()-t0).count()<secs){
-    int n=n0+ri(n1-n0+1);int r=3+ri(max(1,n/2-2));Mat A=gen(n,r),B; int mode=ri(3);
+    int n=n0+ri(n1-n0+1);int r=r0+ri(max(1,n/2-r0+1));Mat A=gen(n,r),B; int mode=ri(3);
     if(mode==0&&n==2*r){B=Mat();B.n=n;B.r=r;B.b.assign(1u<<n,0);for(U x=0;x<(1u<<r);x++){U z=0;for(int i=0;i<r;i++)z|=1u<<(2*i+(x>>i&1));B.b[z]=1;}B.lst();}
     else B=gen(n,r);
     vector<U> C;for(U x:A.L)if(B.b[x])C.push_back(x); if(C.size()<9||C.size()>400)continue;

@@ -77,7 +77,7 @@ The restriction to rank three is used when bounding the number of classes outsid
 
 ### 7. Search for a counterexample
 
-[Random and adversarial searches](cover/README.md) for a point outside every unimodular simplex of common bases found none on 7 to 10 elements. This is bounded evidence only. The same note shows that replacing the matroids by transversal matroids with fewer bases cannot prove the general statement.
+[Random and adversarial searches](cover/README.md) for a point outside every unimodular simplex of common bases found none on 7 to 11 elements, including runs restricted to rank and corank at least four. This is bounded evidence only. The same note shows that replacing the matroids by transversal matroids with fewer bases cannot prove the general statement.
 
 ## Reproducible checks
 

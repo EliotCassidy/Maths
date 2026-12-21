@@ -11,6 +11,10 @@ Let $P$ be the common-base polytope of a pair of strongly base orderable (SBO) m
 |---|---:|---|
 | `sample`, 35 seconds each, seeds 101–103, 7 to 10 elements | 242,126 pairs, 8,207,094 walks | Every walk reached a unimodular simplex, in at most 13 steps. Determinants up to 55, dimensions 6 to 9 |
 | `climb`, 40 seconds each, seeds 201–203, 8 to 10 elements | 4,268 evaluations | No uncovered point. Lowest proportion 0.530 |
+| `sample`, rank and corank at least four, 45 seconds each, seeds 401–403, 8 to 11 elements | 193,473 pairs, 6,538,680 walks | Every walk reached a unimodular simplex, in at most 13 steps. Determinants up to 243, dimensions 6 to 10 |
+| `climb`, rank and corank at least four, 45 seconds each, seeds 501–504, 8 to 10 elements | 4,913 evaluations | No uncovered point. Lowest proportion 0.500 |
+
+The last two rows matter most, since the [rank-three draft](../matroids/rank_three.md) covers smaller rank and corank.
 
 Earlier runs gave the same outcome on about 290,000 further pairs, with lowest proportion 0.446 in about 6,000 evaluations. Runs stop after a fixed time, so counts vary between machines. Pivots use floating-point arithmetic. A reported candidate would need an exact check.
 
@@ -20,7 +24,7 @@ clang++ -O3 -std=c++17 climb.cpp -o climb && ./climb 0 1 7 8 && ./climb 201 40 8
 python3 transversal.py
 ~~~
 
-The arguments are seed, seconds, and least and greatest number of elements. See the [recorded output](results.txt).
+The arguments are seed, seconds, least and greatest number of elements, and optionally the least rank and corank (default 3). See the [recorded output](results.txt).
 
 ## Why reduction to gammoids is not enough
 

@@ -48,7 +48,7 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] Prove [the simple rank-three case](matroids/simple_rank_three.md) in all degrees and exclude two-demand failures with different parallel classes.
 - [x] Check [paired paths in the rank-three matching problem](matroids/paired_ports.md) when every varying bit and its complement have counts greater than a third of the degree.
 - [x] Prove [all rank-three pairs](matroids/rank_three.md) with unrelated parallel classes, and by duality all corank-three pairs. Reread every case after writing and run an [independent bounded test](matroids/rank_three_search.txt). The draft still needs outside review.
-- [x] Search for [points outside every unimodular simplex](cover/README.md) on 7 to 10 elements. None found.
+- [x] Search for [points outside every unimodular simplex](cover/README.md) on 7 to 11 elements, with separate runs in rank and corank at least four. None found.
 - [ ] Resolve the eight- and nine-vertex cases at degree twelve in dimension seven and above. Test simultaneous splits on the 1,091 remaining eight-vertex profiles.
 - [ ] Extend peeling to rank four. See the dependencies and next steps below.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
@@ -71,5 +71,5 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 
 1. Rank four. Classify families of critical flats of ranks two and three when $k\ge3m$. The rank-three argument used that at most two classes lie outside two critical lines, and no such bound is known here.
 2. Look for a rule choosing two bases with a tight flat between them that does not depend on rank. The mixtures in the rank-three proof are the test cases.
-3. Continue the cover search in rank four and five, starting from SBO matroids which are not gammoids.
+3. Extend the cover search in rank and corank at least four to climbs that keep both matroids nongammoids. The current runs do not enforce this.
 4. Finish degree twelve on eight and nine vertices, and dimension six in all degrees.
