@@ -1,0 +1,3 @@
+seven elements common bases 26 removable single bases 0
+nine elements, equal classes common bases 52 removable single bases 0
+nine elements, different classes common bases 24 removable single bases 0

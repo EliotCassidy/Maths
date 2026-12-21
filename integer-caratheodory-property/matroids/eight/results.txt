@@ -1,0 +1,17 @@
+== enumeration controls, all loopless matroids
+rank 3 n=8 count 217
+rank 4 n=8 count 832
+== rank 3
+n=8 SBO count 183
+# matroids 169 labelled pairs 36580685, reducible 2165193, removable base 34046615, remaining 368877, up to symmetry 67047
+input 67047 covered 67047 unresolved 0 nodes 67665 max 9, pairs using two bases 0
+pairs of flats checked 39922
+{(1, 1, 0): 3295, (1, 2, 0): 15078, (2, 2, 0): 8679, (2, 2, 1): 5995}
+== rank 4
+n=8 SBO count 543
+# matroids 479 labelled pairs 815527357, reducible 6529507, removable base 791234901, remaining 17762949, up to symmetry 5850007
+input 5850007 covered 5850007 unresolved 0 nodes 6339609 max 26, pairs using two bases 0
+pairs of flats checked 968239
+{(1, 1, 0): 13185, (1, 2, 0): 91552, (1, 3, 0): 108642, (2, 2, 0): 128038, (2, 2, 1): 7526, (2, 3, 0): 241252, (2, 3, 1): 103954, (3, 3, 0): 82865, (3, 3, 1): 102851, (3, 3, 2): 27691}
+== control, M(K4) with opposite pairs plus U(1,2), must stay unresolved
+input 1 covered 0 unresolved 1 nodes 1 max 1, pairs using two bases 1

@@ -8,6 +8,10 @@ The [seven-element proof](seven_elements.md) combines the sparse paving certific
 
 The [general rank-three proof draft](rank_three.md) covers every pair of SBO matroids of rank at most three, in all degrees and with unrelated parallel classes. By duality it covers corank at most three. It builds on the simple case below, and part of it is an [exact finite check](rank_three_finite.txt).
 
+## Eight elements and rank four
+
+The [eight-element theorem](eight_elements.md) covers every SBO pair on at most eight elements in all degrees, by an [exact finite check](eight/results.txt). The [rank-four note](rank_four.md) classifies pairs of critical flats. It does not prove ICP in rank four.
+
 ## Simple rank-three pairs
 
 The [line argument](simple_rank_three.md) covers two simple rank-three SBO matroids on any number of elements, and the same result holds for identical parallel classes. With different parallel classes there are [necessary conditions](simple_rank_three.md#parallel-elements-and-a-restriction-on-a-remaining-failure) for a minimal failure. The [paired-port argument](paired_ports.md) gives a separate bound in the network model. Run `python3 paired_ports.py` to reproduce [the recorded checks](paired_ports.txt).
