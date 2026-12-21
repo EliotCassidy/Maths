@@ -1,0 +1,4 @@
+Seven-sets checked, canonical roots: 736281 211
+States, largest size: 43609 22
+Covered, IDP branches, facet branches: 33830 9762 17
+All checks passed.

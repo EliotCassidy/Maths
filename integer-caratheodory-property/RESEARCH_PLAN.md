@@ -29,9 +29,11 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 
 - [x] Prove an all-degree support restriction by maximizing Hamming distance, and settle the six-column case using exact four-dimensional projections.
 - [x] Test degree ten by tracking rank and compatible coordinate rows through forced IDP replacements. Rerun with a different elimination order and rank implementation.
-- [x] Record unresolved degree-eleven seven-column patterns and restrictions for the eight-column case in the [higher-degree proof](higher/README.md).
+- [x] Record intermediate degree-eleven seven-column patterns and restrictions for the eight-column case in the [higher-degree proof](higher/README.md).
 - [x] Apply [iterated IDP splits](higher/eleven/README.md) to exclude seven-vertex supports and check both possible zero counts in the rank-six eight-vertex calculation.
 - [x] Verify the [all-degree theorem for short affine circuits](higher/short_circuits.md).
 - [x] Retain [rank-seven candidates](higher/eleven/triples.txt) compatible with parity, block replacements and repeated pair tests. Test [triple splits](higher/eleven/triples.py) on profiles with at most eight allowed row types.
-- [ ] Extend the rank-seven triple computation to larger lists of row types. For residual profiles test realizability by two strongly base orderable matroids and check for additional common bases.
-- [ ] Remove the affine circuit restriction or find a realizable counterexample for strongly base orderable pairs.
+- [x] [Eliminate all 63 profiles](higher/eleven/finish.md) using maximizing replacements, simultaneous pair splits and matched triple splits. Reproduce the final computation at a second prime.
+- [x] Derive a restriction on projected facet normals and [prove the all-degree result in dimension five](higher/dimension_five.md). Check its scope on a [binary IDP obstruction](higher/binary_obstruction.py).
+- [x] [Verify the seven-element reduction](matroids/seven_elements.md) and derive an [all-degree lifting criterion](higher/projections.md) using integral coordinate fibers.
+- [ ] Extend to faces of dimension six and above or construct a realizable counterexample. Any failure for strongly base orderable pairs requires degree at least twelve and at least eight elements.

@@ -1,0 +1,9 @@
+compatibility iterations (states, rows) ['49 449', '48 442', '48 442']
+compatibility iterations (states, rows) ['48 442']
+maximizing candidates 48
+excluded 24 [('fiber', 1239), ('pair identity', 14), ('parity', 76)]
+excluded 60 [('fiber', 6)]
+excluded 61 [('fiber', 678), ('pair split', 2), ('parity', 14)]
+excluded 62 [('fiber', 678), ('pair split', 2), ('parity', 14)]
+compatibility iterations (states, rows) ['22 186', '11 95', '0 0', '0 0']
+No degree-eleven candidate remains.

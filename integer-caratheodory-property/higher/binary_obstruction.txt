@@ -1,0 +1,2 @@
+Bases excluding target, distinct nonzero remainders 185 15
+Binary forms up to complement, charts excluded 6 5

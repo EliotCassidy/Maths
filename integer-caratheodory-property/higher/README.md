@@ -1,14 +1,16 @@
-# Integer Carathéodory through degree ten
+# Integer Carathéodory through degree eleven
 
 ## Result and scope
 
-**Continuation.** The [degree-eleven analysis](eleven/README.md) rules out seven-vertex minimum supports and eight-vertex minimum supports of rank six. A separate [all-degree proof](short_circuits.md) covers binary IDP polytopes whose affine circuits have size at most six.
+**Theorem (computer-assisted research draft).** Let $P$ be a 0–1 polytope with the integer decomposition property (IDP). Every integral $w$ in $kP$, for $1\le k\le 11$, is a sum of $k$ vertices whose distinct members are affinely independent. The dimension is unrestricted.
 
-**Theorem (computer-assisted research draft).** Let $P$ be a 0–1 polytope with the integer decomposition property (IDP). Every integral $w$ in $kP$, for $1\le k\le 10$, is a sum of $k$ vertices whose distinct members are affinely independent. The dimension is unrestricted.
+**Application.** Let $P=B(M_1)\cap B(M_2)$ for two strongly base orderable matroids on the same finite set. The matroid intersection theorem gives the common-base hull. The IDP theorem for this class is recalled immediately before Question 1 in [Gijswijt–Regts, JCTB 102 (2012), p. 69](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=8). Consequently the theorem applies to this question, including **degree eleven**. No additional hypothesis on representability, rank, corank or number of elements enters. The all-degree question remains unresolved here.
 
-**Application.** Let $P=B(M_1)\cap B(M_2)$ for two strongly base orderable matroids on the same finite set. The matroid intersection theorem gives the common-base hull. The IDP theorem for this class is recalled immediately before Question 1 in [Gijswijt–Regts, JCTB 102 (2012), p. 69](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=8). Consequently the theorem applies to this question, including **degrees nine and ten**. No additional hypothesis on representability, rank, corank or number of elements enters. The all-degree question remains unresolved here.
+The [degree-eleven verification](eleven/README.md) finishes the proof below. Separate all-degree arguments cover [common-base intersections with IDP on faces of dimension at most five](dimension_five.md) and [binary IDP polytopes with affine circuits of size at most six](short_circuits.md).
 
-For clarity, the standard reduction from common coloring to IDP replaces each element $e$ by $w_e$ labelled parallel copies, deleting zero-weight elements. Each expanded matroid is $k$-colorable by the matroid partition theorem, since the number of copies of any subset is at most $k$ times its rank. The rank remains the original rank $r$ because $w(E)=kr$. Strong base orderability survives these operations. On bases of the expanded matroid the underlying exchange bijection lifts by using the indicated copies, including the forced matches on common underlying elements. The [Davies–McDiarmid common coloring theorem, recalled here](https://arxiv.org/abs/2302.01445) gives $k$ common independent color classes. Each has size $r$ by the total, so forgetting the labels gives the required IDP. The rest of the proof uses only IDP and binary coordinates.
+The [seven-element theorem](../matroids/seven_elements.md) combines the dimension bound with the sparse paving certificates. A further [projection and lifting argument](projections.md) applies in arbitrary dimension.
+
+For clarity, the standard reduction from common coloring to IDP replaces each element $e$ by $w_e$ labelled parallel copies, deleting zero-weight elements. Each expanded matroid is $k$-colorable by the matroid partition theorem, since the number of copies of any subset is at most $k$ times its rank. The rank remains the original rank $r$ because $w(E)=kr$. Strong base orderability survives these operations. On bases of the expanded matroid the underlying exchange bijection lifts by using the indicated copies, including the forced matches on common underlying elements. The [Davies–McDiarmid common coloring theorem, recalled here](https://arxiv.org/abs/2302.01445) gives $k$ common independent color classes. Each has size $r$ by the total, so forgetting the labels gives the required IDP. The proof through degree eleven uses only IDP and binary coordinates after this reduction.
 
 ### What the proof excludes in every degree
 
@@ -143,7 +145,7 @@ For a second computation run `python3 seven.py --audit`. This switches the rank 
 
 ## 4. What survives at degree eleven
 
-These results are separate from the theorem through degree ten. The remaining search is exploratory.
+The remaining support sizes are seven and eight. The [detailed verification](eleven/README.md) treats both.
 
 **Seven distinct vertices.** Run `python3 seven.py --degree 11`. Of 1,113 initial states, 233 survive direct reductions. Row compatibility and shared pair decompositions leave [ten intermediate patterns](eleven.txt). The [iterated split argument](eleven/README.md#seven-distinct-vertices) rules out all ten. It allows representations with more than seven vertices when looking for independence.
 
@@ -153,4 +155,4 @@ Indeed one quadrupled vertex is excluded by the parity restriction. If there are
 
 With three distinct doubles, restrict all mod-two relations to their three positions. This map is injective by the parity restriction. Every nonzero image has weight at least two, so the kernel of the column matrix over $\mathbb F_2$ has dimension at most two. If the dimension is two, its three nonzero images must be $110,101,011$ up to order. Each relation then uses two doubles and two singles. The three pairs of singletons must form a triangle, since the symmetric difference of two is the third. There is also a row constraint. Whenever a pair of doubles agrees and its associated two singles both have the opposite bit, the remaining double must have that opposite bit. Otherwise the pair replacement would create a new mixed coordinate without losing any already mixed one. At least one coordinate of this kind exists for each such relation, since equal pair sums would reduce support directly.
 
-The [rank-six exclusion](eleven/README.md#eight-vertices-of-rank-six) leaves only eight-vertex minimum supports of homogenized rank seven. The [63 remaining profiles](eleven/triples.txt) constrain a maximizing decomposition. The degree-eleven question is still open here in general. The rank bound proves the degree-eleven assertion on faces of affine dimension at most five.
+The [rank-six exclusion](eleven/README.md#eight-vertices-of-rank-six) leaves only eight-vertex minimum supports of homogenized rank seven. The [63 intermediate profiles](eleven/triples.txt) constrain a maximizing decomposition. The [final exclusion](eleven/finish.md) uses the known sums of the three extra copies after tied replacements, two simultaneous pair splits and matched triple splits. No maximizer survives. This completes the proof through degree eleven.

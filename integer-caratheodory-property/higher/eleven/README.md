@@ -1,8 +1,8 @@
 # Degree eleven for binary IDP polytopes
 
-**Partial result (computer-assisted draft).** If an integral point of $11P$ fails affine ICP, its least support is eight. Every decomposition attaining that minimum has homogenized rank seven. In particular **degree eleven holds in affine dimension at most five**. The argument applies to two strongly base orderable matroids through their common-base IDP. The dimension in the corollary can be taken to be that of the smallest face containing the normalized target, since supporting equalities hold at every vertex used.
+**Theorem (computer-assisted draft).** Every integral point of $11P$ for a binary IDP polytope $P$ is a sum of eleven vertices with affinely independent distinct members. This applies to the intersection of two strongly base orderable matroid base polytopes by [common-base IDP](../README.md#result-and-scope).
 
-For common bases of a fixed size on at most six elements, the total-size equation already bounds the affine dimension by five.
+We argue by contradiction. First we reduce any failure to eight distinct vertices of homogenized rank seven. Then we constrain a decomposition maximizing the number of mixed coordinates on the three extra copies. The [final step](finish.md) excludes every such maximizer.
 
 The parent [proof through degree ten](../README.md) supplies $7\le s\le 8$, independence of any five members of a minimum support, and rank at least six for any seven. Throughout, "rank" includes the homogenizing row unless explicitly called spatial. A spatial row of bits may be complemented to make the first bit zero. Constant rows are omitted. All multiplicities in a support are positive, so a coordinate constant there stays constant in any other representation of the target.
 
@@ -81,13 +81,15 @@ The 41 triple tests leave 65 profiles, then parity compatibility leaves **[63 pr
 | 4 | 3 | 33 |
 | 6 | 3 | 18 |
 
-The 33 profiles in the middle row are particularly relevant to further work. The direct parity replacement there removes only one singleton and can introduce two new vertices. It need not be a tie, so a proof confined to parity ties has no automatic successor in this case.
+The 33 profiles in the middle row explain why the last step uses more general ties. The direct parity replacement there removes only one singleton and can introduce two new vertices. It need not be a tie, so a proof confined to parity ties has no automatic successor in this case.
 
-The remaining profiles are open. These lists permit repeated coordinates and complements. They are necessary conditions only. A surviving list supplies neither a polytope with IDP nor two strongly base orderable matroids, and it does not rule out an independent representation on other vertices.
+## Final exclusions
+
+The [last computation and its proof](finish.md) test which tied replacements preserve the maximum for every possible row. This reduces the list from 63 to 48. Simultaneous pair splits and matched triple splits eliminate four profiles. Requiring compatible maximizing successors then eliminates the other 44. This exhausts both possible support sizes and proves the theorem.
 
 ## Reproduction
 
-Run from `higher/` with Python 3.10+ and assertions enabled. The last two searches require a C++17 compiler supporting 128-bit unsigned integers, such as Clang or GCC. Each builds in a temporary directory.
+Run from `higher/` with Python 3.10+ and assertions enabled. The last three searches require a C++17 compiler supporting 128-bit unsigned integers, such as Clang or GCC. Each builds in a temporary directory.
 
 ```sh
 python3 six.py
@@ -95,14 +97,16 @@ python3 seven.py --degree 11 | diff - eleven.txt
 python3 eleven/splits.py
 python3 eleven/rank_six.py
 python3 eleven/eight.py | diff - eleven/eight.txt
-python3 eleven/triples.py
+python3 eleven/triples.py | diff - eleven/triples.txt
+python3 eleven/finish.py | diff - eleven/finish.txt
 ```
 
-The first two new scripts establish the seven-column and rank-six exclusions independently of the rank-seven search. The seven-column verifier reads the checked-in intermediate file `eleven.txt`. To repeat the modular part at a second prime, run the following from the same directory.
+The scripts `splits.py` and `rank_six.py` establish the seven-column and rank-six exclusions independently of the rank-seven search. The seven-column verifier reads the checked-in intermediate file `eleven.txt`. The last two scripts read the saved outputs of their respective predecessors. To repeat the modular tests for the first two exclusions and the final step at a second prime, run the following from the same directory.
 
 ```sh
-PYTHONPATH=eleven python3 -c 'import splits, rank_six
+PYTHONPATH=eleven python3 -c 'import splits, rank_six, finish
 splits.P = 998244353
 splits.main()
-rank_six.main()'
+rank_six.main()
+finish.main()'
 ```

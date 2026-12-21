@@ -1,0 +1,5 @@
+Labelled models 19638
+Strongly base orderable models and representatives 17088 46
+Pairs checked 786048
+Few common bases, common apex, sparse exceptions 3321 782684 43
+Distinct labelled exceptional common-base families encountered 20

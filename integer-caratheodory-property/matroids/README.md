@@ -2,6 +2,8 @@
 
 [Gijswijt–Regts, JCTB 102 (2012), pp. 69–70](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=8) ask in Question 1 about the intersection of **base** polytopes of two **strongly base orderable** (SBO) matroids. Their Theorem 11 settles two gammoids. The distinction matters in both directions below.
 
+The [seven-element proof](seven_elements.md) combines the sparse paving certificates below with the [dimension-five argument](../higher/dimension_five.md) to cover **all strongly base orderable pairs on at most seven elements** in every degree.
+
 ## Negative answer without the SBO hypothesis
 
 Let the first matroid be graphic on the six edges of the complete graph on four vertices. The second is a partition matroid with capacity one on each of the three opposite edge pairs. This is the familiar rainbow spanning tree obstruction, also recorded in [Bérczi, Uniform Covering by Common Bases, p. 3](https://users.renyi.hu/~emlektab/emlektab24.pdf#page=5).
