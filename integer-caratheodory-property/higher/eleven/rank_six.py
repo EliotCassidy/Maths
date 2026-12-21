@@ -1,4 +1,4 @@
-"""Exclude a rank-six eight-vertex minimum support at degree eleven."""
+"""Exclude a rank-six eight-vertex minimum support at degree eleven or twelve."""
 from itertools import permutations
 from math import gcd
 
@@ -48,7 +48,7 @@ def models():
 def cheap(L, m, blocks):
     for r in blocks:
         degree = sum(r)
-        for t in range(1, 11//degree + 1):
+        for t in range(1, sum(m)//degree + 1):
             # The signed vector can have negative entries, its total is >= 0.
             for a in solutions(L, tuple(x-t*y for x, y in zip(m, r))):
                 out = [x for x in a if x] + [t]*degree
@@ -57,7 +57,7 @@ def cheap(L, m, blocks):
     return False
 
 
-def main():
+def main(k=11):
     models_seen = passing_parity = passing_direct = 0
     for Y, relations in models():
         models_seen += 1
@@ -66,7 +66,7 @@ def main():
         parity = [p for p in product((0, 1), repeat=8) if any(p)
                   and sum(p) % 2 == 0 and all(dot(p, y) % 2 == 0 for y in Y)]
         blocks = sorted({r for c in relations for r in block_vectors(c)}, key=sum)
-        for extra in combinations_with_replacement(range(8), 3):
+        for extra in combinations_with_replacement(range(8), k-8):
             if any(2*sum(p[i] for i in set(extra)) < sum(p) for p in parity):
                 continue
             passing_parity += 1
@@ -77,9 +77,13 @@ def main():
             assert cheap(L, m, blocks), (Y, m)
     print("models, after parity, after direct moves", models_seen,
           passing_parity, passing_direct)
-    assert (models_seen, passing_parity, passing_direct) == (440, 3360, 740)
+    assert (models_seen, passing_parity, passing_direct) == {
+        11: (440, 3360, 740), 12: (440, 23820, 2540)}[k]
     print("No rank-six eight-column minimum support survives.")
 
 
 if __name__ == "__main__":
-    main()
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--degree", type=int, choices=[11, 12], default=11)
+    main(parser.parse_args().degree)

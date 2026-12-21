@@ -1,0 +1,3 @@
+Projected classes: 19735 29696 15741
+Classes after relation tests: 15741
+Doubled triples after parity, mixed rows, direct moves, lifted blocks: 42784 22928 14273 0

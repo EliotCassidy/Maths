@@ -1,0 +1,3 @@
+padded patterns, oriented permutations fixing a zero 30 28385
+models, after parity, after direct moves 440 23820 2540
+No rank-six eight-column minimum support survives.

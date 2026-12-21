@@ -274,8 +274,8 @@ def main(k):
 
 if __name__=="__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--degree",type=int,choices=[10,11],default=10,
-                        help="10 for the theorem, 11 for an exploratory reduction")
+    parser.add_argument("--degree",type=int,choices=[10,11,12],default=10,
+                        help="10 for the direct check, 11 or 12 for intermediate profiles")
     parser.add_argument("--audit",action="store_true",
                         help="rerun with modular ranks, fewer exclusions, and changed order")
     args = parser.parse_args()

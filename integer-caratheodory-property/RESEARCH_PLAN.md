@@ -36,4 +36,8 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] [Eliminate all 63 profiles](higher/eleven/finish.md) using maximizing replacements, simultaneous pair splits and matched triple splits. Reproduce the final computation at a second prime.
 - [x] Derive a restriction on projected facet normals and [prove the all-degree result in dimension five](higher/dimension_five.md). Check its scope on a [binary IDP obstruction](higher/binary_obstruction.py).
 - [x] [Verify the seven-element reduction](matroids/seven_elements.md) and derive an [all-degree lifting criterion](higher/projections.md) using integral coordinate fibers.
-- [ ] Extend to faces of dimension six and above or construct a realizable counterexample. Any failure for strongly base orderable pairs requires degree at least twelve and at least eight elements.
+- [x] Prove [degrees twelve and thirteen in dimension six](higher/dimension_six.md) by enumerating minimum supports, enforcing fractional endpoints and branching over forced IDP splits.
+- [x] [Restrict degree twelve in arbitrary dimension](higher/twelve/README.md) to two seven-vertex profiles, rank seven on eight vertices and rank eight on nine vertices for a mixed-coordinate maximizer.
+- [x] Give a [finite sufficient criterion](higher/projections.md#dimension-six-reduces-to-a-finite-test-on-five-dimensional-cells) for all degrees using intersections of projected facets.
+- [ ] Resolve profiles 17 and 25 and the remaining eight- and nine-vertex cases at degree twelve in dimension seven and above.
+- [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least fourteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
