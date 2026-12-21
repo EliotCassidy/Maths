@@ -39,5 +39,9 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] Prove [degrees twelve and thirteen in dimension six](higher/dimension_six.md) by enumerating minimum supports, enforcing fractional endpoints and branching over forced IDP splits.
 - [x] [Restrict degree twelve in arbitrary dimension](higher/twelve/README.md) to two seven-vertex profiles, rank seven on eight vertices and rank eight on nine vertices for a mixed-coordinate maximizer.
 - [x] Give a [finite sufficient criterion](higher/projections.md#dimension-six-reduces-to-a-finite-test-on-five-dimensional-cells) for all degrees using intersections of projected facets.
-- [ ] Resolve profiles 17 and 25 and the remaining eight- and nine-vertex cases at degree twelve in dimension seven and above.
-- [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least fourteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
+- [x] [Exclude profiles 17 and 25](higher/twelve/README.md#reusing-a-triple-twice) by reusing the split of an integral half-sum. Filter eight-vertex maximizers by compatibility and repeated pair splits.
+- [x] Prove [degrees fourteen and fifteen in dimension six](higher/dimension_six.md) by testing compatibility among auxiliary vertices.
+- [x] Extend the [sparse paving proof](matroids/extension.md) to all ranks and coranks by splitting a multiplicity between two adjacent bases.
+- [x] Derive an [all-degree coordinate splitting criterion](higher/splitting.md) and apply it to paving pairs admitting a deletion order.
+- [ ] Resolve the eight- and nine-vertex cases at degree twelve in dimension seven and above. Test simultaneous splits on the 1,091 remaining eight-vertex profiles.
+- [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.

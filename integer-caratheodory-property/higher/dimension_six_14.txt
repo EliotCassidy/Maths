@@ -1,0 +1,7 @@
+Seven-sets and support classes (size/rank 7/6, 8/6, 8/7): 19735 1167 50 29696
+Degree size/rank multisets filtered direct blocks endpoints live nodes unresolved
+14 7/6 1994403 1405320 10141617 4350520 1252119 1247348 2110485 0
+Auxiliary branches rechecked: 14224
+14 8/6 85400 31760 15560 0 0 0 0 0
+Auxiliary branches rechecked: 0
+14 8/7 50720768 28394658 19194566 7395984 529168 468344 731324 0

@@ -16,6 +16,8 @@ The degree-two search in [verify.py](verify.py) checks all 15 pairings. It enume
 
 ## Positive result for sparse paving pairs
 
+The [all-degree proof for all ranks](extension.md) uses the small cases below.
+
 **Proposition (computer-assisted).** The intersection of the base polytopes of any two rank-four sparse paving matroids on the same eight elements has ICP, for every dilation. No orderability is required for this proposition. It applies in particular to two arbitrarily relabelled copies of the Vámos matroid, which is SBO and is not a gammoid [Bonin–Savitsky, introduction](https://arxiv.org/pdf/1507.05521#page=2). The proof below is a research result of this investigation. No claim of literature priority is intended.
 
 ### Setup and reductions
@@ -73,4 +75,4 @@ These cases give the required inequalities. The residual point has coordinate $e
 
 ### Reproduce
 
-From the repository root run `python3 integer-caratheodory-property/matroids/verify.py` with assertions enabled (Python 3.10+ and no dependencies). Compare [results.txt](results.txt). The proof for eight elements uses the seven-element certificate, not an extrapolation from small dilations. See the [extension to arbitrary ground-set size](extension.md) for rank or corank at most three and a reduction for larger ranks.
+From the repository root run `python3 integer-caratheodory-property/matroids/verify.py` with assertions enabled (Python 3.10+ and no dependencies). Compare [results.txt](results.txt). The proof for eight elements uses the seven-element certificate, not an extrapolation from small dilations. See the [extension to arbitrary ground-set size](extension.md) for the induction covering all ranks and coranks.

@@ -1,4 +1,4 @@
-"""Restrict seven-column minimum supports at degree twelve, in every dimension."""
+"""Exclude seven-column minimum supports at degree twelve, in every dimension."""
 from ast import literal_eval
 from collections import Counter
 from itertools import combinations
@@ -76,6 +76,29 @@ def additional_pair(Z, m, allowed):
     return False
 
 
+def finish(i, Z, m):
+    """Reuse a split of six distinct known columns divided by two."""
+    target = tuple(dot(x[:7], m) for x in Z)
+    n = len(Z[0])
+    # In 25 try 3u+2v+z, where u,v form the pair and z is in the triple.
+    # In 17 try 3v0+v1 and two of the additional vertices.
+    if i == 25:
+        assert n == 12
+        choices = [(u, v, j) for u, v in ((7, 8), (8, 7)) for j in (9, 10, 11)]
+        residuals = [tuple(3*x[u]+2*x[v]+x[j] for x in Z) for u, v, j in choices]
+    else:
+        assert i == 17
+        residuals = [tuple(3*x[0]+x[1]+x[u]+x[v] for x in Z)
+                     for u, v in combinations(range(7, n), 2)]
+    for J in combinations(range(n), 6):
+        total = tuple(sum(x[j] for j in J) for x in Z)
+        if any(t % 2 for t in total):
+            continue
+        if tuple(t-b for t, b in zip(target, total)) in residuals:
+            return True
+    return False
+
+
 def main():
     states = list(inputs())
     assert len(states) == 44
@@ -109,13 +132,17 @@ def main():
                 Z = tuple(zip(*dict.fromkeys(zip(*Z))))
                 if not additional_pair(Z, m, allowed):
                     final[i, len(L)] += 1
+                    assert i in (17, 25) and finish(i, Z, m)
         for i in group:
             print('Triple', i, 'spaces', total, 'pass fiber', passed[i],
-                  'left by spatial rank 6 and 7', final[i, 6], final[i, 7], flush=True)
+                  'half-sum certificates by spatial rank 6 and 7', final[i, 6], final[i, 7], flush=True)
             if final[i, 6] + final[i, 7]:
                 remaining.append(i)
     assert remaining == [17, 25]
-    print('Necessary profiles remaining:', ' and '.join(map(str, remaining)))
+    assert sorted(states[17][1]) == [1, 1, 2, 2, 2, 2, 2]
+    assert sorted(states[25][1]) == [1, 1, 1, 2, 2, 2, 3]
+    print('Profile 25 reduces support. Profile 17 reduces support or forces 25.')
+    print('No seven-column minimum support survives.')
 
 
 if __name__ == '__main__':

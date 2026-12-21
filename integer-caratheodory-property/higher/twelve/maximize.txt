@@ -1,0 +1,14 @@
+relations, profiles, after direct reductions 456 29811 7673
+compatibility iterations (states, rows) ['5993 49622', '5845 48404', '5837 48288', '5836 48280', '5836 48280']
+maximizer candidates 1747
+compatibility iterations (states, rows) ['1620 13453', '1618 13441', '1618 13441']
+maximizer candidates 1618
+compatibility iterations (states, rows) ['1618 13441']
+pair tests, remaining states 846 1139
+maximizer candidates 1139
+compatibility iterations (states, rows) ['1093 9173', '1091 9160', '1091 9160']
+maximizer candidates 1091
+compatibility iterations (states, rows) ['1091 9160']
+Remaining profiles by multiplicities
+(1, 1, 1, 1, 1, 2, 2, 3) 56
+(1, 1, 1, 1, 2, 2, 2, 2) 1035

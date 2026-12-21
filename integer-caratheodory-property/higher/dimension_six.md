@@ -1,6 +1,6 @@
 # The six-dimensional case and a bound on the height of a residual
 
-**Computer-assisted proof draft.** Let $P$ be an intersection of two matroid base polytopes with IDP. Consider integral $w\in kP$ for which the smallest face containing $w/k$ has dimension at most six. The computation below extends the [degree-eleven result](README.md) to **all $k\le13$** in this dimension range. The argument applies in particular to two strongly base orderable matroids, by [common-base IDP](README.md#result-and-scope).
+**Computer-assisted proof draft.** Let $P$ be an intersection of two matroid base polytopes with IDP. Consider integral $w\in kP$ for which the smallest face containing $w/k$ has dimension at most six. The computation below extends the [degree-eleven result](README.md) to **all $k\le15$** in this dimension range. The argument applies in particular to two strongly base orderable matroids, by [common-base IDP](README.md#result-and-scope).
 
 We give the reduction for a first failure at an arbitrary degree, then specify the finite checks. All dimensions below are affine unless we speak of the rank of the columns $(1,v)$.
 
@@ -42,7 +42,7 @@ In dimension six the [common refinement criterion](projections.md#dimension-six-
 
 ## Finite reduction in dimension six
 
-The [dimension-five theorem](dimension_five.md) covers smaller faces. Use the degree-eleven theorem first, then test twelve and thirteen successively. At each step all lower degrees are already covered on the face in question. In dimension six the support has one of the following three types.
+The [dimension-five theorem](dimension_five.md) covers smaller faces. Use the degree-eleven theorem first, then test degrees twelve through fifteen successively. At each step all lower degrees are already covered on the face in question. In dimension six the support has one of the following three types.
 
 | Support size | Homogenized rank | Classes tested |
 |---:|---:|---:|
@@ -88,6 +88,14 @@ $$
 $$
 The strict inequalities follow from nonintegrality. Each possible attaining facet needs at least six possible tight vertices. A vertex with no possible facet can be deleted. For a required vertex, delete also every point beyond **all** its possible attaining facets. Iterate these deductions as the possible set shrinks. It is also safe to delete a point if adjoining it gives a forbidden integral representation. None of these tests assumes that all possible vertices can coexist.
 
+### Compatibility of auxiliary vertices
+
+In degrees fourteen and fifteen use a first pass on the chosen side of a rank-six support hyperplane. For a fixed support and target, keep every auxiliary vertex whose branch is unresolved, including all branches stopped after 15 recursive calls or when the known set exceeds 12 vertices. These cutoffs only postpone work. Every actual vertex on this side must be retained, because it could have been chosen as the auxiliary vertex. Take the union over all multiplicity choices giving that same target on that support.
+
+Recheck the retained branches with all other points on that side forbidden. At this step the endpoint bound is relaxed to $k-s+1$ for every support size, so there is no dependence on the multiplicity choice. The second pass in degree fourteen has no cutoff. The full-rank case uses no auxiliary vertex.
+
+At degree fifteen the second pass stops after 500 calls or when the known set exceeds 14 vertices, retaining every unfinished branch. For each target still present, now test **both** sides. Start with all points on the support hyperplane, the retained vertices on the first side, and every vertex on the other side. Test each remaining off-plane vertex as auxiliary against this same set. Remove only vertices whose branches have been completely excluded. The code uses up to three rounds with the first budget followed by up to two with the second. An empty side rules out the target by interiority. If both sides remain, the verifier tests the surviving auxiliary choices on the original side without a cutoff. Thus no timeout is treated as an exclusion. The other support class, of full rank, is searched without a cutoff throughout.
+
 ## Reproduction and audit
 
 The verifier uses C++17 and assertions. All calculations are integral. Fraction-free elimination checks exact division. The intermediate minors of a seven-row binary matrix augmented by identity columns have magnitude at most $7^{7/2}<908$ by Hadamard, so the two-product differences fit in signed 32-bit arithmetic. Cube indices use unsigned 64-bit masks. The class counts and the absence of unresolved branches are checked in the program.
@@ -98,6 +106,8 @@ From this directory run
 c++ -std=c++17 -O3 -Wall -Wextra dimension_six.cpp -o /tmp/icp6
 /tmp/icp6 12 | diff - dimension_six_12.txt
 /tmp/icp6 13 | diff - dimension_six_13.txt
+/tmp/icp6 14 | diff - dimension_six_14.txt
+/tmp/icp6 15 | diff - dimension_six_15.txt
 ~~~
 
-The [degree-twelve](dimension_six_12.txt) and [degree-thirteen](dimension_six_13.txt) outputs each list three rows in the order of the table above. The first two counts are multiplicity choices before and after the parity and coordinate tests, with the multiplicity cap already imposed. From the direct test onward, counts also include auxiliary vertex choices for rank-six supports. The columns count survivors of direct representations, charged blocks, endpoint tests and the initial vertex deletions, then recursive calls and unresolved cases. All six rows end in zero. The two runs check 604,441 and 1,466,755 recursive nodes respectively. Thus the first failure in dimension six, if one exists, has degree at least fourteen.
+The [degree-twelve](dimension_six_12.txt), [degree-thirteen](dimension_six_13.txt), [degree-fourteen](dimension_six_14.txt) and [degree-fifteen](dimension_six_15.txt) outputs each list three rows in the order of the table above. The first two counts are multiplicity choices before and after the parity and coordinate tests, with the multiplicity cap already imposed. From the direct test onward, counts also include auxiliary vertex choices for rank-six supports. The columns count survivors of direct representations, charged blocks, endpoint tests and the initial vertex deletions, then recursive calls and unresolved cases. The counts from direct through live are for tests with the initial set of possible vertices unrestricted. Node counts include rechecks. Degrees twelve and thirteen visit 604,441 and 1,466,755 nodes respectively. Degree fourteen visits 2,841,809 nodes including 14,224 auxiliary branches rechecked. Degree fifteen visits 5,642,373 nodes with 27,172 auxiliary branches rechecked and 17 targets requiring two-sided tests. Every row ends with zero unresolved cases. Thus a first failure in dimension six would have degree at least sixteen.

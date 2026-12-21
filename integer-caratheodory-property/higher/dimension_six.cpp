@@ -111,10 +111,19 @@ M shrink(M w, M live) {
   return live;
 }
 long long nodes;
+// For rank-six supports we first test each possible auxiliary vertex on
+// one side separately. An unfinished test keeps the vertex as possible.
+int pass_budget = 0;
+long long two_sided;
+M permitted = ~M(0);
+map<V, M> retained;
+long long second_passes;
 // True means unresolved. Exhaust the original unsplit blocks first.
 // Once they are exhausted, search all bases in the enlarged vertex set.
 bool recurse(Fiber &F, Target t, const vector<V> &H, M w, M live) {
   ++nodes;
+  if (pass_budget && (nodes > pass_budget || pc(w) > (pass_budget == 15 ? 12 : 14)))
+    return true;
   live = shrink(w, live);
   if (!live)
     return false;
@@ -172,6 +181,14 @@ void report(string name) {
   for (int i : {0, 1, 2, 3, 4, 5, 7, 8})
     cout << " " << ctr[i];
   cout << endl;
+  if (K >= 14 && name != "8/7") {
+    cout << "Auxiliary branches rechecked: " << second_passes << endl;
+    second_passes = 0;
+    if (K == 15) {
+      cout << "Two-sided targets rechecked: " << two_sided << endl;
+      two_sided = 0;
+    }
+  }
   assert(!ctr[8]);
   fill(begin(ctr), end(ctr), 0);
 }
@@ -189,7 +206,8 @@ void test(M w, M start, const vector<Target> &D) {
   for (auto t : D) {
     if (F.bad(t))
       continue;
-    ctr[2]++;
+    if (permitted == ~M(0))
+      ctr[2]++;
     bool ok = true;
     for (auto h : H)
       if (F.atom(t, h)) {
@@ -198,27 +216,82 @@ void test(M w, M start, const vector<Target> &D) {
       }
     if (!ok)
       continue;
-    ctr[3]++;
+    if (permitted == ~M(0))
+      ctr[3]++;
     if (!endpoints(start, t, L))
       continue;
-    ctr[4]++;
+    if (permitted == ~M(0))
+      ctr[4]++;
     M allowed = start;
     each(i, ~start) if (!F.bad(t, bit(i))) allowed |= bit(i);
-    allowed = shrink(start, allowed);
+    allowed = shrink(start, allowed & permitted);
     if (!allowed)
       continue;
-    ctr[5]++;
+    if (permitted == ~M(0))
+      ctr[5]++;
     nodes = 0;
     bool pass = recurse(F, t, H, start, allowed);
     ctr[7] += nodes;
     if (!pass)
       continue;
+    if (pass_budget) {
+      retained[t.y] |= start ^ w;
+      continue;
+    }
     ctr[8]++;
     cout << w << " " << start;
     for (int x : t.y)
       cout << " " << x;
     cout << endl;
   }
+}
+// Every true vertex on this side would survive its own first-pass
+// branch. Intersect the live set with this necessary condition.
+void on_side(M w, M side, M on) {
+  multis(w);
+  if (targets.empty())
+    return;
+  pass_budget = K >= 14 ? 15 : 0;
+  retained.clear();
+  each(i, side) test(w, w | bit(i), targets);
+  if (!pass_budget)
+    return;
+  auto first = retained;
+  retained.clear();
+  pass_budget = K == 15 ? 500 : 0;
+  int s = pc(w);
+  for (const auto &[y, candidates] : first) {
+    permitted = ~side | candidates;
+    each(i, candidates) {
+      ++second_passes;
+      test(w, w | bit(i), {{y, s, K - s}});
+    }
+  }
+  // An interior target on this hyperplane needs vertices on BOTH
+  // sides. Each actual vertex must survive testing as the auxiliary.
+  auto second = retained;
+  for (const auto &[y, candidates] : second) {
+    ++two_sided;
+    M other = ~(on | side);
+    permitted = ~side | candidates;
+    for (int j = 0; j < 5; j++) {
+      M before = permitted;
+      pass_budget = j < 3 ? 15 : 500;
+      retained.clear();
+      each(i, permitted & ~on) test(w, w | bit(i), {{y, s, K - s}});
+      permitted = on | retained[y];
+      if (!(permitted & side) || !(permitted & other))
+        break;
+      if (j >= 3 && before == permitted)
+        break;
+    }
+    if ((permitted & side) && (permitted & other)) {
+      pass_budget = 0;
+      each(i, permitted & side) test(w, w | bit(i), {{y, s, K - s}});
+    }
+  }
+  pass_budget = 0;
+  permitted = ~M(0);
 }
 M varying(M w) {
   int lo = 63, hi = 0;
@@ -264,8 +337,9 @@ bool flat(M w, M &on, M &side) {
 int main(int argc, char **argv) {
   init();
   allcuts();
-  if (argc != 2 || (string(argv[1]) != "12" && string(argv[1]) != "13")) {
-    cerr << "Supply degree 12 or 13." << endl;
+  if (argc != 2 || (string(argv[1]) != "12" && string(argv[1]) != "13" &&
+                    string(argv[1]) != "14" && string(argv[1]) != "15")) {
+    cerr << "Supply a degree from 12 to 15." << endl;
     return 2;
   }
   K = stoi(argv[1]);
@@ -314,18 +388,16 @@ int main(int argc, char **argv) {
           "nodes unresolved"
        << endl;
   for (auto [w, side] : R) {
-    multis(w);
-    if (!targets.empty())
-      each(i, side) test(w, w | bit(i), targets);
+    M on, check;
+    assert(flat(w, on, check) && check == side);
+    on_side(w, side, on);
   }
   report("7/6");
   for (M w : U) {
     M on, side;
     bool ok = flat(w ^ (w & -w), on, side);
     assert(ok && !(w & ~on));
-    multis(w);
-    if (!targets.empty())
-      each(i, side) test(w, w | bit(i), targets);
+    on_side(w, side, on);
   }
   report("8/6");
   for (M w : full) {

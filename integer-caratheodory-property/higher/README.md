@@ -8,9 +8,9 @@
 
 The [degree-eleven verification](eleven/README.md) finishes the proof below. Separate all-degree arguments cover [common-base intersections with IDP on faces of dimension at most five](dimension_five.md) and [binary IDP polytopes with affine circuits of size at most six](short_circuits.md).
 
-The [dimension-six extension](dimension_six.md) proves the common-base result with IDP through degree thirteen on faces of affine dimension at most six. For [degree twelve in arbitrary dimension](twelve/README.md), two seven-vertex profiles remain and the eight- and nine-vertex cases have further rank restrictions.
+The [dimension-six extension](dimension_six.md) proves the common-base result with IDP through degree fifteen on faces of affine dimension at most six. For [degree twelve in arbitrary dimension](twelve/README.md), all seven-vertex profiles are excluded. The remaining cases have minimum support eight or nine.
 
-The [seven-element theorem](../matroids/seven_elements.md) combines the dimension bound with the sparse paving certificates. A further [projection and lifting argument](projections.md) applies in arbitrary dimension.
+The [seven-element theorem](../matroids/seven_elements.md) combines the dimension bound with the sparse paving certificates. The [sparse paving proof](../matroids/extension.md) covers all ranks. Both [coordinate splitting](splitting.md) and [projection and lifting](projections.md) give sufficient conditions in arbitrary dimension.
 
 For clarity, the standard reduction from common coloring to IDP replaces each element $e$ by $w_e$ labelled parallel copies, deleting zero-weight elements. Each expanded matroid is $k$-colorable by the matroid partition theorem, since the number of copies of any subset is at most $k$ times its rank. The rank remains the original rank $r$ because $w(E)=kr$. Strong base orderability survives these operations. On bases of the expanded matroid the underlying exchange bijection lifts by using the indicated copies, including the forced matches on common underlying elements. The [Davies–McDiarmid common coloring theorem, recalled here](https://arxiv.org/abs/2302.01445) gives $k$ common independent color classes. Each has size $r$ by the total, so forgetting the labels gives the required IDP. The proof through degree eleven uses only IDP and binary coordinates after this reduction.
 

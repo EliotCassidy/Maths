@@ -34,9 +34,9 @@ def patterns():
             yield c, X
 
 
-def profiles(c):
+def profiles(c, extras=3):
     odd = {i for i, t in enumerate(c) if t % 2}
-    for sel in combinations_with_replacement(range(8), 3):
+    for sel in combinations_with_replacement(range(8), extras):
         m = tuple(1+sel.count(i) for i in range(8))
         if any(c[i] == c[i+1] and m[i] > m[i+1] for i in range(7)):
             continue
@@ -47,7 +47,7 @@ def profiles(c):
         yield m
 
 
-def options(c):
+def options(c, extras=3):
     """Enumerate a sufficient list of block combinations once per relation."""
     H = [r for r in block_vectors(c) if min(r) < 0 and sum(r) <= 5]
 
@@ -55,7 +55,7 @@ def options(c):
         if groups:
             for t in range(1+sum(u for r, u in groups)):
                 cost = tuple(y+t*z for y, z in zip(used, c))
-                if sum(max(0, x-1) for x in cost) <= 3 and sum(x > 0 for x in cost) >= size:
+                if sum(max(0, x-1) for x in cost) <= extras and sum(x > 0 for x in cost) >= size:
                     yield cost, groups
         for j in range(start, len(H)):
             r = H[j]
@@ -63,7 +63,7 @@ def options(c):
                 for u in range(1, budget//sum(r)+1):
                     yield from visit(j+1, budget-u*sum(r), size+sum(r),
                                      groups+((r, u),), tuple(i+u*k for i, k in zip(used, r)))
-    yield from visit(0, 11, 0, (), (0,)*8)
+    yield from visit(0, 8+extras, 0, (), (0,)*8)
 
 
 def groups(left, blocks):

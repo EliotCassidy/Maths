@@ -43,7 +43,8 @@ Pair 17 rank-five spaces excluded 16 rank six passes True
 Pair 24 rank-five spaces excluded 28 rank six passes True
 Pair 25 rank-five spaces excluded 28 rank six passes True
 Pair 26 rank-five spaces excluded 28 rank six passes False
-Triple 17 spaces 5242 pass fiber 5 left by spatial rank 6 and 7 4 1
-Triple 24 spaces 16624 pass fiber 122 left by spatial rank 6 and 7 0 0
-Triple 25 spaces 16624 pass fiber 130 left by spatial rank 6 and 7 0 10
-Necessary profiles remaining: 17 and 25
+Triple 17 spaces 5242 pass fiber 5 half-sum certificates by spatial rank 6 and 7 4 1
+Triple 24 spaces 16624 pass fiber 122 half-sum certificates by spatial rank 6 and 7 0 0
+Triple 25 spaces 16624 pass fiber 130 half-sum certificates by spatial rank 6 and 7 0 10
+Profile 25 reduces support. Profile 17 reduces support or forces 25.
+No seven-column minimum support survives.
