@@ -1,0 +1,22 @@
+== climb, control (seed 0)
+AG(2,3): bases 72 axioms 1 sbo 1
+control d=6 score=0 uncovered=1
+
+== transversal.py
+7pt split example [1, 1, 2, 4, 6, 4, 2]
+7pt uniform [1, 1, 2, 4, 6, 4, 3]
+AG(2,3) uniform 12 None
+AG-pt uniform None
+
+== sample, 35 seconds each, n = 7..10
+seed 101 pairs 80566 big 79521 walks 2728260 worst 13 maxdet 55
+det2:47598 det3:34300 det4:106266 det5:10023 det6:39354 det7:4106 det8:65613 det9:11180 det10:14607 det11:1799 det12:53608 det13:1535 det14:6873 det15:3694 det16:28883 det17:739 det18:6795 det19:1501 det20:2057 det21:483 det22:791 det23:227 det24:2535 det25:353 det26:1239 det27:758 det28:1138 det29:211 det30:1202 det31:258 det32:1051 det33:258 det34:665 det35:328 det36:1536 det37:115 det38:471 det39:46 det40:262 det41:3 det42:26 det43:8 det44:18 det45:15 det46:18 det47:4 det48:54 det49:2 det50:8 det51:4 det52:23 det55:69 dim6:27454 dim7:22036 dim8:20000 dim9:11076
+seed 102 pairs 80646 big 79696 walks 2735772 worst 13 maxdet 55
+det2:47558 det3:34641 det4:106930 det5:10493 det6:40648 det7:4053 det8:65504 det9:10899 det10:14506 det11:1777 det12:53059 det13:1350 det14:6656 det15:3813 det16:28875 det17:784 det18:6907 det19:1468 det20:1949 det21:472 det22:776 det23:247 det24:2348 det25:349 det26:1120 det27:725 det28:1060 det29:213 det30:1272 det31:252 det32:1091 det33:279 det34:635 det35:329 det36:1674 det37:125 det38:507 det39:73 det40:287 det41:9 det42:26 det43:8 det44:13 det45:20 det46:18 det47:10 det48:43 det49:2 det50:12 det51:6 det52:26 det55:65 dim6:27674 dim7:22121 dim8:19859 dim9:10992
+seed 103 pairs 80914 big 79924 walks 2743062 worst 10 maxdet 55
+det2:48043 det3:34022 det4:107546 det5:10033 det6:39773 det7:4233 det8:65901 det9:11089 det10:14603 det11:1862 det12:52498 det13:1533 det14:6813 det15:3933 det16:29423 det17:745 det18:7010 det19:1575 det20:2233 det21:476 det22:835 det23:237 det24:2477 det25:317 det26:1237 det27:691 det28:1095 det29:217 det30:1206 det31:254 det32:1095 det33:282 det34:696 det35:373 det36:1631 det37:127 det38:505 det39:67 det40:282 det41:4 det42:19 det43:7 det44:23 det45:21 det46:10 det47:8 det48:29 det49:1 det50:12 det51:5 det52:15 det55:55 dim6:27494 dim7:22197 dim8:19932 dim9:11291
+
+== climb, 40 seconds each, n = 8..10. Scores are per mille of unimodular simplices in the fibre
+seed 201 evals 909 global min unimodular count 587 | best-per-climb: 29:1 30:1 31:2 32:1 37:1 38:2 41:1 42:3 43:2 102:1
+seed 202 evals 2145 global min unimodular count 568 | best-per-climb: 28:2 32:1 34:1 41:2 42:3 43:1 44:2 45:1 102:2
+seed 203 evals 1214 global min unimodular count 530 | best-per-climb: 26:1 30:1 33:1 35:1 38:1 39:1 40:1 41:2 42:3 43:2 45:3 46:1

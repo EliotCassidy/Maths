@@ -47,6 +47,29 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] [Reduce two port matroids](matroids/two_networks.md) by principal extensions, duality and removal of gammoid summands or 2-sum factors.
 - [x] Prove [the simple rank-three case](matroids/simple_rank_three.md) in all degrees and exclude two-demand failures with different parallel classes.
 - [x] Check [paired paths in the rank-three matching problem](matroids/paired_ports.md) when every varying bit and its complement have counts greater than a third of the degree.
-- [ ] Control simultaneous constraints with different parallel classes. A minimal failure for two rank-three SBO matroids needs at least three competing lines from the two families together.
+- [x] Prove [all rank-three pairs](matroids/rank_three.md) with unrelated parallel classes, and by duality all corank-three pairs. Reread every case after writing and run an [independent bounded test](matroids/rank_three_search.txt). The draft still needs outside review.
+- [x] Search for [points outside every unimodular simplex](cover/README.md) on 7 to 10 elements. None found.
 - [ ] Resolve the eight- and nine-vertex cases at degree twelve in dimension seven and above. Test simultaneous splits on the 1,091 remaining eight-vertex profiles.
+- [ ] Extend peeling to rank four. See the dependencies and next steps below.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
+
+
+## State on 21 December 2026
+
+**Open.** Affine ICP for all pairs of strongly base orderable (SBO) matroids. A smallest-degree counterexample has $k\ge12$, rank and corank at least four and a target face of dimension at least six.
+
+**Dependencies of the rank-three theorem.** [Matching theorem for a gammoid partner](matroids/rank_three_network.md), then the [simple case](matroids/simple_rank_three.md) and [seven elements](matroids/seven_elements.md), then [unrelated parallel classes](matroids/rank_three.md). The last step also needs the exact run of [`rank_three_finite.py`](matroids/rank_three_finite.txt). An error in an earlier draft would affect the later ones.
+
+**Approaches that failed.**
+
+* One base repeated $m$ times does not always suffice in rank three. A strong line together with three critical lines can need two bases.
+* A bound of two critical lines per matroid is false with seven classes. Triangles, stars and stars with a transversal occur.
+* Replacing each matroid by a transversal matroid with fewer bases fails already for [$AG(2,3)$](cover/README.md#why-reduction-to-gammoids-is-not-enough).
+* A bounded integer search over all shapes, weights and degrees did not finish for several shapes, so it could not serve as a proof.
+
+**Next steps, in order.**
+
+1. Rank four. Classify families of critical flats of ranks two and three when $k\ge3m$. The rank-three argument used that at most two classes lie outside two critical lines, and no such bound is known here.
+2. Look for a rule choosing two bases with a tight flat between them that does not depend on rank. The mixtures in the rank-three proof are the test cases.
+3. Continue the cover search in rank four and five, starting from SBO matroids which are not gammoids.
+4. Finish degree twelve on eight and nine vertices, and dimension six in all degrees.

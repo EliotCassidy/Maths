@@ -1,6 +1,6 @@
 # Literature and method notes
 
-Search date 20 December 2026. I searched for the exact questions and combinations of *arborescence packing*, *branchings*, *Carathéodory rank*, *free Hilbert cover*, *strongly base orderable*, *common bases*, *integer decomposition* and *unimodular triangulation*. I checked arXiv, journal records, full texts where available and subsequent papers citing the relevant results. This is a targeted review. The absence of a particular theorem in these searches cannot establish priority or open status.
+Search dates 20 and 21 December 2026. I searched for the exact questions and combinations of *arborescence packing*, *branchings*, *Carathéodory rank*, *free Hilbert cover*, *strongly base orderable*, *common bases*, *integer decomposition* and *unimodular triangulation*. I checked arXiv, journal records, full texts where available and subsequent papers citing the relevant results. This is a targeted review. The absence of a particular theorem in these searches cannot establish priority or open status.
 
 ## Formulations and previous results
 
@@ -11,6 +11,7 @@ Search date 20 December 2026. I searched for the exact questions and combination
 * [Bérczi and Schwarcz, Mathematical Programming](https://link.springer.com/article/10.1007/s10107-020-01497-y) treat hardness of common-base packing. A direct obstruction is more useful here than a complexity argument. The classical opposite-pair example appears in [Bérczi's workshop problem](https://users.renyi.hu/~emlektab/emlektab24.pdf#page=5). [Sebő's workshop formulation](https://users.renyi.hu/~emlektab/emlektabla12.pdf#page=15) also asks about pairs already satisfying an integer rounding condition. A hole cannot refute that version.
 * [Bonin and Savitsky](https://arxiv.org/pdf/1507.05521#page=2) give the Vámos matroid as a strongly base orderable nongammoid. This motivates testing relabelled sparse paving pairs beyond the direct hypotheses of Theorem 11. [Backman and Liu](https://arxiv.org/abs/2309.10229) prove regular unimodular triangulability of a single matroid base polytope. Their theorem does not automatically pass to intersections.
 * [Partitioning into common independent sets via relaxing strongly base orderability](https://arxiv.org/abs/2302.01445) and [Garami, October 2026](https://arxiv.org/abs/2610.07318) study related covering and list-coloring results. Common coloring alone does not impose independence of the incidence vectors in a decomposition. I found no general solution to Q1 in the sources checked.
+* [Coherent Colorings of Matroids](https://arxiv.org/abs/2612.26857), December 2026, partitions a ground set so that each part is independent after deleting either of two given sets. I read a search summary of it, not the full text. According to that summary it uses the Davies–McDiarmid theorem for SBO matroids, which concerns decomposition and not affine independence. The searches repeated on 21 December found no resolution of Q1.
 
 ## Recent AI-assisted work and transferable ideas
 

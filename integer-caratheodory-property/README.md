@@ -10,7 +10,7 @@ Research report • Updated 21 December 2026
 | Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
 | Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |
 | Strongly base orderable pairs, common bases | Through degree eleven in every rank and through degree fifteen on faces of dimension at most six. All degrees on faces of dimension at most five or ground sets of size at most seven. General case unresolved here | [Degree bound](higher/README.md), [dimension six](higher/dimension_six.md), [all degrees through dimension five](higher/dimension_five.md) and [seven-element proof](matroids/seven_elements.md) |
-| Two simple strongly base orderable matroids of rank three | All degrees, including the dual case and the extension to identical parallel classes | [Line and exchange proof](matroids/simple_rank_three.md) |
+| Two strongly base orderable matroids of rank at most three, or both of corank at most three | All degrees, with arbitrary parallel classes. Computer-assisted draft, checked internally | [Rank-three proof](matroids/rank_three.md), which uses the [simple case](matroids/simple_rank_three.md) |
 | One gammoid and one strongly base orderable matroid | All degrees for rank or corank at most three, and extensions by 2-sums with gammoids | [Matching proof](matroids/rank_three_network.md) and [reductions](matroids/two_networks.md) |
 | Binary IDP polytopes with affine circuits of size at most six | Yes in every degree | [Proof draft](higher/short_circuits.md) and [verification script](higher/short_circuits.py) |
 | Sparse paving pairs, common bases | Yes in every degree for arbitrary rank and corank | [Finite certificates](matroids/README.md) and [proof by induction](matroids/extension.md) |
@@ -53,7 +53,7 @@ The new [all-degree criterion in dimension six](higher/projections.md#dimension-
 
 An [all-degree argument](higher/short_circuits.md) proves affine ICP for binary IDP polytopes in which every affine circuit of vertices has size at most six. This gives another sufficient condition for strongly base orderable pairs. Even two identical partition matroids can exceed this circuit bound.
 
-For an arbitrary strongly base orderable pair, a smallest-degree counterexample must therefore have $k\ge12$ and at least eight ground elements. The smallest face containing its normalized target must have dimension at least six, and at least seven if $12\le k\le15$. It must also have **no integer endpoint** of the following kind. For a common base vector $v$, maximize $a\in[0,k]$ subject to $w-av\in(k-a)P$. If the maximum is a positive integer less than $k$, the residual lies on a defining hyperplane excluding $v$. Apply smaller-degree ICP to the residual. Its positive vertices lie on that hyperplane, so adjoining $v$ preserves independence. An endpoint $k$ is trivial. In particular every nonzero slack of an integer valid inequality scaled to $(k,w)$ must be at least two. Indeed slack one forces exactly one summand of slack one in any IDP decomposition and gives an endpoint of one.
+For an arbitrary strongly base orderable pair, a smallest-degree counterexample must therefore have $k\ge12$, rank and corank at least four, and so at least eight ground elements. The smallest face containing its normalized target must have dimension at least six, and at least seven if $12\le k\le15$. It must also have **no integer endpoint** of the following kind. For a common base vector $v$, maximize $a\in[0,k]$ subject to $w-av\in(k-a)P$. If the maximum is a positive integer less than $k$, the residual lies on a defining hyperplane excluding $v$. Apply smaller-degree ICP to the residual. Its positive vertices lie on that hyperplane, so adjoining $v$ preserves independence. An endpoint $k$ is trivial. In particular every nonzero slack of an integer valid inequality scaled to $(k,w)$ must be at least two. Indeed slack one forces exactly one summand of slack one in any IDP decomposition and gives an endpoint of one.
 
 The unresolved step is to force an independent decomposition when all positive endpoints are fractional. Strong exchange bijections for individual matroids need not agree. The proof for branchings uses a cut invariant that distinguishes every split class, and the same invariant has not been supplied for arbitrary simultaneous exchanges. A [coordinate split](higher/splitting.md) gives another restriction. Every varying coordinate must have a feasible split polytope containing integer points but no integer vertex. The proof also gives an all-degree criterion for [paving pairs with a suitable deletion order](higher/splitting.md#an-application-to-paving-pairs).
 
@@ -67,15 +67,21 @@ The [network proof](matroids/rank_three_network.md) keeps the edge counts of a b
 
 The [two-sided version](matroids/two_networks.md) allows a gammoid factor of a 2-sum to be moved into the graph. It also shows why the general problem remains difficult. A path exchange may violate the matroid constraint at the other end. Even with a partition matroid, [splitting at the uniquely lightest coordinate](matroids/split_obstruction.md) can give an interval with only fractional endpoints. The example itself satisfies ICP.
 
-### 6. Two simple rank-three matroids
+### 6. Two rank-three matroids
 
 The [simple rank-three argument](matroids/simple_rank_three.md) works even if neither partner is a gammoid. A line is critical when removing the intended number of copies of a base missing the line would violate its rank bound. With at most one critical line on each side, two incidence counts suffice to select the copies. With several critical lines on a side, their intersection and the two points outside their union restrict the possible choices.
 
-The result extends to identical parallel classes. For arbitrary rank-three SBO pairs, a minimal failure would require [at least three competing lines](matroids/simple_rank_three.md#at-least-three-competing-lines-are-necessary-with-parallel-elements), with constraints from both matroids. A [separate bound](matroids/paired_ports.md) applies to minimal failures in the more general matching model.
+The [general rank-three argument](matroids/rank_three.md) allows unrelated parallel classes. Let $m$ be the smallest element weight or unused class capacity. A critical line can then be strong, meaning that it needs more than $m$ incidences. Two critical lines of one matroid leave exactly two elements outside their union, which limits their families to pairs, triangles, stars and stars with a transversal. In each case one base repeated $m$ times, or a mixture of two bases with a tight line distinguishing them, can be removed. Two finite residues are settled exactly, with rational unknowns for the weights and the degree. A [separate bound](matroids/paired_ports.md) applies to minimal failures in the more general matching model.
+
+The restriction to rank three is used when bounding the number of classes outside two critical lines. Critical flats of higher rank have no such bound, and this is where the argument stops.
+
+### 7. Search for a counterexample
+
+[Random and adversarial searches](cover/README.md) for a point outside every unimodular simplex of common bases found none on 7 to 10 elements. This is bounded evidence only. The same note shows that replacing the matroids by transversal matroids with fewer bases cannot prove the general statement.
 
 ## Reproducible checks
 
-Run from the repository root with Python 3.10+ and assertions enabled. All arithmetic relevant to certificates is integral. Standard-library code implements exact feasibility searches without an external solver.
+Run from the repository root with Python 3.10+ and assertions enabled. All arithmetic relevant to certificates is integral. Standard-library code implements exact feasibility searches without an external solver, except for the two `rank_three_*.py` scripts below. They need `z3-solver` and `ortools` respectively.
 
 | Command | Checked result |
 |---|---|
@@ -101,6 +107,9 @@ Run from the repository root with Python 3.10+ and assertions enabled. All arith
 | `python3 integer-caratheodory-property/circuits.py` | [All primitive coefficient patterns](circuits.txt) on at most six minimally dependent binary columns. |
 | `python3 integer-caratheodory-property/matroids/paired_ports.py` | [Count vectors, contraction colors, arm partitions and 15,120 paired-port tests](matroids/paired_ports.txt). |
 | `python3 integer-caratheodory-property/matroids/rank_three_check.py` | [Checks 1,056 local path pairings](matroids/rank_three_check.txt), the seven-element split example and its eleven-element extension. |
+| `python3 integer-caratheodory-property/matroids/rank_three_finite.py` | [Finite part of the rank-three proof](matroids/rank_three_finite.txt), with no bound on the degree. Requires `z3-solver`. |
+| `python3 integer-caratheodory-property/matroids/rank_three_search.py 50 222x222` | [Bounded end-to-end test](matroids/rank_three_search.txt) of the rank-three claim, not part of the proof. Requires `ortools`. |
+| [C++17 cover searches](cover/README.md) | [Time-limited searches](cover/results.txt) for uncovered points. Evidence only. |
 | `python3 integer-caratheodory-property/matroids/seven_elements.py` | [Checks the reduction on seven elements](matroids/seven_elements.txt). The 43 exceptional pairs are covered by the next verifier. |
 | `python3 integer-caratheodory-property/matroids/verify.py` | [Degree-two search and triangulation checks](matroids/results.txt) covering 15 pairings and 36 exceptional seven-element forbidden unions with 7,449 certified simplices. |
 | [C++17 reproduction commands](trees/README.md) | 433,297,426 filtered weight matrices, including possible isomorphic repetitions. No unresolved case in the specified finite ranges. |

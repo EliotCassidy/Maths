@@ -91,6 +91,8 @@ All choices either peel a single common base or use the two-count argument. The 
 
 ## Parallel elements and a restriction on a remaining failure
 
+The restrictions in this section are used in the [proof for arbitrary parallel classes](rank_three.md).
+
 The conclusion extends to rank-three SBO pairs having the **same parallel classes** after deletion of all elements which are loops in either matroid. If deletion lowers rank the original common-base problem was empty. To see the extension, simplify a common parallel class to one bit, recorded by the sum of its coordinates. Undo this operation by gluing the bit to the choice of either no member or one member of the class. The latter polytope is a simplex on zero and the unit vectors. Its bit is the sum of its coordinates. Integral multiplicities in the two factors can be matched on each bit value with forest support, preserving independence by the [binary gluing argument](../higher/dimension_five.md#larger-systems-joined-along-a-binary-coordinate). Repeating gives the assertion.
 
 For arbitrary rank-three SBO pairs suppose instead there is a failure, minimizing ground-set size and then degree. No element has zero weight, and no pair of elements is parallel in both matroids, by the same gluing argument. Neither matroid is a gammoid.

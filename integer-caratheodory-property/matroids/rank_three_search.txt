@@ -1,0 +1,20 @@
+Fresh run, KMAX=40, MINEL=8, 21 December 2026. Counts are bits f. Each shape has 63 bits (71 for 222x223).
+
+222x222n {'OPTIMAL': [('r', 0), ('c', 0), ('e', 0, 0), ('e', 0, 1), ('e', 0, 2), ('e', 0, 3), ('e', 0, 4), ('e', 0, 5), ('e', 0, 6), ('e', 1, 0), ('e', 1, 1), ('e', 1, 2)], 'INFEASIBLE': 12} 2s
+222x222 {'INFEASIBLE': 63} 29s
+222x147 {'INFEASIBLE': 63} 8s
+222x157 {'INFEASIBLE': 63} 5s
+222x223, bits split into three slices:
+  222x223 {'INFEASIBLE': 24} 17s
+  222x223 {'INFEASIBLE': 24} 9s
+  222x223 {'INFEASIBLE': 23} 11s
+222x137 {'INFEASIBLE': 63} 9s
+T2x147 {'INFEASIBLE': 63} 15s
+
+Earlier runs of the same model, same bounds:
+T1x147, T1x157, T2x222: all bits INFEASIBLE.
+T3x147: bits 14-35 and 60-63 INFEASIBLE, the others not run.
+T1x222: bits 35-48 and 61-63 INFEASIBLE, the others have no completed result.
+T1xT1, 147x147, 147x157: not finished within the time limit.
+
+No run returned a solution except the controls (final n), which must.
