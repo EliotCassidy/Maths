@@ -43,5 +43,8 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] Prove [degrees fourteen and fifteen in dimension six](higher/dimension_six.md) by testing compatibility among auxiliary vertices.
 - [x] Extend the [sparse paving proof](matroids/extension.md) to all ranks and coranks by splitting a multiplicity between two adjacent bases.
 - [x] Derive an [all-degree coordinate splitting criterion](higher/splitting.md) and apply it to paving pairs admitting a deletion order.
+- [x] Prove [the rank-three case with a gammoid partner](matroids/rank_three_network.md) by working with prescribed matching edge counts. Verify the local line and exchange argument and the [failure of the lightest-coordinate test](matroids/split_obstruction.md).
+- [x] [Reduce two port matroids](matroids/two_networks.md) by principal extensions, duality and removal of gammoid summands or 2-sum factors.
+- [ ] Control the two simultaneous port constraints when neither side can be removed. In rank three, test whether the same alternating paths can meet the demands of both line systems.
 - [ ] Resolve the eight- and nine-vertex cases at degree twelve in dimension seven and above. Test simultaneous splits on the 1,091 remaining eight-vertex profiles.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.

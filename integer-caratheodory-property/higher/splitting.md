@@ -12,6 +12,8 @@ IDP gives an integer point by grouping the summands according to membership of $
 
 Indeed let $y$ be such a vertex. Write $A$ and $B$ for the minimal faces of $F_1,F_0$ containing $y/m,(w-y)/(k-m)$ respectively. Their direction spaces $L(A),L(B)$ meet only at zero, since otherwise small opposite moves preserve both memberships and contradict extremality. Conversely this condition implies extremality, by considering a segment through $y$. Apply lower-degree ICP to both groups. In an affine dependence the two coefficient sums separately vanish by the $e$-coordinate and the total. The weighted sums therefore lie in the two direction spaces and are opposite, so both vanish. Independence within each group finishes the proof.
 
+The [eleven-element example](../matroids/split_obstruction.md) shows that even the unique smallest count among coordinates and their complements can give a split with no integer vertex. The [rank-three network proof](../matroids/rank_three_network.md) instead allows the choice of a bit in a lifted matching graph.
+
 ## A test on any decomposition
 
 Take **any** IDP decomposition of $w$ and one of the two groups above, say the one containing $e$. Fix all coordinates constant on that group to their common bits, including $e$. Let $C$ be the intersection of this coordinate box with $\operatorname{aff} F$ and $[0,1]^E$. If every binary point of $C$ belongs to $F$, the target admits ICP.

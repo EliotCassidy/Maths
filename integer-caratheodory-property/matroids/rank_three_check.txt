@@ -1,0 +1,8 @@
+Ground size, families, dense, all dense excluded 3 1 0
+Ground size, families, dense, all dense excluded 4 5 0
+Ground size, families, dense, all dense excluded 5 31 0
+Ground size, families, dense, all dense excluded 6 352 30
+Local line systems and path pairings checked 66 1056
+SBO checked on base pairs 465
+Common bases, split endpoints 8 1/2 15/2
+Lifted weights (11, 11, 11, 11, 8, 9, 10, 10, 9, 10, 10)
