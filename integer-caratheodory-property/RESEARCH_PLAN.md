@@ -54,12 +54,13 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] [Classify two critical flats in rank four](matroids/rank_four.md). They meet modularly on at least 20 elements.
 - [x] Prove [ICP for a rank-three matroid plus a two-element class](matroids/twin_classes.md) on each side, for every ground set. Eleven or more elements reduce to a relaxation with two named elements.
 - [x] [Test the weakest splitting statement](splitting_search/README.md) on random and adversarial SBO targets, including the 165 SBO extensions of Vámos on nine elements. No failure was found. Outside direct sums, no target had two failing coordinates. Two transversal matroids on six elements fall outside the Gijswijt–Regts box-integrality class, and gammoid covers fail for $AG(2,3)$.
-- [ ] Extend the relaxation to a rank-three matroid plus a larger parallel class, or plus a matroid of rank one with several classes.
+- [x] Extend the relaxation to [disjoint classes of any size](matroids/large_classes.md). A smallest failure has at most twelve elements outside the classes. Sides with three heavy lines needed a coarser model and the normalization of tight flats.
+- [ ] Settle classes of any size when at most twelve elements lie outside them, and classes that meet. The lemma on heavy lines fails there.
 - [ ] Extend peeling to rank four. See the next steps below.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
 
 
-## State on 21 December 2026
+## State on 22 December 2026
 
 **Open.** Affine ICP for all pairs of strongly base orderable (SBO) matroids. A smallest-degree counterexample has $k\ge12$, rank and corank at least four, at least nine elements and a target face of dimension at least six.
 
@@ -73,6 +74,7 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 * Box-integrality of $rP\cap(w-(k-r)P)$, the hypothesis of Gijswijt–Regts Theorem 1, [fails for two transversal matroids](splitting_search/README.md#1-strongly-base-orderable-pairs-are-not-in-the-gijswijtregts-class) on six elements.
 * Removing a single base does not suffice in general. It works for all irreducible pairs on eight elements in ranks three and four, but fails on [seven and nine elements](matroids/rank_four.md#which-targets-need-more-than-one-base).
 * A bounded integer search over all shapes, weights and degrees did not finish for several shapes, so it could not serve as a proof.
+* For classes of any size, the full region model of a side with three heavy lines was too slow for the solver. A coarser model that blocks more bases, with certificates for the bases it lets through, [replaced it](matroids/large_classes.md#sides-with-three-critical-lines).
 
 **Next steps, in order.**
 

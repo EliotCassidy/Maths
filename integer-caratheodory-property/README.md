@@ -1,6 +1,6 @@
 # Integer Carathéodory for rooted trees and common matroid bases
 
-Research report • Updated 21 December 2026
+Research report • Updated 22 December 2026
 
 **Rooted arborescences admit an affirmative proof.** The unrestricted two-matroid assertion fails on six elements. The question actually posed for two strongly base orderable matroids remains unresolved in this investigation. The arguments here are research drafts. They have been checked internally and have not undergone outside peer review. No priority claim is made.
 
@@ -76,7 +76,7 @@ The [general rank-three argument](matroids/rank_three.md) allows unrelated paral
 
 The restriction to rank three is used when bounding the number of classes outside two critical lines. Critical flats of higher rank have no such bound.
 
-For rank four, the [eight-element theorem](matroids/eight_elements.md) supplies the base case by checking 815,527,357 labelled pairs with no bound on the degree. The [classification of two critical flats](matroids/rank_four.md) shows that on at least 20 elements critical flats of one matroid always meet modularly. If each matroid is a rank-three matroid plus a two-element class, [ICP holds](matroids/twin_classes.md) on every ground set. Up to ten elements this is an exact enumeration. Beyond that, a relaxation shows that one base through one of the two lightest elements can always be removed. Only nine-element pairs of this kind need two bases removed at once. The remaining cases are open.
+For rank four, the [eight-element theorem](matroids/eight_elements.md) supplies the base case by checking 815,527,357 labelled pairs with no bound on the degree. The [classification of two critical flats](matroids/rank_four.md) shows that on at least 20 elements critical flats of one matroid always meet modularly. If each matroid is a rank-three matroid plus a two-element class, [ICP holds](matroids/twin_classes.md) on every ground set. Up to ten elements this is an exact enumeration. Beyond that, a relaxation shows that one base through one of the two lightest elements can always be removed. Only nine-element pairs of this kind need two bases removed at once. For disjoint classes of [any size](matroids/large_classes.md), a smallest failure must have at most twelve elements outside the classes. A lemma limits each side to three heavy lines, and `z3` rules out all 703 resulting cases. This is not a finite reduction, since the classes stay unbounded. The remaining cases are open.
 
 ### 7. Search for a counterexample
 
@@ -117,6 +117,7 @@ Run from the repository root with Python 3.10+ and assertions enabled. All arith
 | `python3 integer-caratheodory-property/matroids/rank_three_search.py 50 222x222` | [Bounded end-to-end test](matroids/rank_three_search.txt) of the rank-three claim, not part of the proof. Requires `ortools`. |
 | `integer-caratheodory-property/matroids/eight/run.sh` | [Eight-element proof](matroids/eight/results.txt) with controls, about two minutes on eight threads. Requires C++17 with 128-bit integers and `z3-solver`. |
 | `integer-caratheodory-property/matroids/twin_classes/run.sh` | [Two-element classes](matroids/twin_classes/results.txt) with control, audit and the general case, about fifteen minutes on eight threads. Same requirements. |
+| `integer-caratheodory-property/matroids/large_classes/run.sh` | [Classes of any size](matroids/large_classes/results.txt): all 703 cases, controls and concrete data, about twenty minutes on eight threads. Requires `z3-solver`. |
 | [C++17 rank-four search](matroids/rank_four.md#which-targets-need-more-than-one-base) | [Time-limited search](matroids/rank_four_search.txt) for targets without a removable base. Evidence only. |
 | [C++17 cover searches](cover/README.md) | [Time-limited searches](cover/results.txt) for uncovered points. Evidence only. |
 | `python3 integer-caratheodory-property/matroids/seven_elements.py` | [Checks the reduction on seven elements](matroids/seven_elements.txt). The 43 exceptional pairs are covered by the next verifier. |

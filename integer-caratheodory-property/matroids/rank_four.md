@@ -59,4 +59,4 @@ The [eight-element check](eight_elements.md) shows more than ICP. On eight eleme
 
 1. Treat the modular rows, where critical flats of one matroid are closed under uncrossing as far as Proposition 2 says. Here $n$ is unbounded, as in rank three.
 2. Reduce the nonmodular rows with $9\le n\le19$. A direct enumeration is out of reach, so this needs further restrictions from the second matroid.
-3. Extend the [result on two-element classes](twin_classes.md) to larger classes. It covers a rank-three matroid plus a two-element class on each side for every ground set, including the first family where two bases are necessary.
+3. Finish the extension of the [result on two-element classes](twin_classes.md) to larger classes. With [disjoint classes of any size](large_classes.md), a smallest failure has at most twelve elements outside the classes. Classes that meet are still open, as is the case of at most twelve elements outside.
