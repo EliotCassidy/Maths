@@ -53,6 +53,7 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 - [x] Prove [ICP on at most eight elements](matroids/eight_elements.md) in every degree, as the base case for rank four.
 - [x] [Classify two critical flats in rank four](matroids/rank_four.md). They meet modularly on at least 20 elements.
 - [x] Prove [ICP for a rank-three matroid plus a two-element class](matroids/twin_classes.md) on each side, for every ground set. Eleven or more elements reduce to a relaxation with two named elements.
+- [x] [Test the weakest splitting statement](splitting_search/README.md) on random and adversarial SBO targets, including the 165 SBO extensions of Vámos on nine elements. No failure was found, and no target had two failing coordinates. Two transversal matroids on six elements fall outside the Gijswijt–Regts box-integrality class, and gammoid covers fail for $AG(2,3)$.
 - [ ] Extend the relaxation to a rank-three matroid plus a larger parallel class, or plus a matroid of rank one with several classes.
 - [ ] Extend peeling to rank four. See the next steps below.
 - [ ] Prove the unrestricted result or construct a realizable counterexample. A first failure in dimension six requires degree at least sixteen. Test projected facet intersections for fractional vertices or failures of IDP by degree five.
@@ -68,7 +69,8 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 
 * One base repeated $m$ times does not always suffice in rank three. A strong line together with three critical lines can need two bases.
 * A bound of two critical lines per matroid is false with seven classes. Triangles, stars and stars with a transversal occur.
-* Replacing each matroid by a transversal matroid with fewer bases fails already for [$AG(2,3)$](cover/README.md#why-reduction-to-gammoids-is-not-enough).
+* Replacing each matroid by a transversal matroid with fewer bases fails already for [$AG(2,3)$](cover/README.md#why-reduction-to-gammoids-is-not-enough), and so does [any gammoid](splitting_search/README.md#2-gammoid-covers-fail-at-ag23).
+* Box-integrality of $rP\cap(w-(k-r)P)$, the hypothesis of Gijswijt–Regts Theorem 1, [fails for two transversal matroids](splitting_search/README.md#1-strongly-base-orderable-pairs-are-not-in-the-gijswijtregts-class) on six elements.
 * Removing a single base does not suffice in general. It works for all irreducible pairs on eight elements in ranks three and four, but fails on [seven and nine elements](matroids/rank_four.md#which-targets-need-more-than-one-base).
 * A bounded integer search over all shapes, weights and degrees did not finish for several shapes, so it could not serve as a proof.
 
@@ -78,3 +80,4 @@ The exact searches used degree-two integer fibers, a binary parent-choice search
 2. Look for a rule choosing two bases with a tight flat between them that does not depend on rank. The mixtures in the rank-three proof are the test cases, together with the [five exceptional pairs of grids](matroids/twin_classes.md#where-two-bases-are-needed) on nine elements.
 3. Extend the cover search in rank and corank at least four to climbs that keep both matroids nongammoids. The current runs do not enforce this.
 4. Finish degree twelve on eight and nine vertices, and dimension six in all degrees.
+5. Decide whether two coordinates of one SBO target can both fail the [integer vertex test](splitting_search/README.md#assessment). A negative answer would settle the conjecture.

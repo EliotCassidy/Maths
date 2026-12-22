@@ -1,0 +1,80 @@
+== exact certificates
+ground set abcdef rank 3 k 8 w {'a': 5, 'b': 3, 'c': 3, 'd': 5, 'e': 5, 'f': 3} split element d r 5
+non-bases of M1 ['adf', 'cef']
+non-bases of M2 ['ace', 'bcd']
+M1 SBO True  M2 SBO True
+y = {'a': '7/2', 'b': '3/2', 'c': '0', 'd': '5', 'e': '7/2', 'f': '3/2'}  feasible: True
+tight subset constraints [('w-y', 'c'), ('y', 'd'), ('w-y', 'ace'), ('y', 'adf'), ('w-y', 'cef'), ('w-y', 'abcef'), ('y', 'abdef')]
+rank of active constraints 6 of 6 -> vertex
+fractional: True
+['adf', 'cef'] transversal presentation: ['abd', 'bce', 'abcf']
+['ace', 'bcd'] transversal presentation: ['abcd', 'bdf', 'aef']
+(i) line plus point spans 7 points: True  (ii) the two matchings form one 6-cycle for every pair: True
+data/vamos.txt matroids 1 SBO 1
+n 7 k 12 w [5, 6, 7, 3, 5, 7, 3] common bases 10 SBO A True SBO B True
+element 0 w_e 5 points 16 vertices 3
+element 1 w_e 6 points 3 vertices 0
+element 2 w_e 7 points 16 vertices 3
+element 3 w_e 3 points 10 vertices 3
+element 4 w_e 5 points 16 vertices 3
+element 5 w_e 7 points 16 vertices 3
+element 6 w_e 3 points 10 vertices 3
+common bases ['abp', 'abq', 'ade', 'adq', 'bce', 'bcp', 'cdp', 'cdq']
+scale 1 k 22 w [11, 11, 11, 11, 8, 7, 7] per element (integral points, integral vertices): {'a': (104, 3), 'b': (104, 3), 'c': (104, 3), 'd': (104, 3), 'e': (7, 0), 'p': (36, 3), 'q': (36, 3)}
+scale 3 k 66 w [33, 33, 33, 33, 24, 21, 21] per element (integral points, integral vertices): {'a': (1903, 3), 'b': (1903, 3), 'c': (1903, 3), 'd': (1903, 3), 'e': (21, 0), 'p': (253, 3), 'q': (253, 3)}
+element 0 w_e=11: integral points 676396, integral vertices 108 (17.9s)
+element 1 w_e=11: integral points 676396, integral vertices 108 (17.6s)
+element 2 w_e=11: integral points 676396, integral vertices 108 (12.6s)
+element 3 w_e=11: integral points 676396, integral vertices 108 (8.8s)
+element 4 w_e=8: integral points 14175, integral vertices 0 (0.2s)
+element 5 w_e=9: integral points 797181, integral vertices 312 (17.3s)
+element 6 w_e=10: integral points 1185646, integral vertices 256 (33.7s)
+element 7 w_e=10: integral points 1185646, integral vertices 256 (35.1s)
+element 8 w_e=9: integral points 797181, integral vertices 312 (26.2s)
+element 9 w_e=10: integral points 1185646, integral vertices 256 (46.0s)
+element 10 w_e=10: integral points 1185646, integral vertices 256 (49.6s)
+== control: a pair with a non-SBO matroid
+n 8 k 11 w [6, 5, 6, 2, 0, 7, 2, 5] common bases 15 SBO A True SBO B False
+element 0 w_e 6 points 1 vertices 0
+element 1 w_e 5 points 1 vertices 0
+element 2 w_e 6 points 1 vertices 0
+element 3 w_e 2 points 3 vertices 2
+element 5 w_e 7 points 1 vertices 0
+element 6 w_e 2 points 1 vertices 0
+element 7 w_e 5 points 1 vertices 0
+w {'a': 6, 'b': 5, 'c': 6, 'd': 2, 'e': 0, 'f': 7, 'g': 2, 'h': 5}
+A {'loops': [], 'parallel': [('d', 'e'), ('d', 'f'), ('d', 'g'), ('e', 'f'), ('e', 'g'), ('f', 'g')], 'big_hyperplanes': ['abc', 'adefg', 'bdefg', 'cdefgh']}
+B {'loops': [], 'parallel': [('d', 'e'), ('d', 'h'), ('e', 'h')], 'big_hyperplanes': ['acf', 'adegh', 'bcg', 'bdefh', 'cdeh']}
+k 11 w [6, 5, 6, 2, 0, 7, 2, 5] usable common bases 12 integer decompositions 1 affinely independent ones 0
+   {'10110000': 1, '01110000': 1, '01100100': 3, '10100010': 1, '10000101': 4, '01000011': 1}
+k 1 integer points 12 without decomposition 0 [] decomposable without independent decomposition 0 []
+k 2 integer points 72 without decomposition 1 [(1, 1, 1, 0, 1, 1, 1)] decomposable without independent decomposition 0 []
+k 3 integer points 290 without decomposition 4 [(1, 2, 1, 0, 1, 2, 2), (1, 2, 2, 0, 2, 1, 1), (2, 1, 1, 0, 2, 1, 2)] decomposable without independent decomposition 0 []
+== nine-element Vamos extensions
+extensions tried 19542, kept 165
+regenerated list identical to data/vamos9.txt
+== bounded random runs
+-- s48_1: lists 543 543 targets 24650, trivial (some w_e in {1,k-1} or none fractional) 18619, tested 6031, elements tested 36638, elements without integral vertex 0, targets with such an element 0, targets where every element fails 0, capped 0  k=4:131 k=5:220 k=6:477 k=7:816 k=8:1135 k=9:1474 k=10:1778 
+   lines reporting failures: 0
+-- s48_2: lists 543 543 targets 23555, trivial (some w_e in {1,k-1} or none fractional) 17724, tested 5831, elements tested 35387, elements without integral vertex 0, targets with such an element 0, targets where every element fails 0, capped 0  k=4:136 k=5:262 k=6:468 k=7:787 k=8:1122 k=9:1377 k=10:1679 
+   lines reporting failures: 0
+-- s38: lists 183 183 targets 33240, trivial (some w_e in {1,k-1} or none fractional) 25167, tested 8073, elements tested 47139, elements without integral vertex 0, targets with such an element 0, targets where every element fails 0, capped 0  k=4:214 k=5:353 k=6:681 k=7:1140 k=8:1498 k=9:1914 k=10:2273 
+   lines reporting failures: 0
+-- s9: lists 165 165 targets 11165, trivial (some w_e in {1,k-1} or none fractional) 8619, tested 2546, elements tested 15213, elements without integral vertex 0, targets with such an element 0, targets where every element fails 0, capped 0  k=4:43 k=5:116 k=6:201 k=7:338 k=8:484 k=9:641 k=10:723 
+   lines reporting failures: 0
+-- h9: pairs 8234, targets 164680, nontrivial 163066, where no single repeated base settles any element 0, fully tested 0, every element without integral vertex 0, capped 0  k=12:11845 k=13:12242 k=14:12627 k=15:12458 k=16:12671 k=17:12845 k=18:12615 k=19:12503 k=20:12655 k=21:12584 k=22:12701 k=23:12609 k=24:12711 
+   lines reporting failures: 0
+-- h48: pairs 25225, targets 414105, nontrivial 408115, where no single repeated base settles any element 99, fully tested 99, every element without integral vertex 0, capped 0  k=12:33068 k=13:33411 k=14:33865 k=15:33601 k=16:33088 k=17:32722 k=18:32514 k=19:31309 k=20:30650 k=21:29560 k=22:28722 k=23:28300 k=24:27305 
+   lines reporting failures: 0
+-- u9: k=18: pairs 84639, uniform point in P 84639, no repeated base settles any element 0, every element without integral vertex 0, capped 0 
+   lines reporting failures: 0
+-- c48: pairs 1289; final number of failing elements: 0:1289 
+   lines reporting failures: 0
+-- c37: pairs 459; final number of failing elements: 0:340 1:119 
+   lines reporting failures: 0
+-- ca38: pairs 1312; final number of failing elements: 0:1312 
+   lines reporting failures: 0
+largest number of failing elements found by the climbs (orderable pairs, then the non-SBO control):
+   c48: 
+   c37: 1
+   ca38: 

@@ -82,6 +82,8 @@ For rank four, the [eight-element theorem](matroids/eight_elements.md) supplies 
 
 [Random and adversarial searches](cover/README.md) for a point outside every unimodular simplex of common bases found none on 7 to 11 elements, including runs restricted to rank and corank at least four. This is bounded evidence only. The same note shows that replacing the matroids by transversal matroids with fewer bases cannot prove the general statement.
 
+The [splitting search](splitting_search/README.md) tests the weakest coordinate-splitting statement: some split of the target has an integer vertex. No strongly base orderable failure was found, including pairs of nongammoid extensions of the Vámos matroid on nine elements. In adversarial climbs at most one coordinate of a target ever failed, while non-orderable controls failed at six of seven. The same note proves two negative facts. Two transversal matroids on six elements already fall outside the Gijswijt–Regts box-integrality class. Gammoid covers cannot work for $AG(2,3)$, which extends the transversal obstruction above.
+
 ## Reproducible checks
 
 Run from the repository root with Python 3.10+ and assertions enabled. All arithmetic relevant to certificates is integral. Standard-library code implements exact feasibility searches without an external solver, except for `rank_three_finite.py` and the checks on eight to ten elements, which need `z3-solver`, and `rank_three_search.py`, which needs `ortools`.
@@ -108,6 +110,7 @@ Run from the repository root with Python 3.10+ and assertions enabled. All arith
 | `python3 integer-caratheodory-property/higher/binary_obstruction.py` | [Checks IDP, failure at degree 20 and all five coordinate charts](higher/binary_obstruction.txt) for the comparison example. |
 | `python3 integer-caratheodory-property/higher/short_circuits.py` | [All-degree short-circuit checks](higher/short_circuits.txt), used with `six.py`. |
 | `python3 integer-caratheodory-property/circuits.py` | [All primitive coefficient patterns](circuits.txt) on at most six minimally dependent binary columns. |
+| `sh integer-caratheodory-property/splitting_search/run.sh` | [Exact split certificates, the Gijswijt–Regts and $AG(2,3)$ checks, and shortened random runs](splitting_search/results.txt). Needs a C++17 compiler. |
 | `python3 integer-caratheodory-property/matroids/paired_ports.py` | [Count vectors, contraction colors, arm partitions and 15,120 paired-port tests](matroids/paired_ports.txt). |
 | `python3 integer-caratheodory-property/matroids/rank_three_check.py` | [Checks 1,056 local path pairings](matroids/rank_three_check.txt), the seven-element split example and its eleven-element extension. |
 | `python3 integer-caratheodory-property/matroids/rank_three_finite.py` | [Finite part of the rank-three proof](matroids/rank_three_finite.txt), with no bound on the degree. Requires `z3-solver`. |
