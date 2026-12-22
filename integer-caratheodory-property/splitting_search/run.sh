@@ -12,6 +12,7 @@ $PY ag_cover.py
 $PY sbo_check.py data/vamos.txt 8 4
 $PY check_target.py data/single_failure_k12.txt
 $PY obstr.py
+$PY prod.py
 "$T/inst" data/blow.txt 3000000
 echo "== control: a pair with a non-SBO matroid"
 $PY check_target.py data/control_icp_failure.txt

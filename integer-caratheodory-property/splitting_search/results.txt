@@ -22,6 +22,9 @@ element 6 w_e 3 points 10 vertices 3
 common bases ['abp', 'abq', 'ade', 'adq', 'bce', 'bcp', 'cdp', 'cdq']
 scale 1 k 22 w [11, 11, 11, 11, 8, 7, 7] per element (integral points, integral vertices): {'a': (104, 3), 'b': (104, 3), 'c': (104, 3), 'd': (104, 3), 'e': (7, 0), 'p': (36, 3), 'q': (36, 3)}
 scale 3 k 66 w [33, 33, 33, 33, 24, 21, 21] per element (integral points, integral vertices): {'a': (1903, 3), 'b': (1903, 3), 'c': (1903, 3), 'd': (1903, 3), 'e': (21, 0), 'p': (253, 3), 'q': (253, 3)}
+r 7 integral points 1464 integral vertices 8 examples [[0, 7, 7, 0, 7, 0, 0], [7, 0, 0, 7, 7, 0, 0], [7, 7, 0, 0, 0, 7, 0]]
+r 8 integral points 2191 integral vertices 28 examples [[0, 8, 8, 0, 7, 1, 0], [1, 8, 7, 0, 7, 0, 1], [0, 7, 8, 1, 7, 0, 1]]
+r 11 integral points 3904 integral vertices 18 examples [[5, 9, 6, 2, 8, 0, 3], [2, 6, 9, 5, 8, 0, 3], [7, 11, 4, 0, 4, 7, 0]]
 element 0 w_e=11: integral points 676396, integral vertices 108 (17.9s)
 element 1 w_e=11: integral points 676396, integral vertices 108 (17.6s)
 element 2 w_e=11: integral points 676396, integral vertices 108 (12.6s)

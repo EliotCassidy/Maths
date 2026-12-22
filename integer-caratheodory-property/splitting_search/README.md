@@ -75,9 +75,15 @@ The Vámos matroid is SBO and not a gammoid. Its extensions are nongammoids, so 
 
 ### Assessment
 
-No SBO counterexample to (S) was found. In adversarial searches no SBO target had two failing coordinates, while non-SBO controls fail almost everywhere. This is bounded evidence on at most nine elements and $k\le36$. It is not a proof. By the [current reductions](../README.md), a first counterexample needs at least nine elements, rank and corank at least four, $k\ge12$ and a face of dimension at least six. The nine-element runs reach these sizes only for Vámos extensions.
+No SBO counterexample to (S) was found. In adversarial searches no SBO target had two failing coordinates, while non-SBO controls fail almost everywhere. Direct sums give two failures, as shown below. This is bounded evidence on at most nine elements and $k\le36$. It is not a proof. By the [current reductions](../README.md), a first counterexample needs at least nine elements, rank and corank at least four, $k\ge12$ and a face of dimension at least six. The nine-element runs reach these sizes only for Vámos extensions.
 
-An open question suggested by the data: **for an SBO pair, can two coordinates fail at the same target?** A negative answer would imply (S), and hence the conjecture. Indeed a coordinate strictly between $0$ and $k$ forces a second one, since $w(E)=k\rho$.
+**Two failing coordinates do occur, in direct sums.** Let $P=P'\times P''$ be the polytope of a direct sum of two SBO pairs, with target $(w',w'')$. For $e$ in the first factor,
+$$
+Q_e=Q'_e\times\big(rP''\cap(w''-(k-r)P'')\big),
+$$
+and the vertices of a product are the products of vertices. Take two copies of the [seven-element example](../matroids/split_obstruction.md#the-seven-element-example) with $k=22$. Both copies of $e$ fail. Every other coordinate succeeds: [`prod.py`](prod.py) finds 8, 28 and 18 integral vertices of $rP\cap(w-(k-r)P)$ for $r=7,8,11$. So the searches above, which found at most one failing coordinate, only sampled pairs that are not direct sums.
+
+This suggests a question: **can two coordinates fail when the minimal face containing $w/k$ is not a product along a partition of the coordinates?** A coordinate strictly between $0$ and $k$ forces a second one, since $w(E)=k\rho$. So a negative answer would give (S) except at targets on product faces. It is not checked here whether such product faces can be reduced to their factors within the class of SBO pairs.
 
 ## Files and reproduction
 
