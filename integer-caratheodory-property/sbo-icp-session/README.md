@@ -126,3 +126,12 @@ The general conjecture remains open. Partition matroids with capacities ≥ 2, a
 - **Adversarial search on SBO pairs (exact):** at most 3 of 6 coordinates fail at one point (dim 6), and Lemma SS never fails. I re-checked the best instance with my own code (`code/verify_ssproof/bridge_check.py`).
 
 The general conjecture remains open.
+
+## Update: sparse paving SBO × partition matroid with any capacities, |E| ≤ 12 (caps report)
+
+`subagents/caps_REPORT.md` reduces the capacity case to two finite lemmas, A‴ and B‴, about at most five bases. Given those lemmas, a hand-proved apex rule (no SBO needed) supplies a good pyramid apex. The agent checked the two lemmas exhaustively for every spec with |E| ≤ 12, by z3 and by exact Farkas certificates. Hence **affine ICP for sparse paving SBO M1 × any partition matroid with |E| ≤ 12**. This result is computer-assisted.
+
+- I checked the hand proofs (Prop 1.1, Lemma 5.1, Theorem 5.2 and the capture criterion).
+- I also ran my own exact ray-exit test: 0 failures in about 76,000 pairs, plus a control that does find failures.
+
+Open: the two lemmas for every |E|, general paving with capacities, and general SBO pairs. The general conjecture remains open.

@@ -3,7 +3,9 @@
 (Work dir `scratchpad/w13`; scripts copied to `code/caps/`. All decisions exact: z3 linear real arithmetic,
 Python Fractions, integer determinants. `code/pavpart/plib.py` and `code/general/gpoly.py` reused unmodified.)
 
-**Status: in progress (report written incrementally; last milestone: §4).**
+**Status: final.** Summary in §9. Main new result: Theorem 5.2 (an uncaptured pyramid apex exists whenever two finite
+lemmas A‴, B‴ hold for the spec, no SBO), and Theorem 5.4 / Corollary 5.5 (A‴, B‴ verified for every relevant spec with
+|E| ≤ 12, so **target (2) holds for |E| ≤ 12**; computer-assisted, two independent exact checks).
 
 ## 0. Setting
 
@@ -171,8 +173,8 @@ u ∉ {x₀,x}, and all p with 0 < s_{x₀} ≤ s_x: x does not capture both w a
 Both statements involve only four or five M₂-bases and not the rest of X (other codewords only add constraints on p),
 so each is a finite list of strict linear systems.
 
-**Lemma 5.1 (E‴, existence of the pair; proved).** If some c_j ≥ 1 then for every x₀ ∈ X there are w ∈ N(x₀) and an
-M₂-basis u ∉ X with u ∩ w = ∅; in fact
+**Lemma 5.1 (E‴, existence of the pair; proved).** Assume all s_j ≥ 2c_j, some 0 < c_j, and either some s_k > 2c_k
+or some c_k ≥ 2. Then for every x₀ ∈ X there are w ∈ N(x₀) and an M₂-basis u ∉ X with u ∩ w = ∅; precisely
 (a) if some block has s_k > 2c_k, every w ∈ N(x₀) has such a u;
 (b) if all s_j = 2c_j and some c_k ≥ 2, some w ∈ N(x₀) has u = E∖w ∉ X.
 *Proof.* N(x₀) ≠ ∅ since 0 < c_j < s_j for some j. (a) Put u_j = any c_j-subset of S_j∖w_j for j ≠ k (possible as
@@ -182,7 +184,7 @@ s_j − c_j ≥ c_j). In block k, S_k∖w_k has s_k − c_k ≥ c_k + 1 elements
 E∖w = x̄₀ − g + f runs over the neighbours of x̄₀ := E∖x₀. In block k, |x̄₀ ∩ S_k| = |x₀ ∩ S_k| = c_k ≥ 2; take g ∈ x̄₀∩S_k
 and f ≠ f′ in x₀∩S_k. Then x̄₀ − g + f and x̄₀ − g + f′ differ in 2 elements, so not both are in X. ∎
 
-**Theorem 5.2 (apex rule from A‴ and B‴; proved).** Let σ be a spec (all s_j ≥ 2c_j, some c_j ≥ 1) for which Lemmas
+**Theorem 5.2 (apex rule from A‴ and B‴; proved).** Let σ be a spec satisfying the hypotheses of Lemma 5.1 for which Lemmas
 A‴ and B‴ hold. Then for every sparse paving M₁ on σ with Q full-dimensional, every p ∈ int Q, every min-slack
 codeword x₀ and every pair (w,u) from Lemma 5.1: w or u is uncaptured, hence a good pyramid apex at p. (If X = ∅ every
 vertex is good.) No SBO is used.
@@ -245,7 +247,7 @@ n ≤ 10 (both methods, all certified, 0 feasible):
 | (6:3,4:2) | 3,247 | 0 |
 
 (B‴ configs = 0 means the hypotheses cannot hold: e.g. if all s_j = 2c_j, u = E∖w and |w∖x| + |u∖x| = r.)
-n ∈ {11,12}: see §5.1 (table filled in as runs complete).
+n ∈ {11,12}: §5.1.
 
 Specs where A‴ **fails** (exact feasible points): (5:2,2:1) 12/12, (5:2,3:1) 24/126, (7:3,2:1) 36/2,320, (7:3) 36/36
 — all non-relevant (m = 2 with a capacity-1 block, or m = 1); e.g. (7:3,2:1): x = {0,1,2,7}, x′ = {0,3,4,8},
@@ -266,9 +268,42 @@ These cases are exhaustive. ∎
 (The reliance on earlier reports — pavpart §6.1, Theorem W′, lemmaSS, split saturation, WUC ⇒ ICP — is as stated
 there; I did not re-verify those proofs.)
 
-### 5.1 n ∈ {11,12}
+### 5.1 n ∈ {11,12}: the 51 remaining relevant specs
 
-(running)
+z3 (`t_ap_spec.py`): **0 feasible** in all 51 specs, 4,347,707 A‴ configurations and 231,380 B‴ configurations in
+total. Independent certificates (`verify_cert.py`): every configuration of all 66 specs (n ≤ 12) certified, and the configuration counts agree with z3 spec by spec. (For 2,111 configurations in 6 specs the dual support returned by HiGHS was not independent; the fallback solves the dual LP by simplex and certifies those too. Logs: `w13/logs/vc_*.log`.)
+
+| spec | A‴ configs | B‴ configs | spec | A‴ configs | B‴ configs |
+|---|---|---|---|---|---|
+| (4:2,2:1,2:1,2:1,2:1) | 3,681 | 256 | (6:2,4:2,2:1) | 73,188 | 3,900 |
+| (4:2,3:1,2:1,2:1) | 2,912 | 160 | (6:2,5:2) | 98,514 | 6,048 |
+| (4:2,3:1,3:1,2:1) | 17,080 | 1,080 | (6:2,6:2) | 578,304 | 32,832 |
+| (4:2,4:1,2:1,2:1) | 8,985 | 540 | (6:3,2:1,2:1,2:1) | 10,721 | 672 |
+| (4:2,4:1,3:1) | 6,240 | 432 | (6:3,3:1,2:1) | 8,528 | 432 |
+| (4:2,4:1,4:1) | 20,484 | 1,440 | (6:3,3:1,3:1) | 50,296 | 2,808 |
+| (4:2,4:2,2:1,2:1) | 8,837 | 520 | (6:3,4:1,2:1) | 26,337 | 1,404 |
+| (4:2,4:2,3:1) | 7,096 | 360 | (6:3,4:2,2:1) | 25,845 | 1,288 |
+| (4:2,4:2,4:1) | 22,173 | 1,188 | (6:3,5:2) | 38,637 | 1,620 |
+| (4:2,4:2,4:2) | 21,657 | 1,056 | (6:3,6:2) | 214,692 | 9,180 |
+| (5:1,4:2,2:1) | 2,160 | 0 | (6:3,6:3) | 75,845 | 2,952 |
+| (5:1,4:2,3:1) | 14,760 | 960 | (7:2,2:1,2:1) | 13,950 | 720 |
+| (5:2,2:1,2:1,2:1) | 5,553 | 324 | (7:2,3:1,2:1) | 87,300 | 6,240 |
+| (5:2,3:1,2:1,2:1) | 32,088 | 2,040 | (7:2,4:2) | 32,050 | 1,680 |
+| (5:2,3:1,3:1) | 23,916 | 1,920 | (7:2,5:2) | 396,510 | 23,040 |
+| (5:2,4:1,2:1) | 11,844 | 720 | (7:3,2:1,2:1) | 24,300 | 1,344 |
+| (5:2,4:1,3:1) | 76,248 | 5,544 | (7:3,3:1,2:1) | 140,696 | 7,920 |
+| (5:2,4:2,2:1) | 13,269 | 660 | (7:3,4:2) | 58,708 | 2,688 |
+| (5:2,4:2,3:1) | 78,432 | 4,176 | (7:3,5:2) | 642,492 | 27,216 |
+| (5:2,5:1,2:1) | 27,648 | 1,584 | (8:2,2:1,2:1) | 43,380 | 2,520 |
+| (5:2,5:2,2:1) | 145,503 | 7,488 | (8:2,4:2) | 102,900 | 5,760 |
+| (6:1,4:2,2:1) | 4,260 | 0 | (8:3,2:1,2:1) | 194,220 | 11,220 |
+| (6:2,2:1,2:1,2:1) | 30,372 | 1,980 | (8:3,4:2) | 476,620 | 21,660 |
+| (6:2,3:1,2:1) | 22,044 | 1,584 | (8:4,2:1,2:1) | 34,505 | 1,872 |
+| (6:2,3:1,3:1) | 137,520 | 10,080 | (8:4,4:2) | 84,513 | 3,520 |
+| (6:2,4:1,2:1) | 69,894 | 4,752 |  | | |
+
+Sample beyond |E| = 12 (z3 only, 0 feasible): (7:3,2:1,2:1,2:1) 161,168 / 8,040; (9:4,2:1,2:1) 688,765 / 28,160;
+(5:2,2:1,2:1,2:1,2:1) 37,299 / 2,160; (9:2,2:1,2:1) 112,476 / 6,720; (7:3,3:1,3:1) 784,096 / 36,096 (A‴ / B‴ configurations). (9:3,4:2) was started but stopped unfinished.
 
 ## 6. Split steps with capacities (computations)
 
@@ -321,4 +356,41 @@ Theorem 5.2 uses sparseness (|x △ x′| ≥ 4 in A‴, s_j ≥ 2c_j after comp
 for paving M₁ the cuts are hyperplane cuts y(E∖H) ≥ 1 with |H| ≥ r possibly large, complementation is not available,
 and the pair rule is known to fail (pavpart §6.2, exact witness). Not extended here; open.
 
-(sections follow)
+## 9. Summary
+
+**Proved (by hand).**
+- Prop. 1.1: m = 2 with a block of capacity 1 or co-capacity 1 → every split vertex at an element of that block is good
+  (any paving M₁, no SBO).
+- Lemma 2.2: a Fano plane in a sparse code lies in one block (c ≥ 3, s − c ≥ 4); a Pasch configuration is distributed
+  6, 4+2 or 2+2+2, and 2+2+2 is exactly the (N′) parity class.
+- Lemma 5.1 (E‴): the pair (w,u) always exists (s_j ≥ 2c_j, some c_j ≥ 2 or some s_j > 2c_j).
+- Theorem 5.2: if Lemmas A‴ and B‴ hold for a spec, every interior point of every sparse-paving instance on it has an
+  uncaptured vertex (a good pyramid apex): w or u. No SBO.
+- Lemma 5.3: a uniform sufficient condition for A‴ configurations (covers ~60–80%).
+
+**Computer-assisted (exhaustive, exact, two independent methods).**
+- Theorem 5.4: A‴ and B‴ hold for all 66 relevant specs with |E| ≤ 12 (4.4 M + 0.24 M configurations; z3 and exact
+  Farkas certificates). Hence Corollary 5.5: **target (2) — WUC on every face and ICP — holds for sparse paving SBO M₁
+  × ⊕U(c_j,S_j) whenever |E| ≤ 12**; SBO is needed only on all-capacity-1 faces, via (N′).
+- A sample of n = 13 specs also passes (z3).
+
+**Checked (random/structured exact tests; evidence only).** (PY) never fails with ≥ 2 blocks, without SBO (§2); the
+neighbour rule never fails under SBO (§3); the only (PY)/neighbour obstruction seen is a Fano plane filling a (7:3)
+block (not SBO).
+
+**False.** AP-c and A‴ for m = 1 and for m = 2 with a capacity-1 block (exact witnesses); fixed-element split rules.
+
+**Open.**
+1. Lemma A‴ / B‴ for all relevant specs (Conjecture C1). This would settle target (2) completely. A hand proof
+   should use ≥ 3 blocks or two blocks with c ≥ 2 (A‴ is false otherwise); Lemma 5.3 is the start, and the remaining
+   configurations need the block equations p(S_j) = c_j inside a block (§5, example certificate).
+2. Target (3), general paving: only Prop. 1.1. Sparseness is used throughout §5.
+
+**Files.** Scripts in `code/caps/` (copies of `scratchpad/w13`): `t_ap_spec.py` (z3, A‴/B‴ per spec),
+`verify_cert.py` (independent exact Farkas check), `specs.py` (list of relevant specs; `L10.txt`, `L1112.txt`),
+`t_cert.py` (Lemma 5.3 statistics), `farkas.py`/`farkas2.py` (certificate display), `t_py.py`, `t_nb.py`,
+`t_pair.py`, `t_lemA.py`, `t_lemB.py`, `t_split.py`, `t_cayley.py`, `t_ag32.py`, `t_prod.py`, `t_embB*.py`,
+`t_rules.py`, `an73.py`, `confs.py`, `chk_pair.py`, `chk_allfail.py`, `diag1.py`, `lib13.py` (imports
+`code/pavpart/plib.py` by absolute path; the SBO tester needs `sbo` compiled from `sbo.cpp` next to `lib13.py`:
+`g++ -O2 -o sbo sbo.cpp`), `run*.sh` (chains with `timeout`; paths point at `scratchpad/w13`). Logs stay in
+`scratchpad/w13/logs/`.

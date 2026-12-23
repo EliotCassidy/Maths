@@ -439,3 +439,38 @@ I checked each step: the tangent space is ker[M; I_Fix], appending unit rows kee
 - This matches the exact status GGGBBB. Sampling alone cannot prove "all bad"; that part rests on the agent's exact computations.
 
 **Still open:** Lemma SS / R2s / J for pairs containing a non-gammoid SBO matroid; this is the whole open core of the conjecture.
+
+## Capacities: sparse paving SBO × ⊕U(c_j,S_j) for |E| ≤ 12 (caps_REPORT.md)
+
+**Hand-proved (checked line by line by me):**
+- **Prop 1.1.** Let M1 be any paving matroid (no SBO needed), and let the instance have m = 2 blocks, one of capacity or co-capacity 1, with e in that block. Then the side of the split at e that lies in that block is integral there, so W ∩ S_k = ∅. By Theorem CS (3), index 2 needs two distinct blocks meeting W in two elements each, so every split vertex at e has index 1.
+- **Lemma 5.1 (E‴).** Assume every s_j ≥ 2c_j, and either some s_k > 2c_k or some c_k ≥ 2. Then for every codeword x0 there are a vertex w at distance 1 from x0 and a vertex u ∉ X disjoint from w. I checked both cases (a) and (b); each uses the "two candidates at distance 2" trick.
+- **Theorem 5.2 (apex rule, no SBO).** Suppose Lemmas A‴ and B‴ hold for a spec. Then at every interior point, for x0 of minimal slack, w or u is uncaptured.
+  - If x ≠ x′, Lemma A‴ gives the contradiction.
+  - Otherwise x = x′ ≠ x0, since |w∖x0| = 1, and Lemma B‴ applies.
+- **Capture criterion with capacities, re-derived.**
+  - The cut hits first exactly when s_x < (d−1)·m_v.
+  - Box facets and cuts with d = 2 are at lattice distance 1.
+  - Per-block complementation preserves the slack formula and (N′).
+
+**Computer-assisted:**
+- **Theorem 5.4.** Lemmas A‴ and B‴ hold for all 66 "relevant" specs with |E| ≤ 12: m ≥ 2, some c_j ≥ 2, and not m = 2 with a capacity-1 block.
+  - About 4.4 M plus 0.24 M configurations.
+  - Checked by z3, and by exact Fractions Farkas certificates.
+- **Corollary 5.5.** Sparse paving SBO × any partition matroid with |E| ≤ 12 has a WUC on every face, hence affine ICP. The cases:
+  - all capacities 1: Theorem W′;
+  - m = 1: lemmaSS;
+  - m = 2 with a capacity-1 block: Prop 1.1;
+  - otherwise: Theorems 5.2 and 5.4.
+
+  SBO enters only through (N′).
+
+**My independent check** (`code/verify_ssproof/caps_check.py`). This uses an exact Fractions first-exit test over all inequalities, not the capture formula.
+- **Method.** Random sparse codes of 6 relevant specs: (4:2,2:1,2:1), (4:2,4:2), (5:2,3:1,2:1), (6:3,2:1,2:1), (6:2,4:2), (4:2,3:1,3:1). For each, 25 instances × 20 interior points. At every point I took every min-slack x0 and every Lemma 5.1 pair (w,u).
+- **Result.** **0 of 75,817 pairs had both w and u bad**, and a pair always existed.
+- **Control.** In the non-relevant specs (5:2,2:1) and (7:3,2:1) both are bad in 708 and 280 pairs respectively, so the test detects failures.
+
+**Still open:**
+- **Conjecture C1:** Lemmas A‴ and B‴ for all relevant specs, i.e. target (2) for every |E|;
+- general paving M1 with capacities;
+- general SBO pairs.
