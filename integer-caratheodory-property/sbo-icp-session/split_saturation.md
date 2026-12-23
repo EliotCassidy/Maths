@@ -1,0 +1,404 @@
+# Unimodular-cover route: reduction to a split-saturation lemma
+
+Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS) is **not proved**. It held at every sampled point for SBO pairs, and it fails where it must, on non-IDP pairs.
+
+## Setting
+
+M1, M2 are SBO matroids on E, and P = B(M1) ∩ B(M2) is the common-base polytope. Let 𝒞 be the class of all faces of all such polytopes. Every face of P is B(N1) ∩ B(N2), where each N_i is a direct sum of minors of M_i. SBO is closed under minors and direct sums, so 𝒞 is closed under taking faces. For Q ∈ 𝒞, write Λ(S) = Z^E ∩ span(S − s0) for the lattice of a lattice simplex S with vertex s0.
+
+**Definition.** A simplex S with vertices in Q ∩ Z^E is *saturated* if its edge vectors generate Λ(S). This means it is unimodular with respect to its own affine lattice, and it may have any dimension. Q has a *weak unimodular cover* (WUC) if every point of Q lies in a saturated simplex.
+
+**Lemma 0. WUC ⇒ ICP in every degree k.** Take integral w ∈ kQ. Then w/k ∈ S for some saturated S with vertices v0,…,vm. The vector w − k v0 is integral and lies in span(S − v0), so it is in Λ(S) = Z⟨v_i − v0⟩. Its coordinates in that basis are kλ_i, where λ are the barycentric coordinates of w/k. Those coordinates are integers and nonnegative. So w = Σ n_i v_i with n_i = kλ_i ∈ Z≥0, Σ n_i = k, and the v_i affinely independent. ∎
+
+## The split
+
+Take Q ∈ 𝒞, a non-vertex point p ∈ Q, and an element e with 0 < t := p_e < 1. The vertices of Q are exactly its 0/1 points, so such an e exists. Set E' = E − e, F0 = Q ∩ {x_e = 0} and F1 = Q ∩ {x_e = 1}. Both are faces in 𝒞, and on E' they live inside B(M_i \ e) and B(M_i / e) respectively. Define the split polytope
+
+  D(p) = {(q0, q1) ∈ F0 × F1 : (1 − t) q0 + t q1 = p}.
+
+D(p) is nonempty. For a vertex (q0, q1) of D(p), let G_i be the minimal face of F_i that contains q_i, let T_i = T(G_i) be its tangent space, and let L_i = Z^{E'} ∩ T_i. Because (q0, q1) is a vertex, T0 ∩ T1 = 0.
+
+**Lemma SS (split saturation, conjectured).** For every Q ∈ 𝒞 and every non-vertex p ∈ Q, there exist e with 0 < p_e < 1 and a vertex of D(p) such that L0 + L1 = Z^{E'} ∩ (T0 ⊕ T1).
+
+**Theorem 1. Lemma SS ⇒ every Q ∈ 𝒞 has a WUC ⇒ Gijswijt–Regts Question 1 has a positive answer.**
+
+*Proof.* Induct on dim Q. Take p ∈ Q (a vertex is trivial) and the split from Lemma SS. G0 and G1 are proper faces in 𝒞, so by induction q_i ∈ σ_i for some saturated simplex σ_i ⊆ G_i, with Λ(σ_i) = Z^{E'} ∩ span(σ_i).
+
+The sum Λ(σ0) + Λ(σ1) is saturated. To see this, take v ∈ Z^{E'} ∩ (span σ0 ⊕ span σ1). Then v ∈ Z^{E'} ∩ (T0 ⊕ T1) = L0 ⊕ L1, so v = u0 + u1 with u_i ∈ L_i. Because T0 ∩ T1 = 0, the u_i are the unique components, so u_i ∈ span(σ_i) ∩ Z^{E'} = Λ(σ_i).
+
+Now let S = conv(σ0 ∪ σ1), with σ0 at level x_e = 0 and σ1 at level x_e = 1. It contains p = (1 − t) q0 + t q1. Its vertices are affinely independent, because the spans are independent and the e-direction is separate. It is saturated: subtract v_e·(b0 − a0) from any lattice vector in its span, then apply the previous paragraph. So S is a saturated simplex containing p. Lemma 0 then gives ICP. ∎
+
+*Remarks.* The argument never needs an integral split. This is the difference from Gijswijt–Regts Theorem 1, where box-integrality of D_e is required. That requirement is known to fail for SBO pairs (the repo's 7-element example), and the failure does not obstruct this route. Since WUC also implies IDP, Lemma SS is at least as strong as Davies–McDiarmid.
+
+## A combinatorial form of Lemma SS
+
+Tight sets of a point in a base polytope form a ring family. Every member of a ring family is a union of blocks of any maximal chain in it, so the lattice the family spans equals the lattice its chain blocks span. Hence T_i^⊥ ∩ Z^{E'} is spanned by the block indicators of two partitions, together with unit vectors e_f for every f with q_i(f) = 0:
+
+- π_1^0 and π_2^0: from the tight sets of q0 for r_1 and r_2 on E' (the deletion M\e).
+- π_1^1 and π_2^1: from the tight sets of q1 for r_j(· + e) − 1 (the contraction M/e).
+
+Lattice duality states: for saturated A and B with A ∩ B = 0, the index of A + B equals the index of A^⊥ + B^⊥. This was checked on 2,837 random cases with no exception (`code/dual.py`). With it, the condition of Lemma SS at a vertex becomes:
+
+> **(SS′)** The indicator vectors of the blocks of the four partitions π_1^0, π_2^0, π_1^1, π_2^1, plus the zero-coordinate unit vectors, generate Z^{E'} as a lattice.
+
+A sufficient condition is that the M1-side rows can be uncrossed into one laminar family and the M2-side rows into another. Two laminar families give a TU matrix, so SS′ holds.
+
+Uncrossing within one side works for each chain separately, by submodularity. The obstruction is **mixed pairs**. Take X tight for q1 in M/e and Y tight for q0 in M\e, and let Z = X ∩ Y. Then
+
+  p(Z) ≥ t[r(X+e) − r((X−Y)+e)] + (1−t)[r(Y) − r(Y−X)],
+
+with equality iff X − Y is tight for q1 and Y − X is tight for q0. So mixed uncrossing succeeds exactly when this inequality is tight. The global version, paramodularity of the pair (U, L) = (r(·+e) − 1, (p − (1−t)r)/t), essentially never holds: it held at 0 of 120 sampled points for any e (`code/para.py`). Any proof therefore has to use the tight pairs at a well-chosen vertex, not a global inequality.
+
+## Computational evidence (floating-point LP plus exact integer lattice arithmetic)
+
+The scripts are in `code/`: `splitlat.py`, `exist.py`, `existf.py`, plus `dump.cpp` and `dumpg.cpp`, which write random pairs to text.
+
+| Test | Pairs | Points | Result |
+|---|---|---|---|
+| SBO, 8–10 elements, points of P, all e, 4 random vertices each | 40 | 240 | some e works at every point; "every e, every vertex" fails at 11 |
+| SBO, 9–12 elements, rank 3–5, points of P | 240 | 1,200 | some e with all vertices good at every point |
+| SBO, 8–12 elements, points of random faces | 280 | 3,235 | Lemma SS held at every point |
+| SBO, 11–13 elements, rank 4–5, points of random faces | 150 | 934 | Lemma SS held at every point |
+| non-SBO but IDP pairs, 8–11 elements, faces | 150 | 1,394 | held at every point |
+| **non-IDP control** pairs, 8–11 elements, faces | 13 | 598 | **fails** at a 4-vertex face (index 2 for every e) |
+
+The control behaves as Theorem 1 predicts: a non-IDP pair must violate Lemma SS on some face.
+
+**Negative findings.** These limit what a proof can do:
+
+1. The strong form is false, even for SBO pairs. Index-2 vertices of D(p) occur, so "every e and every vertex" fails. There is always another vertex, or another e, that works.
+2. Total face dimension does not separate bad vertices from good ones. Bad vertices occur at maximal dim G0 + dim G1 (`dims.py` runs: 93 bad vertices at maximal dimension, 2 below it).
+3. Paramodularity never holds globally (see above).
+
+## What a proof of Lemma SS needs
+
+It needs a rule that selects e and a vertex of D(p), together with an uncrossing argument. The argument must show that, for that vertex, every non-uncrossable mixed pair (X, Y) still leaves SS′ intact. SBO, or some property implied by IDP, has to enter there, because SS′ fails for non-IDP pairs.
+
+The natural candidate is the symmetric-exchange version of uncrossing: pairing the bases in the supports of q0 and q1 by a strong base ordering. That is the same mechanism Davies–McDiarmid use for IDP.
+
+## Canonical vertex choice (`code/lexrule.py`)
+
+Two rules were tested. For each fractional element e, take the vertex of D(p) that maximises q1 lexicographically in the element order (lexmax), or the one that minimises it (lexmin). The sample was 2,165 face points from 250 SBO pairs on 8–13 elements.
+
+| Rule | Points where it worked |
+|---|---|
+| lexmax, first fractional e | 2,163 / 2,165 |
+| lexmax, every fractional e | 2,144 / 2,165 |
+| lexmax or lexmin, every fractional e | **2,165 / 2,165** |
+
+**Candidate canonical form of Lemma SS (conjecture).** For every fractional e, at least one of the two lexicographic extreme vertices of D(p) gives a saturated sum. A proof attempt can fix this vertex and try to uncross its tight sets using a strong base ordering.
+
+## Stress test at 12–15 elements (`code/stress.py`)
+
+The sample was 320 SBO pairs on 12–15 elements, with rank 4–6. Points were drawn from random faces, and half of them have the form w/k with w integral and k ≤ 6. Lemma SS held at all **1,298 / 1,298** points. In each case, a lexmax, lexmin or random vertex worked for some e.
+
+## Update: the lexicographic conjecture is false; Lemma SS survives
+
+The proof subagent's report is `subagents/lemmaSS_REPORT.md`. Its Example A was checked independently (`code/checkA.py`):
+
+- **The pair:** an SBO matroid M1 of rank 4 on 8 elements, with 48 bases, paired with the partition matroid {a_i, b_i}. Brute force confirms that M1 is SBO.
+- **At e = a1 (and b1):** every vertex of D(p) has index 2, for p_a = (10/23, 25/43, 20/39, 24/37).
+- **At every other e:** a good vertex exists.
+
+So **no vertex rule at a fixed e can work**, lexicographic or otherwise. A proof of Lemma SS has to choose e.
+
+The subagent also proved the following (full proofs in the report):
+
+- **Theorem 1 holds.** It closed a small gap in the derivation of SS′, and gave a Smith-normal-form proof of the duality step.
+- **Every vertex is good:** when both matroids are laminar (partition matroids, sums of uniform matroids), and when M2 is uniform.
+- **dim Q ≤ 3:** every fractional e works.
+
+Lemma SS has still not failed for any SBO pair, nor for any IDP 0/1 polytope found so far.
+
+## Rules for choosing e: random sampling cannot separate them (`code/erule.py`)
+
+The sample was 1,600 SBO pairs on 8–10 elements, with 7,636 face points (half of them of the form w/k). At each fractional e, 7 vertices were tried: lexmax, lexmin and 5 random ones. **Every e had a good vertex at every point.** Bad e's, as in Example A, are too rare to reach by random sampling, so candidate rules for choosing e can only be compared on targeted constructions. This is being pursued in the dim-4 analysis (`subagents/dim4_REPORT.md`, in progress).
+
+## Update: Lemma SS holds in dimension 4 (`subagents/dim4_REPORT.md`)
+
+**The method.** The dim-4 subagent combined a proved reduction with an exhaustive exact computation:
+
+- **Reduction.** Every Q ∈ 𝒞 of dimension 4 maps, by a coordinate projection that is lattice-unimodular on aff Q, to an IDP 0/1 polytope in {0,1}^4.
+- **Computation.** All 402 symmetry classes of subsets of {0,1}^4 were enumerated. This matches the known count of subsets of the 4-cube up to symmetry. Of these, 303 are 4-dimensional and IDP. For each, z3 with exact rationals showed that the good split vertices cover every interior point.
+
+**Consequences.**
+
+- Lemma SS holds for dim Q ≤ 4, so the method reproves ICP for dim ≤ 4. The repo had already proved this, and more, for dim ≤ 5.
+- **Example B**, checked independently in `code/checkB.py`, is a sparse paving SBO M1 on 8 elements paired with a partition matroid. Every coordinate fails at some point, so no rule that ignores p can choose e. The rule found is: avoid coordinates that have an octahedral slice, or else minimise the mass p puts on that slice.
+
+**Open.** Lemma SS in dim ≥ 5. In the 5-cube, the analogous enumeration covers about 1.2 million symmetry classes.
+
+## Update: proof-direction subagent (`subagents/ssproof_REPORT.md`)
+
+**Lemma SS is still not proved in general.**
+
+**Checked independently by me** (scripts in `code/verify_ssproof/`):
+
+- **Example D.** M1 and M2 on 10 elements, ranks 4/4, with 84 and 60 bases; P has 24 common bases and is 6-dimensional. Both matroids pass a strict two-sided SBO brute force (`recheck.py`).
+  - **An index-3 join.** The triangle G0 and tetrahedron G1 at e = 0 (as given in the report) consist of common bases. Their join is a 6-simplex of normalised volume 3, and the split index is 3 (`idxD.py`, exact gcd of minors).
+  - **My own LP sampling at the Example D point** (`exD.py`, 60 objectives per e). Indices 1, 2, 3 and 4 all occur. Every fractional e has index-1 vertices, so Lemma SS holds there.
+  - **Consequence:** split obstructions in 𝒞 are not always mod-2.
+- **ω-rule witness in the class 𝒦, m = 5** (`omega.py`). M2 is the pairing and M1 is sparse paving with 7 transversal circuit-hyperplanes, which gives 25 common bases. At p_a = (1/7, 1/8, 1/8, 1/56, 23/28):
+  - coordinate 4 gave only index-2 vertices over 150 random objectives;
+  - coordinates 0–3 each have index-1 vertices.
+  - This agrees with the report's exact z3 claim. So the dim-4 "minimise octahedral mass" rule does not extend to dim 5.
+- **A correction to my own earlier scripts.** `checkA.py` and `checkB.py` tested only one side of the SBO exchange condition, which is weaker than SBO. They now use the strict two-sided check (`code/sbo_strict.py`), and **Examples A and B are still SBO.**
+
+**Proved by the subagent; I read the proofs but did not verify them line by line:**
+
+- **Face-graph criterion.** A split vertex is bad iff the mod-ℓ cycle spaces of the two face graphs meet, for some prime ℓ.
+- **Edge–edge pairs.** An edge–edge pair is bad iff the two edges have equal support, and then the index is 2.
+- **Closedness.** The set of points where a fixed e works is closed, so full-dimensional joins suffice.
+- **Join lemma.** The *join lemma* (Theorem 12) covers both coordinate splits and pyramids, and implies a weak unimodular cover (WUC).
+- **Class 𝒦** (M2 = pairs, M1 sparse paving):
+  - The face lattice is explicit.
+  - Every bad vertex has index 2.
+  - SBO ⇒ (N): no 3-face of the cube contains 4 circuit-hyperplanes. Likewise IDP ⇒ (N).
+  - **Partner Lemma:** an all-bad coordinate forces four corners that project onto one parity class of {e,i,j}.
+
+**Computed exactly by the subagent (z3 over the rationals):**
+
+- Lemma SS holds for every IDP 𝒦-polytope with m ≤ 5, covering all 158 orbits at m = 5. So these pairs have a WUC for rank ≤ 5.
+- (PY) holds for all 303 IDP 0/1 polytopes of the 4-cube. This gives a second proof of WUC in dimension 4.
+
+**Open, as labelled conjectures:**
+
+- **P.** In 𝒦, (N) ⇒ (PY). This would give ICP for all sparse-paving-SBO/pairing instances in every rank. It reduces to an explicit inequality on |p − v|.
+- **H.** In 𝒦, a failing coordinate has a slice containing two corners at distance ≥ 3.
+- **J.** Every Q ∈ 𝒞 has a saturated join at every interior point. This is weaker than Lemma SS and still implies the conjecture.
+- **Not run:** the general 5-dimensional enumeration.
+
+## Update: Conjecture P is proved (`subagents/conjP_REPORT.md`)
+
+**Theorem P (the conjP subagent's proof; I re-derived every step by hand).** Let X ⊆ {0,1}^m be a code of minimum distance ≥ 2 that satisfies (N). Put Q = conv({0,1}^m∖X), and let p ∈ int Q. Then some vertex v of Q is a good pyramid apex at p: the ray from v through p leaves Q through a facet at lattice distance 1 from v. The proof chooses v as follows.
+
+1. Let x₀ be the corner of minimal slack s_x = ‖p−x‖₁ − 1.
+2. Take w at distance 1 or 2 from x₀ such that both w and its antipode w̄ are vertices of Q. Condition (N) is used only here, to show that such a w exists.
+3. **Lemma A.** If both w and w̄ are captured (each exits through a far corner facet), the same corner captures both. The proof sums the two capture inequalities into an affine function on the triangle 0 ≤ β ≤ α ≤ 1 with vertex values 1−a−r, 2−c−r, 1−b−r. All three are ≤ 0 because d(x,x′) = c + r ≥ 2.
+4. **Lemma B.** A corner x₁ with s_{x₁} ≥ s_{x₀} cannot capture both w and w̄. The two capture sums give s₁ < 1, while the slack comparison gives q′(Y) ≥ |Y|/2. The two cases on |T∩Y| then each give a contradiction.
+
+**Consequence: a new infinite family.** Together with ssproof Prop. 7(a) (SBO ⇒ (N); I re-read that proof too), the pyramid join step (Theorem 12 with G₀ = {v}), and induction over faces (K-type faces are again (N)-polytopes; S-type faces are unimodular simplices):
+
+> **Theorem.** If M1 is sparse paving and SBO of rank m on {a₁,b₁,…,a_m,b_m}, and M2 is the partition matroid into the pairs {a_i,b_i}, then every face of B(M1) ∩ B(M2) has a WUC. Hence the Gijswijt–Regts conjecture (affine ICP in every degree) holds for these pairs **in every rank**. Also, (N) ⇔ IDP in 𝒦.
+
+**Independent checks** (`code/verify_ssproof/`, my own code, exact Fractions):
+
+- `apex_check.py`: the rule's apex, checked against the full H-description and its lattice distances, on random (N)-codes at m = 6, 7, 8, 9, 10. There were 5,760 points, of which a third were near corners, a third near the centre and a third uniform. **0 failures.**
+- Negative controls: the same tester reports failure, as it should, for the parity-class codes at m = 3 and m = 5.
+- `mk4.py`: a strict two-sided brute force confirms that M(K₄) is not SBO. Prop. 7(a) needs this.
+
+**Limits.**
+
+- (PY) fails in general 𝒞 (Example D, dimension 6). Being a pyramid apex is lattice-affine invariant, so the doubling reduction (M1⊕M2*) ∩ pairs does not rescue it.
+- So the general case still needs other saturated joins: **Conjecture J**, or Lemma SS.
+
+## Update: the counterexample search found no counterexample (`subagents/ssce_REPORT.md`)
+
+**Dimension-5 sweep.** All 150,859 IDP classes in idp5.txt were sampled at 3,000 points each.
+
+- Checked by me: all 9 shards finished (16,763 + 8 × 16,762 = 150,859 masks).
+- 151 masks were flagged:
+  - 1 with maxsim 1, where every coordinate fails at some point;
+  - 146 with maxsim 2;
+  - 4 with maxsim 3;
+  - none with maxsim ≥ 4.
+- z3 exact checks: "all 5 coordinates fail at one point" is unsat for every flagged mask, plus the 94 largest masks. The positive control on a non-IDP mask is sat.
+- **Coverage caveat.** idp5.txt contains only classes whose facet normals all lie in {0,±1}. It covers every 5-dimensional face in 𝒞 only if each cotree-chart image of such a face has {0,±1} facet normals.
+  - This is **not proved**.
+  - It held on all 51,534 faces tested.
+  - A complete exact dim-5 sweep would cost about 20 CPU-hours.
+
+**Dimension ≥ 6 (sampling only).**
+
+- Example D: no coordinate failed at 6,000 points.
+- Symmetric constructions: the best was 3 of 6 coordinates failing simultaneously.
+- Random IDP polytopes with {0,±1} cuts, and 𝒦 at m = 6: at most 1 coordinate failed simultaneously.
+
+**Products.** Products are never counterexamples, since WUC and ICP pass to products by the staircase triangulation.
+
+**Conclusion.** Lemma SS has not failed anywhere. It is now supported by:
+
+- exact results in dimension ≤ 4;
+- exact results on 𝒦 for m ≤ 5;
+- sampling, with exact z3 confirmation on all flagged cases, over the full dimension-5 list.
+
+## Update: paving and copaving SBO with the pairing (`subagents/general_REPORT.md`)
+
+**Theorem P′ (the general agent's proof).** I re-derived every step by hand:
+
+- Lemma 1.1 (subcube structure, δ ≥ 2 + |S∩S′|);
+- Theorem 1.2 (H-description);
+- Lemmas 1.3–1.4 (faces are again of this type, or Δ × cube);
+- Prop. 1.5 (paving SBO ⇒ (N′), via an M(K₄) minor N/C∖D);
+- Lemma A′, including its 9-entry g-table, which gives f(1,0) = 2 − δ(K,K′);
+- every case of Lemma B′;
+- the existence argument for w in Theorem P′.
+
+**Consequence.** Let N be a **paving or copaving** SBO matroid of rank m on {a₁,b₁,…,a_m,b_m}, and let M2 be the partition into pairs. Then every face of B(N) ∩ B(M2) has a WUC, so affine ICP holds in every degree, in every rank. In this class, (N′) ⇔ IDP ⇔ WUC ⇔ ICP; SBO enters only by excluding M(K₄) minors of the form N/C∖D.
+
+**My independent check** (`code/verify_ssproof/pav_check.py`): random paving subcube families satisfying (N′), with free dimension up to m−4, at m = 5–9. That is 5,640 exact points (near cuts, near the centre, uniform), with the exit facet recomputed from the H-description. **0 failures.**
+
+**Part 2 of that report** (exact z3; I did not re-run it):
+
+- Lemma SS holds on every face of dimension ≥ 5 of Example D and of three new SBO pairs where pyramids fail (`code/general/pyfail_*.txt`). So these polytopes have a WUC.
+- Coordinate-only slack rules fail on Examples A, B and D.
+- **Conjecture R2s (unproved):** at every interior point some split vertex has one side in a facet of minimal lattice slack. It held everywhere tested.
+- Pyramids fail in general because of "broken complete quadrilaterals" (four coplanar 3-point lines, of which 5 of the 6 pairs meet). SBO permits these, so in general SBO must enter through split saturation, not only through excluding M(K₄).
+
+**Status.** The general conjecture is still open. The proved families are now:
+
+- dimension ≤ 5, from the repository;
+- 𝒦 and its extension to paving/copaving N with the pairing, in all ranks;
+- products of the above.
+
+---
+
+## Update: the R2s agent (`subagents/R2s_REPORT.md`): Theorem CS and Theorem K3
+
+Lemma SS, Conjecture R2s and Conjecture J are **still open** in general. No counterexample was found to any of them, or to ICP.
+
+**Theorem CS (proved; I checked it by hand).** Let M1 be any paving matroid and M2 any partition matroid with capacities. SBO is not needed.
+
+- At every split vertex, the N1-components on each side meet W in at most two blocks (Lemma 2.1). The tight hyperplanes meeting W form a pencil through a common (r−2)-set of ones.
+- So the obstruction system is: y sums to 0 on each M2-block on W, and y(A0) = y(A1) = 0.
+- The index is 1 or 2. Index 2 occurs exactly for a "crossed square": two M2-blocks meet W in pairs, and the two N1-partitions induce the other two perfect matchings of those 4 elements.
+- Corollaries:
+  - a bad vertex needs distinct big hyperplanes, tight on both sides, with e in the side-1 one;
+  - if a fractional e lies in no big hyperplane of M1, every split vertex at e is good, so Lemma SS holds at that point;
+  - no index 3 or 4 can occur in this class. Example D is not paving.
+- I re-derived Lemma 2.1 (intersections of tight sets, and the submodular equality forcing |H∩H′| = r−2) and the three-case determinant argument.
+- **My independent check** (`code/verify_ssproof/cs_check.py`, using my own split-index code):
+  - 117 random paving/partition pairs on 6–8 elements, ranks 3–4;
+  - about 60,600 split vertices: 60,599 had index 1, 61 had index 2, none had higher index.
+
+**Theorem K3 (proved; I checked it by hand).** Let M1 be sparse paving whose circuit-hyperplanes are transversals, with code X of distance ≥ 2. Let M2 be a capacity-1 partition matroid with every block of size ≥ 3. Then (PY) holds at every interior point.
+
+- **The apex.** Take x0 to be the cut of minimal slack, and μ = p_{k,g} the smallest entry of p off x0. The apex is w = x0[k→g].
+- **The proof.** It has three cases on x_k, and I re-derived each one.
+  - The proof gives s_x ≥ (d−1)·m_w, with ties possible. The report says the inequality is strict.
+  - Ties are harmless: the exit point then still lies on a facet at lattice distance 1.
+- **My exact check** (`code/verify_ssproof/k3_check.py`):
+  - 34,800 points biased towards small slack, with 3–5 blocks of size 3–4;
+  - 0 failures.
+- **Control** (`k3_control.py`): the rule fails at the reported mixed-size point, sizes (2,3,2), where the ratio is 57/200 < 29/100.
+
+**What this does not yet give.** Faces of a 𝒦′ polytope can have blocks of size 2. So WUC (and ICP) for SBO pairs in 𝒦′ still needs **Conjecture K3m**: that (PY) holds when the block sizes are mixed. Exact z3 searches by the agent found no counterexample to it.
+
+**Other agent claims, which I did not re-run** (exact z3 computations):
+
+- R2s holds in every facet region of all 244 hardest dim-5 masks.
+- (PY) and Lemma SS hold on 76 (paving SBO, partition) instances of dimension 5–6.
+- 0 all-bad coordinates occur in 150 strictly-SBO class-𝒫 instances.
+- In Example D, every 4-element obstruction support lies in a broken-quadrilateral plane.
+
+**The remaining gap for class 𝒫:** an all-bad coordinate forces a K₄ configuration of four big hyperplanes and two blocks (Lemma 3.1). Excluding that configuration at every coordinate at once is open.
+
+---
+
+## Update: Theorem W. ICP for every (sparse paving SBO, capacity-1 partition) pair (`subagents/K3m_REPORT.md`)
+
+**Theorem W (proved; I checked it line by line).** Let M1 be sparse paving and SBO, and M2 = ⊕U(1, S_j) with any block sizes. Then every face of B(M1) ∩ B(M2) has a weak unimodular cover, so affine ICP holds in every degree.
+
+- Non-transversal circuit-hyperplanes are allowed: they do not change Q.
+- Through the doubling reduction, this contains Theorem P (all blocks of size 2).
+
+**Ingredients:**
+
+- **Theorem K3m (no SBO needed).** Assume some block has size ≥ 3. Let x0 be a cut of minimal slack, let μ = p_{k,g} be the smallest off-x0 entry within the blocks of size ≥ 3, and let w = x0[k→g]. Then:
+  - w is a good pyramid apex, except possibly when k is the only big block and has size 3;
+  - in that exceptional case, w′ = x0[k→h] is a good apex instead, where h is the third element.
+- **The face classification (Prop. 3.1).** Faces are either faces of cut simplices, which are unimodular, or 𝒦′ polytopes on sub-boxes with the full lattice.
+- **SBO ⇒ (N′) (Prop. 4.1).** A parity class in a 2×2×2 sub-box gives an M(K₄) minor.
+- **Theorem P** handles the faces whose blocks all have size 2.
+
+**My verification:**
+
+- **By hand:**
+  - Lemma 1.1 (capture ⇔ the cut ratio is below m_v);
+  - Step 1, all three cases of x_k;
+  - Lemma E, every sub-case of x′_k ∈ {h, 0, g};
+  - Prop. 3.1, Prop. 4.1, and the pyramid induction (an exit hyperplane at lattice distance 1 plus a saturated σ gives a saturated cone).
+- **One gap found and closed.** Case (i′) of Lemma E silently assumes x′ ≠ x, through d(x,x′) = b + c ≥ 2. If x captures both w and w′:
+  - capturing w′ gives q_a < η;
+  - minimality then gives (2a−2)η > a − 1 + μ;
+  - capturing w gives μ > (a−1)/(2a−1);
+  - together these give μ + η > 1, which contradicts q_k > 0.
+- **Exact computation** (`code/verify_ssproof/k3m_check.py`): about 97,600 random exact points with mixed sizes 2–4 and m = 3–6. The full first-exit test was run over the H-description, with 0 failures. The exceptional branch was needed once, and w′ was good there.
+- **Exact z3 search** (`k3m_z3.py`) in the exceptional configuration (one block of size 3, the others binary, m = 4, 5, 6; 120 random codes):
+  - The question was whether both w and w′ can be captured. All 120 queries were unsat.
+  - **Control** (`k3m_z3_control.py`): without the minimal-slack assumption on x0, 19 of 20 codes are sat.
+
+**Still open:**
+
+- partition matroids with capacities ≥ 2 (Conjecture K3c; the argmin rule fails there);
+- non-sparse paving M1 with a partition matroid (Lemma SS for class 𝒫);
+- the general conjecture.
+
+---
+
+## Update: families stress test in dimensions 6–9 (`subagents/families_REPORT.md`)
+
+**No counterexample** to Lemma SS, R2s, J or the conjecture was found.
+
+**Families tested:**
+- transversal, gammoid or truncation × partition;
+- transversal × transversal, gammoid × transversal, gammoid × gammoid;
+- (co)laminar × general SBO pairs.
+
+**Scale:**
+- 1,317 instances, each checked strictly SBO on both sides;
+- about 262k sampled points, plus annealing.
+
+**Exact results:**
+- **Whole-face certificate (`code/families/cert.py`).**
+  - Suppose some element e is non-constant on a face G, and every full-dimensional split join of G at e has index 1. Then e works on an open dense subset of relint G. Lower-dimensional joins occur only for p in a measure-zero set, and t = p_e is fixed. By closedness (ssproof Prop. 4), e then works on all of relint G, so Lemma SS holds there.
+  - I checked this argument; it is sound.
+  - Applied to every face of dimension ≥ 5, it certifies a WUC, hence affine ICP, for **183 of 187 instances (dims 6–9)**. The other 4 were not finished for time reasons; none failed.
+- **Per-element z3 on the 33 hardest polytopes (dims 5–7).** For all 417 non-constant elements, every element works at every interior point. By contrast, Examples A and D each have 2 failing elements under the same code.
+- **Conjecture F (unproved; false for general SBO pairs):** for transversal or gammoid pairs, every element works.
+
+**My spot-check** (`code/verify_ssproof/fam_spot.py`) used my own strict SBO test and my own split-index code. On the first 6 certified instances (n = 10–13, d = 6–8):
+- all 12 matroids are matroids and are SBO;
+- 2,592 split vertices at certified elements, at random interior points, all had index 1.
+
+I did not re-run the face enumeration of the certificate.
+
+---
+
+## Update: Theorem W′. ICP for every (paving SBO, capacity-1 partition) pair (`subagents/pavpart_REPORT.md`)
+
+**Theorem W′ (proved; I checked it line by line).** Let M1 be paving and SBO of rank m, and M2 = ⊕U(1, S_j) with any block sizes. Then every face of B(M1) ∩ B(M2) has a weak unimodular cover, so affine ICP holds in every degree. This contains Theorem W, Theorem P′ (pairs) and Theorem P.
+
+**Structure:**
+
+- **Description of Q.** The relevant big hyperplanes are boxes K = ΠT_j satisfying (P): Σ_j |T_j ∩ T′_j| ≤ m − 2. The cuts are σ_K ≥ 1. Capture: s_K < (d − 1)·m_v.
+- **Theorem AP (no SBO needed).** Assume some block has size ≥ 3. Let K0 be a box of minimal slack, w a vertex at distance 1 from K0, and u a vertex that differs from w in every block. Then w or u is a good pyramid apex.
+  - **Lemma A″:** if w and u are both captured, the same box captures both.
+  - **Lemma B″:** a box K1 ≠ K0 with s_{K1} ≥ s_{K0} cannot capture both.
+  - **Lemma E″:** such a pair (w, u) exists. This is the only place where a block of size ≥ 3 is used.
+- **Faces.** A face in a cut hyperplane is a face of the laminar pair B(U(m−1,H) ⊕ U(1,E∖H)) ∩ B(M2), which has a WUC. Every other face is a full-dimensional sub-box instance (M1/C∖D, the restricted partition matroid). Faces whose blocks all have size 2 are covered by Theorem P′, where SBO enters through (N′).
+
+**My verification:**
+
+- **By hand:**
+  - Lemma A″: inequalities (A1)–(A3), including the case x = 2.
+  - Lemma B″: Step 1 (u′ + v′ < 1/2); every lower bound on e_j; the |Z| ≥ 3 case; the |Z| = 2 case for both k ∉ Z and k ∈ Z.
+  - Lemma E″: steps 1–4.
+  - Theorem AP, the face classification, and the pyramid induction.
+  - No gap found.
+- **Exact computation** (`code/verify_ssproof/ap_check.py`):
+  - 480 random paving box families with mixed block sizes 2–4, m = 3–5, and 9,600 interior points (Fractions).
+  - At every point I took every min-slack box, every w, and every vertex antipode u, then applied the full first-exit test.
+  - Result: **0 failures in about 1.78 million pairs**, and a pair always existed.
+- **Control** (`ap_control.py`): with all blocks of size 2, a pair fails to exist 440 times, as the proof predicts. Lemma E″ needs a block of size ≥ 3.
+
+**Also from that report:**
+
+- **Conjecture K3c is false without SBO (unused).** For F₇ against U(3,7), (PY) fails at an exact point. F₇ is not SBO, and single-block faces are handled by splits, so this contradicts nothing. It does show that, with capacities ≥ 2, SBO has to enter the pyramid step itself.
+- **The pair rule fails for paving M1 with a (5,2) block.** (PY) still held on that instance.
+- **Face reduction for capacities: proved.** For sparse paving, complementing a block is a lattice symmetry, so one may assume s_j ≥ 2c_j.
+
+**Still open:**
+
+- paving or sparse paving SBO against partition matroids with capacities ≥ 2;
+- general SBO pairs.

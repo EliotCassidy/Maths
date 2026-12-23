@@ -1,0 +1,70 @@
+VIOLATION ExampleA e 1 ix 2 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 6}), frozenset({2, 7}), frozenset({3, 4})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 2}), frozenset({3, 4, 6, 7})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 1 ix 1 W [2, 3, 6, 7] {(0, 0): [frozenset({2, 7}), frozenset({3}), frozenset({6})], (0, 1): [frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({2, 3, 6, 7})], (1, 1): [frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 1 ix 1 W [0, 2, 4, 6] {(0, 0): [frozenset({0, 6}), frozenset({2}), frozenset({4})], (0, 1): [frozenset({0, 4}), frozenset({2, 6})], (1, 0): [frozenset({0, 2, 4, 6})], (1, 1): [frozenset({0, 4}), frozenset({2, 6})]}
+VIOLATION ExampleA e 1 ix 2 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 6}), frozenset({2, 7}), frozenset({3, 4})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 2, 3, 4}), frozenset({6, 7})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 1 ix 1 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 6, 7}), frozenset({2, 3, 4})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 2}), frozenset({3, 4}), frozenset({6, 7})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 1 ix 2 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 6}), frozenset({2, 3, 4, 7})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 2}), frozenset({3, 4}), frozenset({6, 7})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 1 ix 1 W [2, 3, 6, 7] {(0, 0): [frozenset({2, 3, 6, 7})], (0, 1): [frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({2}), frozenset({3}), frozenset({6, 7})], (1, 1): [frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 2 ix 1 W [0, 1, 4, 5] {(0, 0): [frozenset({0, 1, 4, 5})], (0, 1): [frozenset({0, 4}), frozenset({1, 5})], (1, 0): [frozenset({0, 1}), frozenset({4}), frozenset({5})], (1, 1): [frozenset({0, 4}), frozenset({1, 5})]}
+VIOLATION ExampleA e 2 ix 1 W [1, 3, 5, 7] {(0, 0): [frozenset({1, 3, 5, 7})], (0, 1): [frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({1}), frozenset({3}), frozenset({5, 7})], (1, 1): [frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 2 ix 2 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 3, 4, 5}), frozenset({1, 7})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 1}), frozenset({3, 4}), frozenset({5, 7})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 2 ix 2 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 5}), frozenset({1, 3, 4, 7})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 1}), frozenset({3, 4}), frozenset({5, 7})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 2 ix 1 W [1, 3, 5, 7] {(0, 0): [frozenset({1, 7}), frozenset({3}), frozenset({5})], (0, 1): [frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({1, 3, 5, 7})], (1, 1): [frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 2 ix 1 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 5}), frozenset({1, 7}), frozenset({3, 4})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 1, 7}), frozenset({3, 4, 5})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 2 ix 2 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 5}), frozenset({1, 7}), frozenset({3, 4})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 1}), frozenset({3, 4, 5, 7})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 5 ix 2 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 2}), frozenset({3, 4, 6, 7})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 6}), frozenset({2, 7}), frozenset({3, 4})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 5 ix 1 W [2, 3, 6, 7] {(0, 0): [frozenset({2, 3, 6, 7})], (0, 1): [frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({2, 7}), frozenset({3}), frozenset({6})], (1, 1): [frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 5 ix 1 W [0, 2, 4, 6] {(0, 0): [frozenset({0, 2, 4, 6})], (0, 1): [frozenset({0, 4}), frozenset({2, 6})], (1, 0): [frozenset({0, 6}), frozenset({2}), frozenset({4})], (1, 1): [frozenset({0, 4}), frozenset({2, 6})]}
+VIOLATION ExampleA e 5 ix 2 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 2, 3, 4}), frozenset({6, 7})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 6}), frozenset({2, 7}), frozenset({3, 4})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 5 ix 1 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 2}), frozenset({3, 4}), frozenset({6, 7})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 6, 7}), frozenset({2, 3, 4})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 5 ix 2 W [0, 2, 3, 4, 6, 7] {(0, 0): [frozenset({0, 2}), frozenset({3, 4}), frozenset({6, 7})], (0, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({0, 6}), frozenset({2, 3, 4, 7})], (1, 1): [frozenset({0, 4}), frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 5 ix 1 W [2, 3, 6, 7] {(0, 0): [frozenset({2}), frozenset({3}), frozenset({6, 7})], (0, 1): [frozenset({2, 6}), frozenset({3, 7})], (1, 0): [frozenset({2, 3, 6, 7})], (1, 1): [frozenset({2, 6}), frozenset({3, 7})]}
+VIOLATION ExampleA e 6 ix 1 W [0, 1, 4, 5] {(0, 0): [frozenset({0, 1}), frozenset({4}), frozenset({5})], (0, 1): [frozenset({0, 4}), frozenset({1, 5})], (1, 0): [frozenset({0, 1, 4, 5})], (1, 1): [frozenset({0, 4}), frozenset({1, 5})]}
+VIOLATION ExampleA e 6 ix 1 W [1, 3, 5, 7] {(0, 0): [frozenset({1}), frozenset({3}), frozenset({5, 7})], (0, 1): [frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({1, 3, 5, 7})], (1, 1): [frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 6 ix 2 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 1}), frozenset({3, 4}), frozenset({5, 7})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 3, 4, 5}), frozenset({1, 7})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 6 ix 2 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 1}), frozenset({3, 4}), frozenset({5, 7})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 5}), frozenset({1, 3, 4, 7})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 6 ix 1 W [1, 3, 5, 7] {(0, 0): [frozenset({1, 3, 5, 7})], (0, 1): [frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({1, 7}), frozenset({3}), frozenset({5})], (1, 1): [frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 6 ix 1 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 1, 7}), frozenset({3, 4, 5})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 5}), frozenset({1, 7}), frozenset({3, 4})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+VIOLATION ExampleA e 6 ix 2 W [0, 1, 3, 4, 5, 7] {(0, 0): [frozenset({0, 1}), frozenset({3, 4, 5, 7})], (0, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})], (1, 0): [frozenset({0, 5}), frozenset({1, 7}), frozenset({3, 4})], (1, 1): [frozenset({0, 4}), frozenset({1, 5}), frozenset({3, 7})]}
+ExampleA dim 4 {'joins': 224, 'bad': 32, 'viol': 28}
+ExampleB dim 4 {'joins': 808, 'bad': 144, 'viol': 0}
+n=7 r=3 hyps=[100, 82, 29] blocks=[43, 84] caps=[1, 2] dim 5 {'joins': 84, 'bad': 0, 'viol': 0}
+n=7 r=3 hyps=[49, 67, 30] blocks=[48, 72, 7] caps=[1, 1, 1] dim 4 {'joins': 227, 'bad': 0, 'viol': 0}
+n=8 r=5 hyps=[206, 157, 118, 121, 186] blocks=[18, 225, 12] caps=[1, 3, 1] dim 5 {'joins': 933, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[109, 90] blocks=[5, 24, 98] caps=[1, 1, 2] dim 4 {'joins': 168, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[59, 101, 86] blocks=[34, 93] caps=[1, 3] dim 5 {'joins': 1870, 'bad': 24, 'viol': 0}
+n=7 r=3 hyps=[106, 85] blocks=[97, 30] caps=[2, 1] dim 5 {'joins': 48, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[110] blocks=[42, 85] caps=[2, 2] dim 5 {'joins': 474, 'bad': 0, 'viol': 0}
+n=8 r=5 hyps=[124, 227, 174, 217] blocks=[152, 98, 5] caps=[2, 2, 1] dim 5 {'joins': 1286, 'bad': 12, 'viol': 0}
+n=7 r=4 hyps=[106, 53] blocks=[35, 92] caps=[2, 2] dim 5 {'joins': 1790, 'bad': 0, 'viol': 0}
+n=7 r=3 hyps=[118, 13] blocks=[20, 107] caps=[1, 2] dim 5 {'joins': 324, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[119] blocks=[33, 94] caps=[1, 3] dim 4 {'joins': 408, 'bad': 0, 'viol': 0}
+n=7 r=3 hyps=[28, 103] blocks=[91, 36] caps=[2, 1] dim 5 {'joins': 324, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[54, 85, 99, 90] blocks=[31, 96] caps=[3, 1] dim 5 {'joins': 3279, 'bad': 92, 'viol': 0}
+n=8 r=5 hyps=[233, 47, 181, 218] blocks=[176, 13, 66] caps=[2, 2, 1] dim 5 {'joins': 1052, 'bad': 0, 'viol': 0}
+n=7 r=3 hyps=[74, 13, 22, 35, 81] blocks=[50, 77] caps=[2, 1] dim 5 {'joins': 171, 'bad': 0, 'viol': 0}
+n=7 r=3 hyps=[47, 84] blocks=[98, 29] caps=[2, 1] dim 5 {'joins': 107, 'bad': 0, 'viol': 0}
+n=8 r=4 hyps=[75, 216, 51, 101, 170, 86] blocks=[44, 144, 67] caps=[1, 1, 2] dim 5 {'joins': 1286, 'bad': 12, 'viol': 0}
+n=8 r=3 hyps=[49, 216, 44, 135] blocks=[130, 52, 73] caps=[1, 1, 1] dim 5 {'joins': 988, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[29, 114, 78, 39] blocks=[21, 106] caps=[2, 2] dim 5 {'joins': 1549, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[101, 27, 46, 92, 114] blocks=[80, 41, 6] caps=[1, 2, 1] dim 4 {'joins': 278, 'bad': 0, 'viol': 0}
+n=8 r=3 hyps=[42, 21, 164, 76, 137, 82] blocks=[96, 138, 21] caps=[1, 1, 1] dim 5 {'joins': 1550, 'bad': 48, 'viol': 0}
+n=8 r=3 hyps=[224, 28, 73, 145, 42, 134, 37] blocks=[10, 144, 101] caps=[1, 1, 1] dim 5 {'joins': 998, 'bad': 72, 'viol': 0}
+n=7 r=4 hyps=[101, 54, 78, 57] blocks=[43, 84] caps=[2, 2] dim 5 {'joins': 2056, 'bad': 116, 'viol': 0}
+n=8 r=5 hyps=[95, 244] blocks=[78, 129, 48] caps=[3, 1, 1] dim 5 {'joins': 236, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[57, 99, 90, 116] blocks=[9, 118] caps=[1, 3] dim 5 {'joins': 3340, 'bad': 24, 'viol': 0}
+n=8 r=4 hyps=[178, 60, 106, 142, 216, 39, 113, 27, 195] blocks=[33, 152, 70] caps=[1, 1, 2] dim 5 {'joins': 1313, 'bad': 36, 'viol': 0}
+n=7 r=3 hyps=[31, 104] blocks=[19, 68, 40] caps=[1, 1, 1] dim 4 {'joins': 84, 'bad': 0, 'viol': 0}
+n=9 r=5 hyps=[436, 427, 348] blocks=[264, 18, 224, 5] caps=[1, 1, 2, 1] dim 5 {'joins': 3071, 'bad': 120, 'viol': 0}
+n=8 r=4 hyps=[221, 163, 114] blocks=[130, 113, 12] caps=[1, 2, 1] dim 5 {'joins': 2106, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[15, 57] blocks=[6, 17, 104] caps=[1, 1, 2] dim 4 {'joins': 240, 'bad': 0, 'viol': 0}
+n=7 r=3 hyps=[70, 56, 19, 37] blocks=[120, 7] caps=[1, 2] dim 5 {'joins': 126, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[55, 78, 120] blocks=[115, 12] caps=[3, 1] dim 5 {'joins': 1861, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[117, 27] blocks=[20, 107] caps=[1, 3] dim 5 {'joins': 1935, 'bad': 0, 'viol': 0}
+n=8 r=5 hyps=[207, 124, 242, 181] blocks=[20, 67, 168] caps=[1, 2, 2] dim 5 {'joins': 624, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[27, 105, 39] blocks=[40, 87] caps=[1, 3] dim 5 {'joins': 3340, 'bad': 24, 'viol': 0}
+n=8 r=5 hyps=[252, 55, 143] blocks=[66, 56, 133] caps=[1, 2, 2] dim 5 {'joins': 624, 'bad': 0, 'viol': 0}
+n=7 r=4 hyps=[108, 71, 114, 43] blocks=[49, 78] caps=[2, 2] dim 5 {'joins': 1821, 'bad': 12, 'viol': 0}
+n=7 r=4 hyps=[85, 78, 51, 120] blocks=[116, 11] caps=[3, 1] dim 5 {'joins': 171, 'bad': 0, 'viol': 0}
+n=7 r=3 hyps=[115, 14] blocks=[99, 28] caps=[1, 2] dim 5 {'joins': 198, 'bad': 0, 'viol': 0}
+n=8 r=5 hyps=[189, 79, 118] blocks=[160, 27, 68] caps=[1, 3, 1] dim 5 {'joins': 608, 'bad': 0, 'viol': 0}

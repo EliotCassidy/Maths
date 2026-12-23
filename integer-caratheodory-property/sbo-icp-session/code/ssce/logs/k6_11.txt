@@ -1,0 +1,6 @@
+progress 0 distinct 1 best 0 1
+progress 50 distinct 51 best 1 196
+progress 100 distinct 101 best 1 473
+progress 150 distinct 151 best 1 714
+progress 200 distinct 201 best 1 949
+progress 250 distinct 251 best 1 1212

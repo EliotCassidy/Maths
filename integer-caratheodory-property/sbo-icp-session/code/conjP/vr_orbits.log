@@ -1,0 +1,3 @@
+m 3 all (N)-orbits: z3 queries 32 all unsat
+m 4 all (N)-orbits: z3 queries 330 all unsat
+m 5 all (N)-orbits: z3 queries 9490 all unsat

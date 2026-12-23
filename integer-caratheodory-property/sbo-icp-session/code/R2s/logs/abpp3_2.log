@@ -1,0 +1,30 @@
+n=7 r=2 hyps=[34, 68, 17] blocks=[42, 85] caps=[1, 1] dim 5 verts 12 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=3 hyps=[27, 69] blocks=[23, 104] caps=[2, 1] dim 5 verts 14 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 1s
+n=7 r=3 hyps=[14, 67, 41, 84] blocks=[78, 49] caps=[1, 2] dim 5 verts 11 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=4 hyps=[126] blocks=[127] caps=[4] dim 5 verts 20 [(1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 1s
+n=7 r=2 hyps=[33, 78] blocks=[81, 46] caps=[1, 1] dim 5 verts 8 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=4 hyps=[92, 53, 102, 27] blocks=[11, 116] caps=[2, 2] dim 5 verts 18 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=2 hyps=[66, 33] blocks=[14, 113] caps=[1, 1] dim 5 verts 11 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=3 hyps=[112, 25, 14, 67] blocks=[23, 104] caps=[2, 1] dim 5 verts 15 [(0, (4, 2), 'ok'), (1, (4, 2), 'ok'), (2, (4, 2), 'ok'), (3, 'nobad'), (4, (4, 2), 'ok'), (5, 'nobad'), (6, 'nobad')] 6s
+n=7 r=4 hyps=[85, 39, 90, 105, 60] blocks=[15, 112] caps=[2, 2] dim 5 verts 14 [(0, (4, 2), 'ok'), (1, (4, 2), 'ok'), (2, (4, 2), 'ok'), (3, (4, 2), 'ok'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 7s
+n=7 r=4 hyps=[95] blocks=[127] caps=[4] dim 5 verts 20 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (6, 'nobad')] 1s
+n=7 r=4 hyps=[101, 46, 29, 83] blocks=[75, 52] caps=[3, 1] dim 5 verts 11 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=4 hyps=[95] blocks=[127] caps=[4] dim 5 verts 20 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (6, 'nobad')] 1s
+n=7 r=4 hyps=[29, 43, 101, 86] blocks=[39, 88] caps=[2, 2] dim 5 verts 16 [(0, (4, 2), 'ok'), (1, (4, 2), 'ok'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 3s
+n=7 r=3 hyps=[25, 100, 50, 7, 74] blocks=[45, 82] caps=[1, 2] dim 5 verts 10 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=4 hyps=[29, 103, 120] blocks=[42, 85] caps=[2, 2] dim 5 verts 14 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=3 hyps=[106, 13] blocks=[84, 43] caps=[2, 1] dim 5 verts 12 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=8 r=4 hyps=[167, 156, 116, 83] blocks=[165, 90] caps=[3, 1] dim 5 verts 12 [(0, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad'), (7, 'nobad')] 0s
+n=7 r=3 hyps=[13, 26, 84, 38, 97] blocks=[98, 29] caps=[2, 1] dim 5 verts 10 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=2 hyps=[5, 40, 80] blocks=[30, 97] caps=[1, 1] dim 5 verts 9 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=8 r=5 hyps=[191] blocks=[78, 177] caps=[3, 2] dim 5 verts 18 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (7, 'nobad')] 0s
+n=7 r=2 hyps=[9, 66, 48] blocks=[54, 73] caps=[1, 1] dim 5 verts 11 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=2 hyps=[68, 19, 40] blocks=[90, 37] caps=[1, 1] dim 5 verts 8 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=4 hyps=[119] blocks=[127] caps=[4] dim 5 verts 20 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 1s
+n=7 r=4 hyps=[55, 106, 77] blocks=[22, 105] caps=[2, 2] dim 5 verts 15 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=2 hyps=[72, 33, 20] blocks=[99, 28] caps=[1, 1] dim 5 verts 11 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=4 hyps=[83, 60, 77, 102] blocks=[25, 102] caps=[1, 3] dim 5 verts 12 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s
+n=7 r=4 hyps=[119] blocks=[127] caps=[4] dim 5 verts 20 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 1s
+n=7 r=4 hyps=[111] blocks=[127] caps=[4] dim 5 verts 20 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (5, 'nobad'), (6, 'nobad')] 1s
+n=7 r=4 hyps=[111] blocks=[127] caps=[4] dim 5 verts 20 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (5, 'nobad'), (6, 'nobad')] 1s
+n=7 r=2 hyps=[40, 68, 18] blocks=[85, 42] caps=[1, 1] dim 5 verts 11 [(0, 'nobad'), (1, 'nobad'), (2, 'nobad'), (3, 'nobad'), (4, 'nobad'), (5, 'nobad'), (6, 'nobad')] 0s

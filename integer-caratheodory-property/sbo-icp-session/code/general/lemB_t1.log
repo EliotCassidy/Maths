@@ -1,0 +1,10 @@
+m 3 t1 {}
+m 4 t1 {}
+m 5 t1 {}
+m 6 t1 {'unsat': 13}
+m 7 t1 {'unsat': 77}
+m 8 t1 {'unsat': 265}
+m 9 t1 {'unsat': 692}
+m 10 t1 {'unsat': 1533}
+m 11 t1 {'unsat': 3033}
+m 12 t1 {'unsat': 5528}
