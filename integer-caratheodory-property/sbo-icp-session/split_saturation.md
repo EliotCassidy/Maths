@@ -402,3 +402,40 @@ I did not re-run the face enumeration of the certificate.
 
 - paving or sparse paving SBO against partition matroids with capacities ≥ 2;
 - general SBO pairs.
+
+## Bridge report: gammoid pairs are already solved; adversarial search on non-gammoid SBO pairs (bridge_REPORT.md)
+
+**Known result, which recasts the families stress test.** I checked the paper itself (arXiv:1004.4552):
+- Gijswijt–Regts Thm 6: every projection of a TU polyhedron has the ICP.
+- Their Thm 11: B(M1) ∩ B(M2) has the ICP for any two **gammoids** M1, M2.
+- Their Question 1 asks the same for SBO matroids.
+
+Transversal, partition and laminar matroids, and truncations of gammoids, are all gammoids. So every families_REPORT instance with both sides gammoids lies in an already-solved class, and Conjecture F and the 183/187 certificates are **not evidence about the open part**. A counterexample must contain an SBO matroid that is not a gammoid. Equivalently, by doubling: the rainbow polytope of a non-gammoid SBO matroid N = M1 ⊕ M2*.
+
+Caveat: nobody has verified that Examples A, B and D are non-gammoids.
+
+**Theorem TU-WUC (proved; checked line by line by me).** Let P = {Mf = b, 0 ≤ f ≤ 1} be a 0/1 polytope with M TU and b integral. Then every coordinate projection Q = π(P) has a weak unimodular cover. Proof:
+- faces of P are compressed, so pyramid induction gives unimodular simplices in any face G;
+- take a vertex of the fibre over p; π is injective on the tangent space of its minimal face G;
+- the image simplex is saturated, because the preimage of an integer vector solves a full-column-rank TU system.
+
+I checked each step: the tangent space is ker[M; I_Fix], appending unit rows keeps the matrix TU, and the pyramid simplex is full-dimensional in G. Consequently every face of a gammoid-pair polytope has a WUC, which strengthens GR Thm 11 from ICP to WUC.
+
+**Lemma CC (proved; checked by me).** Let A, B be common bases of SBO matroids M1, M2, with SBO bijections σ1 and σ2. Each cycle of σ2⁻¹σ1 gives one direction of a unimodular cube of common bases with corners A and B. Corollary: every edge of Q is a single exchange cycle.
+
+**Product reduction (proved).** For Q = R × R′, D_Q(p) = D^R_e(r) × S_{r_e}(r′), where S_t is the "generalised split". So a product can violate Lemma SS only through an all-bad S_t. None was found (Examples A, B, D and a realised dim-5 polytope; several t). This is recorded as Conjecture S.
+
+**Adversarial search (exact z3/Fractions, every matroid strictly SBO-checked, 494 evaluations):**
+- **Dim-5 masks.** Of the 151 dim-5 masks the earlier sweep flagged, 123 are not rainbow polytopes of any SBO matroid on 5 pairs. The other 28 are, and each has exact maxsim 2 of 5.
+- **Best instance.** Dim 6, 29 common bases (`code/bridge/out/annd_prism-2025231_7.jsonl`, step 23). At x = (97,101,113,97,111,103)/212 coordinates 3, 4 and 5 fail at once, with only index-2 and index-3 joins. Coordinates 0, 1 and 2 are good, and (PY) holds.
+- **No Lemma SS failure was found.**
+
+**My verification** (`code/verify_ssproof/bridge_check.py`, my own LP-vertex sampler and integer-kernel index, independent of exactchk/z3):
+- both matroids are matroids and strictly SBO;
+- the instance has 29 common bases, dim 6, and x ∈ Q;
+- with 400 random vertices of D(x) per element:
+  - elements 0, 1, 2, 6, 7, 8 have index-1 vertices (99–156 of 400);
+  - elements 3, 4, 5, 9, 10, 11 had only index 2 or 3 in all 400.
+- This matches the exact status GGGBBB. Sampling alone cannot prove "all bad"; that part rests on the agent's exact computations.
+
+**Still open:** Lemma SS / R2s / J for pairs containing a non-gammoid SBO matroid; this is the whole open core of the conjecture.

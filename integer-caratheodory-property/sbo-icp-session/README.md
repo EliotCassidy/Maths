@@ -116,3 +116,13 @@ No counterexample was found among 1,317 strictly SBO pairs: transversal, gammoid
 - I also checked it with my own exact code (`code/verify_ssproof/ap_check.py`): about 1.78 million pairs with 0 failures, plus a control.
 
 The general conjecture remains open. Partition matroids with capacities ≥ 2, and general SBO pairs, are still unproved.
+
+## Update: gammoid pairs are a known case; the open core is non-gammoid SBO (bridge report)
+
+`subagents/bridge_REPORT.md`, checked against the paper by me: Gijswijt–Regts 2012 already prove ICP for two **gammoids** (their Thm 11, via TU flow polytopes). So the transversal, partition and laminar families tell us nothing about the open part. A counterexample must involve an SBO matroid that is not a gammoid.
+
+- **New (proved, checked by me):** every face of a gammoid-pair polytope, and more generally every projection of a TU 0/1 polytope, has a weak unimodular cover.
+- **Lemma CC (proved):** between two common bases of an SBO pair there is a unimodular cube of common bases, with one dimension per exchange cycle.
+- **Adversarial search on SBO pairs (exact):** at most 3 of 6 coordinates fail at one point (dim 6), and Lemma SS never fails. I re-checked the best instance with my own code (`code/verify_ssproof/bridge_check.py`).
+
+The general conjecture remains open.
