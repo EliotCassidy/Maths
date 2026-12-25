@@ -23,6 +23,8 @@ sh audit/check.sh
 sh audit/second/check.sh
 python3 code/audit/pools.py
 python3 code/audit/chordal.py
+python3 code/audit/feasible_sets.py
+python3 code/audit/split_examples.py
 python3 code/audit/census.py
 ```
 
@@ -33,6 +35,24 @@ including the split witnesses. The pool check compares isomorphism
 classes across two lists of test instances. The chordal check builds
 connected parents by adjoining a simplicial vertex to a nonempty clique
 and tests total unimodularity by exact signings.
+
+## Unit columns and split examples
+
+The fifth command checks the coordinate-hyperplane argument on all
+full-dimensional subsets of each four-bit parity class. It tests every
+nonempty row set of every supplied doubly ordered matrix through order
+eight, using integer elimination. It checks single-row enlargement on
+perfect column-intersection graphs and reduction of each feasible
+four-row set to a feasible triple. For odd holes it tests one fixed
+perfect core with a distance-two chord. The outputs count row sets in
+these hosts, including multiplicities of labelled arrays.
+
+The sixth command reconstructs the eight zigzag examples from path
+positions, compares them with graph6 labels in the second suite's log,
+and checks the overlap with its larger examples. It also tests the split
+at a good face, the stable sets of J and the three complement parents.
+The reference outputs are in [feasible_sets.log](../audit/feasible_sets.log)
+and [split_examples.log](../audit/split_examples.log).
 
 ## Regenerating the graph censuses
 

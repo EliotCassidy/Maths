@@ -1,0 +1,14 @@
+Good-face split: unique stable vertex 345, output maximal cliques 012,124,205,6,7
+G@YP}w [('134', False)]
+G@hP~w [('1234', False)]
+GQDh~o [('134', True)]
+I?bB@axxo [('126', False)]
+I?bB@bxxo [('1246', False)]
+I?bB@bf~O [('12356', False)]
+I?bB@bf}o [('12346', False)]
+I?bB@bf~o [('123456', False)]
+J: six points, correct parity and ten distinct signatures
+Complement parent H@Mi}^~ G?qax{ equal-coordinate pairs []
+Complement parent HBfHz^~ G?otQ{ equal-coordinate pairs []
+Complement parent HHbIx~~ G?qm`{ equal-coordinate pairs []
+Overlaps [('I?bB@axxo', 'IhCN}I@@O'), ('I?bB@bxxo', 'IhCN}i@@O'), ('I?bB@bf~O', 'IhCN~Y@@O'), ('I?bB@bf}o', 'IhCN~i@@O'), ('I?bB@bf~o', 'IhCN~y@@O')]

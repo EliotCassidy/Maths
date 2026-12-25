@@ -1,0 +1,8 @@
+parity, (zero facet, one facet) 0 Counter({(True, False): 23, (False, True): 23, (True, True): 19})
+parity, (zero facet, one facet) 1 Counter({(True, False): 22, (False, True): 22, (True, True): 21})
+order, arrays, feasible, size-four, minima 3 1 1 0 Counter({3: 1})
+order, arrays, feasible, size-four, minima 4 1 2 1 Counter({3: 1})
+order, arrays, feasible, size-four, minima 5 4 18 9 Counter({3: 4})
+order, arrays, feasible, size-four, minima 6 40 310 115 Counter({3: 33, 5: 7})
+order, arrays, feasible, size-four, minima 7 263 2852 610 Counter({5: 132, 3: 131})
+order, arrays, feasible, size-four, minima 8 2297 39152 4588 Counter({5: 1358, 3: 717, 6: 112, 7: 110})
