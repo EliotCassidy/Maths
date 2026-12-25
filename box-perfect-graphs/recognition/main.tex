@@ -72,12 +72,13 @@
 A graph is box-perfect if its clique and nonnegativity inequalities
 remain totally dual integral after arbitrary rational bounds are imposed
 on the variables. For the characterisation problem attributed to Cameron and
-Edmonds (1982), we give short
-certificates of non-box-perfection. Besides odd holes and odd antiholes, the forbidden
-configurations consist of cliques and marked vertices satisfying incidence
-parity conditions. The marks must be the symmetric difference of an even
-list of stable sets meeting every selected clique. Vertices forced into
-such transversals give a criterion for induced-subgraph minimality.
+Edmonds (1982), we give a forbidden-configuration theorem and a
+criterion for induced-subgraph minimality. Besides odd holes and odd
+antiholes, the certificates of non-box-perfection consist of cliques
+and marked vertices satisfying incidence parity conditions. The marks
+must be the symmetric difference of a short even list of stable sets
+meeting every selected clique. Minimality is determined by the vertices
+forced into such transversals.
 On chordal graphs, box-perfection is equivalent to total unimodularity
 of the maximal-clique matrix and can be recognised in polynomial time.
 On $K_4$-free perfect graphs the obstruction reduces to a clean odd
@@ -165,7 +166,7 @@ Chervet et al.~\cite[Corollary~17]{CGLPC23} proved coNP-completeness
 of recognising box-TDI polyhedra given by inequalities. Their reduction
 uses edge-cover relaxations. It does not give hardness for the clique
 systems of perfect graphs. Here a proposed pair can be tested in polynomial
-time on perfect graphs, but finding one is NP-complete even under the
+time on perfect graphs, but deciding whether one exists is NP-complete even under the
 weakly chordal host promise of Theorem~\ref{thm:hard}. A different
 construction yields the four-triangle threshold (Theorem~\ref{thm:fourtri}).
 
@@ -194,6 +195,11 @@ treat chordal and $K_4$-free perfect graphs. Section~\ref{sec:complex}
 characterises the incidence graphs, tests a given pair and proves
 hardness on weakly chordal graphs. Section~\ref{sec:fourtri} establishes
 the four-triangle threshold.
+
+This paper and its companion~\cite{CassidyExt} grew out of one
+manuscript. Both give the face criterion and the elementary matrix
+facts used here. The companion studies unit columns and constructions
+of minimal obstructions. Neither paper relies on results from the other.
 
 \section{From bad faces to certificates}\label{sec:direct}
 
@@ -489,7 +495,9 @@ Definition~\ref{def:pattern}, where $\mathcal B$ consists of \emph{all}
 maximal cliques of the subgraph meeting every member of $\mathcal S$. Here no cardinality or independence conditions are imposed.
 \end{corollary}
 \begin{proof}
-For necessity use the stable sets spanning the bad face $F$ of the preceding proof. Every maximal clique meeting them is tight on $F$, so its row is a linear combination of the chosen basis rows. The relation $Bd=0$ therefore holds on that row as well. Reducing
+Given a non-box-perfect perfect graph, pass to a minimal induced
+obstruction and use the stable sets spanning the bad face $F$ of the
+preceding proof. Every maximal clique meeting all these stable sets is tight on $F$, so its row is a linear combination of the chosen basis rows. The relation $Bd=0$ therefore holds on that row as well. Reducing
 modulo two gives an even trace on $C$. It cannot vanish because the
 columns on $C$ form a real basis.
 
@@ -637,7 +645,11 @@ In a putative admissible pair using maximal cliques neither ear can be marked, s
 
 \section{Box-perfect chordal graphs}\label{sec:chordal}
 
-A graph is \emph{chordal} if it has no hole. For a chordal graph $G$ the maximal-clique matrix $B_G$ (rows = maximal cliques, columns = vertices) is the node $\times$ subtree incidence matrix of a clique tree: each vertex $v$ corresponds to the subtree $T_v$ of maximal cliques containing it. For disconnected graphs join the component clique trees arbitrarily. Cameron proved that graphs with $B_G$ TU are box-perfect~\cite{Cam89}. Ding--Zang--Zhao proved the converse for split graphs~\cite[Thm.~2.3]{DZZ18}. We extend this.
+A graph is \emph{chordal} if it has no hole. For a chordal graph $G$, the nodes of a clique tree are the maximal cliques
+of $G$. For each vertex $v$ the cliques containing it induce a subtree
+$T_v$~\cite{BP93}. Thus the maximal-clique matrix $B_G$, with one row per
+maximal clique and one column per vertex, records the incidences between
+the nodes and these subtrees. For disconnected graphs join the component clique trees arbitrarily. Cameron proved that graphs with $B_G$ TU are box-perfect~\cite{Cam89}. Ding--Zang--Zhao proved the converse for split graphs~\cite[Thm.~2.3]{DZZ18}. We extend this.
 
 An integer matrix is \emph{totally unimodular} (TU) if all its square subdeterminants lie in $\{0,\pm1\}$. It is \emph{minimally non-TU} (mnTU) if it is not TU but all of its proper submatrices are. A square submatrix with determinant of magnitude at least two must be the whole matrix, so an mnTU matrix is square. If its order is $m\ge2$, its entries lie in $\{0,\pm1\}$; the $1\times1$ matrices $[a]$, $|a|\ge2$, are the only other mnTU matrices.
 
@@ -717,13 +729,13 @@ If $B_G$ is TU, $G$ is box-perfect by Cameron~\cite[Prop.~1.3(2)]{DZZ18}.
 
 Conversely, let $A$ be an mnTU submatrix of $B_G$ with rows $K_1,\dots,K_k$ (maximal cliques) and columns $S$. Apply Theorem~\ref{thm:Y} with $T$ a clique tree, $\mathcal F=\{T_v:v\in V(G)\}$ and $I=\{K_1,\dots,K_k\}$. Hypothesis (N) holds because distinct maximal cliques are incomparable. Exact covers of $I$ are the stable sets meeting every $K_i$ exactly once, i.e.\ the vertices of $F_A=\STAB(G)\cap\{x(K_i)=1\ \forall i\}$. So $\operatorname{aff}F_A=\{x: Mx=\mathbf 1\}$, where $M=B_G[\{K_i\},V]$ has full row rank (it contains $A$). Thus $M$ is a face-defining matrix of $F_A$.
 
-Its maximal minor on the columns $S$ is $\det A=\pm2$. Let $K_\ell$ be a leaf of the subtree of the clique tree spanned by the $K_i$, with neighbour $p$ there, and let $u\in K_\ell\setminus p$. The subtree $T_u$ contains $K_\ell$ but not $p$, so it contains no other $K_j$. Hence column $u$ of $M$ is $e_\ell$, and $u\notin S$, since columns of $A$ have weight $\ge2$. Replacing a column of $A$ by $e_\ell$ gives a minor $\pm1$, because all cofactors of $A$ are $\pm1$ (Lemma~\ref{lem:camion}). So $M$ is not equimodular, and $\STAB(G)$ is not box-TDI~\cite[Theorem~2]{CGR21}. Hence $G$ is not box-perfect by the criterion in Section~\ref{sec:formal}.
+Its maximal minor on the columns $S$ is $\det A=\pm2$. Let $K_\ell$ be a leaf of the subtree of the clique tree spanned by the $K_i$, with neighbour $p$ there, and let $u\in K_\ell\setminus p$. The subtree $T_u$ contains $K_\ell$ but not $p$, so it contains no other $K_j$. Hence column $u$ of $M$ is $e_\ell$, and $u\notin S$, since columns of $A$ have weight $\ge2$. Replacing a column of $A$ by $e_\ell$ gives a minor $\pm1$, because all cofactors of $A$ are $\pm1$ (Lemma~\ref{lem:camion}). So $M$ is not equimodular, and $\STAB(G)$ is not box-TDI~\cite[Theorem~2]{CGR21}. Hence $G$ is not box-perfect by the criterion in Section~\ref{sec:direct}.
 
 The forbidden-subgraph form holds because TU-ness of $B_G$ is inherited by induced subgraphs: $B_{G[X]}$ is obtained from columns $X$ of $B_G$ by deleting dominated and duplicate rows.
 \end{proof}
 
 \begin{corollary}\label{cor:chordal}
-(a) Box-perfection of chordal graphs is decidable in polynomial time: a chordal graph has at most $n$ maximal cliques, found in linear time, and total unimodularity is decidable in polynomial time~\cite{Sey80}. (b) For $\omega\le3$, the proof of Theorem~\ref{thm:omega3} shows that $\mathcal M_{\rm ch}$ reduces to the $3$-sun. (c) For split graphs, Theorem~\ref{thm:chordal} is~\cite[Thm.~2.3]{DZZ18}.
+(a) Box-perfection of chordal graphs is decidable in polynomial time: a chordal graph has at most $n$ maximal cliques, found in linear time~\cite{BP93}, and total unimodularity is decidable in polynomial time~\cite{Sey80}. (b) For $\omega\le3$, the proof of Theorem~\ref{thm:omega3} shows that $\mathcal M_{\rm ch}$ reduces to the $3$-sun. (c) For split graphs, Theorem~\ref{thm:chordal} is~\cite[Thm.~2.3]{DZZ18}.
 \end{corollary}
 
 The chordal obstructions can also be generated by simplicial extension.
@@ -759,7 +771,7 @@ It suffices to show that a $3$-sun-free $G\in\mathcal T$ with non-TU $B_G$ canno
 
 Suppose $k\ge5$. If a chord $x_ax_b$ of the cycle lay in a maximal clique meeting the even arc $A$ between $x_a$ and $x_b$ only in $x_a,x_b$, then $A$ together with that clique would be a shorter odd clique cycle. So every chord lies in a triangle with a third cycle vertex. Chords exist, since $G$ has no odd hole. If $G[X]$ had a hole, its edges would lie in no triangle, so they would all be cycle edges, and the hole would be the whole cycle, which has chords. So $G[X]$ is chordal, and the argument of Theorem~\ref{thm:omega3} yields an odd clique cycle with $k=3$, a contradiction.
 
-So $k=3$, and $K_i=\{x_i,x_{i+1},w_i\}$ with distinct $w_i\not\sim x_{i+2}$. If $w_1\sim w_2$, then $w_1x_1x_3w_2$ is a hole whose edge $x_1x_3$ lies in a triangle, which is excluded. So the $w_i$ are pairwise non-adjacent, and they induce a $3$-sun.
+So $k=3$, and $K_i=\{x_i,x_{i+1},w_i\}$ with distinct $w_i\not\sim x_{i+2}$. If $w_1\sim w_2$, then $w_1x_1x_3w_2$ is a hole whose edge $x_1x_3$ lies in a triangle, which is excluded. The $w_i$ are therefore pairwise nonadjacent. The three marks and the three outside vertices induce a $3$-sun.
 \end{proof}
 
 \begin{theorem}[Clean odd clique cycles]\label{conj:K}
@@ -915,7 +927,9 @@ Fix one optimal point $s$. Maintain two initially zero rational spaces $\Delta$ 
 
 Simply reducing an arbitrary rational basis modulo two can lose rank. Instead, while the integral difference rows are dependent modulo two, replace one row of a nonempty binary dependence by half the sum of its participating rows. The new row is integral, remains in the direction space and halves any fixed nonzero full-row minor in absolute value. Initially its magnitude is at most $n^{n/2}$, so there are $O(n\log n)$ steps. Each increases bit lengths by at most $O(\log n)$. The final rows reduce to $d$ independent vectors annihilated by all tight equations. They therefore span exactly the binary kernel identified above, even when the pair is inadmissible. Test membership of $\chi(C)$ by binary elimination.
 
-For the forced set, all marks are forced. For each $v\notin C$, repeat the test restricting the transversals to those avoiding $v$, which can be done by assigning $v$ weight $-1$ on every call. This restriction gives the additional face equation $x_v=0$. The same binary criterion applies because the argument uses no size bound on the new support. If the restricted family is empty or fails the membership test, some odd clique cannot be avoided together with $v$. This is precisely $v\in D(C,\mathcal R)$.
+For the forced set, all marks are forced. For each $v\notin C$, delete $v$ before all oracle calls in the repeated test, restricting the
+selected rows to the remaining vertices and keeping their indices. This tests exactly the
+transversals avoiding $v$. This restriction gives the additional face equation $x_v=0$. The same binary criterion applies because the argument uses no size bound on the new support. If the restricted family is empty or fails the membership test, some odd clique cannot be avoided together with $v$. This is precisely $v\in D(C,\mathcal R)$.
 \end{proof}
 
 \subsection{A clique with a matching outside it}
@@ -1062,7 +1076,9 @@ They cover all marks. The first misses $cst$ and the last misses every extra edg
 \paragraph{Why every obstruction gives a solution.}
 Suppose an induced subgraph has a clean odd clique cycle. Neither $p$ nor $r$ can be marked, since a simplicial vertex belongs to only one maximal clique even after restriction. Hence $c$ is marked by bipartiteness of the remaining graph without $c$. The two neighbours of $c$ in the marked cycle must be on opposite bipartition sides, as the path between them off $c$ has odd length. One is therefore $t$. The other cannot be $q$, since the edge $cq$ then extends to the triangle $cqt$ with three marks and has no other maximal extension. So the other is $s$. For the same reason the only possible selected rows at $c$ are $csp,ctq$. In particular $q$ is present and unmarked.
 
-The unselected maximal clique $cst$ is missed by some stable transversal $S$ of the cycle rows. Thus $p,q\in S$, and $S$ avoids all of $Z$. Along the marked $s$--$t$ path off $c$, the rows are ordinary edges except possibly at $ab$. Ordinary edges force membership in $S$ to alternate. Since this path is odd and both ends are absent, it must use $abr$ with $r\in S$ and $a,b\notin S$. The prefix from $s$ up to the first endpoint of $ab$ has even length, so ends at $a\in V_0$. The suffix runs from $b$ to $t$.
+The unselected maximal clique $cst$ is missed by some stable transversal $S$ of the cycle rows. Thus $p,q\in S$, and $S$ avoids all of $Z$. The marked $s$--$t$ path off $c$ cannot use $st$, whose only maximal
+extension is the three-mark triangle $cst$. Thus its rows are ordinary
+edges except possibly at $ab$. Ordinary edges force membership in $S$ to alternate. Since this path is odd and both ends are absent, it must use $abr$ with $r\in S$ and $a,b\notin S$. The prefix from $s$ up to the first endpoint of $ab$ has even length, so ends at $a\in V_0$. The suffix runs from $b$ to $t$.
 
 All right vertices of the prefix belong to $S$, so none is in $Z$. It cannot enter $Y$ either. A vertex of $Y$ has at most one neighbour outside $Z$ and would need two distinct path neighbours. Thus the prefix stays on the clause chain, visiting every $u_i$ and choosing one occurrence in each clause. The suffix cannot use any of those junctions again. Every occurrence vertex now has at most one available neighbour, so cannot be internal to the suffix. The suffix therefore stays on the variable chain and chooses one entire path per variable.
 
@@ -1082,7 +1098,10 @@ Each such support retains the displayed clean cycle. The reverse implication ext
 \end{proof}
 
 \paragraph{Graph-only SAT test.}
-For $K_4$-free perfect inputs use an even list of $2\lfloor (|V|+1)/2\rfloor$ stable sets, allowing repetitions. Mark their symmetric difference. Select an odd number of maximal cliques meeting every set, each containing a mark, with each mark incident to an even number of selected cliques. A selected row then has exactly two marks by parity, giving an Eulerian multigraph on the marks with an odd number of edges. Take an odd simple cycle in it. Intersect each stable set with the union of its rows. This preserves the hits and leaves exactly the cycle marks in the symmetric difference, since those rows contained no other marks. Every cycle mark occurs after restriction. A clique meeting all the restricted transversals has even trace by parity. The converse argument of Section~\ref{sec:direct} therefore applies on their union without any size bound. Conversely Theorems~\ref{thm:forced} and~\ref{thm:verify} supply such a list, padding with equal pairs of sets if necessary. By Lemma~\ref{lem:fourbound} four sets suffice at four triangles. This gives an exact SAT encoding with no polynomial running-time guarantee.
+For $K_4$-free perfect inputs use an even list of $2\lfloor (|V|+1)/2\rfloor$ stable sets, allowing repetitions. Mark their symmetric difference. Select an odd number of maximal cliques meeting every set, each containing a mark, with each mark incident to an even number of selected cliques. A selected row then has exactly two marks by parity, giving a multigraph of even degrees on the marks with an odd number
+of edges. Some component has an odd number of edges. Its cycle
+decomposition contains an odd simple cycle. Choose one such cycle. Intersect each stable set with the union of its rows. This preserves the hits and leaves exactly the cycle marks in the symmetric difference, since those rows contained no other marks. Every cycle mark occurs after restriction. A clique meeting all the restricted transversals has even trace by parity. The converse argument of Section~\ref{sec:direct} therefore applies on their union without any size bound. Conversely Theorems~\ref{thm:forced} and~\ref{thm:verify} supply such a list, padding with equal pairs of sets if necessary. By Lemma~\ref{lem:fourbound} four sets suffice at four triangles. The resulting SAT instance is satisfiable exactly when the graph is
+non-box-perfect. This encoding gives no polynomial running-time guarantee.
 
 \section{Further questions}
 \paragraph{Bounded degree.}
@@ -1092,10 +1111,9 @@ unbounded degree in the construction.
 
 \paragraph{Generating obstructions.}
 Can one generate the minimal obstructions without testing every
-admissible pair as in Theorem~\ref{thm:forced}? The companion paper
-\emph{Unit extensions and minimal obstructions to box-perfection}
-asks how many unit columns suffice to realise a minimally non-TU
-matrix on a face and shows that optimality need not imply minimality.
+admissible pair as in Theorem~\ref{thm:forced}? The companion paper~\cite{CassidyExt} shows that the
+feasible positive numbers of unit columns form an interval, but
+minimising that number need not give a minimal obstruction.
 
 \appendix
 \section{An alternative proof for the four-triangle reduction}
@@ -1106,9 +1124,9 @@ Otherwise subtract its row from $csp$ and $ctq$, obtaining $p-t$ and $q-s$ in co
 
 \section*{Data and code availability}
 \pdfbookmark[1]{Data and code availability}{data-code}
-The \href{https://github.com/EliotCassidy/Maths/blob/16aebb76c7e49a9f7d24dd69202341dabcf4bbe9/box-perfect-graphs/replication/box-perfect-replication.zip}{verification archive}
+The \href{https://github.com/EliotCassidy/Maths/blob/013b637f77ba5224fdb1acbef2c4e7a9262d6ba4/box-perfect-graphs/replication/box-perfect-replication.zip}{verification archive}
 contains code, inputs, logs and instructions.
-The repository snapshot is fixed at commit~\texttt{16aebb76c7e49a9f7d24dd69202341dabcf4bbe9}.
+The repository snapshot is fixed at commit~\texttt{013b637f77ba5224fdb1acbef2c4e7a9262d6ba4}.
 
 \section*{Research methods}
 \pdfbookmark[1]{Research methods}{research-methods}

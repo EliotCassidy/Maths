@@ -1,6 +1,6 @@
 # Internal review and revision notes
 
-Start with the [two-paper revision](second-round.md) and the [replication guide](../REPLICATION.md). The [editorial revision](revision.md) and the notes below refer to earlier manuscripts.
+Start with the [latest revision](post-split.md) and the [replication guide](../REPLICATION.md). The [two-paper revision](second-round.md) records the split. The [editorial revision](revision.md) and the notes below refer to earlier manuscripts.
 
 See also the [second internal review](second/README.md) of revision 77352c1,
 including the short proof and the checks added in the subsequent revision.

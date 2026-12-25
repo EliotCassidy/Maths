@@ -5,6 +5,12 @@ C.~Berge.
 \newblock {\em Hypergraphs: Combinatorics of Finite Sets}.
 \newblock North-Holland, 1989.
 
+\bibitem{BP93}
+J.~R.~S. Blair and B.~Peyton.
+\newblock An introduction to chordal graphs and clique trees.
+\newblock In A.~George, J.~R. Gilbert, and J.~W.~H. Liu, editors, {\em Graph
+  Theory and Sparse Matrix Computation}, pages 1--29. Springer, New York, 1993.
+
 \bibitem{Cam82}
 K.~Cameron.
 \newblock {\em Polyhedral and Algorithmic Ramifications of Antichains}.
@@ -22,6 +28,13 @@ M.~Caoduro, M.~Neuwohner, and J.~Paat.
   subhypergraphs, 2024.
 \newblock \href{https://arxiv.org/abs/2411.10593v3}{arXiv:2411.10593v3},
   revised September 2026.
+
+\bibitem{CassidyExt}
+E.~Cassidy.
+\newblock Unit extensions and minimal obstructions to box-perfection.
+\newblock
+  \href{https://github.com/EliotCassidy/Maths/blob/main/box-perfect-graphs/extensions/extensions.pdf}{Companion
+  preprint}.
 
 \bibitem{CG24}
 P.~Chervet and R.~Grappe.

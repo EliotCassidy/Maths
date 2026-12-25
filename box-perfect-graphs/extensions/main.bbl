@@ -6,6 +6,13 @@ K.~Cameron.
   II}: Box perfection.
 \newblock {\em Discrete Mathematics}, 74(1):15--27, 1989.
 
+\bibitem{CassidyRec}
+E.~Cassidy.
+\newblock Characterisation and recognition complexity of box-perfect graphs.
+\newblock
+  \href{https://github.com/EliotCassidy/Maths/blob/main/box-perfect-graphs/recognition/recognition.pdf}{Companion
+  preprint}.
+
 \bibitem{CG24}
 P.~Chervet and R.~Grappe.
 \newblock A weak box-perfect graph theorem.

@@ -13,12 +13,12 @@ A repository dedicated to solving or refuting open problems and conjectures in s
 
 ### [`box-perfect-graphs/`](./box-perfect-graphs/) — `[IN REVIEW]`
 
-Two standalone preprints by Eliot Cassidy address different aspects of the Cameron–Edmonds problem.
+Two standalone preprints by Eliot Cassidy are available for discussion and await independent review.
 
-- [**Characterisation and recognition complexity of box-perfect graphs**](./box-perfect-graphs/recognition/recognition.pdf) gives short certificates of non-box-perfection, an induced-minimality criterion and a polynomial algorithm on chordal graphs. Recognition is coNP-complete even on $K_4$-free perfect graphs with exactly four triangles.
-- [**Unit extensions and minimal obstructions to box-perfection**](./box-perfect-graphs/extensions/extensions.pdf) studies the least number of added unit columns, constructs infinite obstruction families and refutes a proposed generation rule under its witness conditions.
+- [**Characterisation and recognition complexity of box-perfect graphs**](./box-perfect-graphs/recognition/recognition.pdf) answers the forbidden-configuration formulation of the Cameron–Edmonds question. It gives short certificates of non-box-perfection, a test for induced minimality and a polynomial algorithm on chordal graphs. Recognition is coNP-complete even on $K_4$-free perfect graphs with exactly four triangles.
+- [**Unit extensions and minimal obstructions to box-perfection**](./box-perfect-graphs/extensions/extensions.pdf) proves that feasible positive numbers of distinct unit columns form an interval and that every feasible set of four contains a feasible triple. It constructs infinite families of minimal obstructions and refutes a generation rule requiring splits on bad faces.
 
-[Sources and arXiv archives](./box-perfect-graphs/README.md) · [Verification bundle](./box-perfect-graphs/replication/box-perfect-replication.zip) · [Revision notes](./box-perfect-graphs/audit/second-round.md)
+[Sources and arXiv archives](./box-perfect-graphs/README.md) · [Verification bundle](./box-perfect-graphs/replication/box-perfect-replication.zip) · [Revision notes](./box-perfect-graphs/audit/post-split.md)
 
 ### [`integer-caratheodory-property/`](./integer-caratheodory-property/) — `[STILL OPEN]`
 

@@ -882,3 +882,13 @@ The [new census](../audit/census.log) recovered every stored obstruction
 class up to isomorphism through nine vertices and through ten for K₄-free
 perfect graphs. The bounded-degree question and the version with
 unrestricted splits remain open.
+
+## 28. Feasible sets of unit columns
+
+Two former questions are settled in the [extensions preprint](../extensions/extensions.pdf).
+Theorem 3.4 reduces any feasible set of four units to a feasible triple.
+Theorem 5.9 gives the interval of positive sizes. The stronger assertion
+about enlarging each particular feasible set is proved for perfect
+column-intersection graphs of order at least four. The odd-hole argument
+starts from one specified triple. See the [revision note](../audit/post-split.md)
+for the scope of the finite checks and Section 8 for the remaining questions.

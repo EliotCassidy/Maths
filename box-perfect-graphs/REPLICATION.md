@@ -19,6 +19,8 @@ sh audit/check.sh
 sh audit/second/check.sh
 python3 code/audit/pools.py
 python3 code/audit/chordal.py
+python3 code/audit/feasible_sets.py
+python3 code/audit/split_examples.py
 python3 code/audit/census.py
 ```
 
@@ -48,6 +50,16 @@ columns. On deletion of an old vertex, use the inclusion-maximal nonempty
 traces of the enlarged clique family. The [counts](audit/chordal.log)
 include all regenerated parent classes and agree with the archived
 obstructions at orders nine and ten.
+
+The fifth command checks the four-dimensional parity argument and tests
+every nonempty row subset on the prescribed cores of the 2,606 supplied
+arrays. The [log](audit/feasible_sets.log) counts equivalent arrays
+separately. For an odd hole the test uses one distance-two chord.
+
+The sixth command reconstructs all eight exceptional zigzags, checks the
+five overlaps between samples and tests the three complement parents,
+the split at a good face and the six points of $J$. See the
+[graph checks](audit/split_examples.log).
 
 The last command additionally requires nauty 2.9.3. It regenerated all
 minimal obstructions among perfect graphs through order nine and K₄-free
