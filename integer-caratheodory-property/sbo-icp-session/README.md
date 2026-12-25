@@ -135,3 +135,9 @@ The general conjecture remains open.
 - I also ran my own exact ray-exit test: 0 failures in about 76,000 pairs, plus a control that does find failures.
 
 Open: the two lemmas for every |E|, general paving with capacities, and general SBO pairs. The general conjecture remains open.
+
+## Update: sparse paving SBO × any partition matroid, every size (caps2 report)
+
+`subagents/caps2_REPORT.md` proves the two lemmas A‴ and B‴ by hand, for every size, using one short inequality. This removes the |E| ≤ 12 limit, so **sparse paving SBO × any partition matroid has affine ICP**, with no computer assistance needed. I checked the proof line by line and tested it with my own exact random check (about 123,000 configurations, 0 violations, plus a control that finds failures).
+
+The core, general SBO pairs containing a non-gammoid matroid, remains open. A dedicated agent is working on it.

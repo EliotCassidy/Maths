@@ -474,3 +474,29 @@ I checked each step: the tangent space is ker[M; I_Fix], appending unit rows kee
 - **Conjecture C1:** Lemmas A‴ and B‴ for all relevant specs, i.e. target (2) for every |E|;
 - general paving M1 with capacities;
 - general SBO pairs.
+
+## Conjecture C1 proved by hand: sparse paving SBO × any partition matroid, every |E| (caps2_REPORT.md)
+
+**Lemmas A‴ and B‴ (proved, any size, no SBO; I checked every step).** Both follow from a single "sum inequality":
+- A‴: s_x + s_{x′} ≥ (|w∖x|−1)m_w + (|u∖x′|−1)m_u;
+- B‴: the same with x0 in place of x′, combined with s_{x0} ≤ s_x.
+
+The ingredients:
+- **Fact 0.** If w ∩ u = ∅ then m_w + m_u ≤ 1.
+- **Block bounds.** In each block, the identity σ_j = b_j + Σ_A(1−p) + Σ_C p gives (I), and the definition of σ_j gives (III).
+- **Basic estimate (★).** Summing (I) gives (δ−2)t + μ(E−1) + μ′(F−1) + M·G, with E, F ≥ 0 per block.
+
+I re-derived (★) and each case:
+- **A‴, easy cases:** E, F ≥ 1; G ≥ 2; or G ≥ 1 with E ≥ 1 or F ≥ 1.
+- **A‴, G = 0:** this forces u = x or w = x′, both excluded.
+- **A‴, G = 1 with E = F = 0:** using (III) in the block of the single element of A gives the bound (Σ_{j≠j0} c_j − 2)·t. It is ≥ 0 exactly in the relevant specs.
+- **B‴:** since u ∩ x0 ⊆ {f}, F ≥ 1. Either E ≥ 1, or f ∈ A∩R so G ≥ 1.
+
+**Consequence.** Lemma 5.1, Theorem 5.2 and Corollary 5.5 now hold for every |E|. **Sparse paving SBO × any partition matroid has a WUC on every face, hence affine ICP**, with no computer assistance needed. SBO enters only through (N′) on faces where every capacity is 1.
+
+**My independent check** (`code/verify_ssproof/caps2_check.py`, exact Fractions, random configurations and points in ΠΔ):
+- **Relevant specs:** (4:2,2:1,2:1), (4:2,4:2), (6:3,4:2,2:1), (6:2,3:1,3:1,2:1) and (8:4,6:3), with about 61,000 A‴ and 62,000 B‴ configurations. **0 violations** of the sum inequality.
+- **Control:** in the non-relevant spec (5:2,2:1) the inequality fails on 2 of 79 exceptional configurations, and never on non-exceptional ones. In (7:3,2:1) it held on all 6 sampled exceptional configurations.
+- **Exhaustive check by the agent:** all 215 relevant specs with |E| ≤ 14, about 282 M A‴ configurations.
+
+**Still open:** general paving M1 with capacities (a side case), and general SBO pairs containing a non-gammoid matroid (the core).
