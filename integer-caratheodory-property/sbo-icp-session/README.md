@@ -141,3 +141,13 @@ Open: the two lemmas for every |E|, general paving with capacities, and general 
 `subagents/caps2_REPORT.md` proves the two lemmas A‴ and B‴ by hand, for every size, using one short inequality. This removes the |E| ≤ 12 limit, so **sparse paving SBO × any partition matroid has affine ICP**, with no computer assistance needed. I checked the proof line by line and tested it with my own exact random check (about 123,000 configurations, 0 violations, plus a control that finds failures).
 
 The core, general SBO pairs containing a non-gammoid matroid, remains open. A dedicated agent is working on it.
+
+## Update: first proved family with an arbitrary non-gammoid matroid (core report)
+
+**Theorem SC** (`subagents/core_REPORT.md`, checked line by line by me): for any matroid M and any base H, conv(B(M) ∖ {H}) has a WUC on every face, hence affine ICP. Equivalently, the pair (L_H, M) satisfies GR Question 1 for every M, including the Vámos matroid and every non-gammoid SBO matroid. Here L_H, the matroid with the single circuit-hyperplane H, is a gammoid, so this pairs a non-gammoid with a very thin gammoid.
+
+- I re-checked it with my own exact code: 528 points, 0 failures, plus a control on the degenerate case.
+- The agent also reduced (sparse paving SBO M1, any SBO M2) to one conjecture, SS-conn, which no sample has contradicted.
+- Example A turns out to be a gammoid pair, which leaves Examples B and D of unknown status.
+
+Still open: several caps on both sides (SS-conn), and pairs where neither matroid is sparse paving. The general conjecture remains open.
