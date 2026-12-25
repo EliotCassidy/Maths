@@ -1,5 +1,7 @@
 # General perfect graphs and Conjecture 9.1
 
+> This report uses the combined manuscript’s numbering. See the [current papers](../README.md) and [correspondence table](../audit/second-round.md).
+
 The [pool comparison](../code/audit/pools.py) finds 125 distinct classes in
 the original lists and 126 in the 137 entries of the second audit, with 118 in common.
 
@@ -8,8 +10,8 @@ face-conditioned split certificates needed for the 86 K₄-free entries.
 Theorem 9.2 still refutes the general conjecture. Section 12 asks what
 happens if the split condition is relaxed.
 
-The complete proofs are in [Section 9](../paper/main.pdf) (see
-[source](../paper/main.tex)). This report distinguishes the versions of the conjecture
+The complete proofs are in [Section 9](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf) (see
+[source](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.tex)). This report distinguishes the versions of the conjecture
 and describes the exact tests. Nothing here assumes a bound on the clique number unless stated.
 
 For intrinsic minimality, the free-pair rule and the extension to all graphs,

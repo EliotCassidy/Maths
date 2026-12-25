@@ -1,5 +1,7 @@
 # Box-perfect K4-free graphs: census, structure and two theorems
 
+> This report uses the combined manuscript’s numbering. See the [current papers](../README.md) and [correspondence table](../audit/second-round.md).
+
 Status labels: **[PROVED]** means a complete proof is given here. It uses as black boxes only the
 Chervet–Grappe–Robert criterion (CGR Thm 1.4), Cameron's theorem (B_G TU ⇒ box-perfect) and Berge's theorem for
 hypergraphs with edges of size ≤ 3. **[COMPUTED]** means an exact computer check (code in `code/k4f_*.py`).
@@ -208,7 +210,7 @@ both a unit extension and an unfolding, one with only a unit extension among
 these two tests, and 39 with only an unfolding. For the remaining eight it
 checks a split on the required parent face. See the K4free rows marked S in
 [verify.log](../audit/second/verify.log) and the certificate table in the
-[preprint](../paper/main.pdf). The eight witnesses suffice for the disjunction.
+[preprint](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf). The eight witnesses suffice for the disjunction.
 The existence of a face-conditioned split for each of the other 78 was not tested.
 
 ## 5. Conjectures and what remains open (step 3)

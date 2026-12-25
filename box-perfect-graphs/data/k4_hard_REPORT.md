@@ -1,5 +1,7 @@
 # Recognition on K₄-free perfect graphs
 
+> This report uses the combined manuscript’s numbering. See the [current papers](../README.md) and [correspondence table](../audit/second-round.md).
+
 The preprint calls the two parts V₀ and V₁. This report retains the original labels.
 
 The [second replication](../audit/second/chains.log) compares the actual
@@ -7,8 +9,8 @@ minimal supports with truth-table choices on nine small formulas using
 [chains.py](../code/audit/second/chains.py). The bounded-maximum-degree
 question remains open in §12.
 
-Full proofs in [§10.4 of the paper](../paper/main.pdf), and
-[TeX source](../paper/main.tex).
+Full proofs in [§10.4 of the paper](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf), and
+[TeX source](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.tex).
 
 ## [PROVED] Theorem 10.6 and Lemma 10.7
 

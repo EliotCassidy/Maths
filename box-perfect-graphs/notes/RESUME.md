@@ -1,3 +1,5 @@
+> Historical working notes. Relative paths in the text start at the project root. See the [current preprints](../README.md) and [numbering guide](../audit/second-round.md).
+
 # How to resume this project
 
 Topic: Question 1 of the LAMSADE PhD proposal "Box-perfect graphs" (advisor D. Cornaz):
@@ -6,14 +8,14 @@ to be added as new columns to obtain a matrix describing a face of the stable se
 some perfect graph?", and the proposal's broader goal: forbidden-structure characterisations
 of box-perfect graphs.
 
-Start with `notebook.md` (the full research log, §0–26), then the [preprint](paper/main.pdf).
-The [build instructions](README.md#building-the-preprint) cover BibTeX and the three TikZ inputs.
+Start with `notebook.md` (the full research log, §0–26), then the [preprint](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf).
+The [build instructions](../README.md#building-the-preprints) cover BibTeX and the three TikZ inputs.
 
-See the [first](audit/README.md) and [second](audit/second/README.md)
-internal reviews and [editorial revision](audit/revision.md).
+See the [first](../audit/README.md) and [second](../audit/second/README.md)
+internal reviews and [editorial revision](../audit/revision.md).
 Theorem A addresses the question attributed to Cameron and
 Edmonds (1982) by a forbidden-configuration criterion. Section 1.1 gives
-the short proof used in Section 9. See [replication](REPLICATION.md)
+the short proof used in Section 9. See [replication](../REPLICATION.md)
 for the exact chordal rerun and the two test pools.
 Run `sh audit/second/check.sh` to replicate the second review checks.
 
@@ -39,16 +41,16 @@ Run `sh audit/second/check.sh` to replicate the second review checks.
 5. **Theorem K [PROVED]** (paper §8, formerly Conjecture K). A K₄-free perfect graph
    is box-perfect iff no induced subgraph has a clean odd clique cycle. Every maximal
    bad full-support face has exactly the cliques of such a cycle as its tight set.
-   - [Zero-sum classification](data/I_REPORT.md) (Theorem 8.11). Compare all facet
+   - [Zero-sum classification](../data/I_REPORT.md) (Theorem 8.11). Compare all facet
      normals to force one magnitude-2 coordinate. Delete it and rule out any odd
      cycle missing a vertex by lifting its alternating sum to a containing facet.
-   - [Graph reduction](data/conjK_REPORT.md), Odd Cycle Face Lemma and Theorem T
-     in [the K₄-free report](data/k4free_REPORT.md). See §6 there for the gap
+   - [Graph reduction](../data/conjK_REPORT.md), Odd Cycle Face Lemma and Theorem T
+     in [the K₄-free report](../data/k4free_REPORT.md). See §6 there for the gap
      restriction on extra columns and the bound k < n ≤ 2k on minimal obstructions.
    - [COMPUTED] Exact tests in `code/I_PD_exact.py` and `code/I_K_exact.py`.
      The earlier `NEXT_AGENT_PROMPT.md` is historical.
 
-6. **General perfect graphs [PROVED]** (paper §9, [proof guide and tests](data/structure_REPORT.md)).
+6. **General perfect graphs [PROVED]** (paper §9, [proof guide and tests](../data/structure_REPORT.md)).
    - Theorem 9.2 refutes the witness version of Conjecture 9.1 on ten vertices
      (`Ilu]@_Wz_`, clique number four). The graph has an unrestricted reverse split
      and a good face using nonmaximal clique rows. Neither witnesses its bad face.
@@ -60,7 +62,7 @@ Run `sh audit/second/check.sh` to replicate the second review checks.
      induced certificate, or `python3 code/structure_exact.py` for the checks.
 
 7. **Intrinsic minimality and all graphs [PROVED]** (paper §9.4–9.5,
-   [report](data/intrinsic_REPORT.md)). Theorem 9.9 tests every perfect completion
+   [report](../data/intrinsic_REPORT.md)). Theorem 9.9 tests every perfect completion
    of Definition 9.5 by asking whether every admissible pair forces every vertex.
    It gives a Boolean condition on free pairs. Corollary 9.10 excludes admissible
    pairs, odd holes and odd antiholes. Proposition 9.11 rules out induced minors.
@@ -69,7 +71,7 @@ Run `sh audit/second/check.sh` to replicate the second review checks.
      integer-minor face tests on the atlas, census entries and random extensions.
 
 8. **Incidence graphs and recognition [PROVED]** (paper §10.1–10.3,
-   [report and reproduction](data/recognition_REPORT.md)).
+   [report and reproduction](../data/recognition_REPORT.md)).
    - Theorem 10.1 realises every allowed incidence graph in a split graph.
      Theorem 10.2 verifies a proposed pair in at most 2n + 1 maximum-weight
      stable-set calls on perfect inputs and also computes forced vertices
@@ -82,7 +84,7 @@ Run `sh audit/second/check.sh` to replicate the second review checks.
      `python3 code/ear_conflicts_check.py` for the regression suites.
 
 9. **K₄-free recognition [PROVED]** (paper §10.4,
-   [proof guide and tests](data/k4_hard_REPORT.md)).
+   [proof guide and tests](../data/k4_hard_REPORT.md)).
    - Theorem 10.6 gives coNP-completeness on K₄-free perfect graphs with
      four triangles and NP-completeness of clean odd clique cycle detection,
      in the graph or in an induced subgraph. Only q has unbounded degree.

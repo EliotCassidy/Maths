@@ -1,6 +1,8 @@
+> Historical working notes. Relative paths in the text start at the project root. See the [current preprints](../README.md) and [numbering guide](../audit/second-round.md).
+
 # Research notebook — minimally non-TU matrices, unit vectors, and faces of stable set polytopes of perfect graphs
 
-Started 2026-12-18. Everything below was written by me; claims are labelled
+Started 2026-12-18. This AI-assisted log uses the labels
 **[PROVED]** (complete proof given here), **[COMPUTED]** (exhaustive / exact computation,
 finite range only), **[CONJECTURE]**, or **[CITED]** (taken from the literature, with
 the caveat in §0 about what I could and could not read).
@@ -614,8 +616,8 @@ Full report: `data/I_REPORT.md`.
 
 ## 18. Theorem K and the zero-sum classification (2026-12-18)
 
-**[PROVED]** [Paper §8](paper/main.pdf), [full combinatorial proof](data/I_REPORT.md),
-[graph reduction](data/conjK_REPORT.md). The hypothesis in (P_D) forces more than a
+**[PROVED]** [Paper §8](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf), [full combinatorial proof](../data/I_REPORT.md),
+[graph reduction](../data/conjK_REPORT.md). The hypothesis in (P_D) forces more than a
 simplex. The homogeneous facet normals together with d span the ambient space by
 pointedness. Every pair of indices must therefore separate on some facet, since
 otherwise dᵢeⱼ − dⱼeᵢ annihilates this spanning set. M3 and M4 now rule out {1,2,3}
@@ -630,7 +632,7 @@ there can be no chord. This proves (P_D), H1, (I), (Q′) and K.
 the odd cycle matrix to keep the cycle equalities while making zero coordinates
 positive. Also, the original reduction only gave (I) ⇒ K and (I′) ⇔ K.
 For minimal obstructions the extra columns obey a cyclic gap restriction and
-k < n ≤ 2k. See [the proof in §6](data/k4free_REPORT.md).
+k < n ≤ 2k. See [the proof in §6](../data/k4free_REPORT.md).
 
 **[COMPUTED]** `code/I_PD_exact.py` checked 1,351,767 eligible families through
 seven coordinates (sorted d up to sign), with 32 all-regular-facet families, and
@@ -645,8 +647,8 @@ structure of its minimal obstructions. The general structure conjecture is separ
 ## 19. Arbitrary clique number, parity and Conjecture 9.1
 
 **[PROVED]** The witness formulation in `data/census9_REPORT.md` §2 fails for
-`Ilu]@_Wz_`. All details are in [paper §9](paper/main.pdf) and
-[the report](data/structure_REPORT.md). I searched for a 5-cycle block with
+`Ilu]@_Wz_`. All details are in [paper §9](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf) and
+[the report](../data/structure_REPORT.md). I searched for a 5-cycle block with
 a weight-three column and four unit columns. Requiring stable sets to
 distinguish all vertices obstructs every Split-Lemma split from a bad face
 once uniqueness of that face is established. The example has two degree-two
@@ -699,7 +701,7 @@ sixteen completions in the paper. A square restriction also fails on
 graphs. Proposition 9.11 rules out induced minors even for a single
 contraction between perfect graphs.
 
-**[COMPUTED]** See [tests and reproduction](data/intrinsic_REPORT.md).
+**[COMPUTED]** See [tests and reproduction](../data/intrinsic_REPORT.md).
 `code/intrinsic_check.py` compares the result for every W with exact face
 supports. The census includes four minimal graphs with two admissible
 pairs using maximal cliques. Multiple pairs need not mean multiple bad
@@ -739,7 +741,7 @@ This proves NP-completeness of detection on the represented hosts and
 coNP-completeness of recognising box-perfection. **[OPEN]** Clique number
 grows in the reduction. In particular the K₄-free case remains open.
 
-**[COMPUTED]** See [the recognition report](data/recognition_REPORT.md)
+**[COMPUTED]** See [the recognition report](../data/recognition_REPORT.md)
 for exact comparisons of the two verifiers and forced sets, face tests,
 oracle checks, and exhaustive and random formula tests. The proof and
 regressions were developed with AI assistance.
@@ -769,7 +771,7 @@ and q with s. Clearing the resulting sparse columns gives bipartite
 incidence rows and hence a TU basis. Corollary 10.8 identifies all
 minimal induced obstruction supports from the satisfying choices.
 
-**[COMPUTED]** See [the report](data/k4_hard_REPORT.md) for path checks
+**[COMPUTED]** See [the report](../data/k4_hard_REPORT.md) for path checks
 on 1,870 formula instances, SAT checks, face tests and comparisons with
 the census. The proof and tests were developed with AI assistance.
 **[OPEN]** Does hardness persist at bounded maximum degree? Only q has
@@ -777,7 +779,7 @@ unbounded degree in the reduction.
 
 ## 23. Preprint preparation
 
-The [preprint](paper/main.pdf) now carries the title *Characterisation and
+The [preprint](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf) now carries the title *Characterisation and
 recognition complexity of box-perfect graphs* and the author affiliation
 Université Paris Dauphine–PSL. The introduction gives a roadmap. The three
 TikZ figures illustrate Theorem 9.2, Proposition 9.11 and Theorem 10.5.
@@ -794,7 +796,7 @@ The mathematical results have not undergone independent peer review here.
 
 ## 24. Corrections following internal review
 
-The [AI-assisted assessment](audit/README.md) records issues in revision
+The [AI-assisted assessment](../audit/README.md) records issues in revision
 `6b7451e`. Its original section and item references are historical. The
 current manuscript uses published Chervet–Grappe–Robert numbering and
 the specified Ding–Zang–Zhao preprint version.
@@ -824,10 +826,10 @@ maximum degree. The internal checks do not replace independent peer review.
 
 ## 25. Second internal review and shorter proof
 
-[Report on 77352c1 and replication instructions](audit/second/README.md).
+[Report on 77352c1 and replication instructions](../audit/second/README.md).
 The following results supersede the corresponding questions in earlier entries.
 
-**[PROVED]** Theorem A in the [preprint](paper/main.pdf) states the
+**[PROVED]** Theorem A in the [preprint](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf) states the
 forbidden-configuration answer to the question attributed to Cameron and
 Edmonds in 1982. Section 1.1 takes the first change of determinant magnitude
 along a basis exchange path. The resulting elementary direction and the
@@ -856,15 +858,27 @@ and bounded-degree recognition in the K₄-free perfect class.
 
 ## 26. Editorial revision of 78c505e
 
-The [response](audit/revision.md) records checks on the AI report.
+The [response](../audit/revision.md) records checks on the AI report.
 Section 1.1 supplies the core argument used by Section 9. Appendix A
 contains the longer extension proofs. Theorem A supplies short negative
 certificates. By Theorem 10.5 short, polynomially verifiable certificates
 of membership would imply NP = coNP. The two questions are distinct.
 
-**[COMPUTED]** The [exact chordal rerun](audit/chordal.log) generated
+**[COMPUTED]** The [exact chordal rerun](../audit/chordal.log) generated
 connected parents up to order nine from a single vertex and tested
 simplicial extensions with integer signings. The numbers of minimal
 classes at orders six through ten are 1, 1, 1, 3 and 7. The main and
 second audit pools share 118 isomorphism classes. See the [replication
-guide](REPLICATION.md) for the counts, timings and limitations.
+guide](../REPLICATION.md) for the counts, timings and limitations.
+
+
+## 27. Two standalone preprints
+
+The [revision note](../audit/second-round.md) maps the 44-page manuscript
+to [recognition](../recognition/recognition.pdf) and
+[extensions](../extensions/extensions.pdf). The companion now proves
+minimality of the chorded odd-cycle family by a direct deletion argument.
+The [new census](../audit/census.log) recovered every stored obstruction
+class up to isomorphism through nine vertices and through ten for K₄-free
+perfect graphs. The bounded-degree question and the version with
+unrestricted splits remain open.

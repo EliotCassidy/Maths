@@ -2,7 +2,7 @@
 
 This note records how the supplied AI report was checked. The comments refer
 to the earlier [43-page manuscript](https://github.com/EliotCassidy/Maths/blob/78c505ea2b63b7d36529e3e7ebe2f2c11717fa5b/box-perfect-graphs/paper/main.pdf).
-The [revision](../paper/main.pdf) keeps the theorem numbers.
+The [revision](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf) keeps the theorem numbers.
 
 ## Main recommendations
 

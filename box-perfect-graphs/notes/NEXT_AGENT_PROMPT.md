@@ -1,3 +1,5 @@
+> Historical working notes. Relative paths in the text start at the project root. See the [current preprints](../README.md) and [numbering guide](../audit/second-round.md).
+
 # Historical prompt for the next research agent
 
 > **[PROVED]** The task below is complete. For current work start with `RESUME.md`,

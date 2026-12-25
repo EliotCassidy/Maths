@@ -1,0 +1,69 @@
+\begin{thebibliography}{10}
+
+\bibitem{Cam89}
+K.~Cameron.
+\newblock A min-max relation for the partial {$q$}-colourings of a graph. {Part
+  II}: Box perfection.
+\newblock {\em Discrete Mathematics}, 74(1):15--27, 1989.
+
+\bibitem{CG24}
+P.~Chervet and R.~Grappe.
+\newblock A weak box-perfect graph theorem.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 169:367--372, 2024.
+
+\bibitem{CGR21}
+P.~Chervet, R.~Grappe, and L.-H. Robert.
+\newblock Box-total dual integrality, box-integrality, and equimodular
+  matrices.
+\newblock {\em Mathematical Programming}, 188(1):319--349, 2021.
+\newblock
+  \href{https://www.lamsade.dauphine.fr/~rgrappe/papers/box-tdi.pdf}{Published
+  version}, \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
+
+\bibitem{SPGT}
+M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas.
+\newblock The strong perfect graph theorem.
+\newblock {\em Annals of Mathematics}, 164:51--229, 2006.
+
+\bibitem{Chv75}
+V.~Chv{\'a}tal.
+\newblock On certain polytopes associated with graphs.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 18:138--154, 1975.
+
+\bibitem{Cook86}
+W.~Cook.
+\newblock On box totally dual integral polyhedra.
+\newblock {\em Mathematical Programming}, 34:48--61, 1986.
+\newblock \href{https://www.math.uwaterloo.ca/~bico/papers/boxtdi.pdf}{Author's
+  copy}.
+
+\bibitem{DZZ18}
+G.~Ding, W.~Zang, and Q.~Zhao.
+\newblock On box-perfect graphs.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 128:17--46, 2018.
+\newblock \href{https://arxiv.org/abs/1608.04572v2}{arXiv:1608.04572v2}.
+
+\bibitem{LAMSADE}
+{LAMSADE}.
+\newblock
+  \href{https://www.lamsade.dauphine.fr/fileadmin/mediatheque/lamsade/documents/proposition_sujet_theses_2026/sujet_these_box-perfect_VO2026_Denis.pdf}{Box-perfect
+  graphs}.
+\newblock Doctoral research proposal, Universit{\'e} Paris Dauphine--PSL, 2026.
+\newblock Advisor D.~Cornaz, Question~1.
+
+\bibitem{Lov72}
+L.~Lov{\'a}sz.
+\newblock Normal hypergraphs and the perfect graph conjecture.
+\newblock {\em Discrete Mathematics}, 2:253--267, 1972.
+
+\bibitem{Lub87}
+A.~Lubiw.
+\newblock Doubly lexical orderings of matrices.
+\newblock {\em SIAM Journal on Computing}, 16:854--879, 1987.
+
+\bibitem{Sch86}
+A.~Schrijver.
+\newblock {\em Theory of Linear and Integer Programming}.
+\newblock Wiley, 1986.
+
+\end{thebibliography}

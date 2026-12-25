@@ -1,5 +1,7 @@
 # Incidence graphs, verification and the complexity of recognition
 
+> This report uses the combined manuscript’s numbering. See the [current papers](../README.md) and [correspondence table](../audit/second-round.md).
+
 The preprint now writes Γ(X₀,M) for the host denoted H(J,M) below.
 The restricted complexity claims in Theorem 10.5 assume the host promise.
 
@@ -7,8 +9,8 @@ Theorem A in §1.1 also gives a direct proof of the graphical criterion.
 Theorem 10.2 decides admissibility and computes forced vertices. Its
 elimination procedure does not by itself extract a list of transversals.
 
-See [Sections 10.1–10.3 of the paper](../paper/main.pdf), and the
-[proofs in TeX](../paper/main.tex). The terminology is from
+See [Sections 10.1–10.3 of the paper](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf), and the
+[proofs in TeX](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.tex). The terminology is from
 [Definition 9.8](intrinsic_REPORT.md). The complexity statements concern
 graphs of unbounded clique number.
 

@@ -111,3 +111,38 @@ Python 3.13 and NetworkX 3.7 the new exact chordal rerun took 19.7 seconds.
 The two audit shell scripts took 86.6 and 47.4 seconds in separate local
 runs. These are elapsed times, with no expectation of identical performance
 on other machines.
+
+## Supplementary experiments from the combined manuscript
+
+These are historical test results. The compact ZIP targets the exact checks
+above. The larger exploratory scripts and reports remain here in the repository.
+
+* **Chordal graphs.** The original test covered 2,224 connected chordal graphs
+  of clique number at most three through order nine. The exact chordal rerun
+  gives 1, 1, 1, 3 and 7 minimal obstructions on 6 through 10 vertices.
+  The original [order-nine](data/minimal_nonTU_chordal_9.txt) and
+  [order-ten](data/minimal_nonTU_chordal_10.txt) representatives are retained.
+* **Projection.** All 87 minimal K₄-free obstructions through order ten have
+  a clean odd clique cycle. Among 1,351,767 tested families on at most seven
+  coordinates, 32 had only regular facets. Each projected to an odd cycle.
+  On the census and 100 random extensions, the tests found a bad cover for
+  all 51 dependent bad faces of full support and verified 724 projected
+  directions. See the [projection report](data/I_REPORT.md).
+* **General obstruction tests.** The [structure tests](data/structure_REPORT.md)
+  checked all 13,263 nonempty faces of J, the 125-graph pool, 1,105 nonempty
+  perfect atlas graphs and 100 random extensions. The [second check](audit/second/circuits.log)
+  found 446 primitive bad directions up to sign across 137 entries, counting
+  duplicates. Each passed the shape, basis exchange and parity tests.
+  The [minimality tests](data/intrinsic_REPORT.md) compared all vertex
+  subsets on the atlas, the first pool and 100 random extensions, as well
+  as the sixteen completions and the single contraction.
+* **Recognition.** The [incidence and host checks](data/recognition_REPORT.md)
+  used a brute-force stable-set oracle and compared 313 hosts with 2,768,759
+  nonempty faces, then tested 150 additional random hosts. Both reductions
+  were compared with truth tables on 1,770 formula multisets and 100 random
+  formulas. The [four-triangle checks](data/k4_hard_REPORT.md) tested both
+  SAT encodings on 87 minimal obstructions and 4,717 box-perfect graphs.
+  The [support check](audit/second/chains.log) agreed on nine formulas,
+  including repeated literals and contradictory clauses. The largest graph
+  had 18 vertices. The clause with literals x, ¬x, x gave 918 bad faces
+  with just three minimal supports.

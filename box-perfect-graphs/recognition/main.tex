@@ -1,0 +1,1144 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[hmargin=26mm,vmargin=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,upquote,microtype,fancyhdr,caption,cite}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Characterisation and recognition complexity of box-perfect graphs},
+  pdfauthor={Eliot Cassidy},
+  pdfsubject={Graph theory and combinatorial optimisation},
+  pdfkeywords={box-perfection, perfect graphs, total dual integrality, recognition complexity}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Box-perfect graphs}
+\fancyhead[R]{\small Eliot Cassidy\quad\textbar\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\setcounter{secnumdepth}{2}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+
+\definecolor{accent}{HTML}{075D65}
+\tikzset{
+  graph/.style={line width=.65pt,draw=black!75,line cap=round,line join=round,
+                every node/.style={font=\small,text=black}},
+  vertex/.style={circle,draw=black!80,fill=white,minimum size=5.8mm,inner sep=.5pt},
+  markvertex/.style={vertex,draw=accent,fill=accent,text=white},
+  clique/.style={rectangle,draw=accent,fill=accent!6,minimum size=7.2mm,inner sep=1pt},
+  emphatic/.style={draw=accent,line width=1.35pt},
+  junction/.style={circle,draw=black,fill=white,minimum size=4pt,inner sep=0pt}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{A}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\STAB}{\mathrm{STAB}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\mathrm{supp}}
+\DeclareMathOperator{\wmax}{w_{\max}}
+
+\title{\bfseries\LARGE Characterisation and recognition complexity\\[.12em]
+       of box-perfect graphs}
+\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A graph is box-perfect if its clique and nonnegativity inequalities
+remain totally dual integral after arbitrary rational bounds are imposed
+on the variables. For the characterisation problem attributed to Cameron and
+Edmonds (1982), we give short
+certificates of non-box-perfection. Besides odd holes and odd antiholes, the forbidden
+configurations consist of cliques and marked vertices satisfying incidence
+parity conditions. The marks must be the symmetric difference of an even
+list of stable sets meeting every selected clique. Vertices forced into
+such transversals give a criterion for induced-subgraph minimality.
+On chordal graphs, box-perfection is equivalent to total unimodularity
+of the maximal-clique matrix and can be recognised in polynomial time.
+On $K_4$-free perfect graphs the obstruction reduces to a clean odd
+clique cycle in an induced subgraph. Every such graph with at most three
+triangles is box-perfect, yet recognition is coNP-complete with exactly
+four triangles. Recognition is also coNP-complete on weakly chordal graphs.
+Thus polynomially verifiable certificates on both sides would imply
+$\mathrm{NP}=\mathrm{coNP}$.
+\end{abstract}
+
+\begin{quotation}
+\small\noindent\textbf{Keywords.} Box-perfect graphs, stable set polytopes,
+total dual integrality, total unimodularity, recognition complexity.
+\end{quotation}
+
+\section{Introduction}\label{sec:formal}
+
+For a perfect graph, the clique inequalities and nonnegativity describe the
+convex hull of the incidence vectors of stable sets. What happens to dual
+integrality when we also bound individual coordinates? A system is
+\emph{totally dual integral} (TDI) if every integral objective with finite
+optimum admits an integral optimal dual solution. It is \emph{box-TDI} if
+it remains TDI after adjoining arbitrary rational lower and upper bounds on
+the variables. A graph is \emph{box-perfect} if its clique inequalities,
+together with $x\ge 0$, form a box-TDI system.
+
+Ding, Zang and Zhao~\cite{DZZ18} and Chervet and Grappe~\cite{CG24}
+trace the characterisation question to Cameron and Edmonds in 1982
+\cite{Cam82,Cam89}. We address the forbidden-configuration form of
+that question. What information certifies failure of box-perfection,
+and how difficult is it to find such a certificate? Call a non-box-perfect
+graph \emph{minimal} if every proper induced subgraph is box-perfect.
+
+For a perfect graph on $n$ vertices, Chervet and Grappe~\cite[Theorem~2]{CG24}
+use face-defining pairs of $r$ linearly independent cliques and $n-r+1$
+affinely independent stable sets, each meeting every one of the cliques.
+They require the clique matrix of every such pair to be equimodular.
+Our certificate dispenses with the dimension count and real independence
+tests. To check a proposed configuration one computes the marked degrees,
+counts incidences modulo four, tests a binary rank and checks intersections
+and a symmetric difference. A \emph{hole} is an induced cycle of length at
+least four and an \emph{antihole} is its complement.
+
+\begin{samepage}
+\begin{mainresult}[Certificates of non-box-perfection]\label{thm:graphical}
+An $n$-vertex graph is box-perfect if and only if it has no odd hole, no
+odd antihole and no configuration of the following kind. Choose a set $C$
+of marked vertices and a family $\mathcal R$ of $k$ distinct cliques, with
+$3\le k\le |C|\le n-3$, such that
+\begin{enumerate}
+\item the bipartite incidence graph of $\mathcal R$ and $C$ has positive
+even degrees on both sides and its number of edges is $2$ modulo $4$,
+\item in every nonempty proper subfamily of $\mathcal R$, some mark
+occurs an odd number of times, and
+\item $C$ is the symmetric difference of an even list of at most $n+1$
+stable sets, each meeting every clique in $\mathcal R$.
+\end{enumerate}
+\end{mainresult}
+\end{samepage}
+
+Condition (2) and the size bounds normalise the obstruction.
+Conditions (1) and (3) alone suffice to certify failure, as the proof
+in Section~\ref{sec:direct} shows. Under (1), condition (2) says that
+the marked incidence matrix has rank $k-1$ over $\mathbb F_2$.
+We call (1) and (2) with the stated sizes a \emph{parity pair}.
+A \emph{stable transversal} is a stable set meeting every selected clique.
+On perfect graphs (3) is equivalent to admissibility
+(Definition~\ref{def:admissible} and Theorem~\ref{thm:verify}).
+
+The $3$-sun illustrates locality. Start with a triangle on three marks.
+Add three independent vertices, one adjacent precisely to the ends of
+each edge. Select the three triangles containing an added vertex.
+One transversal consists of all three added vertices. Three more pair
+a mark with the added vertex opposite it. Each mark occurs once and
+each added vertex twice. These four transversals and three cliques
+remain a certificate in every graph containing this induced subgraph.
+
+Tracking the vertices forced into stable transversals gives an intrinsic
+criterion for induced-subgraph minimality (Theorem~\ref{thm:forced}).
+A single edge contraction can destroy box-perfection even between perfect
+graphs (Proposition~\ref{prop:contraction}).
+
+Cook~\cite[Theorem~4.6]{Cook86} proved coNP membership.
+Chervet et al.~\cite[Corollary~17]{CGLPC23} proved coNP-completeness
+of recognising box-TDI polyhedra given by inequalities. Their reduction
+uses edge-cover relaxations. It does not give hardness for the clique
+systems of perfect graphs. Here a proposed pair can be tested in polynomial
+time on perfect graphs, but finding one is NP-complete even under the
+weakly chordal host promise of Theorem~\ref{thm:hard}. A different
+construction yields the four-triangle threshold (Theorem~\ref{thm:fourtri}).
+
+Theorem~\ref{thm:graphical} gives polynomially checkable certificates
+of non-membership. By Theorem~\ref{thm:hard}, a good characterisation in
+the sense of polynomially checkable certificates for both answers would
+imply $\mathrm{NP}=\mathrm{coNP}$. Our minimality test quantifies over
+configurations and gives no finite list of forbidden induced subgraphs.
+
+\paragraph{Structure and recognition.}
+For chordal graphs, the forbidden induced subgraphs are precisely the minimal
+chordal graphs whose maximal-clique matrix is not totally unimodular.
+To our knowledge this equivalence for all chordal graphs is new. It extends the split-graph theorem of Ding, Zang and Zhao~\cite{DZZ18}.
+When the clique number is at most three, the only chordal obstruction is the
+$3$-sun. The proof uses a theorem on exact covers by subtrees of a tree.
+For $K_4$-free perfect graphs, projecting tight cliques onto the support
+of an elementary direction gives a clean odd clique cycle. Both this
+projection and the general certificate follow from the same observation
+about the covers of a bad face.
+
+\paragraph{Organisation.}
+Section~\ref{sec:direct} proves Theorem~\ref{thm:graphical} and gives
+a normal form for maximal bad faces. Section~\ref{sec:census9} identifies
+the minimal obstructions. Sections~\ref{sec:chordal} and~\ref{sec:k4free}
+treat chordal and $K_4$-free perfect graphs. Section~\ref{sec:complex}
+characterises the incidence graphs, tests a given pair and proves
+hardness on weakly chordal graphs. Section~\ref{sec:fourtri} establishes
+the four-triangle threshold.
+
+\section{From bad faces to certificates}\label{sec:direct}
+
+For a graph $G$, a \emph{stable set} is a set of pairwise nonadjacent
+vertices. We write $\chi(S)$ for the incidence vector of a set $S$
+and $x(S)=\sum_{v\in S}x_v$. A graph is \emph{perfect} if in every
+induced subgraph the chromatic number equals the clique number.
+
+\paragraph{The polyhedral criterion.}
+For a graph $G=(V,E)$ let $\STAB(G)$ be the convex hull of the incidence
+vectors of its stable sets. We consider nonempty faces. A
+\emph{face-defining matrix} for a face $F$ is a full-row-rank matrix
+$B$ such that $\aff F=\{x:Bx=b\}$ for some $b$. It is
+\emph{equimodular} if all its nonzero minors of full row order agree in
+absolute value. This property is invariant under invertible row operations.
+Call $F$ \emph{good} if its face-defining matrices are equimodular and
+\emph{bad} otherwise. It has \emph{full support} if it contains a strictly
+positive point. A \emph{cover} of $F$ is a face strictly containing $F$
+with no face strictly between them.
+
+For perfect $G$, the clique and nonnegativity system describes
+$\STAB(G)$ by Chv\'atal's theorem~\cite{Chv75}. It is also TDI.
+Indeed, for nonnegative integral weights replace each vertex in the
+complement by a clique of its weight, omitting vertices of weight zero.
+By Lov\'asz's perfect graph theorem and replication lemma~\cite{Lov72}
+the resulting graph is perfect. Its clique number is the maximum
+stable-set weight in $G$. An optimal colouring gives an integral
+cover by cliques of $G$ of this same cost, as required by duality.
+Negative weights may first be replaced by zero since stable sets are
+closed under deletion and the dual covering inequalities are automatic
+there. Cook~\cite[Corollary~2.5]{Cook86} proved that
+every TDI description of a box-TDI polyhedron is box-TDI. Thus the
+graph is box-perfect precisely when $\STAB(G)$ is box-TDI, equivalently
+when every face is good by Chervet, Grappe and
+Robert~\cite[Theorem~2 and \S6.2]{CGR21}.
+We use the published numbering for~\cite{CGR21} and the numbering
+of arXiv:1608.04572v2 for~\cite{DZZ18}.
+
+\subsection{Flags and regular subspaces}
+We write $L$ for the direction space of a face, spanned by differences of
+its points. Its orthogonal complement is the span of the tight rows.
+A maximal minor of a full-row-rank matrix uses all its rows.
+
+\begin{lemma}[Integral bases from flags]\label{lem:flag}
+Let $F$ be a full-support face of $\STAB(G)$ for a perfect graph on $n$ vertices, and let $r=n-\dim F$. There are $r$ tight maximal cliques whose incidence matrix $B$ has an integer right inverse. There are also $n-r+1$ stable sets of $F$ whose incidence rows, with a final one appended, are independent modulo two.
+\end{lemma}
+\begin{proof}
+Take a complete flag $F=F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_r=\STAB(G)$ with dimension increasing by one. At step $i$ choose a maximal clique tight on $F_{i-1}$ but not on $F_i$. This exists by full support and perfection. Choose a stable set $S_i$ of $F_i$ missing it, and $S_0$ in $F$. The product of $B$ with the columns $\chi(S_0)-\chi(S_i)$ is triangular with diagonal one. Its inverse is integral, proving the first assertion.
+
+For the second, take a complete flag from a vertex of $F$ up to $F$. At each step choose a defining inequality of $\STAB(G)$ tight before the step and slack at a new vertex of the larger face. Its slack on that vertex is one, since a stable set meets any clique at most once and coordinates are binary. Evaluating these affine slacks, together with the constant one, on the initial vertex and the chosen new vertices gives a triangular matrix with diagonal one. This proves independence modulo two. The chosen vertices affinely span $F$, so they cover all graph vertices.
+\end{proof}
+
+For a face of codimension $r$ in $\mathbb R^m$ as in
+Lemma~\ref{lem:flag}, write $B$ for the chosen clique basis. Then
+$L=\ker B$ over the reals. The integer right inverse gives rank $r$
+over $\mathbb F_2$ as well. The differences from the first of the
+chosen stable sets span the binary kernel of $B$, since they lie in it
+and have rank $m-r$.
+
+Call a nonzero vector in a subspace \emph{elementary} if its support
+is inclusion-minimal there. A space is \emph{regular} if all elementary
+vectors have constant magnitude on their support. A face is good
+precisely when its direction space is regular.
+A row space is regular exactly when a full-row-rank basis matrix is equimodular. Indeed, the columns outside an elementary support span a hyperplane in the column space (otherwise one could impose another zero). Completing a basis of that hyperplane by one column gives, up to scale and signs, the elementary entries as maximal minors. Conversely, two column bases differing by one exchange share such a hyperplane, spanned by the common columns. A nonzero functional vanishing on it gives an elementary row vector, so regularity forces the two determinants to agree in absolute value. Basis exchanges connect all bases. Regularity is also invariant under orthogonal complementation, since the complementary maximal minors of $[I\ A]$ and $[-A^\top\ I]$ agree up to sign by expansion along the identity columns.
+
+For $Z\subseteq V$, the embedding of $\STAB(G-Z)$ obtained by fixing $x_Z=0$ identifies it with a face of $\STAB(G)$. For any face in this embedding, its tight row space is the orthogonal complement of its direction space, hence is the old row space extended by zeros, direct summed with $\mathbb R^Z$. Thus badness is preserved in both directions. Deleting the coordinates identically zero on a bad face gives a \emph{full-support} bad face, one with a strictly positive point.
+
+\subsection{Comparing the covers}
+Call an elementary vector \emph{bad} if its nonzero entries do not all
+have the same magnitude. Write $\mathbb R^D$ for the coordinate subspace
+supported on $D$.
+
+\begin{lemma}\label{lem:planes}
+Let $L\subseteq\mathbb R^m$ have codimension $r\ge3$. Suppose that
+regular spaces $L_i$ containing $L$, each of dimension $\dim L+1$,
+together span $\mathbb R^m$. For a bad elementary vector $d$ of $L$
+with support $D$ we have $L+\mathbb R^D=\mathbb R^m$ and $|D|=r+1$.
+Up to scaling, one nonzero entry has magnitude two and all others have
+magnitude one.
+\end{lemma}
+\begin{proof}
+By minimal support $L\cap\mathbb R^D=\mathbb R d$, since two
+independent vectors would allow cancellation of a coordinate. Thus
+\[
+                        U_i=L_i\cap\mathbb R^D
+                  \quad\text{has dimension two}.
+\]
+It contains $d$ and has dimension at most two. If it had dimension one,
+$d$ would remain elementary in $L_i$, a contradiction. Consequently
+$L_i=L+U_i$ and $L+\mathbb R^D=\mathbb R^m$. Counting dimensions gives
+$|D|=r+1$. With $U=\sum_i U_i$ we have
+\[
+ \mathbb R^D=(L+U)\cap\mathbb R^D=(L\cap\mathbb R^D)+U=U,
+\]
+since $U\subseteq\mathbb R^D$ contains $d$.
+
+On $D$ write $d,h_i$ as a row basis of $U_i$. This plane is regular
+because an elementary vector in it remains elementary in $L_i$ by zero
+extension. All nonzero two-column determinants thus agree in absolute
+value. In a basis of two columns, each column has coordinates in
+$\{0,\pm1\}$ by Cramer's rule. The two diagonal lines cannot both occur
+since their representatives would have determinant magnitude two.
+Hence up to sign there are two basis columns and at most one diagonal.
+Every pair of indices $a,b$ is separated onto distinct lines in some
+plane, since otherwise $d_a e_b-d_b e_a$ would annihilate the sum of
+the planes.
+
+There are at least four indices and at most three magnitudes of $d$ on
+$D$. Separate two indices of equal magnitude. Since another magnitude
+occurs, this plane has three occupied lines. Their representatives
+satisfy a signed three-term relation, so the absolute first coordinates
+are $a,b,a+b$ for $0<a\le b$. Repetition gives $a=b$. Now in every
+plane the larger magnitude occupies only one line, whether there are
+two lines or three. Separation forces exactly one index $\tau$ of that
+magnitude. Rescale to make the smaller magnitude one.
+\end{proof}
+
+For a full-support bad face $F$ of a perfect graph the codimension
+$r$ is at least three, since an independent family of at most two
+binary rows is equimodular. Also $\dim F\ge3$.
+Indeed, subtracting one stable vertex of an affine basis from the others
+and reversing signs in the columns where the base vertex has a one gives a binary
+matrix. In dimension at most two this would make $L$ regular.
+
+Let $L_i$ be the direction spaces of the covers of $F$. Their images
+span $\mathbb R^m/L$. Indeed the tangent cone at a relative-interior
+point of $F$, modulo its lineality $L$, is full-dimensional and pointed.
+The active inequalities at a relative-interior point describe the
+tangent cone and, locally, the polytope after translation. Thus the
+one-dimensional faces of the quotient cone correspond exactly to the
+covers. These rays span the quotient. Each $L_i$ has
+dimension $\dim L+1$. If all covers are good, these spaces are
+regular and Lemma~\ref{lem:planes} applies.
+
+\subsection{Proof of the certificate theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graphical}]
+A box-perfect graph is perfect~\cite{DZZ18}. By the strong perfect graph
+theorem~\cite{SPGT} it therefore suffices to work in perfect graphs.
+
+\emph{Finding an exchange.}
+In a non-box-perfect perfect graph choose a minimal induced obstruction
+$H$ of order $m$ and an inclusion-maximal bad face $F$ of $\STAB(H)$.
+A coordinate vanishing throughout $F$ would give a bad face after
+deleting that vertex, since adjoining a zero coordinate preserves
+the elementary directions. Thus $F$ has full support. All its covers
+are good. Use $B,L,r$ as above.
+
+Starting at an odd-determinant column basis of $B$, make single basis
+exchanges to reach a basis with different absolute determinant. Such a
+target exists by badness, and the basis graph of a matroid is connected. Stop at the first change.
+Write $E$ for the indices of the preceding basis and $f$ for the entering
+index. The basis indexed by $E$ still has odd determinant. Let $d$ be the primitive integer relation on
+$E\cup\{f\}$, extended by zeros, and put $D=\supp d$. The relation
+space on those columns has dimension one. Hence
+$L\cap\mathbb R^D=\mathbb R d$, where $\mathbb R^D$ denotes vectors
+supported on $D$. The absolute ratio of the coefficients at the leaving
+and entering indices is the ratio of the new and old absolute determinants.
+Thus $d$ is elementary with unequal nonzero magnitudes.
+Lemma~\ref{lem:planes} now gives $D=E\cup\{f\}$. By primitivity,
+$|d_\tau|=2$ at a unique index $\tau$ and $|d_j|=1$ elsewhere on $D$.
+
+\emph{Extracting the configuration.}
+By Cramer's rule the determinant on $E$ clears all denominators
+in the expansion of $B_f$ in that basis. Hence $d_f$ divides this odd
+determinant, so $\tau\in E$.
+Put $C=D\setminus\{\tau\}$. The columns on $D$ have binary rank $r$, and
+their unique nonzero binary dependence is $\chi(C)$ restricted to $D$.
+Thus column $B_\tau$ lies outside the binary span of the columns on $C$.
+Choose a binary row functional $\lambda$ annihilating the latter columns
+and taking value one on $B_\tau$. Using its zero-one lift, put
+$u=\lambda^\top B$ over the integers. Since $ud=0$,
+\[
+       \sum_{j\in C}u_j
+       \equiv \sum_{j\in C}u_jd_j
+       =-u_\tau d_\tau\equiv2\pmod4 .
+\]
+The first congruence uses evenness of $u_j$ on $C$. Every row of $B$
+meets $C$ evenly by $Bd=0$, and positively since $B[:,C]$ is nonsingular
+over the reals. The binary kernel description expresses $\chi(C)$ as
+the symmetric difference of an even list of at most $m-r+1$ stable
+sets on $F$. Indeed, expand in the differences and include the base
+vertex precisely when an odd number of differences are used.
+
+Keep just the rows selected by $\lambda$. If a proper nonempty subfamily
+has even degrees at all marks, so does its complement. Exactly one part
+has total incidence count two modulo four. Keep that part and repeat.
+Delete unused marks and intersect every listed stable set with the union
+of the surviving rows. This preserves all hits and trims the symmetric
+difference to the remaining marks. A single row cannot have all marked
+degrees even. Two rows would have identical even traces, giving a total
+divisible by four. Thus $k\ge3$ rows survive, and any $k-1$ of their
+traces are independent in the even-weight space on the remaining marks.
+There are therefore at least $k$ marks and at most $r\le m-3$.
+The same cliques and stable sets work in the original graph,
+since the selected cliques need not be maximal and $m\le n$.
+
+\emph{Why the configuration obstructs box-perfection.}
+Conversely, let $U$ be the union of the listed stable sets. Since we are working in a perfect graph,
+$G[U]$ is perfect by heredity. All marks survive in $U$, and at
+the average of these sets every coordinate in $U$ is positive.
+Each tight clique meets every set exactly once, so meets the marks
+evenly. Let $B$ be the flag basis of the minimal face containing the
+average. If that face were good, every nonzero maximal minor of $B$
+would have magnitude one by its integer right inverse and Cauchy--Binet.
+Extend independent marked columns spanning $B[:,C]$ to a column basis.
+The integer vector $B[:,C]\one/2$ has integer coordinates in this
+basis, with zero coefficients on the supplementary columns. Thus
+\[
+                         B[:,C]z=B[:,C]\one/2
+\]
+has an integer solution even if the marked columns are dependent. The
+same equalities hold for all tight clique rows by real linearity, in
+particular for the selected cliques restricted to the union. Sum their
+equations. The left side is even by the marked degrees and the right
+side odd by the incidence count. Hence the face is bad. Heredity of
+box-perfection~\cite{DZZ18} completes the proof.
+\end{proof}
+
+\subsection{A general structure theorem for bad faces}
+
+\begin{theorem}[Maximal bad faces in arbitrary perfect graphs]\label{thm:normal}
+Let $G$ be perfect and $F$ a bad full-support face of $\STAB(G)$ with every cover good, of tight rank $r$. Then the following hold.
+\begin{enumerate}
+\item Every bad elementary direction has support of size $r+1$ and, after scaling, magnitudes $1,\ldots,1,2$.
+\item In a tight-clique basis $B$ from Lemma~\ref{lem:flag}, the nonzero maximal minors have absolute values exactly $1,2$. In any other row basis their values are proportional to these.
+\item For any maximum absolute determinant column basis $A$ of $B$, every column of $A^{-1}B$ is zero, a unit vector, or a vector all of whose entries are $\pm1/2$. At least one column of the last kind occurs.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (1) follows immediately from Lemma~\ref{lem:planes} applied to
+the direction spaces of the covers.
+
+Choose $A$ as in the statement. Every entry of $N=A^{-1}B$ has magnitude at most one by column exchange. The dependence of a nonzero outside column on the basis is elementary. By the first part, the column in $N$ is integral or is dense with entries $\pm1/2$. If all columns were integral, maximality of $|\det A|$ would make all nonzero maximal minors of $N$ have magnitude one, contradicting badness.
+
+Fix a dense half-integral column $h$. If an integral column $u$ has two nonzero entries $u_i,u_j$, replace basis column $i$ by $u$. This preserves maximum volume. In the new coordinates $h$ has entry $h_i/u_i$ at $i$, of magnitude $1/2$, and entry $h_j-u_jh_i/u_i$ at $j$, an integer. This contradicts the preceding dichotomy. A negative unit is impossible because the original columns are nonnegative and basis columns are nonzero.
+
+Expand any nonzero maximal minor of $N$ along its unit columns. What remains is either empty or a $k\times k$ sign matrix divided by two entrywise. Subtracting its first row from all other rows before scaling shows the sign determinant is divisible by $2^{k-1}$. Hence the nonzero magnitudes are $1/2$ or $1$, and both occur by one exchange. The maximal minors of $B$ have greatest common divisor one by its integer right inverse and Cauchy--Binet. They must therefore have magnitudes $1,2$.
+\end{proof}
+
+\section{Minimal induced obstructions}\label{sec:census9}
+When writing examples we abbreviate sets of single-digit vertex labels
+by concatenation, so $015$ denotes $\{0,1,5\}$.
+
+\subsection{Forbidden patterns for arbitrary clique number}
+
+The next description generates graphs by prescribing edges and nonedges. It uses only sets and parity. It refines the face-defining pairs of Chervet and Grappe~\cite[Theorem~2]{CG24} by specifying a particular parity obstruction and requiring independence only over the two-element field.
+
+\begin{definition}\label{def:pattern}
+On an $n$-element set choose a family $\mathcal B$ of $r$ sets, a family $\mathcal S$ of $n-r+1$ sets, a marked set $C$ of size $r$, and a subfamily $\mathcal R\subseteq\mathcal B$. Impose the following conditions.
+\begin{enumerate}
+\item Every $B\in\mathcal B$ meets every $S\in\mathcal S$ in exactly one element, and $\mathcal S$ covers the ground set.
+\item Every nonempty subfamily of $\mathcal B$ has nonempty symmetric difference. The same holds for every nonempty \emph{even-sized} subfamily of $\mathcal S$.
+\item Every $B\in\mathcal B$ meets $C$ in a positive even number of elements. Each element of $C$ occurs evenly often in $\mathcal R$, yet
+\[
+                        \sum_{B\in\mathcal R}|B\cap C|\equiv 2\pmod4 .
+\]
+\end{enumerate}
+Make all pairs within a member of $\mathcal B$ edges and all pairs within a member of $\mathcal S$ nonedges. The first condition makes these prescriptions consistent. Complete all remaining pairs arbitrarily and retain the perfect graphs. Call the resulting class $\mathcal P$.
+\end{definition}
+Here the $r$ marks come from a column basis before reducing the family
+of rows. The reduction in Section~\ref{sec:direct} discards rows and
+unused marks at different rates, so Theorem~\ref{thm:graphical}
+allows $k\le |C|$.
+
+\begin{theorem}[Forbidden induced subgraphs]\label{thm:pattern}
+A perfect graph is box-perfect if and only if it has no induced subgraph in $\mathcal P$. The minimally non-box-perfect perfect graphs are exactly the induced-subgraph-minimal members of $\mathcal P$.
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency.} Let $B$ be the incidence matrix of $\mathcal B$.
+By (1) and (2) the $n-r$ differences of members of $\mathcal S$
+from one fixed member form a basis of $\ker B$ over $\mathbb F_2$.
+Condition (3) places $\chi(C)$ in this kernel, so it is the symmetric
+difference of an even list from $\mathcal S$. Restrict to the union
+of the rows in $\mathcal R$, trimming the marks and the listed stable
+sets accordingly. The traces and all required hits are unchanged.
+Conditions (1) and (3) of Theorem~\ref{thm:graphical} suffice for
+non-box-perfection, as observed there.
+
+\emph{Necessity.} Take a minimal induced obstruction and use the flag
+families of Section~\ref{sec:direct}. They give (1) and (2) by
+Lemma~\ref{lem:flag}. Before reducing the row family in the proof of
+Theorem~\ref{thm:graphical}, the $r$ marks $D\setminus\{\tau\}$ and the rows
+selected by $\lambda$ give precisely (3). Taking minimal members on
+both sides proves the last assertion.
+\end{proof}
+
+\begin{corollary}[A test using only a stable-set cover]\label{cor:coverparity}
+A perfect graph is box-perfect if and only if it has no induced
+subgraph with a stable-set cover $\mathcal S$, a marked set $C$ and a
+subfamily $\mathcal R\subseteq\mathcal B$ satisfying condition (3) of
+Definition~\ref{def:pattern}, where $\mathcal B$ consists of \emph{all}
+maximal cliques of the subgraph meeting every member of $\mathcal S$. Here no cardinality or independence conditions are imposed.
+\end{corollary}
+\begin{proof}
+For necessity use the stable sets spanning the bad face $F$ of the preceding proof. Every maximal clique meeting them is tight on $F$, so its row is a linear combination of the chosen basis rows. The relation $Bd=0$ therefore holds on that row as well. Reducing
+modulo two gives an even trace on $C$. It cannot vanish because the
+columns on $C$ form a real basis.
+
+Conversely the average of the cover has full support, and its tight
+maximal cliques are exactly the common ones. The integer-solution
+argument of Section~\ref{sec:direct} applies as above. It works even
+when some unselected tight rows have zero trace.
+\end{proof}
+
+\subsection{Which completions are minimal?}
+
+We give a test in the completed graph itself. The key distinction is between vertices forced by one choice of marked cliques and vertices forced by \emph{every} such choice. Only the latter control minimality.
+
+\begin{definition}\label{def:admissible}
+In an $n$-vertex graph $G$, choose a marked set $C$ and a family $\mathcal R$ of cliques with
+\[
+                    3\le|\mathcal R|\le |C|\le n-3 .
+\]
+In the bipartite incidence graph between $\mathcal R$ and $C$ require positive even degrees on both sides and an edge count congruent to two modulo four. Require also that for each nonempty proper subfamily of $\mathcal R$ some mark occurs oddly often in that subfamily. Call this a \emph{parity pair}. Its incidence graph is connected, since a component would otherwise violate the subfamily condition.
+
+Call a clique $Q$ \emph{odd} if $|Q\cap C|$ is odd. For each such clique put
+\[
+ \mathcal T_Q=\{S\subseteq V(G): S\text{ stable},\ S\cap Q=\varnothing,\
+               S\cap K\ne\varnothing\ \text{for all }K\in\mathcal R\}.
+\]
+The pair is \emph{admissible} if every $\mathcal T_Q$ is nonempty. For an admissible pair put
+\[
+ D(C,\mathcal R)=\bigcup_{Q\ {\rm odd}}\ \bigcap_{S\in\mathcal T_Q} S .
+\]
+Thus $v\in D$ if a single odd clique forces every stable transversal avoiding it to use $v$.
+\end{definition}
+
+Every mark $c$ is forced. Indeed, take $K\in\mathcal R$ containing $c$ and use the odd clique $K\setminus\{c\}$. Also $D\subseteq\bigcup\mathcal R$, by trimming transversals to this union.
+
+\begin{theorem}[Containment and intrinsic minimality]\label{thm:forced}
+Let $G$ be perfect.
+\begin{enumerate}
+\item For any $W\subseteq V(G)$, $G[W]$ is non-box-perfect if and only if $G$ has a parity pair for which each $\mathcal T_Q$ has a member contained in $W$.
+\item $G$ is non-box-perfect if and only if it has an admissible pair. When it does, the intersection of the vertex sets of all its minimal induced obstructions is
+\[
+                  \bigcap_{(C,\mathcal R)\ {\rm admissible}} D(C,\mathcal R).
+\]
+In particular a completion retained in Definition~\ref{def:pattern} is minimal if and only if \emph{every} admissible pair forces every vertex.
+\item All these tests may restrict $\mathcal R$ to maximal cliques of $G$. For the avoidance tests it suffices to use odd maximal cliques and one $K\setminus\{c\}$ as above for each mark.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose first we have the choices in part 1. Take one $S_Q\subseteq W$ for each odd $Q$ and put $U=\bigcup_Q S_Q$. The argument forcing the marks gives $C\subseteq U$. In $G[U]$ the chosen sets form a stable-set cover. Every clique meeting the entire cover is maximal there, since a vertex enlarging it would belong to a stable set meeting it. Each $K\cap U$ for $K\in\mathcal R$ meets the entire cover. These cliques are distinct, since equal marked traces on two rows would violate the subfamily condition. Every clique meeting the entire cover has even trace, since an odd one would be missed by its own choice.
+
+The converse argument of Corollary~\ref{cor:coverparity} now applies,
+including its observation about zero traces. Thus $G[U]$ and hence
+$G[W]$ are non-box-perfect.
+
+Conversely, apply Theorem~\ref{thm:graphical} to $G[W]$, which is perfect.
+Its certificate satisfies the size bounds also in $G$. For every odd
+clique $Q$ of $G$, the list of transversals in $W$ contains a member
+missing $Q$. Otherwise each member meets $Q$ once, contradicting
+$|C\cap Q|$ odd by the symmetric difference and even list length.
+This gives all the required choices without changing the marks.
+
+Each selected $K$ can now be extended to a maximal clique of $G$. No new mark can enter, since $K$ together with such a mark would be an unavoidable odd clique. Thus the traces stay distinct and all the choices remain valid. This proves part 1 even with the maximality restriction.
+
+Taking $W=V(G)$ gives existence. For fixed admissible data, $v\notin D$ means that the choices can all be made avoiding $v$, independently for each $Q$. By part 1 this is possible for some pair exactly when an induced obstruction misses $v$. Every obstruction contains a minimal one, proving part 2.
+
+Finally extend any odd $Q$ to a maximal clique $M$. If $M$ is odd, avoiding $M$ suffices. Otherwise there is a mark $c\in M\setminus Q$. A transversal containing $c$ avoids $Q$ by stability, and such transversals are precisely those avoiding the designated $K\setminus\{c\}$. This works with any prescribed $W$ and preserves the union of forced sets.
+\end{proof}
+
+\paragraph{A rule on the free pairs.}
+For a fixed template let $X$ be the free pairs selected as edges. Let $P(A)$ mean that every pair in $A$ is a prescribed edge or belongs to $X$, and let $E(A)$ mean that at least one pair in $A$ is such an edge. Take all label families $(C,\mathcal R)$ satisfying the size and incidence conditions of Definition~\ref{def:admissible}, before imposing adjacency. A perfect completion is minimal exactly when each such family and each label $v$ satisfy
+\[
+ \left(\bigwedge_{K\in\mathcal R} P(K)\right)
+ \quad\Longrightarrow\quad
+ \bigvee_{\substack{Q\subseteq V\\ |Q\cap C|\ {\rm odd}}}
+ \left(P(Q)\ \land\
+ \bigwedge_{\substack{S\subseteq V\setminus(Q\cup\{v\})\\
+                      |S\cap K|=1\ \forall K\in\mathcal R}} E(S)\right).
+\]
+Indeed, once the rows are cliques, every stable transversal meets each exactly once. The consequent says that for some odd clique no stable transversal avoids both it and $v$. This holds automatically for inadmissible pairs. For admissible pairs it says exactly $v\in D$. Theorem~\ref{thm:pattern} supplies non-box-perfection. All lists in the formula depend only on the labels and prescriptions. No previously generated obstructions are needed. This is a Boolean description. Explicit expansion enumerates
+exponentially many subsets even for the odd-clique tests alone.
+
+For fixed rows, one can also test avoidance of a set $A$ by assigning each vertex weight equal to its number of selected rows. A stable set disjoint from $A$ has weight at most $|\mathcal R|$, with equality precisely for a transversal. Thus the reduced tests use at most $(n+1)(|C|+q_{\rm odd})$ maximum-weight stable-set queries per pair, where $q_{\rm odd}$ is the number of odd maximal cliques. Take $A=Q$ or $A=Q\cup\{v\}$ for each test clique $Q$.
+
+\paragraph{Example with four free pairs.}
+Take
+\[
+ \mathcal B=\mathcal R=\{015,126,237,34,40\},\qquad
+ \mathcal S=\{4567,036,147,245\},\qquad C=01234 .
+\]
+These satisfy Definition~\ref{def:pattern}. For independence eliminate the first three clique rows using $5,6,7$, then the last two using $3,0$. The last three stable sets have private coordinates $0,1,2$ respectively. Each marked degree and each trace size is two. Write $p,q,r,s$ for the edge indicators of $02,07,13,35$ respectively, the only free pairs. Then
+\[
+ \text{perfect}\iff p\lor r,\qquad
+ \text{retained and minimal}\iff
+ (p\lor r)\land\neg(p\land q)\land\neg(r\land s).
+\]
+
+Without $02,13$ the cycle $012340$ is an odd hole. By reversal $(0\,3)(1\,2)(5\,7)$ suppose $p=1$. Remove simplicial $6$ and, if $s=0$, simplicial $5$. Such removals preserve the perfection test by greedy colouring. Deleting $3$ from the remainder leaves a chordal graph with clique $012$ and simplicial remaining vertices. A hole of length at least five through $3$ needs at least two non-neighbours of $3$, so these must be $0,1$ in consecutive order. The cycle neighbour of $3$ on the $1$ side must see $1$ and miss $0$, impossible since both $2$ and $5$ see $0$. An antihole of length at least seven cannot use the degree-two vertex $4$, leaving too few vertices. Apply~\cite{SPGT}.
+
+The triangle list is $015,126,237$, with $012,123,027,135$ present under conditions $p,r,pq,rs$ respectively. There is no $K_4$. By Definition~\ref{def:admissible} and Theorem~\ref{thm:forced}, any non-box-perfect perfect graph of order at most seven with no $K_4$ contains a $3$-sun. Indeed the traces are edges, and their minimal even dependence is a simple cycle (take any cycle in the even graph). It is odd and has length at most four, hence three. The central triangle is odd, so some stable transversal misses it. This forces an outside vertex on each edge. They are distinct and each misses the opposite corner by $K_4$-freeness, and the transversal makes them independent.
+
+Only $012,123$ can be centres of a $3$-sun here, since every edge of a centre must be in a second triangle. For $012$ this requires $027$ and for $123$ it requires $135$. In each case $5,6,7$ supply independent ears. The $3$-sun is non-box-perfect by the same test, marking its centre and selecting its three ear triangles (use all ears or a corner and the opposite ear). This proves the formula, giving four imperfect, five minimal and seven other completions.
+
+Yet the original pair forces all eight vertices throughout. Indeed the equations for $34,40$ force $3,0$ to occur together, and the other three equations then give exactly the four stable transversals displayed above. They cover the marks and $4567$ misses both possible odd maximal triangles. The only other possible odd maximal cliques are $07,35$, missed by $245,147$ respectively. The occurrences of $0,1,2$ force $6,7,5$ respectively. Thus checking just the generating pair would miss the competing triangles.
+
+\paragraph{Why the two sides can have different sizes.}
+Consider the graph with maximal cliques
+\[
+ 145,\quad036,\quad146,\quad257,\quad0457,\quad0467 .
+\]
+Indeed, $2,3$ are simplicial and the remaining graph is the complete graph on $04567$ minus $56$, with $1$ adjacent just to $4,5,6$. This verifies the clique list. The remaining graph is cobipartite with clique parts $145,067$, so the graph is perfect. We show that it is minimal and that every admissible pair has four cliques and five marks. We can use maximal cliques by Theorem~\ref{thm:forced}, since extending rows preserves the two sizes.
+
+Neither $2$ nor $3$ can be marked. If $1$ is marked then both $145,146$ are required. Marking $4$ would give equal traces, so $4$ is unmarked and $5,6$ are marked. If exactly one of $0,7$ is marked, all available even traces are edges on four marks, impossible for an odd cycle spanning them. If neither is marked, $5$ occurs only once among available rows. If both are marked, $0$ occurs only once. This excludes $1$.
+
+For three marks the traces must realise all three pairs, as each has size two and every mark has even degree. No trace can contain $56$. A trace $05$ would exclude marks $4,7$, leaving only $6$ as third mark, impossible. By symmetry $(0\,7)(5\,6)(2\,3)$ the same holds for $67$. The triple $047$ cannot realise $07$. This leaves only $046$ and its image $457$. For $046$ the rows must be $036,146,0457$. Avoiding the odd clique $0467$ would require $3,1,5$ together, impossible. For four marks a trace of size four is necessary to avoid an even cycle, so by symmetry the marks are $0457$. Then only $0457$ among available rows contains $0$.
+
+For all five marks the traces are the four edges of the path $0,6,4,5,7$ and the two four-sets $0457,0467$. An odd number of path edges is required. Their symmetric difference must be one of the four-sets or $56$, the difference of the two. One edge cannot work. Three consecutive edges give $05$ or $67$, and the two remaining triples give the two four-sets. Thus up to symmetry the only possibility is
+\[
+                 \mathcal R=\{145,036,257,0467\}.
+\]
+It satisfies the subfamily condition since its three path edges are independent. According as the transversal chooses $0,4,6,7$ in the last clique, its only possibilities are $012,234,56,137$ respectively, by the other three rows and stability. Every mark occurs and there is no odd maximal clique. Moreover occurrences of $0$ and $7$ force all three unmarked vertices between them. Theorem~\ref{thm:forced} now proves minimality. Thus a square incidence requirement would lose a minimal obstruction already at clique number four.
+
+\subsection{All graphs and induced minors}
+
+\begin{corollary}\label{cor:allgraphs}
+A graph is box-perfect if and only if it has no odd hole, no odd antihole and no admissible pair. The minimal forbidden induced subgraphs are the odd holes and odd antiholes, together with the perfect completions passing the free-pair rule.
+\end{corollary}
+\begin{proof}
+Box-perfection implies perfection, so the first assertion follows from the strong perfect graph theorem~\cite{SPGT} and Theorem~\ref{thm:forced}. For minimality, proper induced subgraphs of odd holes are bipartite, hence box-perfect by total unimodularity (sign one vertex class in the edge rows). Proper induced subgraphs of odd antiholes are cobipartite. Such graphs are perfect by~\cite{SPGT}, since their complements are bipartite and neither an odd hole nor an odd antihole is bipartite.
+
+For a cobipartite graph partitioned into cliques $A,B$, take an affine basis of stable sets of any $d$-face. Each $d$-column minor of their differences from the first point equals up to sign the determinant on those columns with a column of ones appended to the original points. Subtract the selected $A$-columns from the ones column and negate the selected $B$-columns. Each row has one $+1$ and at most one $-1$. The determinant is $0,\pm1$ by expansion on sparse rows, or zero when every row sums to zero. Thus every face is good. The perfect part of the list follows from Theorems~\ref{thm:pattern} and~\ref{thm:forced}.
+\end{proof}
+
+An induced minor is obtained by vertex deletions and edge contractions, with loops and duplicate edges suppressed. We impose no restriction on intermediate graphs.
+
+Figure~\ref{fig:contraction} shows the contraction in the following proof.
+
+\begin{proposition}\label{prop:contraction}
+No family of forbidden induced minors characterises box-perfection, even relative to perfect graphs.
+\end{proposition}
+\begin{proof}
+Every graph is an induced minor of its bipartite once-subdivision, by contracting one half of each subdivided edge. Even a single contraction between perfect graphs can fail. Take a triangle $abc$, add independent ears on $ab,ac$ and add the path $bxyc$, keeping $bc$ and adding no other edges. This graph is perfect. After removing the simplicial ears one has a triangle and a square glued on $bc$, and colourings agree on the shared clique after permuting colours, also in each induced subgraph.
+
+In a putative admissible pair using maximal cliques neither ear can be marked, since each belongs to just one maximal clique. As above, the traces form an odd cycle. On the remaining vertices the only possibilities are $abc$ and $abxyca$. In fact the size bound already excludes the five-cycle. The triangle would require a trace $bc$, impossible since the only maximal clique containing it is $abc$. Even without the size bound, on the five-cycle a stable transversal must meet $bx,xy,yc$ exactly once each, forcing it to contain $b$ or $c$. This makes the odd clique $abc$ unavoidable. Thus the graph is box-perfect. Contracting $xy$ produces the $3$-sun.
+\end{proof}
+\input{figures/contraction}
+
+\section{Box-perfect chordal graphs}\label{sec:chordal}
+
+A graph is \emph{chordal} if it has no hole. For a chordal graph $G$ the maximal-clique matrix $B_G$ (rows = maximal cliques, columns = vertices) is the node $\times$ subtree incidence matrix of a clique tree: each vertex $v$ corresponds to the subtree $T_v$ of maximal cliques containing it. For disconnected graphs join the component clique trees arbitrarily. Cameron proved that graphs with $B_G$ TU are box-perfect~\cite{Cam89}. Ding--Zang--Zhao proved the converse for split graphs~\cite[Thm.~2.3]{DZZ18}. We extend this.
+
+An integer matrix is \emph{totally unimodular} (TU) if all its square subdeterminants lie in $\{0,\pm1\}$. It is \emph{minimally non-TU} (mnTU) if it is not TU but all of its proper submatrices are. A square submatrix with determinant of magnitude at least two must be the whole matrix, so an mnTU matrix is square. If its order is $m\ge2$, its entries lie in $\{0,\pm1\}$; the $1\times1$ matrices $[a]$, $|a|\ge2$, are the only other mnTU matrices.
+
+\begin{lemma}\label{lem:camion}
+Let $A\in\{0,\pm1\}^{m\times m}$, $m\ge2$, be mnTU. Then $|\det A|=2$ and $A^{-1}\in\{\pm\frac12\}^{m\times m}$. If $A$ is $0/1$, every row and every column of $A$ has even weight.
+\end{lemma}
+\begin{proof}
+\emph{Determinant.} We use induction on $m$. For $m=2$ all entries are nonzero, so $\det A\in\{0,\pm2\}$. For $m\ge3$, pivot on an entry $a=\pm1$. Each entry of the Schur complement $S$ is $\pm$ a $2\times2$ minor of $A$, hence lies in $\{0,\pm1\}$. Each square submatrix of $S$ has determinant $\pm$ the determinant of a square submatrix of $A$ through the pivot. Hence $S$ is mnTU of order $m-1$ with $|\det S|=|\det A|$.
+
+\emph{Inverse.} Let $c$ be the $i$-th column of $\operatorname{adj}A$. Then $c\in\{0,\pm1\}^m$ and $Ac=\pm2e_i$. If $c_\ell=0$, then $A_{-\ell}$ ($A$ minus column $\ell$) is TU of full column rank and $A_{-\ell}y=e_i$ has the unique solution $y=\pm c_{-\ell}/2\notin\mathbb Z^{m-1}$. This contradicts integrality: solve on a nonsingular row-submatrix, whose inverse is integral.
+
+\emph{Parity.} With $N=2A^{-1}\in\{\pm1\}^{m\times m}$, the identity $AN=2I$ gives $\sum_j a_{ij}\equiv\sum_j a_{ij}N_{jk}\equiv0\pmod2$, and $NA=2I$ gives the same for columns.
+\end{proof}
+
+\begin{lemma}[Odd-cycle criterion]\label{lem:B}
+A non-TU $0/1$ matrix with at most three ones per row has an odd-cycle submatrix.
+\end{lemma}
+\begin{proof}
+Choose an inclusion-minimal non-TU submatrix. By Lemma~\ref{lem:camion}, it is square and nonsingular with positive even row and column weights. Each row has weight two, so each column also has weight two by counting. Thus the rows are edges of a $2$-regular multigraph on the columns. An even cycle component would give a kernel vector by alternating signs, so there is an odd cycle.
+\end{proof}
+
+\begin{theorem}[Box-perfect chordal graphs with $\omega\le3$]\label{thm:omega3}
+Let $G$ be a chordal graph with $\omega(G)\le3$. The following are equivalent:
+(i) $G$ is box-perfect; (ii) $G$ contains no induced $3$-sun; (iii) $B_G$ is totally unimodular.
+\end{theorem}
+\begin{proof}
+(iii)$\Rightarrow$(i) is Cameron's theorem. (i)$\Rightarrow$(ii) holds because the $3$-sun is not box-perfect (the example after Theorem~\ref{thm:graphical}) and box-perfection is closed under induced subgraphs~\cite{DZZ18}.
+
+(ii)$\Rightarrow$(iii). All hyperedges of the clique hypergraph $(V,\{K: K\text{ maximal clique}\})$ have size $\le3$. By Lemma~\ref{lem:B}, equivalently by Berge's theorem~\cite[\S5.3]{Berge}, quoted as~\cite[Thm.~1.1]{CNP}, $B_G$ is TU unless the hypergraph contains an odd cycle as a partial subhypergraph. That means there are odd $k\ge3$, distinct maximal cliques $K_1,\dots,K_k$ and distinct vertices $v_1,\dots,v_k$ with $K_i\cap U=\{v_i,v_{i+1}\}$ (indices mod $k$), where $U=\{v_1,\dots,v_k\}$. Choose such a configuration with $k$ minimum.
+
+Suppose $k\ge5$. The graph $G[U]$ is chordal and is not complete, since $\omega\le3<k$. So it has a simplicial vertex $v_s$, and its neighbours $v_{s-1},v_{s+1}$ are adjacent. Now $v_{s+1},v_{s+2},\dots,v_{s-1}$ is a cycle of $G[U]$ of length $k-1\ge4$ containing the edge $v_{s-1}v_{s+1}$. In a chordal graph every edge of a cycle lies in a triangle with a third vertex of that cycle (induction on the cycle length, splitting along a chord). So some $v_m$ with $m\ne s$ is adjacent to $v_{s-1}$ and $v_{s+1}$. As $\omega\le3$, the triangle $t'=\{v_{s-1},v_{s+1},v_m\}$ is a maximal clique, and $t'\cap\{v_{s-1},v_s,v_{s+1}\}=\{v_{s-1},v_{s+1}\}$. Then $K_{s-1},K_s,t'$ and $v_{s-1},v_s,v_{s+1}$ form an odd cycle with $k=3$, contradicting minimality.
+
+So $k=3$, and $v_1,v_2,v_3$ are pairwise adjacent. Since $K_1\supseteq\{v_1,v_2\}$ is maximal, does not contain $v_3$, and $\{v_1,v_2,v_3\}$ is a clique, $K_1=\{v_1,v_2,w_1\}$ with $w_1\notin U$, and similarly $K_2=\{v_2,v_3,w_2\}$, $K_3=\{v_3,v_1,w_3\}$. As $\omega\le3$, $w_i$ is not adjacent to the third vertex of $U$. Hence the $w_i$ are distinct. If $w_1w_2\in E$, then $w_1v_1v_3w_2$ is a chordless $4$-cycle, contradicting chordality. So the $w_i$ are pairwise non-adjacent, and $\{v_1,v_2,v_3,w_1,w_2,w_3\}$ induces a $3$-sun.
+\end{proof}
+
+The clique bound is necessary for the single obstruction.
+The $5$-sun (a $5$-clique with independent ears on a spanning cycle)
+and the complement of the $3$-sun with a universal vertex added
+are $3$-sun-free. Indeed, the latter is a $4$-clique with independent
+ears on the three edges of a claw. In both graphs a centre triangle
+would have to lie in the core and have an ear on each of its edges.
+Both graphs fail box-perfection by the cycle and claw certificates
+in the proof of Theorem~\ref{thm:ears}.
+
+\paragraph{General chordal graphs.} The bound $\omega\le3$ can be removed if we give up a single forbidden graph. The key tool is a statement about exact covers by subtrees.
+
+\emph{Setting.} $T$ is a finite tree and $\mathcal F$ a finite family of non-empty subtrees of $T$ (repetitions allowed). For a node $x$ let $S(x)=\{v\in\mathcal F: x\in v\}$, and let $I\subseteq V(T)$. An \emph{exact cover} of $I$ is a subfamily of pairwise disjoint members covering every node of $I$. Let $H(I)=\{y\in\mathbb R^{\mathcal F}: \sum_{v\in S(x)}y_v=1\ \forall x\in I\}$. \emph{Hypothesis (N):} $S(x)\ne\emptyset$ for $x\in I$, and there are no $x\in I$, $y\in V(T)$ with $S(x)\subsetneq S(y)$.
+
+\begin{theorem}[Exact covers by subtrees]\label{thm:Y}
+Under (N): (Y1) every member of $\mathcal F$ lies in some exact cover of $I$; (Y2) the incidence vectors of the exact covers of $I$ affinely span $H(I)$.
+\end{theorem}
+\begin{lemma}\label{lem:Z}
+Assume (N), and that (Y1) holds for every family on $T$. If $p\notin I$ and no $x\in I$ has $S(x)\subseteq S(p)$, some exact cover of $I$ contains no member through $p$.
+\end{lemma}
+\begin{proof}
+Add the member $\{p\}$ and put $p$ into $I$. Hypothesis (N) still holds: $\{p\}$ lies only in $S(p)$, and $S(x)\subsetneq S(p)\cup\{\{p\}\}$ would force $S(x)\subseteq S(p)$. Take an exact cover containing $\{p\}$ (by (Y1)) and delete $\{p\}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:Y}]
+Induction on $|V(T)|$, for all $\mathcal F,I$ simultaneously; the case $|V(T)|=1$ is immediate. Let $\ell$ be a leaf with neighbour $p$. Let $Z$ be the members equal to $\{\ell\}$ and $S_0=S(\ell)\setminus Z$ (all through $p$). Let $\mathcal F'$ be $\mathcal F\setminus Z$ restricted to $T-\ell$. Then $S'(x)=S(x)$ for $x\ne\ell$. Two members disjoint on $T-\ell$ are disjoint on $T$ (if both contain $\ell$ they both contain $p$). Write $\mathcal C$ and $\mathcal C'$ for the sets of exact covers before and after the reduction.
+
+\emph{Case A: $\ell\in I$, $Z=\emptyset$.} Then $S(\ell)\subseteq S(p)$, so (N) gives $S(\ell)=S(p)$. Replace $\ell$ by $p$ in $I$. The reduced instance satisfies (N), has the same exact covers, and the same $H$ (rows $\ell$ and $p$ coincide).
+
+\emph{Case B: $\ell\in I$, $Z\ne\emptyset$.} Set $I'=I-\ell$, so (N) holds for the reduced instance. The exact covers of $I$ are the $C'\in\mathcal C'$ meeting $S_0$, and the $C'+z$ with $C'\cap S_0=\emptyset$, $z\in Z$.
+
+Some $C'_0\in\mathcal C'$ avoids $S_0$. Otherwise every member through $p$ but not $\ell$ lies (by (Y1)) in a cover that also contains an $S_0$-member through $p$, which is impossible, so $S(p)=S_0$. If $p\in I$, then $S(p)=S_0\subsetneq S(\ell)$ violates (N). If $p\notin I$, every $C'$ covers $p$, and Lemma~\ref{lem:Z} on $T-\ell$ gives $x\in I$ with $S(x)\subseteq S(p)\subsetneq S(\ell)$, again violating (N).
+
+(Y1) follows. For (Y2), fix $z\in Z$. The map $\varphi_z(y')=(y',(1-y'(S_0))e_z)$ is affine and maps $\mathcal C'$ into $\mathcal C$, so it maps $H'(I')$ into $\operatorname{aff}\mathcal C$. The covers $C'_0+z$, $C'_0+z'$ add the directions $e_z-e_{z'}$. Together these span $H(I)=\{(y',w):y'\in H'(I'),\ \textstyle\sum_Z w=1-y'(S_0)\}$.
+
+\emph{Case C: $\ell\notin I$.} The exact covers are the $C'\in\mathcal C'$ and the $C'+z$ with $C'\cap S_0=\emptyset$, and $H(I)=H'(I)\times\mathbb R^Z$. If $Z\ne\emptyset$, the argument of Case B (with $(N)$ applied to $x=p$, $y=\ell$ when $p\in I$) yields $C'_0$ avoiding $S_0$, hence the directions $e_z$.
+\end{proof}
+
+\begin{theorem}[Box-perfect chordal graphs]\label{thm:chordal}
+A chordal graph $G$ is box-perfect if and only if its maximal-clique matrix $B_G$ is totally unimodular. Equivalently, $G$ contains no induced subgraph from $\mathcal M_{\rm ch}$, the class of minimal chordal graphs whose maximal-clique matrix is not TU.
+\end{theorem}
+\begin{proof}
+If $B_G$ is TU, $G$ is box-perfect by Cameron~\cite[Prop.~1.3(2)]{DZZ18}.
+
+Conversely, let $A$ be an mnTU submatrix of $B_G$ with rows $K_1,\dots,K_k$ (maximal cliques) and columns $S$. Apply Theorem~\ref{thm:Y} with $T$ a clique tree, $\mathcal F=\{T_v:v\in V(G)\}$ and $I=\{K_1,\dots,K_k\}$. Hypothesis (N) holds because distinct maximal cliques are incomparable. Exact covers of $I$ are the stable sets meeting every $K_i$ exactly once, i.e.\ the vertices of $F_A=\STAB(G)\cap\{x(K_i)=1\ \forall i\}$. So $\operatorname{aff}F_A=\{x: Mx=\mathbf 1\}$, where $M=B_G[\{K_i\},V]$ has full row rank (it contains $A$). Thus $M$ is a face-defining matrix of $F_A$.
+
+Its maximal minor on the columns $S$ is $\det A=\pm2$. Let $K_\ell$ be a leaf of the subtree of the clique tree spanned by the $K_i$, with neighbour $p$ there, and let $u\in K_\ell\setminus p$. The subtree $T_u$ contains $K_\ell$ but not $p$, so it contains no other $K_j$. Hence column $u$ of $M$ is $e_\ell$, and $u\notin S$, since columns of $A$ have weight $\ge2$. Replacing a column of $A$ by $e_\ell$ gives a minor $\pm1$, because all cofactors of $A$ are $\pm1$ (Lemma~\ref{lem:camion}). So $M$ is not equimodular, and $\STAB(G)$ is not box-TDI~\cite[Theorem~2]{CGR21}. Hence $G$ is not box-perfect by the criterion in Section~\ref{sec:formal}.
+
+The forbidden-subgraph form holds because TU-ness of $B_G$ is inherited by induced subgraphs: $B_{G[X]}$ is obtained from columns $X$ of $B_G$ by deleting dominated and duplicate rows.
+\end{proof}
+
+\begin{corollary}\label{cor:chordal}
+(a) Box-perfection of chordal graphs is decidable in polynomial time: a chordal graph has at most $n$ maximal cliques, found in linear time, and total unimodularity is decidable in polynomial time~\cite{Sey80}. (b) For $\omega\le3$, the proof of Theorem~\ref{thm:omega3} shows that $\mathcal M_{\rm ch}$ reduces to the $3$-sun. (c) For split graphs, Theorem~\ref{thm:chordal} is~\cite[Thm.~2.3]{DZZ18}.
+\end{corollary}
+
+The chordal obstructions can also be generated by simplicial extension.
+Delete a simplicial vertex from a connected minimal obstruction. Its
+neighbours form a nonempty clique of the remaining connected chordal
+graph, whose maximal-clique matrix is TU by Theorem~\ref{thm:chordal}.
+If that clique were maximal, putting the vertex back would only append
+a unit column, preserving TU. Thus one need only extend TU parents at
+nonmaximal cliques and test the resulting graphs and their deletions.
+
+\section{\texorpdfstring{$K_4$}{K4}-free perfect graphs}\label{sec:k4free}
+
+An \emph{odd clique cycle} is $C=(x_1,K_1,\dots,x_k,K_k)$ with $k\ge3$ odd, distinct vertices $x_i$, distinct maximal cliques $K_i$, and $K_i\cap X=\{x_i,x_{i+1}\}$, where $X=\{x_i\}$; this is an odd-cycle submatrix of $B_G$. Let $F_C=\STAB(G)\cap\{x(K_i)=1\ \forall i\}$. Call $C$ \emph{clean} if: $F_C\ne\emptyset$; every $x_i$ lies in some stable set of $F_C$; and no other maximal clique is tight on all of $F_C$.
+
+\begin{lemma}[Odd cycle faces]\label{lem:oddcycle}
+A perfect graph with a clean odd clique cycle is not box-perfect.
+\end{lemma}
+\begin{proof}
+Let $Z$ be the set of coordinates that vanish on $F_C$. By cleanness, the row space of every face-defining matrix of $F_C$ is $W=\mathrm{span}\{\chi(K_i),e_z: z\in Z\}$.
+
+Let $v=\sum_i(-1)^i\chi(K_i)$, and let $v'\in W$ be $v$ with its $Z$-entries set to $0$. Then $v'(x_j)=0$ for $j\ge2$ and $v'(x_1)=-2$. Moreover $v'\cdot\chi(S)=-1$ for every vertex $S$ of $F_C$, so $v'$ has an odd entry.
+
+If $w\in W\setminus\{0\}$ has $\mathrm{supp}\,w\subseteq\mathrm{supp}\,v'$, then $w(x_j)=0$ for $j\ge2$ forces the clique coefficients of $w$ to alternate, so $w$ is a multiple of $v'$. Hence $v'$ is an elementary (support-minimal) vector of $W$.
+
+In the row space of an equimodular matrix, elementary vectors are multiples of $\{0,\pm1\}$-vectors. By Cramer's rule their entries are proportional to signed maximal minors. Since $v'$ has entries $-2$ and odd, it is not such a multiple. So no face-defining matrix of $F_C$ is equimodular, and $G$ is not box-perfect by~\cite[Theorem~2]{CGR21}.
+\end{proof}
+
+\begin{theorem}\label{thm:T}
+Let $\mathcal T$ be the class of $K_4$-free perfect graphs in which no edge of a hole lies in a triangle. This class contains all $K_4$-free chordal graphs and all bipartite graphs. For $G\in\mathcal T$: $G$ is box-perfect $\iff$ $G$ has no induced $3$-sun $\iff$ $B_G$ is TU.
+\end{theorem}
+\begin{proof}
+It suffices to show that a $3$-sun-free $G\in\mathcal T$ with non-TU $B_G$ cannot exist. By Lemma~\ref{lem:B} there is an odd clique cycle; take one with $k$ minimum.
+
+Suppose $k\ge5$. If a chord $x_ax_b$ of the cycle lay in a maximal clique meeting the even arc $A$ between $x_a$ and $x_b$ only in $x_a,x_b$, then $A$ together with that clique would be a shorter odd clique cycle. So every chord lies in a triangle with a third cycle vertex. Chords exist, since $G$ has no odd hole. If $G[X]$ had a hole, its edges would lie in no triangle, so they would all be cycle edges, and the hole would be the whole cycle, which has chords. So $G[X]$ is chordal, and the argument of Theorem~\ref{thm:omega3} yields an odd clique cycle with $k=3$, a contradiction.
+
+So $k=3$, and $K_i=\{x_i,x_{i+1},w_i\}$ with distinct $w_i\not\sim x_{i+2}$. If $w_1\sim w_2$, then $w_1x_1x_3w_2$ is a hole whose edge $x_1x_3$ lies in a triangle, which is excluded. So the $w_i$ are pairwise non-adjacent, and they induce a $3$-sun.
+\end{proof}
+
+\begin{theorem}[Clean odd clique cycles]\label{conj:K}
+A $K_4$-free perfect graph is box-perfect if and only if no induced subgraph has a clean odd clique cycle.
+\end{theorem}
+
+The proof uses the normal form of Theorem~\ref{thm:normal}.
+We first reduce the problem to a statement about one face and then
+project its tight rows onto a circuit support.
+
+In fact every clean cycle has a full-support face. At a relative-interior point of $F_C$, all coordinates on $X$ are positive by cleanness, and all other maximal clique inequalities are strict. Give each zero coordinate the same small positive value and adjust the coordinates on $X$ to preserve the cycle equalities. This is possible since the cycle matrix on $X$ is invertible (its two determinant terms have the same sign for odd $k$). The adjustment tends to zero, so positivity on $X$ and all strict clique inequalities persist. Perfection makes the perturbed point feasible.
+
+Let $\mathcal T$ be the tight maximal cliques on a full-support face $F$. Call $F$ \emph{simplicial} if the rows $\chi(K)$ for $K\in\mathcal T$ are linearly independent. This refers to the normal cone of $F$. For $\mathcal A\subseteq\mathcal T$, write $F_{\mathcal A}=\STAB(G)\cap\{x(K)=1,\ K\in\mathcal A\}$ and let $\mathrm{cl}(\mathcal A)$ consist of all maximal cliques tight on $F_{\mathcal A}$.
+
+\begin{theorem}[Simplicial faces]\label{thm:S}
+Let $G$ be perfect and $F$ a full-support simplicial face with tight cliques $\mathcal T$. Then $\mathrm{cl}(\mathcal A)=\mathcal A$ for every $\mathcal A\subseteq\mathcal T$. In particular, every odd clique cycle formed by cliques of $\mathcal T$ is clean.
+\end{theorem}
+\begin{proof}
+Independence gives a vector $g$ with $g(K)=0$ on $\mathcal A$ and $g(K)=-1$ on $\mathcal T\setminus\mathcal A$. Adding a small positive multiple of $g$ to a relative-interior point of $F$ preserves positivity and all slack inequalities. The resulting point lies in $F_{\mathcal A}$ and is tight exactly on $\mathcal A$.
+\end{proof}
+
+\begin{theorem}[Local reduction]\label{thm:Q}
+For $K_4$-free perfect graphs the following statements are equivalent, and each implies Theorem~\ref{conj:K}.
+\begin{itemize}
+\item[(I)] Every maximal bad full-support face is simplicial.
+\item[($\mathrm Q'$)] Every maximal bad full-support face is $F_C$ for a clean odd clique cycle $C$ whose cliques are exactly the tight maximal cliques.
+\end{itemize}
+Here maximality is by inclusion among bad faces.
+\end{theorem}
+\begin{proof}
+$(\mathrm Q')$ implies (I) by invertibility on the cycle columns. Conversely, the tight-clique matrix of a bad full-support face $F$ cannot be TU, since a row basis would be equimodular. Lemma~\ref{lem:B} gives an odd clique cycle. If $F$ is maximal bad, (I) and Theorem~\ref{thm:S} make the cycle clean. Lemma~\ref{lem:oddcycle} shows that $F_C\supseteq F$ is bad. Maximality gives equality.
+
+For a non-box-perfect graph, delete the zero coordinates of a bad face as above and enlarge the resulting face to a maximal bad face. Full support persists under enlargement. Thus $(\mathrm Q')$ gives a clean cycle in an induced subgraph. Conversely, a clean cycle in any induced subgraph gives a bad face there by Lemma~\ref{lem:oddcycle}, hence also in the original graph by the zero-coordinate embedding.
+\end{proof}
+
+\paragraph{Projecting the tight cliques.}
+Put $W=\mathrm{span}\{\chi(K):K\in\mathcal T\}$, $L=W^\perp=\mathrm{lin}(F)$ (the direction space), $r=\dim W$ and $P_F=\mathrm{conv}\{\chi(K):K\in\mathcal T\}$. For $\bar x$ in the relative interior of $F$, all these rows lie on $\bar x\cdot y=1$. Each is a vertex since the rows are distinct binary vectors. The faces containing $F$ correspond in reverse order to the faces of $P_F$, including the empty face. Indeed, a subfamily is the exact tight set at a point of a larger or equal face precisely when some $g$ vanishes on it and is strictly positive on the remaining rows. Take $g$ to be $\bar x$ minus that point, or conversely use $\bar x-\epsilon g$ for small $\epsilon>0$. These are exactly the exposed faces, since one can subtract a multiple of $\bar x$ from an exposing functional. In particular facets correspond to covers of $F$.
+
+\begin{corollary}[Projection of tight cliques]\label{cor:M2}
+Suppose $F$ is a bad full-support face of a $K_4$-free perfect graph and every cover of $F$ is good. Let $d$ be any bad elementary vector of $L$ and $D=\supp d$. Restriction to $D$ identifies $P_F$ affinely with
+\[
+ Q=\mathrm{conv}\{\chi(K\cap D):K\in\mathcal T\}\subseteq\mathbb R^D .
+\]
+The restricted rows are distinct zero-sum pairs or triples for $d_D$, span $d_D^\perp$, and lie on an affine hyperplane missing zero. Every facet of $Q$ spans a regular subspace.
+\end{corollary}
+\begin{proof}
+
+Choose a bad elementary direction $d$, which exists by regularity
+duality. Theorem~\ref{thm:normal}(1) gives $|D|=r+1$ and the
+magnitudes $1,\ldots,1,2$ after rescaling. By Lemma~\ref{lem:planes},
+$L+\mathbb R^D=\mathbb R^V$. Hence restriction to $D$ is injective
+on $W=L^\perp$, and has image $d_D^\perp$ by dimension. It transports
+the affine equation and prevents empty or repeated restrictions.
+A singleton cannot have sum zero and the clique size is at most three.
+
+For any facet, the kernel of its restricted rows consists of those
+vectors whose zero extensions lie in the kernel of the original
+facet rows. The latter is regular since the corresponding cover is
+good. An elementary vector in the restricted kernel stays elementary
+after zero extension, so regularity descends to the restricted kernel
+and hence to its orthogonal complement.
+\end{proof}
+
+\paragraph{The zero-sum problem.}
+From now on $d\in\mathbb R^D$ has full support and nonconstant absolute value. Let $\mathcal Q$ be a family of distinct pairs and triples with $d(K)=0$ for every $K\in\mathcal Q$. Assume their indicators span $d^\perp$ and lie on an affine hyperplane missing zero. Write $Q=\mathrm{conv}\,\chi(\mathcal Q)$. Necessarily $|D|\ge3$, so $\dim Q=|D|-2\ge1$.
+
+\begin{theorem}[The projected odd cycle]\label{prop:PD}
+If every facet of $Q$ spans a regular subspace, then after scaling there is exactly one $\tau$ with $|d_\tau|=2$, and $|d_i|=1$ elsewhere. Deleting $\tau$ sends the members of $\mathcal Q$ bijectively to the edges of a single odd cycle on $D\setminus\{\tau\}$. In particular $|\mathcal Q|=|D|-1$ and $Q$ is a simplex.
+\end{theorem}
+\begin{proof}
+
+In our application the magnitude assertion is already given by
+Theorem~\ref{thm:normal}(1). For the abstract statement apply
+Lemma~\ref{lem:planes} with $L=\mathbb R d$ and $L_i$ the orthogonal
+complements of the facet spans. Indeed, $|D|-1\ge3$, since a binary
+basis of at most two rows is equimodular and would make $L$ regular.
+The facet spans have dimension $|D|-2$, since the affine hull misses
+zero. Their orthogonal complements are regular and together span
+$\mathbb R^D$. To see the last assertion, the cone over $Q$ is pointed
+and its facet half-spaces in $d^\perp$ cut out the cone. A vector
+in every facet span would belong to the cone with its negative.
+Thus their intersection is zero.
+
+\emph{Deleting $\tau$.}
+Write $N=D\setminus\{\tau\}$. Every zero-sum pair avoids $\tau$, and every zero-sum triple contains $\tau$. Deleting $\tau$ thus gives edges on $N$. Projection $d^\perp\to\mathbb R^N$ is an isomorphism with inverse
+\[
+                    u\longmapsto u-\frac{d_N\cdot u}{d_\tau}e_\tau ,
+\]
+where $u$ is extended by zero. The edges are distinct and their incidence vectors span $\mathbb R^N$. The resulting simple graph $\Lambda$ has an odd cycle, since otherwise a bipartition would give a nonzero sign vector orthogonal to every edge.
+
+\emph{Every odd cycle spans.}
+Suppose an odd cycle misses $v\in N$. Its lifted rows lie in the face $y_v=0$ of $Q$, proper since the projected rows span $\mathbb R^N$. Choose any facet containing this face. Starting at a cycle vertex $i$, take the alternating sum of the lifted cycle rows, starting with a plus sign. Its projection is $2e_i$, so the sum is
+\[
+                          2e_i-\frac{2d_i}{d_\tau}e_\tau .
+\]
+It has magnitudes two and one. It is elementary even in $d^\perp$, since no nonzero vector there has singleton support. Hence it is elementary in the containing facet span, contradicting regularity. This argument only needs the coordinate face to lie in a facet.
+
+An odd cycle of $\Lambda$ therefore visits every vertex. Any additional edge would be a chord, splitting the cycle into two shorter cycles of opposite parity. The odd one would miss a vertex. Thus $\Lambda$ is exactly the odd cycle, proving the theorem.
+\end{proof}
+
+\begin{corollary}[Bad faces with good covers]\label{cor:H1}
+In a $K_4$-free perfect graph every non-simplicial bad full-support face has a bad cover. In fact, if all covers of a bad full-support face are good, its tight maximal cliques are exactly a clean odd clique cycle.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:M2} and Theorem~\ref{prop:PD}. The projected rows are independent, and each original clique meets $N$ in exactly its cycle edge. Thus the original rows are independent and form an odd clique cycle. Since $F$ has full support, no nonnegativity row is tight throughout
+it. Thus $F=F_{\mathcal T}$ for its family $\mathcal T$ of tight maximal
+cliques, and Theorem~\ref{thm:S} makes the cycle clean. This gives (I) and $(\mathrm Q')$ in particular for maximal bad full-support faces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{conj:K}]
+Combine Corollary~\ref{cor:H1} with Theorem~\ref{thm:Q}.
+\end{proof}
+
+\section{Incidence graphs and the complexity of recognition}\label{sec:complex}
+
+The abstract incidence graphs have a short description. Verifying a proposed pair in a perfect graph is also polynomial, even when there are exponentially many maximal cliques. Finding a pair is NP-hard even if we prescribe a single cycle as its incidence graph and the host has only linearly many maximal cliques. The hardness proof below uses a direct reduction from 3-SAT and a face analysis independent of the normal form in Theorem~\ref{thm:normal}.
+
+\subsection{Realisation and verification}
+
+\begin{theorem}[All possible incidence graphs]\label{thm:incidence}
+Label the clique side $1,\ldots,k$ with $k\ge3$. The possible marked neighbourhoods, listed with repetitions, are exactly the nonempty even subsets $N_1,\ldots,N_m$ of $[k]$ such that
+\[
+  \mathop{\triangle}_{j=1}^m N_j=\varnothing,\qquad
+  \sum_j |N_j|\equiv 2\pmod4,\qquad
+  \operatorname{rank}_{\mathbb F_2}[\chi(N_1)\ \cdots\ \chi(N_m)]=k-1 .
+\]
+Every such list occurs with maximal cliques in a split graph on $m+k$ vertices. This describes admissible pairs in general, without requiring the host to be minimal.
+\end{theorem}
+\begin{proof}
+The even columns lie in the even-weight hyperplane. Spanning it says precisely that the only binary row dependencies are zero and the full sum. Thus the rank condition is the proper-subfamily condition, and no row vanishes. The first equation makes all row degrees even. Since the columns sum to zero, $m\ge k$.
+
+Make the $m$ marks a clique. Add $k$ independent vertices $a_i$, joining $a_i$ to mark $j$ exactly when $i\in N_j$. Select the maximal cliques consisting of $a_i$ and its neighbours. All the $a_i$ together form a stable transversal. For each mark $j$, replace the $a_i$ with $i\in N_j$ by $j$ to get another. These transversals cover the graph. Every maximal clique is a selected row or the whole marked clique, and the latter is missed by the first transversal. Thus the pair is admissible by the reduced tests of Theorem~\ref{thm:forced}. The construction is split, hence perfect.
+\end{proof}
+
+Equivalently, start with any binary basis of the even-weight hyperplane, append any number of nonzero even columns, and append their total symmetric difference as the last column. Discard zero last columns and totals other than two modulo four. If all marks have degree two, suppressing them gives exactly the connected loopless Eulerian multigraphs with an odd number of edges on $k\ge3$ vertices. Indeed, the row dependencies then correspond to unions of components. Requiring degree two on both sides leaves the cycles of length $2\bmod 4$.
+
+\begin{theorem}[Polynomial verification]\label{thm:verify}
+Let $(C,\mathcal R)$ be a parity pair in a perfect graph. It is admissible exactly when $C$ is the symmetric difference of an even number of stable transversals of $\mathcal R$. At most $n+1$ transversals suffice. Admissibility can be decided with at most $2n+1$ maximum-weight stable-set calls and polynomial additional bit complexity. For an admissible pair the entire forced set can be computed with at most $(n-|C|+1)(2n+1)$ calls.
+\end{theorem}
+
+The algorithm decides admissibility and computes forced vertices.
+The integral rows produced by the elimination below need not themselves
+be differences of stable sets. Extracting a witnessing list from those
+rows is a separate task.
+\begin{proof}
+If an odd clique met all the indicated transversals, it would meet each exactly once. Counting modulo two contradicts oddness. Conversely let $\mathcal T$ be all stable transversals. If empty, reject. Otherwise they give the vertices of the face $F$ obtained by tightening $\mathcal R$. Let $d=\dim F$ and let $U$ be their union. Admissibility implies $C\subseteq U$ and every tight clique meets $C$ evenly. On $G[U]$ the face has full support. By Lemma~\ref{lem:flag} there are $|U|-d$ independent tight rows modulo two and $d+1$ affinely independent stable points modulo two. Adding the missing coordinate rows gives $n-d$ independent equations. Thus the span modulo two of all differences of transversals equals the binary kernel of these rows, and contains $\chi(C)$. Expressing it in the differences from the initial point of that affine basis gives the assertion.
+
+For the algorithm give each vertex $v$ a weight $w(v)$ equal to its number of memberships in $\mathcal R$. The optimum is $|\mathcal R|$ exactly when $\mathcal T$ is nonempty. Optimise any integer objective $h$ over $\mathcal T$ by multiplying the initial weights by $1+\|h\|_1$ and adding $h$. A negative combined weight requires $w(v)=0$. Removing such a
+vertex from a transversal preserves every required hit and improves
+the objective, so it can be deleted for that call. These calls are polynomial by~\cite[Section~6]{GLS84}.
+
+Fix one optimal point $s$. Maintain two initially zero rational spaces $\Delta$ and $Z$. The space $\Delta$ is spanned by differences of transversals from $s$, and $Z$ consists of objectives already proved constant on $\mathcal T$. In particular $Z\subseteq \Delta^\perp$. While $\dim \Delta+\dim Z<n$, choose $h$ from a basis of $\Delta^\perp$ outside $Z$, clear denominators and optimise both signs over $\mathcal T$. If either optimum is attained at a point $t$ with $h\cdot(t-s)\ne0$, adjoin $t-s$ to $\Delta$. Otherwise adjoin $h$ to $Z$. The dimension sum increases by one each time. At termination $\Delta$ is the direction space, since it is contained in that space and its orthogonal complement consists of constant objectives. The initial call and at most two per step give the stated bound. Compute the candidate basis from the $0,\pm1$ differences alone, so elimination and clearing denominators require only polynomially many bits.
+
+Simply reducing an arbitrary rational basis modulo two can lose rank. Instead, while the integral difference rows are dependent modulo two, replace one row of a nonempty binary dependence by half the sum of its participating rows. The new row is integral, remains in the direction space and halves any fixed nonzero full-row minor in absolute value. Initially its magnitude is at most $n^{n/2}$, so there are $O(n\log n)$ steps. Each increases bit lengths by at most $O(\log n)$. The final rows reduce to $d$ independent vectors annihilated by all tight equations. They therefore span exactly the binary kernel identified above, even when the pair is inadmissible. Test membership of $\chi(C)$ by binary elimination.
+
+For the forced set, all marks are forced. For each $v\notin C$, repeat the test restricting the transversals to those avoiding $v$, which can be done by assigning $v$ weight $-1$ on every call. This restriction gives the additional face equation $x_v=0$. The same binary criterion applies because the argument uses no size bound on the new support. If the restricted family is empty or fails the membership test, some odd clique cannot be avoided together with $v$. This is precisely $v\in D(C,\mathcal R)$.
+\end{proof}
+
+\subsection{A clique with a matching outside it}
+
+Let $X_0$ be a simple graph with vertex set $X$ and let $M$ be a matching on the set $E(X_0)$. The two edges in a matched pair may share an endpoint in $X_0$. A set of edges is \emph{compatible} if it contains no matched pair. Construct $\Gamma(X_0,M)$ by making $X$ a clique and placing one vertex $a_e$ outside it for each edge $e$ of $X_0$. Join $a_e$ to the two endpoints of $e$ and join $a_e$ to $a_f$ precisely for $\{e,f\}\in M$.
+
+A graph is \emph{weakly chordal} if neither it nor its complement contains a hole of length at least five. These hosts are weakly chordal. An induced cycle of length at least five could contain at most two core vertices, necessarily consecutive if both occur, leaving three consecutive outside vertices, impossible. An antihole of length at least five cannot lie entirely outside the core, since the outside graph has maximum degree one. In an antihole of length $\ell\ge5$ at most $\lfloor\ell/2\rfloor$ vertices can be in the core. For $\ell\ge7$ at least four must be outside. Four outside vertices would induce minimum degree at least two in the complementary cycle, impossible on a proper subset. The five-antihole is a five-hole. For $\ell=6$ the only remaining case has three core vertices alternating around the complementary cycle, leaving an outside triangle in the host. This too is impossible. In particular $\Gamma(X_0,M)$ is perfect by~\cite{SPGT}.
+
+\begin{theorem}[Cycles and claws]\label{thm:ears}
+$\Gamma(X_0,M)$ is non-box-perfect exactly when $X_0$ contains a compatible odd cycle or a compatible set of three edges at a common vertex. The edges need not induce the cycle or claw in $X_0$.
+\end{theorem}
+\begin{proof}
+A compatible odd cycle gives an induced odd sun, a clique on the cycle vertices with an independent ear on each cycle edge. Mark the cycle vertices and take its ear triangles. This is the split construction of Theorem~\ref{thm:incidence}. A compatible claw gives a four-vertex clique and three independent ears on the three edges of the claw. Mark the four vertices and select the core and the three ear triangles. The four traces have total size ten and the three edge traces are independent with sum the full core modulo two. Each choice of one core vertex together with all ears missing it gives a stable transversal. These cover the graph and every maximal clique has even trace. Thus both induced graphs are obstructions by Theorem~\ref{thm:forced}. Alternatively, their tight clique matrices have maximal minors of magnitudes one and two, using the ear columns and the marked block. For the claw the marked determinant has magnitude two by subtracting the three edge rows from the core row. The displayed transversals affinely span the equalities in both cases.
+
+For the converse assume neither configuration exists. We give a TU row basis for the tight constraints at a relative interior point $(x,y)$ of any nonempty face, with $x$ on $X$ and $y_e$ on $a_e$. Besides nonnegativity the following inequalities suffice, since they include every maximal clique.
+\[
+ x(X)\le1,\quad A_e:\ x(e)+y_e\le1,\quad
+ B_{ef}:\ x(e\cap f)+y_e+y_f\le1\quad(\{e,f\}\in M).
+\]
+Here $x(S)=\sum_{i\in S}x_i$. Remove zero coordinates, retaining their unit rows separately. A TU basis after restriction lifts by zero padding and adjoining those unit rows, since the zero-coordinate entries can be cleared. Write $P=\{i:x_i>0\}$ and let $E_+$ consist of the edges $e$ with $A_e$ tight, $y_e>0$ and $e\subseteq P$.
+
+\emph{Eliminating matched rows.}
+If $y_e=0$ and $A_e$ is tight then the core is tight and the restricted row equals the core row. If $B_{ef}$ is tight with $y_f=0$, then $A_e$ is tight and $x(e\setminus f)=0$, so the restricted rows coincide. For a matched pair with both outside coordinates positive there are the following cases.
+\begin{itemize}
+\item If both $A_e,A_f$ are tight, feasibility gives
+\[
+             1\ge x(e\cap f)+y_e+y_f=2-x(e\cup f)\ge1.
+\]
+Thus the core is tight, $P\subseteq e\cup f$, and $B_{ef}$ is the sum of the two tight rows minus the core row after restriction.
+\item If just $A_e$ is tight and $B_{ef}$ is tight, replace $B_{ef}$ by $B_{ef}-A_e$. Its equation is $y_f-x(e\setminus f)=0$. Its core part has size at most one or is the negative of a two-entry row already present on $e$.
+\item If neither is tight, a tight $B_{ef}$ has at most one core entry. Slack rows need no treatment.
+\end{itemize}
+Each remaining outside column now has at most one nonzero entry, of magnitude one. On the core, up to row signs, singleton rows, zeros and duplicates, we have just the edge rows of $(P,E_+)$ and possibly the all-ones core row. Thus TU of this core matrix suffices by expansion. We may also add multiples of a tight core row to the other rows before this test, since we only need a basis of the same row space.
+
+\emph{Slack core.}
+The displayed inequality for two tight matched rows shows that $E_+$ is compatible. It has no odd cycle, so its vertex incidence matrix is TU by signing a bipartition.
+
+\emph{Tight core.}
+For $|P|\le3$ subtract the core row from each two-entry core part, after signing rows appropriately. All such parts now have size at most one, so TU follows. For $|P|\ge4$ no adjacent edges of $E_+$ can be matched, since their union has size three and would have to contain $P$. Hence three edges at one vertex would be a compatible claw. Also every triangle would be compatible. On any odd cycle of length at least five, two matched edges would force $|P|\le4$, impossible. Consequently $(P,E_+)$ has maximum degree at most two and is bipartite.
+
+Its edge rows together with the ones row are TU. For a square minor using the ones row, expand away edge rows with at most one entry, or obtain zero. With $h$ columns left there are $h-1$ full edges. A cycle makes the rows dependent by alternating signs. Otherwise the edges form a spanning tree, necessarily a path, including the case $h=1$. The cofactors along the ones row alternate with magnitude one, as seen by leaf elimination after deleting any vertex column. Their sum has magnitude at most one.
+
+This proves TU in all cases for a spanning family after the indicated row operations. Taking independent rows gives a good face. The face criterion~\cite[Theorem~2]{CGR21} completes the converse.
+\end{proof}
+
+\begin{corollary}\label{cor:earfpt}
+Given $X_0,M$, detection on $\Gamma(X_0,M)$ takes $O(2^{|M|}\operatorname{poly}(|V(X_0)|+|E(X_0)|))$ time.
+\end{corollary}
+\begin{proof}
+Check all triples at each vertex. Then choose one edge to delete from each matched pair in all possible ways and test bipartiteness. Every compatible set survives some such choice and all surviving sets are compatible.
+\end{proof}
+
+\subsection{Reduction from 3-SAT}
+
+Figure~\ref{fig:forks} illustrates the two types of forks used in the reduction.
+\input{figures/forks}
+
+\begin{theorem}[Recognition]\label{thm:hard}
+Recognising box-perfect graphs is coNP-complete.
+Under the promise that the input graph is a weakly chordal host
+$\Gamma(X_0,M)$ with $X_0$ triangle-free and subcubic, recognition remains
+coNP-complete and deciding existence of an admissible pair is
+NP-complete. Under the same promise the latter remains NP-complete
+when the incidence graph must be a cycle of a specified input length.
+\end{theorem}
+
+The reduction supplies $X_0,M$ and does not require an algorithm recovering them from an unlabelled host.
+\begin{proof}
+Cook proved coNP membership~\cite[Theorem~4.6]{Cook86}. It also follows directly from Theorem~\ref{thm:graphical}. The reduction produces the representation $X_0,M$ and hence also
+the underlying graph, proving hardness for both the represented and
+the promised inputs. On a promised host the upper bounds use the graph
+alone. Certify the cliques, marks and the even list of transversals of Theorem~\ref{thm:verify}, checking the prescribed cycle if requested.
+
+Reduce from 3-SAT~\cite[problem 11]{Karp72}, repeating literals to fill short nonempty clauses. We may assume at least one clause. First build a two-terminal undirected graph $B$ with terminals $s,t$ in which every simple $s$--$t$ path has the same even length. We use distinct new vertices except at specified joins. A \emph{fork} between terminals $u,v$ is the parallel composition of two arms. Each arm consists of a length-two path from $u$ to the start of its own two-terminal network, that network, and a length-two path from its end to $v$. Match the two first edges at $u$ to each other, and the two last edges at $v$ to each other. These pairs belong to $M$ and leave the graph edges unchanged.
+
+Put one network for each variable and then one for each clause in series, with a path of length two between successive networks and also from $s$ to the first and from the last to $t$.
+\begin{itemize}
+\item For variable $z$, let $h_z$ be the larger of its positive and negative occurrence counts. Use a fork whose two inner networks are paths of length $2h_z+4$, representing true and false. On each path reserve a separate interior edge for every occurrence made false by that choice. Thus each occurrence has one reserved edge on exactly one of the two paths.
+\item For a clause use a fork. Its first inner network is a path of length eight for literal one. Its second is another fork whose two inner networks are paths of length four for literals two and three. Each of the three routes therefore has length twelve. On each literal path match one interior edge to the reserved variable edge for this occurrence.
+\end{itemize}
+Finally form $X_0$ by adding a new return path of length three between $s,t$, with no further matches. The size is linear in the formula size before forming the clique of the host. Distinct connectors and occurrence edges ensure that $M$ is a matching on the edge set. Every degree-three vertex is an end of a fork with two incident edges matched together. All other degrees are at most two. Thus no compatible claw exists.
+
+The graph $B$ is bipartite, since each component network has a bipartition with its terminals on the same side, by induction on the construction. In particular $X_0$ is triangle-free, since any cycle using the return path uses all three of its edges and a nonempty path in $B$. Every odd cycle in $X_0$ consists of the return path and a simple $s$--$t$ path in $B$, and conversely. The serial connectors are bridges of $B$. A simple terminal path traverses just one arm at each fork it visits, since the arms intersect only at their terminals. Thus its length is fixed, and the common odd cycle length is
+\[
+                            \ell=3+\operatorname{dist}_B(s,t).
+\]
+
+A path chooses one truth value per variable and one occurrence per clause. It never uses both edges of a local fork pair. It uses both edges of an occurrence pair precisely when the chosen occurrence is false. Therefore a compatible odd cycle exists exactly for a satisfiable formula. Theorem~\ref{thm:ears} proves the hardness of recognising non-box-perfection. The host has at most $1+|E(X_0)|+|M|$ maximal cliques by the displayed description of its stable set polytope.
+
+For a yes instance take the $\ell$ cycle vertices as marks and their $\ell$ ear triangles as rows. These triangles are maximal even in the entire host, since an outside vertex sees just two core vertices and different edges have different endpoints as sets. The incidence graph is a cycle of length $2\ell$. The transversals used on the induced sun still work. Any odd test clique intersects the sun in an odd clique and a transversal inside the sun missing that intersection suffices. For a no instance the entire host is box-perfect and has no admissible pair at all. This proves hardness even for the specified incidence cycle, whose length varies with the input.
+\end{proof}
+
+Thus a polynomial-time detector on all perfect graphs would imply $\mathrm P=\mathrm{NP}$. The growing core clique in this construction motivates the different reduction in Section~\ref{sec:fourtri}.
+
+\section{The four-triangle threshold for \texorpdfstring{$K_4$}{K4}-free perfect graphs}\label{sec:fourtri}
+
+\begin{theorem}\label{thm:fourtri}
+Recognising box-perfection on $K_4$-free perfect graphs is coNP-complete. Hardness holds on graphs with exactly four triangles which become bipartite on deleting two vertices. Finding whether a clean odd clique cycle exists is NP-complete both in the given graph and when one may first take an induced subgraph. These claims hold even when at most one vertex has degree greater than six.
+\end{theorem}
+
+We first explain why the number four is sharp. In this section the \emph{marks} of a clique cycle are its cycle vertices.
+
+\begin{lemma}\label{lem:fourbound}
+Every non-box-perfect $K_4$-free perfect graph contains at least four triangles, with no vertex common to all its triangles. If there are exactly four, it has an admissible pair with an even list of at most four stable transversals witnessing Theorem~\ref{thm:verify}.
+\end{lemma}
+\begin{proof}
+In a minimal induced obstruction choose a maximal bad face. It has full support by minimality. By Corollary~\ref{cor:H1} its tight rows are exactly a clean odd clique cycle of length $k$, independent by the odd cycle determinant. Every vertex occurs in a tight row. Indeed, deleting an unused vertex and restricting a positive relative-interior point preserves all tight rows and creates no new tight clique, since each clique of the smaller graph was already a clique. The zero column removed from the tight matrix cannot change its badness.
+
+If the obstruction has order $h$, then $h-k\ge3$ since a face of dimension at most two is good, as shown in Section~\ref{sec:direct}. Each of the $h-k$ outside vertices must use a separate selected triangle. Moreover the marks induce a nonbipartite perfect graph, so contain a triangle, distinct from all selected rows. Thus there are at least four triangles. A vertex in all triangles would be a mark, by the triangle on the marks. But a mark occurs in just two selected rows and at least three selected rows are triangles.
+
+At equality the face has dimension three. The marks and rows form an admissible pair by cleanness and full support. Indeed any clique meeting every stable transversal would be maximal by full support and hence one of the selected rows. The affine basis in the proof of Theorem~\ref{thm:verify} gives at most four transversals. They remain stable in the ambient graph and keep the same symmetric difference. The rows remain maximal since every triangle is already in the obstruction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourtri}]
+\textbf{Construction.}
+Take a 3-SAT instance~\cite[problem 11]{Karp72} with $m\ge1$ clauses of sizes one to three, all nonempty, and $n\ge1$ occurring variables. Distinguish repeated occurrences. Build a bipartite graph with parts $V_0,V_1$ from two disjoint chains as follows.
+\begin{itemize}
+\item In the clause chain put $s=u_0,u_1,\ldots,u_m=a$ in $V_0$. For each occurrence in clause $i$, add a vertex in $V_1$ adjacent to $u_{i-1}$ and $u_i$. Call these occurrence vertices $W$.
+\item In the variable chain put $b=v_0,v_1,\ldots,v_n=t$ in $V_1$. For variable $j$ let $d_j$ be the larger of its two sign counts. Between $v_{j-1}$ and $v_j$ put two internally disjoint paths of length $2d_j$ representing true and false, using distinct interiors throughout. Let $Y$ be all left vertices of this chain and $Z$ all right vertices, including the $v_j$.
+\item Join each $w\in W$ by a \emph{conflict edge} to a distinct vertex in $Y$ on the path making its occurrence false. There is room by the choice of $d_j$. In particular these edges form a matching.
+\end{itemize}
+Add $st,ab$ and a vertex $q\in V_0$ adjacent to every vertex of $Z$. Add a vertex $c$ adjacent to $s,t,q$. Finally add simplicial vertices $p$ on $cs$ and $r$ on $ab$, each adjacent to just those endpoints. There are no further edges. The graph $G$ has linear size.
+
+The triangles of this construction are precisely
+\[
+                        cst,\qquad csp,\qquad ctq,\qquad abr .
+\]
+Deleting $p,r,c$ leaves a bipartite graph. Before adding $p,r$, any induced subgraph containing $c$ with two adjacent neighbours of $c$ contains a triangle and has a three-colouring. Otherwise its neighbours of $c$ lie on a single side, since $t$ sees both $s$ and $q$, so the bipartition extends. Adding simplicial vertices preserves perfection by greedy colouring. This proves perfection and the triangle list excludes $K_4$. Deleting just $c,r$ leaves a bipartite graph with $p$ pendant. Only $q$ can have degree above six.
+
+\paragraph{From a satisfying assignment to a clean cycle.}
+Choose a true occurrence in every clause and the assigned path of each variable. Write $P$ for the resulting $s$--$a$ path and $Q$ for the $b$--$t$ path. There is no conflict edge between their vertices. Mark the odd cycle
+\[
+                         c\,s\,P\,a\,b\,Q\,t\,c
+\]
+where the displayed endpoints are counted only once. Its length is $3+2m+2\sum_j d_j$. Select $csp,abr,ctq$ and the ordinary edge rows along $P,Q$. They are maximal cliques. Put $U=V(P)\cap V_0$, $W'=V(P)\cap V_1$, $Y'=V(Q)\cap V_0$ and $Z'=V(Q)\cap V_1$. Four stable transversals are
+\[
+\begin{array}{ll}
+ W'\cup Y'\cup\{p,q,r\}, & U\cup Y'\cup\{q\},\\
+ W'\cup Z'\cup\{p\},     & W'\cup Y'\cup\{c,r\}.
+\end{array}
+\]
+They cover all marks. The first misses $cst$ and the last misses every extra edge from $q$ into $Z'$. Every remaining unselected maximal clique has at most one vertex in the union of the four sets, and no vertex occurs in all four. Thus the cycle is clean in the entire graph and Lemma~\ref{lem:oddcycle} proves non-box-perfection.
+
+\paragraph{Why every obstruction gives a solution.}
+Suppose an induced subgraph has a clean odd clique cycle. Neither $p$ nor $r$ can be marked, since a simplicial vertex belongs to only one maximal clique even after restriction. Hence $c$ is marked by bipartiteness of the remaining graph without $c$. The two neighbours of $c$ in the marked cycle must be on opposite bipartition sides, as the path between them off $c$ has odd length. One is therefore $t$. The other cannot be $q$, since the edge $cq$ then extends to the triangle $cqt$ with three marks and has no other maximal extension. So the other is $s$. For the same reason the only possible selected rows at $c$ are $csp,ctq$. In particular $q$ is present and unmarked.
+
+The unselected maximal clique $cst$ is missed by some stable transversal $S$ of the cycle rows. Thus $p,q\in S$, and $S$ avoids all of $Z$. Along the marked $s$--$t$ path off $c$, the rows are ordinary edges except possibly at $ab$. Ordinary edges force membership in $S$ to alternate. Since this path is odd and both ends are absent, it must use $abr$ with $r\in S$ and $a,b\notin S$. The prefix from $s$ up to the first endpoint of $ab$ has even length, so ends at $a\in V_0$. The suffix runs from $b$ to $t$.
+
+All right vertices of the prefix belong to $S$, so none is in $Z$. It cannot enter $Y$ either. A vertex of $Y$ has at most one neighbour outside $Z$ and would need two distinct path neighbours. Thus the prefix stays on the clause chain, visiting every $u_i$ and choosing one occurrence in each clause. The suffix cannot use any of those junctions again. Every occurrence vertex now has at most one available neighbour, so cannot be internal to the suffix. The suffix therefore stays on the variable chain and chooses one entire path per variable.
+
+Every chosen occurrence and every left vertex of the chosen variable paths belongs to $S$. Stability excludes conflicts, so all chosen occurrences are true. This proves the reverse implication by Theorem~\ref{conj:K}.
+
+\paragraph{Conclusion.}
+The reduction sends satisfiable instances to graphs with a clean odd clique cycle in the graph itself, and unsatisfiable ones to box-perfect graphs. Membership in coNP for box-perfection follows from~\cite[Theorem~4.6]{Cook86}. For clean-cycle detection one can certify the induced vertex set when needed, the cycle, a stable transversal containing each mark and a stable transversal missing each unselected maximal clique. There are only polynomially many cliques since their sizes are at most three. This gives both NP upper bounds.
+\end{proof}
+
+Thus among perfect graphs with a fixed upper bound on clique number, recognition is trivial through two and coNP-complete for every bound at least three. In the $K_4$-free class the transition already occurs between three and four triangles. Likewise, among perfect graphs, one vertex whose deletion leaves a bipartite graph suffices for box-perfection by Lemma~\ref{lem:fourbound}, whereas two suffice for hardness. The constructed graphs need not be weakly chordal.
+
+\begin{corollary}[Minimal supports in the reduction]\label{cor:k4supports}
+The minimal induced obstructions in the constructed graph have vertex sets precisely $V(P)\cup V(Q)\cup\{c,p,q,r\}$ for the satisfying choices above. They all have order $6+2m+2\sum_j d_j$.
+\end{corollary}
+\begin{proof}
+Each such support retains the displayed clean cycle. The reverse implication extracts one of these supports inside every induced obstruction. All supports have equal order, so none can properly contain another.
+\end{proof}
+
+\paragraph{Graph-only SAT test.}
+For $K_4$-free perfect inputs use an even list of $2\lfloor (|V|+1)/2\rfloor$ stable sets, allowing repetitions. Mark their symmetric difference. Select an odd number of maximal cliques meeting every set, each containing a mark, with each mark incident to an even number of selected cliques. A selected row then has exactly two marks by parity, giving an Eulerian multigraph on the marks with an odd number of edges. Take an odd simple cycle in it. Intersect each stable set with the union of its rows. This preserves the hits and leaves exactly the cycle marks in the symmetric difference, since those rows contained no other marks. Every cycle mark occurs after restriction. A clique meeting all the restricted transversals has even trace by parity. The converse argument of Section~\ref{sec:direct} therefore applies on their union without any size bound. Conversely Theorems~\ref{thm:forced} and~\ref{thm:verify} supply such a list, padding with equal pairs of sets if necessary. By Lemma~\ref{lem:fourbound} four sets suffice at four triangles. This gives an exact SAT encoding with no polynomial running-time guarantee.
+
+\section{Further questions}
+\paragraph{Bounded degree.}
+Does the hardness of Theorem~\ref{thm:fourtri} persist for $K_4$-free
+perfect graphs of bounded maximum degree? Only the vertex $q$ has
+unbounded degree in the construction.
+
+\paragraph{Generating obstructions.}
+Can one generate the minimal obstructions without testing every
+admissible pair as in Theorem~\ref{thm:forced}? The companion paper
+\emph{Unit extensions and minimal obstructions to box-perfection}
+asks how many unit columns suffice to realise a minimally non-TU
+matrix on a face and shows that optimality need not imply minimality.
+
+\appendix
+\section{An alternative proof for the four-triangle reduction}
+For the reverse implication of Theorem~\ref{thm:fourtri} we can avoid
+the classification of maximal bad faces. Take any bad face, deleting its identically zero coordinates to obtain full support. Its tight maximal cliques contain an odd clique cycle by Lemma~\ref{lem:B}, since a TU tight matrix would give a good face. The argument forcing $c,s,t$ and the rows $csp,ctq$ did not use cleanness. We show that $cst$ cannot be tight.
+
+Otherwise subtract its row from $csp$ and $ctq$, obtaining $p-t$ and $q-s$ in coordinate notation. Using the latter row, replace $q$ by $s$ in every remaining edge row involving $q$. Now each of the columns $p,q,c,r$ occurs in at most one row, since $r$ is simplicial. On deleting these columns the remaining rows are singletons up to sign, zero rows or edges of a bipartite graph, with $q$ replaced by a vertex on the same side. In particular $cst$ leaves $st$, and the row at $r$, if present, leaves a subset of $ab$. This matrix is TU, and adjoining the four sparse columns preserves TU by expansion. Hence the original row space has a TU basis, a contradiction. So $cst$ is slack somewhere on the face. A stable vertex of the face missing it supplies exactly the transversal $S$ used in Section~\ref{sec:fourtri}.
+
+\section*{Data and code availability}
+\pdfbookmark[1]{Data and code availability}{data-code}
+The \href{https://github.com/EliotCassidy/Maths/blob/16aebb76c7e49a9f7d24dd69202341dabcf4bbe9/box-perfect-graphs/replication/box-perfect-replication.zip}{verification archive}
+contains code, inputs, logs and instructions.
+The repository snapshot is fixed at commit~\texttt{16aebb76c7e49a9f7d24dd69202341dabcf4bbe9}.
+
+\section*{Research methods}
+\pdfbookmark[1]{Research methods}{research-methods}
+The proofs are deductive and use no census as an assumption.
+OpenAI's ChatGPT and Codex contributed to the mathematical development,
+including the exact-cover argument, the comparison of regular spaces,
+the projection of tight cliques, the induced-minor example,
+the certificate and minimality criteria, the verification algorithm,
+the recognition reductions and
+the design of verification programs. Small examples were checked by
+enumerating faces and comparing maximal minors using integer arithmetic.
+The replication material also includes tests of the reductions on
+small Boolean formulas.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+\pdfbookmark[1]{Declaration of generative AI use}{ai-use}
+OpenAI's ChatGPT and Codex assisted with drafting, editing, preparing
+the \LaTeX{} source and figures, and reviewing the arguments. These
+internal reviews do not constitute external peer review. Responsibility
+for the mathematics and the manuscript rests with the author.
+
+\begingroup
+\small\raggedright
+\let\standardbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \standardbibliography{#1}%
+  \setlength{\itemsep}{2pt}%
+  \setlength{\parskip}{0pt}}
+\pdfbookmark[1]{References}{references}
+\bibliographystyle{abbrv}
+\bibliography{references}
+\endgroup
+\end{document}

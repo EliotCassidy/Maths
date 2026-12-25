@@ -2,7 +2,7 @@
 
 The [PDF](report.pdf) and [text](report.md) record an internal AI-assisted
 review of [77352c1](https://github.com/EliotCassidy/Maths/tree/77352c103ffbb3c2329e6fafe3d949efe3716d65/box-perfect-graphs).
-The report refers to the earlier 39-page manuscript. The [revision](../../paper/main.pdf)
+The report refers to the earlier 39-page manuscript. The [revision](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf)
 incorporates the direct proof as Theorem A in §1.1 and retains the structural
 proof in §§8–10. It also strengthens the exclusion of four to the positive
 minimum in even order and gives an analytic proof for both matrices in

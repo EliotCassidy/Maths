@@ -78,28 +78,10 @@ R.~M. Karp.
 \newblock In R.~E. Miller and J.~W. Thatcher, editors, {\em Complexity of
   Computer Computations}, pages 85--103. Plenum Press, 1972.
 
-\bibitem{LAMSADE}
-{LAMSADE}.
-\newblock
-  \href{https://www.lamsade.dauphine.fr/fileadmin/mediatheque/lamsade/documents/proposition_sujet_theses_2026/sujet_these_box-perfect_VO2026_Denis.pdf}{Box-perfect
-  graphs}.
-\newblock Doctoral research proposal, Universit{\'e} Paris Dauphine--PSL, 2026.
-\newblock Advisor D.~Cornaz, Question~1.
-
 \bibitem{Lov72}
 L.~Lov{\'a}sz.
 \newblock Normal hypergraphs and the perfect graph conjecture.
 \newblock {\em Discrete Mathematics}, 2:253--267, 1972.
-
-\bibitem{Lub87}
-A.~Lubiw.
-\newblock Doubly lexical orderings of matrices.
-\newblock {\em SIAM Journal on Computing}, 16:854--879, 1987.
-
-\bibitem{Sch86}
-A.~Schrijver.
-\newblock {\em Theory of Linear and Integer Programming}.
-\newblock Wiley, 1986.
 
 \bibitem{Sey80}
 P.~D. Seymour.

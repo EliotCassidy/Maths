@@ -13,15 +13,12 @@ A repository dedicated to solving or refuting open problems and conjectures in s
 
 ### [`box-perfect-graphs/`](./box-perfect-graphs/) — `[IN REVIEW]`
 
-Investigates the structure, recognition complexity, and unit-vector extensions associated with box-perfect graphs (Cameron–Edmonds, 1982).
+Two standalone preprints by Eliot Cassidy address different aspects of the Cameron–Edmonds problem.
 
-**Main Results:**
-- **Recognition complexity (coNP-completeness):** Proved that recognizing box-perfect graphs is coNP-complete, even when restricted to weakly chordal graphs or $`K_4`$-free perfect graphs with exactly 4 triangles.
-- **Structural characterizations:**
-  - *Chordal graphs:* Showed that a chordal graph $`G`$ is box-perfect if and only if its clique-vertex matrix $`B_G`$ is totally unimodular (enabling polynomial-time recognition).
-  - *$`K_4`$-free perfect graphs:* Characterized box-perfection via the absence of clean odd clique cycles (with a sharp 3- vs. 4-triangle threshold).
-- **Combinatorial certificate (Theorem A):** Replaced real-space equimodularity conditions with a purely combinatorial parity and binary rank certificate.
-- **Counterexamples & enumerations:** Found a 10-vertex counterexample $J$ refuting the witness version of Conjecture 9.1, refuted small-order formulas on $`r^+(A)`$ for binary mnTU matrices at order $m = 8$, and completed exhaustive enumerations (general connected perfect graphs up to $`n = 9`$; $`K_4`$-free and chordal up to $`n = 10`$; mnTU binary matrices up to $`m = 8`$).
+- [**Characterisation and recognition complexity of box-perfect graphs**](./box-perfect-graphs/recognition/recognition.pdf) gives short certificates of non-box-perfection, an induced-minimality criterion and a polynomial algorithm on chordal graphs. Recognition is coNP-complete even on $K_4$-free perfect graphs with exactly four triangles.
+- [**Unit extensions and minimal obstructions to box-perfection**](./box-perfect-graphs/extensions/extensions.pdf) studies the least number of added unit columns, constructs infinite obstruction families and refutes a proposed generation rule under its witness conditions.
+
+[Sources and arXiv archives](./box-perfect-graphs/README.md) · [Verification bundle](./box-perfect-graphs/replication/box-perfect-replication.zip) · [Revision notes](./box-perfect-graphs/audit/second-round.md)
 
 ### [`integer-caratheodory-property/`](./integer-caratheodory-property/) — `[STILL OPEN]`
 

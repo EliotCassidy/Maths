@@ -1,5 +1,7 @@
 # Statement (I): every maximal bad face is simplicial (status report)
 
+> This report uses the combined manuscript’s numbering. See the [current papers](../README.md) and [correspondence table](../audit/second-round.md).
+
 Setting, as in `conjK_REPORT.md`:
 * G is perfect and K4-free. F is a full-support face of STAB(G), and 𝒯 = 𝒯_F is its set of tight maximal cliques.
 * W = span χ(𝒯) and L = W^⊥ = lin F; r = dim W.
@@ -150,7 +152,7 @@ corresponding cycle edge. Hence F is simplicial and its exact tight set is a cle
 clique cycle by Theorem S. Contrapositively every non-simplicial bad full-support face has
 a bad cover (H1). Maximal bad full-support faces have good covers, giving (I) and (Q′).
 Apply Theorem Q in [the reduction report](conjK_REPORT.md) for K. The proof in
-[paper §8](../paper/main.pdf) includes the regularity and zero-coordinate arguments.
+[paper §8](https://github.com/EliotCassidy/Maths/blob/cd11f70f9a3f46232502d7a986fec1d7c06a4b7d/box-perfect-graphs/paper/main.pdf) includes the regularity and zero-coordinate arguments.
 
 ## 5. Checks of the proof [COMPUTED]
 
