@@ -1,0 +1,5 @@
+cf_13.txt:44 n 9 dim 6 verts 27 facets 22 faces 837 full joins 20847 index hist {1: 20349, 2: 480, 3: 18} 4.7
+  menu PY saturated joins 285 uncovered-point query: sat 1.2 x=['3/7', '1', '37/84', '5/12', '17/42', '19/42', '3/7', '0', '3/7'] eps=1/84
+  menu SS saturated joins 15198 uncovered-point query: unsat 37.3 
+  menu W1 saturated joins 15198 uncovered-point query: unsat 31.5 
+  menu J saturated joins 20349 uncovered-point query: unsat 65.0 

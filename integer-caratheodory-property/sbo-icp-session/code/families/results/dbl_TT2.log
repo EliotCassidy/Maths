@@ -1,0 +1,6 @@
+inst d 8 d2 8 #V 51 51 facets 20 20 hist {1: 165070, 2: 210} hist2/2 {1: 165070, 2: 210} sj equal True points 200 mismatch 0
+inst d 6 d2 6 #V 21 21 facets 16 16 hist {1: 5758, 2: 17} hist2/2 {1: 5758, 2: 17} sj equal True points 200 mismatch 0
+inst d 8 d2 8 #V 25 25 facets 16 16 hist {1: 13010, 2: 136} hist2/2 {1: 13010, 2: 136} sj equal True points 200 mismatch 0
+inst d 8 d2 8 #V 56 56 facets 20 20 hist {1: 271712, 2: 2447, 3: 18} hist2/2 {1: 271712, 2: 2447, 3: 18} sj equal True points 200 mismatch 0
+inst d 9 d2 9 #V 56 56 facets 19 19 hist {1: 241877, 2: 950} hist2/2 {1: 241877, 2: 950} sj equal True points 200 mismatch 0
+inst d 7 d2 7 #V 59 59 facets 21 21 hist {1: 149909, 2: 232} hist2/2 {1: 149909, 2: 232} sj equal True points 200 mismatch 0

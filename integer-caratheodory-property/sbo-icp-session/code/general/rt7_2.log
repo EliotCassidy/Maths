@@ -1,0 +1,13 @@
+0 T SBO dim 7 #V 85 facets 16 PY unsat SS - 89.2 
+1 coT SBO dim 6 #V 36 facets 18 PY unsat SS - 12.1 
+2 coT SBO dim 7 #V 105 facets 18 PY unsat SS - 151.2 
+3 T SBO dim 7 #V 112 facets 15 PY unsat SS - 139.4 
+4 coT SBO dim 6 #V 62 facets 13 PY unsat SS - 21.5 
+5 T SBO dim 6 #V 57 facets 15 PY unsat SS - 19.7 
+6 coT SBO dim 7 #V 38 facets 14 PY unsat SS - 18.2 
+7 T SBO dim 6 #V 48 facets 11 PY unsat SS - 10.7 
+9 T SBO dim 7 #V 120 facets 15 PY unsat SS - 146.4 
+12 coT SBO dim 7 #V 122 facets 16 PY unsat SS - 121.4 
+13 coT SBO dim 7 #V 108 facets 21 PY unsat SS - 128.4 
+14 coT SBO dim 6 #V 34 facets 13 PY unsat SS - 5.3 
+{('T', 'SBO', 'unsat', '-'): 5, ('coT', 'SBO', 'unsat', '-'): 7, 'lowdim': 3}

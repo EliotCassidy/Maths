@@ -1,0 +1,7 @@
+seed 114726470652761886 score 38.17 fails [5, 4, 21, 0, 0, 0] maxsim 3
+it 47 score 38.24 fails [6, 10, 10, 0, 0, 0] maxsim 3 mask 114726608091715358 n 31 7s
+it 103 score 38.37 fails [8, 11, 11, 0, 0, 0] maxsim 3 mask 114726608091715390 n 32 16s
+it 363 score 38.89 fails [7, 10, 8, 0, 0, 0] maxsim 3 mask 114726608091715382 n 31 54s
+it 389 score 39.14 fails [7, 27, 7, 0, 0, 0] maxsim 3 mask 114726573731977014 n 30 58s
+it 906 score 39.40 fails [13, 13, 8, 0, 0, 0] maxsim 3 mask 114726573731977046 n 30 133s
+BEST (39.40148485432969, 114726573731977046)

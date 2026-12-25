@@ -1,0 +1,10 @@
+LOW t=0 ratio=0.6364 (re 0.6136 near=27) n=11 r=7 dim=7 N=44 facets=19
+LOW t=1 ratio=0.4727 (re 0.4545 near=25) n=9 r=4 dim=8 N=55 facets=30
+LOW t=2 ratio=0.4643 (re 0.4643 near=26) n=9 r=4 dim=8 N=56 facets=29
+LOW t=4 ratio=0.3846 (re 0.3269 near=17) n=9 r=4 dim=8 N=52 facets=29
+LOW t=5 ratio=0.3654 (re 0.3269 near=17) n=9 r=4 dim=8 N=52 facets=29
+LOW t=8 ratio=0.1667 (re 0.1667 near=7) n=9 r=4 dim=7 N=42 facets=27
+LOW t=61 ratio=0.1628 (re 0.1628 near=7) n=9 r=4 dim=7 N=43 facets=27
+LOW t=66 ratio=0.1220 (re 0.1220 near=5) n=9 r=4 dim=7 N=41 facets=27
+LOW t=222 ratio=0.0732 (re 0.0732 near=3) n=9 r=4 dim=7 N=41 facets=28
+LOW t=1341 ratio=0.0682 (re 0.0682 near=3) n=9 r=4 dim=7 N=44 facets=27

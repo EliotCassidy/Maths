@@ -1,0 +1,16 @@
+BGHMW dim 5 verts 10 facets 27 faces 233 full joins 2850 index hist {1: 1720, 2: 1020, 3: 110} 50.6
+  menu PY saturated joins 80 uncovered-point query: sat witness(chart) [Fraction(-365, 666), Fraction(-821, 1332), Fraction(146, 333), Fraction(38, 111), Fraction(146, 333)] x=['301/666', '511/1332', '146/333', '38/111', '146/333']
+  menu SS saturated joins 650 uncovered-point query: sat witness(chart) [Fraction(-99, 196), Fraction(-501, 784), Fraction(307, 784), Fraction(291, 784), Fraction(93, 196)] x=['97/196', '283/784', '307/784', '291/784', '93/196']
+  menu W1 saturated joins 770 uncovered-point query: sat witness(chart) [Fraction(-173, 340), Fraction(-433, 765), Fraction(1189, 3060), Fraction(71, 180), Fraction(86, 255)] x=['167/340', '332/765', '1189/3060', '71/180', '86/255']
+  menu J saturated joins 1720 uncovered-point query: sat witness(chart) [Fraction(-25, 52), Fraction(-129, 208), Fraction(25, 52), Fraction(245, 624), Fraction(79, 208)] x=['27/52', '79/208', '25/52', '245/624', '79/208']
+tetra dim 3 verts 4 facets 4 faces 15 full joins 10 index hist {2: 10} 0.0
+  menu PY saturated joins 0 uncovered-point query: sat witness(chart) [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)] x=['1/2', '1/2', '1/2']
+  menu SS saturated joins 0 uncovered-point query: sat witness(chart) [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)] x=['1/2', '1/2', '1/2']
+  menu W1 saturated joins 0 uncovered-point query: sat witness(chart) [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)] x=['1/2', '1/2', '1/2']
+  menu J saturated joins 0 uncovered-point query: sat witness(chart) [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)] x=['1/2', '1/2', '1/2']
+odd-parity-5cube dim 5 verts 16 facets 26 faces 403 full joins 10336 index hist {1: 1200, 2: 9120, 4: 16} 173.7
+  menu PY saturated joins 80 uncovered-point query: sat witness(chart) [Fraction(25, 52), Fraction(27, 52), Fraction(27, 52), Fraction(25, 39), Fraction(-27, 52)] x=['25/52', '27/52', '27/52', '25/39', '25/52']
+  menu SS saturated joins 1040 uncovered-point query: sat witness(chart) [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(7, 16), Fraction(-1, 2)] x=['1/2', '1/2', '1/2', '7/16', '1/2']
+  menu J saturated joins 1200 uncovered-point query: sat witness(chart) [Fraction(27, 52), Fraction(1, 2), Fraction(6, 13), Fraction(29, 52), Fraction(-1, 2)] x=['27/52', '1/2', '6/13', '29/52', '1/2']
+
+[exited with code 0]

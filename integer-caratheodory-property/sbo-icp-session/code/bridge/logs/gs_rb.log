@@ -1,0 +1,6 @@
+rb:2025231 ['# faces 215', '# pairs good 3006 bad 488', '# indexhist 1:3006 2:444 3:44'] 3494 0.0
+rb:2025231 t= 1/2 unsat None goodpairs 3006 12.2
+rb:2025231 t= 1/3 unsat None goodpairs 3006 14.1
+rb:2025231 t= 2/5 unsat None goodpairs 3006 15.5
+rb:2025231 t= 3/7 unsat None goodpairs 3006 16.5
+rb:2025231 t= 1/4 unsat None goodpairs 3006 14.3

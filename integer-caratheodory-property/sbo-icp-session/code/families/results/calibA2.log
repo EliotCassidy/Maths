@@ -1,0 +1,6 @@
+ExA ('dir', 'nearfac', 'fcen', 'wk', 'inbad') points 2633 with a failing coordinate 129 max simultaneous 2
+ExA ('inbad',) points 2999 with a failing coordinate 296 max simultaneous 2
+ExB ('dir', 'nearfac', 'fcen', 'wk', 'inbad') points 2758 with a failing coordinate 32 max simultaneous 2
+ExB ('inbad',) points 2999 with a failing coordinate 48 max simultaneous 2
+ExD ('dir', 'nearfac', 'fcen', 'wk', 'inbad') points 2649 with a failing coordinate 0 max simultaneous 0
+ExD ('inbad',) points 3000 with a failing coordinate 1 max simultaneous 1
