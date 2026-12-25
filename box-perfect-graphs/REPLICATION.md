@@ -1,6 +1,11 @@
 # Reproducing the enumerations
 
-Work in a fresh copy of the archived project. Some original scripts write into
+For the two preprints use the [standalone verification bundle](replication/box-perfect-replication.zip)
+and its [instructions and search proof](replication/README.md). It contains
+the pinned Python dependency, a SHA-256 manifest and the MIT licence for
+original code. The exact checks below supersede the historical searches.
+
+For the original exploratory programs, work in a fresh copy of the archived project. Some original scripts write into
 `data/`, cache intermediate levels, or resume a previous search. Keep the
 distributed files for comparison. The census labels depend on the version of
 nauty. Regenerate all lower levels with the same version if labels differ.
@@ -14,6 +19,7 @@ sh audit/check.sh
 sh audit/second/check.sh
 python3 code/audit/pools.py
 python3 code/audit/chordal.py
+python3 code/audit/census.py
 ```
 
 The first command regenerates the doubly ordered matrices through order
@@ -43,7 +49,18 @@ traces of the enlarged clique family. The [counts](audit/chordal.log)
 include all regenerated parent classes and agree with the archived
 obstructions at orders nine and ten.
 
-## Generators
+The last command additionally requires nauty 2.9.3. It regenerated all
+minimal obstructions among perfect graphs through order nine and K₄-free
+perfect graphs through order ten. The [counts](audit/census.log) agree
+up to isomorphism with the stored lists. The new search took 145.2 seconds
+locally with Python 3.13.3 and NetworkX 3.7. These timings are indicative.
+The original nauty version is unknown.
+
+## Historical generators
+
+An archived research environment contained NetworkX 3.7, NumPy 2.5.5,
+SciPy 1.18.1, SymPy 1.14.0, mpmath 1.3.0, python-sat 1.9.dev27 and six
+1.17.0. The precise versions used in each early run were not recorded.
 
 For the original programs change to `code/`. Install NumPy, SymPy, SciPy,
 NetworkX and python-sat. Put nauty's `geng` and `labelg` on PATH under

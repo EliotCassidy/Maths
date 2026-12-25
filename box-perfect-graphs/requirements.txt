@@ -1,0 +1,2 @@
+# Verification bundle, Python 3.13.3. See REPLICATION.md for nauty.
+networkx==3.7
