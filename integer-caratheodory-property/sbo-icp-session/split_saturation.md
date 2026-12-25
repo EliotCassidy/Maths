@@ -539,6 +539,8 @@ My first run reported spurious failures. Their cause was a non-linear LP perturb
 
 ## SS-conn agent: reduction to Conjecture V, and the anatomy of bad vertices (ssconn_REPORT.md)
 
+> **Correction (vconj report):** Conjecture V is **false** for SBO pairs, and even for a transversal × partition pair, where a WUC is a theorem. Theorem V stays true as an implication, but it cannot settle GR Question 1. See the last section.
+
 The agent did not prove SS-conn for several caps and found no counterexample. It proved a cleaner reduction instead.
 
 **Lemma G (proved; I checked it).** Let Q ⊆ P be 0/1 polytopes. A vertex of D^P_e(p) that lies in D^Q_e(p) is a vertex of D^Q_e(p), and index 1 for P implies index 1 for Q.
@@ -572,4 +574,36 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 - **Conjecture V** was witnessed at all 216 points. Bad (index-2) vertices do occur (62), and none is a matroid split vertex.
 - **Control** (M(K₄) × opposite-edge pairs, centroid): all 60 vertices have index 2 and Conjecture V is not witnessed, as predicted.
 
-**Open:** Conjecture V (or AV-closed, or 2C) for SBO pairs. The general conjecture remains open.
+**Status since then:** 2C is proved and V is refuted (next section). AV-closed for sparse paving SBO M1 is open. The general conjecture remains open.
+
+## V agent: Conjecture V refuted, 2C proved, and gammoid covers (vconj_REPORT.md)
+
+**Theorem 2C (proved; I checked every step).** Let N be any matroid, H and K bases with |H∩K| ≤ r−2, p ∈ conv(B(N)∖{H,K}), and e ∈ H∖K with 0 < p_e < 1. Then D^P_e(p) has a vertex satisfying both caps.
+- *Proof idea.* Project D^P to (q0(K), q1(H)). If no vertex satisfies both caps, two neighbouring vertices of the lower-left chain violate one cap each, and both minimise some αx+βy with α, β > 0.
+- At their midpoint, H occurs in q1 and K occurs in q0. One symmetric exchange between H and K, using h ∈ H∖K with h ≠ e, lowers both terms. That is a contradiction.
+- **Consequence:** every face of conv(B(N)∖{H,K}) has a WUC, hence affine ICP, for **every** matroid N. This extends Theorem SC from one cap to two.
+
+**Also proved (checked):** Prop. BL (when two caps on the same side can block an element) and Lemma D (a dominance rule for any number of caps).
+
+**Theorem GC (proved, given GR Theorem 11 / TU-WUC; checked).** Call M *gammoid-covered* (GC) if B(M) is a union of polytopes B(G) with G a gammoid and bases(G) ⊆ bases(M). If M1 and M2 are both GC, every face of B(M1) ∩ B(M2) has a WUC, hence affine ICP.
+- GC is preserved by minors, duals and direct sums.
+- **The Vámos matroid V8 is GC**, by a hand proof with two gammoids. So every pair built from V8, its minors and dual, gammoids and direct sums is settled.
+- Computer certificates cover 24 loopless one-element extensions of V8 (12 of them not sparse paving) and 40 random sparse paving matroids. I read the agent's verifier and re-ran it on V8 and all the extension certificates: every cover was confirmed and every half-cover control failed. I did not re-run it on the 40 random ones.
+- **Not every SBO matroid is GC.** AG(2,3) is strictly SBO (my check) and not GC (Theorem A in the README).
+
+**Consequence for earlier evidence.** The V8-type pairs used as non-gammoid test cases are mostly GC pairs, so they were easier than they looked. The 0-failure counts on them say little about the real core: **pairs containing an SBO matroid that is not GC**.
+
+**Conjecture V is false (exact).** Two failing instances, both with M2 = six pairs {i, i+6}, n = 12, dimension 6:
+- `code/vconj/vfail1.txt`: M1 strictly SBO, 359 bases, 19 common bases. Whether M1 is a gammoid is unknown.
+- `code/vconj/vfail2.txt`: M1 transversal, 366 bases, 24 common bases.
+
+**My independent check** (`code/verify_ssproof/vconj_check.py`). It lists all full-dimensional simplices of common bases containing p. Splitting them at e gives every vertex of D^Q_e(p), and I test each with exactly tight rank inequalities.
+- At both points, for every e, none of the resulting points is a vertex of either matroid split polytope. **V fails.**
+- p nevertheless lies in 154 of 326 (vfail1) and 230 of 386 (vfail2) simplices that are saturated. So WUC and ICP are **not** threatened there.
+- M1 of vfail1 is strictly SBO, and M1 of vfail2 is the stated transversal matroid.
+- Controls: V holds for U(3,6) × pairs and at random points of the same two pairs, and fails for M(K₄) × pairs.
+
+**Open:**
+- Lemma SS, WUC and ICP for pairs containing a non-GC SBO matroid, starting with AG(2,3).
+- Three or more caps. Conjecture 3C says that with at most 3 caps and any N, every fractional e has an index-1 split vertex; it has only sampled evidence.
+- The general conjecture.

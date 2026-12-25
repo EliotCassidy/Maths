@@ -154,6 +154,8 @@ Still open: several caps on both sides (SS-conn), and pairs where neither matroi
 
 ## Update: reduction of the whole conjecture to Conjecture V (SS-conn report)
 
+> **Correction (vconj report):** Conjecture V is **false** for SBO pairs, and even for a transversal × partition pair, where a WUC is a theorem. Theorem V stays true as an implication, but it cannot settle GR Question 1. See the next update.
+
 `subagents/ssconn_REPORT.md` proves **Theorem V** (I checked it line by line):
 - **Statement.** For any matroid pair, Conjecture V implies a WUC on every face, hence affine ICP.
 - **Conjecture V.** At every point of every face, for some element e, one of the two matroid split polytopes has a vertex inside the other.
@@ -166,3 +168,13 @@ The report also gives a 3-line proof of Theorem SC and an exact index formula fo
 - **My own check:** 216 points and 17,280 vertices on Vámos pairs, with 0 failures, plus a control that fails as predicted.
 
 SS-conn with several caps is not proved, and no counterexample was found. The general conjecture remains open.
+
+## Update: Conjecture V is false; two caps and all Vámos pairs are settled (V report)
+
+`subagents/vconj_REPORT.md`; I checked the proofs line by line and the counterexamples with my own exact code.
+- **Conjecture V is false**, even for a transversal × partition pair, so it cannot prove the main conjecture. ICP is not threatened at either failing point: both lie in many unimodular simplices.
+- **Theorem 2C:** for any matroid N and bases H, K with |H∩K| ≤ r−2, conv(B(N)∖{H,K}) has a WUC on every face, hence affine ICP.
+- **Theorem GC:** if both base polytopes are unions of gammoid base polytopes, the pair has affine ICP. The Vámos matroid has this property, so all pairs built from Vámos matroids and gammoids are settled.
+- **The core is now smaller and harder:** pairs containing an SBO matroid that is *not* gammoid-covered, such as AG(2,3). Earlier zero-failure counts on Vámos-type pairs say little about it.
+
+The general conjecture remains open, and no counterexample was found.

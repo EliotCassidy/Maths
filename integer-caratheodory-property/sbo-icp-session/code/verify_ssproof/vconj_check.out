@@ -1,0 +1,22 @@
+vfail2 M1 = stated transversal matroid: True
+U(3,6) x pairs sbo_strict=True sbo_part=True: |Q|=8 subsets=70 simplices containing p=50 (saturated: 48); e:(pts,V1,V2)={0: (5, 4, 4), 1: (5, 4, 4), 2: (5, 4, 4)}; V HOLDS
+M(K4) x pairs, centroid sbo_strict=False sbo_part=False: |Q|=4 subsets=1 simplices containing p=1 (saturated: 0); e:(pts,V1,V2)={0: (1, 0, 0), 1: (1, 0, 0), 2: (1, 0, 0)}; V FAILS
+AG(2,3): bases 72 matroid True strictly SBO True
+vfail1.txt e=3 p=claimed: |Q|=19 subsets=50388 simplices containing p=326 (saturated: 154); e:(pts,V1,V2)={3: (154, 0, 0)}; V FAILS
+vfail1.txt e=4 p=claimed: |Q|=19 subsets=50388 simplices containing p=326 (saturated: 154); e:(pts,V1,V2)={4: (177, 0, 0)}; V FAILS
+vfail1.txt e=5 p=claimed: |Q|=19 subsets=50388 simplices containing p=326 (saturated: 154); e:(pts,V1,V2)={5: (178, 0, 0)}; V FAILS
+vfail1.txt e=0 p=claimed: |Q|=19 subsets=50388 simplices containing p=326 (saturated: 154); e:(pts,V1,V2)={0: (202, 0, 0)}; V FAILS
+vfail1.txt e=2 p=claimed: |Q|=19 subsets=50388 simplices containing p=326 (saturated: 154); e:(pts,V1,V2)={2: (188, 0, 0)}; V FAILS
+vfail1.txt e=1 p=claimed: |Q|=19 subsets=50388 simplices containing p=326 (saturated: 154); e:(pts,V1,V2)={1: (207, 0, 0)}; V FAILS
+vfail2.txt e=0 p=claimed: |Q|=24 subsets=346104 simplices containing p=386 (saturated: 230); e:(pts,V1,V2)={0: (98, 0, 0)}; V FAILS
+vfail2.txt e=1 p=claimed: |Q|=24 subsets=346104 simplices containing p=386 (saturated: 230); e:(pts,V1,V2)={1: (148, 0, 0)}; V FAILS
+vfail2.txt e=3 p=claimed: |Q|=24 subsets=346104 simplices containing p=386 (saturated: 230); e:(pts,V1,V2)={3: (194, 0, 0)}; V FAILS
+vfail2.txt e=2 p=claimed: |Q|=24 subsets=346104 simplices containing p=386 (saturated: 230); e:(pts,V1,V2)={2: (236, 0, 0)}; V FAILS
+vfail2.txt e=4 p=claimed: |Q|=24 subsets=346104 simplices containing p=386 (saturated: 230); e:(pts,V1,V2)={4: (221, 0, 0)}; V FAILS
+vfail2.txt e=5 p=claimed: |Q|=24 subsets=346104 simplices containing p=386 (saturated: 230); e:(pts,V1,V2)={5: (210, 0, 0)}; V FAILS
+vfail1.txt e=0 p=random: |Q|=19 subsets=50388 simplices containing p=936 (saturated: 519); e:(pts,V1,V2)={0: (370, 5, 2)}; V HOLDS
+vfail1.txt e=1 p=random: |Q|=19 subsets=50388 simplices containing p=936 (saturated: 519); e:(pts,V1,V2)={1: (462, 9, 6)}; V HOLDS
+vfail2.txt e=0 p=random: |Q|=24 subsets=346104 simplices containing p=9000 (saturated: 5706); e:(pts,V1,V2)={0: (349, 4, 4)}; V HOLDS
+vfail2.txt e=1 p=random: |Q|=24 subsets=346104 simplices containing p=9000 (saturated: 5706); e:(pts,V1,V2)={1: (2757, 24, 6)}; V HOLDS
+vfail1 M1 strictly SBO: True
+timeout 400 $PY vconj_check.py  44.04s user 0.49s system 227% cpu 19.532 total
