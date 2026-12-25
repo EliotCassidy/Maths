@@ -1,0 +1,2 @@
+seed 567726777525401727 score 14.59 fails [0, 0, 0, 0, 1, 0] maxsim 1
+it 2 score 17.60 fails [0, 0, 0, 0, 0, 0] maxsim 0 mask 567656958537037951 n 36 3s

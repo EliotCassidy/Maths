@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/818939804822/scratchpad/w11/nbsub.py", line 5, in <module>
+    sizes=list(map(int,sys.argv[1].split(','))); rng=random.Random(int(sys.argv[2])); ncodes=int(sys.argv[3]); m=len(sizes)
+ValueError: invalid literal for int() with base 10: '2 small'

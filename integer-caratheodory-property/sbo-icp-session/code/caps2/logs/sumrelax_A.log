@@ -1,0 +1,66 @@
+[(4, 2), (2, 1), (2, 1)] typeconfigs 8 labelled 36 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (3, 1), (2, 1)] typeconfigs 45 labelled 264 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (3, 1), (3, 1), (2, 1)] typeconfigs 731 labelled 17080 full-feasible 0 sum-relax-feasible 0 time 3
+[(4, 2), (4, 1), (3, 1)] typeconfigs 190 labelled 6240 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (4, 2), (2, 1)] typeconfigs 61 labelled 1127 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (4, 2), (4, 1)] typeconfigs 223 labelled 22173 full-feasible 0 sum-relax-feasible 0 time 1
+[(5, 1), (4, 2), (3, 1)] typeconfigs 190 labelled 14760 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 2), (3, 1), (2, 1)] typeconfigs 204 labelled 3648 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 2), (4, 1), (2, 1)] typeconfigs 251 labelled 11844 full-feasible 0 sum-relax-feasible 0 time 1
+[(5, 2), (4, 2), (2, 1)] typeconfigs 463 labelled 13269 full-feasible 0 sum-relax-feasible 0 time 2
+[(5, 2), (5, 2)] typeconfigs 105 labelled 15912 full-feasible 0 sum-relax-feasible 0 time 0
+[(6, 2), (2, 1), (2, 1)] typeconfigs 77 labelled 3426 full-feasible 0 sum-relax-feasible 0 time 0
+[(6, 2), (3, 1), (3, 1)] typeconfigs 678 labelled 137520 full-feasible 0 sum-relax-feasible 0 time 3
+[(6, 2), (4, 2), (2, 1)] typeconfigs 831 labelled 73188 full-feasible 0 sum-relax-feasible 0 time 4
+[(6, 3), (2, 1), (2, 1)] typeconfigs 54 labelled 1395 full-feasible 0 sum-relax-feasible 0 time 0
+[(6, 3), (3, 1), (3, 1)] typeconfigs 421 labelled 50296 full-feasible 0 sum-relax-feasible 0 time 2
+[(6, 3), (4, 2), (2, 1)] typeconfigs 502 labelled 25845 full-feasible 0 sum-relax-feasible 0 time 2
+[(6, 3), (6, 3)] typeconfigs 146 labelled 75845 full-feasible 0 sum-relax-feasible 0 time 0
+[(7, 2), (4, 2)] typeconfigs 119 labelled 32050 full-feasible 0 sum-relax-feasible 0 time 0
+[(7, 3), (3, 1), (2, 1)] typeconfigs 1173 labelled 140696 full-feasible 0 sum-relax-feasible 0 time 5
+[(8, 2), (2, 1), (2, 1)] typeconfigs 100 labelled 43380 full-feasible 0 sum-relax-feasible 0 time 0
+[(8, 3), (4, 2)] typeconfigs 681 labelled 476620 full-feasible 0 sum-relax-feasible 0 time 3
+[(4, 2), (2, 1), (2, 1), (2, 1)] typeconfigs 44 labelled 475 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (3, 1), (2, 1), (2, 1)] typeconfigs 278 labelled 2912 full-feasible 0 sum-relax-feasible 0 time 1
+[(4, 2), (4, 1), (2, 1)] typeconfigs 57 labelled 900 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (4, 1), (4, 1)] typeconfigs 128 labelled 20484 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (4, 2), (2, 1), (2, 1)] typeconfigs 280 labelled 8837 full-feasible 0 sum-relax-feasible 0 time 1
+[(4, 2), (4, 2), (4, 2)] typeconfigs 133 labelled 21657 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 2), (2, 1), (2, 1)] typeconfigs 39 labelled 540 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 2), (3, 1), (2, 1), (2, 1)] typeconfigs 1056 labelled 32088 full-feasible 0 sum-relax-feasible 0 time 5
+[(5, 2), (4, 1), (3, 1)] typeconfigs 799 labelled 76248 full-feasible 0 sum-relax-feasible 0 time 4
+[(5, 2), (4, 2), (3, 1)] typeconfigs 1334 labelled 78432 full-feasible 0 sum-relax-feasible 0 time 6
+[(5, 2), (5, 2), (2, 1)] typeconfigs 894 labelled 145503 full-feasible 0 sum-relax-feasible 0 time 4
+[(6, 2), (2, 1), (2, 1), (2, 1)] typeconfigs 307 labelled 30372 full-feasible 0 sum-relax-feasible 0 time 1
+[(6, 2), (4, 1), (2, 1)] typeconfigs 486 labelled 69894 full-feasible 0 sum-relax-feasible 0 time 2
+[(6, 2), (5, 2)] typeconfigs 408 labelled 98514 full-feasible 0 sum-relax-feasible 0 time 1
+[(6, 3), (2, 1), (2, 1), (2, 1)] typeconfigs 188 labelled 10721 full-feasible 0 sum-relax-feasible 0 time 0
+[(6, 3), (4, 1), (2, 1)] typeconfigs 317 labelled 26337 full-feasible 0 sum-relax-feasible 0 time 1
+[(6, 3), (5, 2)] typeconfigs 268 labelled 38637 full-feasible 0 sum-relax-feasible 0 time 1
+[(7, 2), (2, 1), (2, 1)] typeconfigs 95 labelled 13950 full-feasible 0 sum-relax-feasible 0 time 0
+[(7, 2), (5, 2)] typeconfigs 500 labelled 396510 full-feasible 0 sum-relax-feasible 0 time 2
+[(7, 3), (4, 2)] typeconfigs 310 labelled 58708 full-feasible 0 sum-relax-feasible 0 time 1
+[(8, 2), (4, 2)] typeconfigs 126 labelled 102900 full-feasible 0 sum-relax-feasible 0 time 0
+[(8, 4), (2, 1), (2, 1)] typeconfigs 199 labelled 34505 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (2, 1), (2, 1), (2, 1), (2, 1)] typeconfigs 131 labelled 3681 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (3, 1), (3, 1)] typeconfigs 85 labelled 1876 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (4, 1), (2, 1), (2, 1)] typeconfigs 330 labelled 8985 full-feasible 0 sum-relax-feasible 0 time 1
+[(4, 2), (4, 2)] typeconfigs 5 labelled 64 full-feasible 0 sum-relax-feasible 0 time 0
+[(4, 2), (4, 2), (3, 1)] typeconfigs 187 labelled 7096 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 1), (4, 2), (2, 1)] typeconfigs 57 labelled 2160 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 2), (2, 1), (2, 1), (2, 1)] typeconfigs 174 labelled 5553 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 2), (3, 1), (3, 1)] typeconfigs 364 labelled 23916 full-feasible 0 sum-relax-feasible 0 time 1
+[(5, 2), (4, 2)] typeconfigs 47 labelled 1104 full-feasible 0 sum-relax-feasible 0 time 0
+[(5, 2), (5, 1), (2, 1)] typeconfigs 251 labelled 27648 full-feasible 0 sum-relax-feasible 0 time 1
+[(6, 1), (4, 2), (2, 1)] typeconfigs 57 labelled 4260 full-feasible 0 sum-relax-feasible 0 time 0
+[(6, 2), (3, 1), (2, 1)] typeconfigs 400 labelled 22044 full-feasible 0 sum-relax-feasible 0 time 1
+[(6, 2), (4, 2)] typeconfigs 95 labelled 7518 full-feasible 0 sum-relax-feasible 0 time 0
+[(6, 2), (6, 2)] typeconfigs 386 labelled 578304 full-feasible 0 sum-relax-feasible 0 time 1
+[(6, 3), (3, 1), (2, 1)] typeconfigs 267 labelled 8528 full-feasible 0 sum-relax-feasible 0 time 1
+[(6, 3), (4, 2)] typeconfigs 68 labelled 3247 full-feasible 0 sum-relax-feasible 0 time 0
+[(6, 3), (6, 2)] typeconfigs 479 labelled 214692 full-feasible 0 sum-relax-feasible 0 time 2
+[(7, 2), (3, 1), (2, 1)] typeconfigs 491 labelled 87300 full-feasible 0 sum-relax-feasible 0 time 2
+[(7, 3), (2, 1), (2, 1)] typeconfigs 248 labelled 24300 full-feasible 0 sum-relax-feasible 0 time 1
+[(7, 3), (5, 2)] typeconfigs 1167 labelled 642492 full-feasible 0 sum-relax-feasible 0 time 5
+[(8, 3), (2, 1), (2, 1)] typeconfigs 541 labelled 194220 full-feasible 0 sum-relax-feasible 0 time 2
+[(8, 4), (4, 2)] typeconfigs 249 labelled 84513 full-feasible 0 sum-relax-feasible 0 time 1

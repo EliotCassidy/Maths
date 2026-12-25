@@ -1,0 +1,5 @@
+progress tr 35638 tested 2400 hist {'trivial': 2223, 0: 177} 611
+progress tr 53183 tested 3550 hist {'trivial': 3295, 0: 255} 883
+progress tr 89286 tested 5950 hist {'trivial': 5516, 0: 434} 1440
+progress tr 92399 tested 6150 hist {'trivial': 5699, 0: 451} 1484
+DONE tested 6675 hist {'trivial': 6180, 0: 494, 1: 1}

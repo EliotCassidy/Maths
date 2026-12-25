@@ -1,0 +1,25 @@
+cf_11.txt:22 dim 6 faces of dim >= 5 : 23
+ face dim 6 verts 27 SS: unsat PY: sat 
+ face dim 5 verts 15 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 16 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 11 SS: unsat PY: unsat 
+ face dim 5 verts 9 SS: unsat PY: unsat 
+ face dim 5 verts 16 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 11 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 15 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 11 SS: unsat PY: unsat 
+ face dim 5 verts 11 SS: unsat PY: unsat 
+ face dim 5 verts 15 SS: unsat PY: unsat 
+ face dim 5 verts 12 SS: unsat PY: unsat 
+ face dim 5 verts 11 SS: unsat PY: unsat 
+ face dim 5 verts 16 SS: unsat PY: unsat 
+ face dim 5 verts 15 SS: unsat PY: unsat 
+ face dim 5 verts 11 SS: unsat PY: unsat 
+cf_11.txt:22 faces failing SS: 0

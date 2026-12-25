@@ -1,0 +1,18 @@
+LOW t=0 ratio=0.8800 (re 0.8400 near=21) n=11 r=4 dim=6 N=25 facets=15
+LOW t=0 ratio=0.8519 (re 0.8519 near=23) n=10 r=4 dim=8 N=27 facets=16
+LOW t=0 ratio=0.8095 (re 0.8095 near=17) n=10 r=4 dim=7 N=21 facets=15
+LOW t=1 ratio=0.6723 (re 0.4874 near=58) n=12 r=5 dim=9 N=119 facets=26
+LOW t=2 ratio=0.5833 (re 0.5083 near=61) n=12 r=5 dim=9 N=120 facets=25
+LOW t=3 ratio=0.5806 (re 0.5484 near=34) n=12 r=8 dim=8 N=62 facets=25
+LOW t=3 ratio=0.5484 (re 0.5484 near=17) n=12 r=8 dim=7 N=31 facets=23
+LOW t=3 ratio=0.4762 (re 0.4286 near=9) n=12 r=8 dim=6 N=21 facets=21
+LOW t=5 ratio=0.3929 (re 0.3929 near=11) n=11 r=5 dim=6 N=28 facets=21
+LOW t=9 ratio=0.3357 (re 0.3357 near=47) n=11 r=6 dim=9 N=140 facets=31
+LOW t=14 ratio=0.3037 (re 0.2259 near=61) n=11 r=6 dim=10 N=270 facets=37
+LOW t=19 ratio=0.2768 (re 0.2325 near=63) n=11 r=6 dim=10 N=271 facets=36
+LOW t=27 ratio=0.2340 (re 0.2340 near=11) n=12 r=6 dim=7 N=47 facets=26
+LOW t=63 ratio=0.2105 (re 0.2105 near=12) n=12 r=8 dim=7 N=57 facets=23
+LOW t=123 ratio=0.2075 (re 0.2075 near=11) n=10 r=5 dim=7 N=53 facets=25
+LOW t=206 ratio=0.1522 (re 0.1522 near=7) n=11 r=5 dim=7 N=46 facets=27
+LOW t=376 ratio=0.1154 (re 0.1154 near=3) n=11 r=7 dim=6 N=26 facets=21
+seed 16 evals 41412 glob 0.1154

@@ -1,0 +1,8 @@
+n=9 r=3 hyps=[240, 295, 26] blocks=[48, 328, 135] caps=[1, 1, 1] dim 6 verts 18 facets 12 {'PY': ('unsat', 78), 'SS': ('unsat', 1468)} {} 24.2s
+n=9 r=3 hyps=[360, 150] blocks=[266, 165, 80] caps=[1, 1, 1] dim 6 verts 20 facets 11 {'PY': ('unsat', 80), 'SS': ('unsat', 1561)} {} 24.9s
+n=9 r=3 hyps=[37, 168, 145] blocks=[9, 132, 370] caps=[1, 1, 1] dim 6 verts 17 facets 12 {'PY': ('unsat', 72), 'SS': ('unsat', 952)} {} 14.7s
+n=9 r=5 hyps=[215, 295, 490] blocks=[9, 226, 276] caps=[1, 3, 1] dim 6 verts 18 facets 10 {'PY': ('unsat', 59), 'SS': ('unsat', 798)} {} 8.4s
+n=9 r=3 hyps=[81, 276, 134, 224, 152, 35, 13] blocks=[273, 68, 170] caps=[1, 1, 1] dim 6 verts 23 facets 10 {'PY': ('unsat', 80), 'SS': ('unsat', 1286)} {} 12.7s
+n=9 r=3 hyps=[457, 22] blocks=[33, 406, 72] caps=[1, 1, 1] dim 6 verts 16 facets 9 {'PY': ('unsat', 44), 'SS': ('unsat', 496)} {} 4.1s
+n=9 r=3 hyps=[88, 164, 271] blocks=[258, 52, 201] caps=[1, 1, 1] dim 6 verts 20 facets 10 {'PY': ('unsat', 68), 'SS': ('unsat', 1152)} {} 9.5s
+n=9 r=4 hyps=[378, 201, 85] blocks=[129, 112, 270] caps=[1, 2, 1] dim 6 verts 23 facets 10 {'PY': ('unsat', 80), 'SS': ('unsat', 1286)} {} 12.8s

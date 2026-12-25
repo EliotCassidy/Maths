@@ -1,0 +1,9 @@
+{'inst': 1, 'pts': 39, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+{'inst': 2, 'pts': 79, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+{'inst': 3, 'pts': 119, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+{'inst': 4, 'pts': 158, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+{'inst': 5, 'pts': 198, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+{'inst': 6, 'pts': 237, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+{'inst': 7, 'pts': 277, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+{'inst': 8, 'pts': 316, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}
+FINAL {'inst': 8, 'pts': 316, 'st_mismatch': 0, 'py_mismatch': 0, 'r2_mismatch': 0}

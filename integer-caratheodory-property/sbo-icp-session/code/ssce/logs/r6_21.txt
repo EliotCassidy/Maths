@@ -1,0 +1,11 @@
+progress tr 3680 tested 250 hist {'trivial': 230, 0: 20} 76
+progress tr 27137 tested 1900 hist {'trivial': 1763, 0: 137} 496
+progress tr 29686 tested 2050 hist {'trivial': 1897, 0: 152, 1: 1} 537
+progress tr 61400 tested 4250 hist {'trivial': 3945, 0: 304, 1: 1} 1057
+progress tr 63659 tested 4400 hist {'trivial': 4084, 0: 315, 1: 1} 1092
+progress tr 74558 tested 5150 hist {'trivial': 4772, 0: 377, 1: 1} 1271
+progress tr 81673 tested 5650 hist {'trivial': 5233, 0: 416, 1: 1} 1383
+progress tr 85561 tested 5900 hist {'trivial': 5464, 0: 435, 1: 1} 1441
+progress tr 88840 tested 6100 hist {'trivial': 5651, 0: 448, 1: 1} 1481
+progress tr 89486 tested 6150 hist {'trivial': 5694, 0: 455, 1: 1} 1495
+DONE tested 6861 hist {'trivial': 6354, 0: 506, 1: 1}

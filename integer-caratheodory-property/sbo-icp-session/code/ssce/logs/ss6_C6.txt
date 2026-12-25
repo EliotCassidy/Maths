@@ -1,0 +1,31 @@
+orbits 14 p0 ['0', '0', '0', '0', '0', '0'] dir ['1', '1', '1', '1', '1', '1']
+progress 348 100 best 0 40
+progress 671 200 best 0 88
+progress 1819 300 best 0 162
+progress 2275 400 best 0 224
+progress 2752 500 best 0 282
+progress 3524 600 best 0 378
+progress 3822 700 best 0 476
+progress 4436 800 best 0 586
+progress 5455 900 best 3 777
+progress 5739 1000 best 3 904
+progress 6043 1100 best 3 1029
+progress 6567 1200 best 3 1127
+progress 7424 1300 best 3 1256
+progress 7743 1400 best 3 1352
+progress 8030 1500 best 3 1457
+progress 8571 1600 best 3 1561
+progress 9931 1700 best 3 1789
+progress 10795 1800 best 3 1931
+progress 12515 1900 best 3 2129
+progress 13214 2000 best 3 2267
+progress 13647 2100 best 3 2423
+progress 13931 2200 best 3 2538
+progress 14235 2300 best 3 2662
+progress 14679 2400 best 3 2775
+progress 15223 2500 best 3 2901
+progress 15547 2600 best 3 2994
+progress 15860 2700 best 3 3079
+progress 16123 2800 best 3 3164
+progress 16380 2900 best 3 3236
+tested 2903 best maxsim 3 time 3237

@@ -1,0 +1,32 @@
+ExampleA M1 strict SBO: SBO
+ExampleA dim 4 verts 8 facets 11 faces 69 full joins 214 index hist {1: 178, 2: 36} 2.4
+  menu PY saturated joins 34 uncovered-point query: unsat 
+  menu SS saturated joins 96 uncovered-point query: unsat 
+  menu J saturated joins 178 uncovered-point query: unsat 
+ExampleA Rc1 non-constant coords 4 failing (e,side): [(0, 0)]
+   witness (0, 0, ['13/28', '13/28', '15/28', '15/28'])
+ExampleA Rc2 non-constant coords 4 failing (e,side): [(0, 0), (0, 1)]
+   witness (0, 0, ['13/28', '15/28', '15/28', '17/28'])
+   witness (0, 1, ['1/2', '7/16', '1/2', '5/8'])
+ExampleB M1 strict SBO: SBO
+ExampleB dim 4 verts 11 facets 13 faces 99 full joins 601 index hist {1: 476, 2: 120, 3: 5} 7.6
+  menu PY saturated joins 62 uncovered-point query: unsat 
+  menu SS saturated joins 332 uncovered-point query: unsat 
+  menu J saturated joins 476 uncovered-point query: unsat 
+ExampleB Rc1 non-constant coords 4 failing (e,side): [(0, 0), (1, 0), (2, 0), (3, 0)]
+   witness (0, 0, ['13/28', '15/28', '15/28', '15/28'])
+   witness (1, 0, ['15/28', '13/28', '15/28', '15/28'])
+   witness (2, 0, ['15/28', '15/28', '13/28', '15/28'])
+ExampleB Rc2 non-constant coords 4 failing (e,side): [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]
+   witness (0, 0, ['21/44', '23/44', '61/88', '61/88'])
+   witness (0, 1, ['1/2', '5/8', '5/8', '5/8'])
+   witness (1, 0, ['17/32', '1/2', '23/32', '23/32'])
+omega-witness K m=5 dim 5 verts 25 facets 17 faces 365 full joins 9138 index hist {1: 7247, 2: 1708, 3: 178, 4: 5} 185.4
+  menu PY saturated joins 177 uncovered-point query: unsat 
+  menu SS saturated joins 5663 uncovered-point query: unsat 
+  menu J saturated joins 7247 uncovered-point query: unsat 
+omega-witness K m=5 Rc1 non-constant coords 5 failing (e,side): []
+omega-witness K m=5 Rc2 non-constant coords 5 failing (e,side): [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1), (4, 0), (4, 1)]
+   witness (0, 0, ['1/2', '7/24', '7/24', '1/48', '13/24'])
+   witness (0, 1, ['41/70', '29/70', '41/105', '1/42', '41/70'])
+   witness (1, 0, ['3/46', '2/23', '3/46', '1/92', '43/46'])

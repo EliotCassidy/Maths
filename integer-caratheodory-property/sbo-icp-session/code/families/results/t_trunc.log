@@ -1,0 +1,7 @@
+known n 10 r 4 SBO trunc [(2, 'SBO'), (3, 'SBO')]
+known n 10 r 4 SBO trunc [(2, 'SBO'), (3, 'SBO')]
+known n 9 r 5 SBO trunc [(2, 'SBO'), (3, 'SBO'), (4, 'SBO')]
+known n 9 r 5 SBO trunc [(2, 'SBO'), (3, 'SBO'), (4, 'SBO')]
+known n 9 r 4 SBO trunc [(2, 'SBO'), (3, 'SBO')]
+known n 9 r 4 SBO trunc [(2, 'SBO'), (3, 'SBO')]
+{'SBO': 60}

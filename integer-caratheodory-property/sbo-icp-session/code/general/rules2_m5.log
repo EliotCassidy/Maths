@@ -1,0 +1,9 @@
+pav m=5 #X=4 dim 5 verts 28 facets 14 {'R2': {'unsat': 14}, 'R2s': {'unsat': 14}}
+pav m=5 #X=4 dim 5 verts 26 facets 14 {'R2': {'unsat': 14}, 'R2s': {'unsat': 14}}
+pav m=5 #X=9 dim 5 verts 23 facets 19 {'R2': {'unsat': 19}, 'R2s': {'unsat': 19}}
+pav m=5 #X=6 dim 5 verts 26 facets 16 {'R2': {'unsat': 16}, 'R2s': {'unsat': 16}}
+pav m=5 #X=4 dim 5 verts 24 facets 14 {'R2': {'unsat': 14}, 'R2s': {'unsat': 14}}
+pav m=5 #X=4 dim 5 verts 28 facets 14 {'R2': {'unsat': 14}, 'R2s': {'unsat': 14}}
+pav m=5 #X=5 dim 5 verts 25 facets 15 {'R2': {'unsat': 15}, 'R2s': {'unsat': 15}}
+pav m=5 #X=6 dim 5 verts 26 facets 16 {'R2': {'unsat': 16}, 'R2s': {'unsat': 16}}
+pav m=5 #X=5 dim 5 verts 26 facets 15 {'R2': {'unsat': 15}, 'R2s': {'unsat': 15}}

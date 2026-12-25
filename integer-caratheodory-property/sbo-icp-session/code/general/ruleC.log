@@ -1,0 +1,13 @@
+cf_15.txt:16 Rc1 non-constant coords 9 failing (e,side): []
+cf_15.txt:16 Rc2 non-constant coords 9 failing (e,side): [(3, 0), (3, 1), (8, 0), (8, 1)]
+   witness (3, 0, ['1/2', '73/104', '23/104', '1/2', '1/2', '25/104', '81/104', '0', '1/2', '3/52'])
+   witness (3, 1, ['5/79', '75/79', '11/316', '289/316', '74/79', '3/158', '305/316', '0', '13/158', '11/316'])
+   witness (8, 0, ['37/120', '13/20', '79/120', '13/40', '83/120', '13/20', '41/120', '0', '7/20', '1/40'])
+cf_11.txt:22 Rc1 non-constant coords 7 failing (e,side): []
+cf_11.txt:22 Rc2 non-constant coords 7 failing (e,side): []
+cf_13.txt:29 Rc1 non-constant coords 7 failing (e,side): []
+cf_13.txt:29 Rc2 non-constant coords 7 failing (e,side): []
+cf_13.txt:44 Rc1 non-constant coords 7 failing (e,side): []
+cf_13.txt:44 Rc2 non-constant coords 7 failing (e,side): []
+cf_15.txt:11 Rc1 non-constant coords 9 failing (e,side): []
+cf_15.txt:11 Rc2 non-constant coords 9 failing (e,side): []

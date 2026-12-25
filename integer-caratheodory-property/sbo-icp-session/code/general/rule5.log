@@ -1,0 +1,10 @@
+ExampleA dim 4 R5 {('rank', 'unsat'): 5, ('coord', 'unsat'): 6}
+ExampleB R5 FAIL coord [0] facet ([-1, 0, 0, 0], 1) witness x= ['13/28', '15/28', '15/28', '15/28']
+ExampleB R5 FAIL coord [1] facet ([0, -1, 0, 0], 1) witness x= ['15/28', '13/28', '15/28', '15/28']
+ExampleB R5 FAIL coord [3] facet ([0, 0, 0, -1], 1) witness x= ['19/30', '5/12', '19/30', '11/30']
+ExampleB R5 FAIL coord [2] facet ([0, 0, -1, 0], 1) witness x= ['15/28', '15/28', '13/28', '15/28']
+ExampleB dim 4 R5 {('rank', 'unsat'): 5, ('coord', 'unsat'): 4, ('coord', 'sat'): 4}
+omega-witness dim 5 R5 {('rank', 'unsat'): 7, ('coord', 'unsat'): 10}
+cf_15.txt:16 dim 6 R5 {('coord', 'unsat'): 14, ('rank', 'unsat'): 8}
+cf_11.txt:22 dim 6 R5 {('coord', 'unsat'): 14, ('rank', 'unsat'): 8}
+cf_13.txt:29 dim 6 R5 {('rank', 'unsat'): 9, ('coord', 'unsat'): 14}

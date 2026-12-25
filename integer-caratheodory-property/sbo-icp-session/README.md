@@ -1,0 +1,153 @@
+# Gijswijt–Regts Question 1 (ICP for two SBO base polytopes): session of 22 Dec 2026
+
+**Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
+
+## Computational evidence (floating-point screen, not exact proofs)
+
+`code/tri4.cpp` is a certifier of ICP in all degrees for one SBO pair. It is sound up to floating-point rounding and relies on IDP, which is known for SBO pairs. It builds on `cover/climb.cpp` from the EliotCassidy/Maths repo.
+
+1. Compute the lattice spanned by the common bases.
+2. Build a regular triangulation from random quadratic heights h(B) = Σ_{e<f∈B} q_ef, starting from the lower-hull cell found by the primal simplex method.
+3. Accept if every cell is unimodular.
+4. Otherwise, check each non-unimodular cell recursively. A cone cone(B) is covered if B is unimodular, or if some common base v exists such that every replacement B_i←v with (B^{-1}v)_i > 0 is covered. These cones contain cone(B).
+
+Control: it correctly refuses the Bruns–Gubeladze–Henk–Martin–Weismantel 10-vertex example, leaving 25 uncovered cones.
+
+| Sweep | Pairs | Certified |
+|---|---:|---:|
+| 9–14 elements, rank and corank ≥ 4 | 349,450 | all |
+| 11–15 elements, rank and corank ≥ 5 | 350,817 | all |
+| Two hardest pairs from the counterexample subagent (`code/cand15*.txt`) | 2 | both |
+
+Pairs come from random SBO generators: paving cores, duals, truncations, matroids induced through bipartite graphs, and direct sums. Affine dimension is at least 6.
+
+A further control used arbitrary matroid pairs, where SBO was not required. There were 22,900 pairs on 8–11 elements with rank and corank at least 4 and affine dimension at least 6:
+
+- 100 failed IDP.
+- Every pair with IDP was covered.
+
+This supports a stronger conjecture: if two matroids have a common-base polytope with IDP, then it has a unimodular cover, and hence ICP. The SBO hypothesis may matter only through IDP.
+
+`code/desc.cpp` tests determinant descent: does every non-unimodular simplex S have a common base v with all barycentric coordinates below 1? It is false. There were 46 failures among 291,095 sampled bases. So a cover needs deeper recursion than one replacement step.
+
+## Subagent results (see `subagents/`)
+
+- **Theorem A (hand proof): the local-gammoid reduction is false.**
+  - Take AG(2,3), k = 3, w = 1. Any N with B(N) ⊆ B(AG) and 1 ∈ 3B(N) has every pair of points on a line of at least three points.
+  - By Sylvester–Gallai, N is not real-representable, so it is not a gammoid.
+- **Theorem C.** B(M) ∩ {x(S) = 1} has ICP for every matroid M. This is the one-block partition case and is elementary.
+- **Proposition B: block-split criterion.** It is strictly stronger than the Gijswijt–Regts coordinate split. It resolves the repo's 7-element split obstruction.
+- **Open sufficient condition (G2).** Find gammoids N1, N2 whose common bases are common bases of M1, M2, with w ∈ k(B(N1) ∩ B(N2)). No counterexample has been found.
+- **Counterexample constructions all failed.**
+  - Steiner-system, spike and geometry restrictions are almost never SBO; M(K4) minors appear.
+  - Thin adversarial SBO pairs were all covered.
+  - Binary polytopes with 0/±1 facet normals and IDP were never uncovered in dimensions 6 and 7.
+- **Suggested route to a proof.** Show that binary polytopes with 0/±1 facet normals in every chart and IDP always have a unimodular cover.
+
+## Unimodular-cover route: reduction to one lattice lemma (see `split_saturation.md`)
+
+- **Proved:** if Lemma SS (split saturation) holds, every face of every SBO common-base polytope has a weak unimodular cover. That implies ICP in every degree, so GR Question 1 would follow.
+  - Lemma SS says: for each non-vertex p there are an element e and a vertex (q0, q1) of the split polytope D(p) whose minimal faces have lattices L0, L1 with L0 + L1 saturated.
+  - Unlike GR Theorem 1, the argument needs no integral split.
+- **Equivalent form:** the block indicators of four tight-set partitions generate Z^{E−e}.
+- **Evidence:** Lemma SS held at all 4,169 sampled face points of 430 SBO pairs, on 8–13 elements. It fails, as required, on a non-IDP control pair.
+- **Obstructions found:** some vertices of D(p) are bad (index 2), so a proof has to choose the vertex. The global paramodularity that would allow uncrossing never holds.
+- **Not proved:** Lemma SS itself.
+
+### 14–18 element sweep (rank and corank ≥ 6)
+Stopped after about 8 hours. At this size a single pair can run for hours, and the time limit is only checked between pairs. The 8 pairs that reached the stage-3 cover check all came back with uncovered=0. No FAIL lines were printed. The remaining output was buffered and lost when the processes were stopped, so this is a small sample.
+- **Update:** the subagent found an SBO counterexample on 8 elements (Example A, checked independently) to the "every e", "every vertex" and lexicographic forms. Lemma SS itself (some e, some vertex) still has no counterexample. It is now proved for dim ≤ 3 and for laminar or uniform M2. See `subagents/lemmaSS_REPORT.md`.
+- **Update:** Lemma SS is verified for dim ≤ 4 (proved reduction to the 4-cube plus an exhaustive exact z3 check, `subagents/dim4_REPORT.md`). Example B, checked independently, shows that the choice of e has to depend on p. Open: dim ≥ 5.
+
+## Update: proof-direction subagent on Lemma SS
+
+See `split_saturation.md` (last section) and `subagents/ssproof_REPORT.md`. Lemma SS is still **open** in general.
+
+**What is new:**
+
+- **Example D**, verified independently: an SBO pair whose 6-dimensional polytope has split vertices of index 3 and 4. Lemma SS still holds at the tested point.
+- **The class 𝒦** (sparse paving M1 with a pairing M2) has an exact local theory. In this class, Lemma SS and WUC hold for rank ≤ 5.
+- **The dim-4 rule for choosing e fails in dim 5**, with an exact witness that I verified independently.
+- **A correction:** the SBO tests in `code/checkA.py` and `code/checkB.py` were one-sided. They are now strict (`code/sbo_strict.py`), and Examples A and B remain SBO.
+
+## Update: the conjecture holds for sparse paving SBO M1 with the pairing M2, in every rank
+
+`subagents/conjP_REPORT.md` proves Conjecture P by hand: (N) ⇒ (PY), via a closest-corner antipodal-pair argument. I re-derived the proof myself, and I checked it independently with exact computation (`code/verify_ssproof/apex_check.py`: 5,760 points, m = 6–10, 0 failures).
+
+The consequence is that every face of B(M1) ∩ B(partition into pairs) has a weak unimodular cover when M1 is sparse paving and SBO. Hence affine ICP holds in every degree for these pairs, in all ranks.
+
+The general conjecture is still open. Pyramids alone fail in general (Example D), and Conjecture J / Lemma SS remain unproved.
+
+## Update: paving and copaving SBO with the pairing, all ranks
+
+`subagents/general_REPORT.md` extends the sparse-paving theorem to every **paving or copaving** SBO N, paired with the partition into pairs: WUC holds on every face, hence ICP in every degree, in every rank. I checked the proof by hand and with my own exact code (`code/verify_ssproof/pav_check.py`: 5,640 points, 0 failures).
+
+The general conjecture remains open. Pyramids fail on general SBO pairs, so a proof must go through splits (Lemma SS or Conjecture R2s) or other joins.
+
+## Update: paving M1 with any partition matroid M2 (R2s agent)
+
+`subagents/R2s_REPORT.md`. I checked both new theorems by hand and with my own code (`code/verify_ssproof/cs_check.py`, `k3_check.py`).
+
+- **Theorem CS.** For M1 paving and M2 any partition matroid, every split vertex has index 1 or 2, and the bad vertices are exactly "crossed squares". It follows that Lemma SS holds at every point with a fractional element outside all big hyperplanes.
+- **Theorem K3.** For transversal sparse paving M1 against a partition matroid whose blocks all have size ≥ 3, pyramids exist at every interior point.
+
+Both give interior-point results only, not yet ICP. They do not yet give ICP for a new class: that still needs Conjecture K3m (mixed block sizes) or Lemma SS for class 𝒫. The general conjecture remains open.
+
+## Update: ICP for sparse paving SBO M1 with any capacity-1 partition matroid M2 (Theorem W)
+
+`subagents/K3m_REPORT.md` proves Conjecture K3m. Combined with Theorem P, this gives a weak unimodular cover on every face, hence affine ICP in every degree, for every pair (sparse paving SBO, ⊕U(1,S_j)), with any block sizes and any rank.
+
+- I checked the proof line by line. I found one small gap (the case x′ = x in Lemma E) and closed it; the argument is in `split_saturation.md`.
+- I also checked it with my own exact code (`code/verify_ssproof/k3m_check.py`, `k3m_z3.py`, plus a control that shows the search can find failures).
+
+The general conjecture remains open. Capacities ≥ 2, non-sparse paving M1 and general SBO pairs are still unproved.
+
+## Update: families stress test (dims 6–9)
+
+No counterexample was found among 1,317 strictly SBO pairs: transversal, gammoid, laminar and truncation families. An exact whole-face certificate gives a WUC, hence affine ICP, for 183 of 187 instances of dimension 6–9. I checked the certificate's logic and spot-checked 6 instances with my own code. See `split_saturation.md` and `subagents/families_REPORT.md`.
+
+## Update: ICP for paving SBO M1 with any capacity-1 partition matroid M2 (Theorem W′)
+
+`subagents/pavpart_REPORT.md` proves: if M1 is paving and SBO and M2 = ⊕U(1,S_j), with any block sizes and any rank, then every face has a weak unimodular cover, hence affine ICP in every degree.
+
+- The new step is a short "antipodal pair" pyramid lemma that needs no SBO.
+- SBO enters only through (N′) on faces whose blocks all have size 2.
+- I checked the proof line by line and found no gap.
+- I also checked it with my own exact code (`code/verify_ssproof/ap_check.py`): about 1.78 million pairs with 0 failures, plus a control.
+
+The general conjecture remains open. Partition matroids with capacities ≥ 2, and general SBO pairs, are still unproved.
+
+## Update: gammoid pairs are a known case; the open core is non-gammoid SBO (bridge report)
+
+`subagents/bridge_REPORT.md`, checked against the paper by me: Gijswijt–Regts 2012 already prove ICP for two **gammoids** (their Thm 11, via TU flow polytopes). So the transversal, partition and laminar families tell us nothing about the open part. A counterexample must involve an SBO matroid that is not a gammoid.
+
+- **New (proved, checked by me):** every face of a gammoid-pair polytope, and more generally every projection of a TU 0/1 polytope, has a weak unimodular cover.
+- **Lemma CC (proved):** between two common bases of an SBO pair there is a unimodular cube of common bases, with one dimension per exchange cycle.
+- **Adversarial search on SBO pairs (exact):** at most 3 of 6 coordinates fail at one point (dim 6), and Lemma SS never fails. I re-checked the best instance with my own code (`code/verify_ssproof/bridge_check.py`).
+
+The general conjecture remains open.
+
+## Update: sparse paving SBO × partition matroid with any capacities, |E| ≤ 12 (caps report)
+
+`subagents/caps_REPORT.md` reduces the capacity case to two finite lemmas, A‴ and B‴, about at most five bases. Given those lemmas, a hand-proved apex rule (no SBO needed) supplies a good pyramid apex. The agent checked the two lemmas exhaustively for every spec with |E| ≤ 12, by z3 and by exact Farkas certificates. Hence **affine ICP for sparse paving SBO M1 × any partition matroid with |E| ≤ 12**. This result is computer-assisted.
+
+- I checked the hand proofs (Prop 1.1, Lemma 5.1, Theorem 5.2 and the capture criterion).
+- I also ran my own exact ray-exit test: 0 failures in about 76,000 pairs, plus a control that does find failures.
+
+Open: the two lemmas for every |E|, general paving with capacities, and general SBO pairs. The general conjecture remains open.
+
+## Update: sparse paving SBO × any partition matroid, every size (caps2 report)
+
+`subagents/caps2_REPORT.md` proves the two lemmas A‴ and B‴ by hand, for every size, using one short inequality. This removes the |E| ≤ 12 limit, so **sparse paving SBO × any partition matroid has affine ICP**, with no computer assistance needed. I checked the proof line by line and tested it with my own exact random check (about 123,000 configurations, 0 violations, plus a control that finds failures).
+
+The core, general SBO pairs containing a non-gammoid matroid, remains open. A dedicated agent is working on it.
+
+## Update: first proved family with an arbitrary non-gammoid matroid (core report)
+
+**Theorem SC** (`subagents/core_REPORT.md`, checked line by line by me): for any matroid M and any base H, conv(B(M) ∖ {H}) has a WUC on every face, hence affine ICP. Equivalently, the pair (L_H, M) satisfies GR Question 1 for every M, including the Vámos matroid and every non-gammoid SBO matroid. Here L_H, the matroid with the single circuit-hyperplane H, is a gammoid, so this pairs a non-gammoid with a very thin gammoid.
+
+- I re-checked it with my own exact code: 528 points, 0 failures, plus a control on the degenerate case.
+- The agent also reduced (sparse paving SBO M1, any SBO M2) to one conjecture, SS-conn, which no sample has contradicted.
+- Example A turns out to be a gammoid pair, which leaves Examples B and D of unknown status.
+
+Still open: several caps on both sides (SS-conn), and pairs where neither matroid is sparse paving. The general conjecture remains open.

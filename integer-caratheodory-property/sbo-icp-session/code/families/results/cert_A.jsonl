@@ -1,0 +1,160 @@
+{"fam": "TP", "seed": 1, "n": 12, "d": 8, "nV": 55, "nfaces": 399, "passed": 399, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 13.4}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 17, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [2, 3, 4, 5, 7, 8, 9, 10, 11], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 13, "d": 8, "nV": 68, "nfaces": 538, "passed": 537, "open": [[5, 20, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 26, 27, 28, 29, 30, 31]]], "allgood_P": [0, 2, 12], "time": 29.1}
+{"fam": "TP", "seed": 1, "n": 12, "d": 8, "nV": 96, "nfaces": 565, "passed": 565, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 27.5}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 24, "nfaces": 73, "passed": 73, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 1.5}
+{"fam": "TP", "seed": 1, "n": 13, "d": 6, "nV": 13, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 7, 12], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 12, "d": 9, "nV": 60, "nfaces": 1167, "passed": 1167, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 39.3}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 46, "nfaces": 99, "passed": 99, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10], "time": 2.7}
+{"fam": "TP", "seed": 1, "n": 13, "d": 6, "nV": 36, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 7, 8, 9, 12], "time": 0.5}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 36, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [2, 3, 4, 5, 6, 7, 9, 10, 11], "time": 0.5}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 36, "nfaces": 89, "passed": 89, "open": [], "allgood_P": [0, 1, 2, 3, 4, 6, 7, 8, 10], "time": 2.4}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 16, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 11], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 9, "d": 6, "nV": 14, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 13, "d": 7, "nV": 21, "nfaces": 79, "passed": 79, "open": [], "allgood_P": [1, 3, 4, 5, 6, 7, 8, 9], "time": 2.8}
+{"fam": "TP", "seed": 1, "n": 12, "d": 8, "nV": 70, "nfaces": 331, "passed": 331, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 12.3}
+{"fam": "TP", "seed": 1, "n": 9, "d": 6, "nV": 13, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [1, 2, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 20, "nfaces": 46, "passed": 46, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 1.0}
+{"fam": "TP", "seed": 1, "n": 12, "d": 8, "nV": 34, "nfaces": 374, "passed": 374, "open": [], "allgood_P": [1, 4, 5], "time": 10.1}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 32, "nfaces": 73, "passed": 73, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 1.6}
+{"fam": "TP", "seed": 1, "n": 11, "d": 6, "nV": 19, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [0, 4, 5, 7, 9], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 13, "d": 6, "nV": 20, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [2, 4, 5, 6, 7, 10, 11, 12], "time": 0.5}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 21, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 20, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 7, 8, 9], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 9, "d": 6, "nV": 16, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 26, "nfaces": 78, "passed": 78, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], "time": 1.9}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 32, "nfaces": 15, "passed": 15, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 7, 8, 9], "time": 0.4}
+{"fam": "TP", "seed": 1, "n": 11, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 51, "nfaces": 196, "passed": 196, "open": [], "allgood_P": [0, 1, 2, 9], "time": 5.7}
+{"fam": "TP", "seed": 1, "n": 11, "d": 6, "nV": 18, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 12, "d": 8, "nV": 55, "nfaces": 411, "passed": 411, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 13.4}
+{"fam": "TP", "seed": 1, "n": 13, "d": 6, "nV": 32, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [0, 2, 3, 4, 6, 8, 9, 10, 11, 12], "time": 0.6}
+{"fam": "TP", "seed": 1, "n": 9, "d": 6, "nV": 8, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 46, "nfaces": 99, "passed": 99, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 2.6}
+{"fam": "TP", "seed": 1, "n": 13, "d": 6, "nV": 23, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 9, 10, 11], "time": 0.4}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 25, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 11, "d": 6, "nV": 12, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 10], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 23, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 13, "d": 9, "nV": 92, "nfaces": 1179, "passed": 1179, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time": 61.3}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 42, "nfaces": 92, "passed": 92, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 2.3}
+{"fam": "TP", "seed": 1, "n": 13, "d": 8, "nV": 68, "nfaces": 340, "passed": 340, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12], "time": 15.6}
+{"fam": "TP", "seed": 1, "n": 13, "d": 7, "nV": 48, "nfaces": 97, "passed": 97, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], "time": 3.9}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 47, "nfaces": 121, "passed": 121, "open": [], "allgood_P": [0, 1, 2, 8, 10], "time": 3.3}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 10, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 8, 9, 10], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 12, "d": 8, "nV": 66, "nfaces": 545, "passed": 545, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 18.8}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 32, "nfaces": 16, "passed": 16, "open": [], "allgood_P": [0, 1, 2, 4, 6, 8, 9, 10, 11], "time": 0.5}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 7, 8, 9], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 11, "d": 6, "nV": 22, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 10], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 11, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 13, "d": 6, "nV": 27, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 4, 5, 6, 7, 9, 11, 12], "time": 0.4}
+{"fam": "TP", "seed": 1, "n": 13, "d": 8, "nV": 77, "nfaces": 677, "passed": 677, "open": [], "allgood_P": [3, 7, 10], "time": 36.4}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 35, "nfaces": 12, "passed": 12, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 14, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 9, 10, 11], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 26, "nfaces": 92, "passed": 92, "open": [], "allgood_P": [3, 5, 6, 8, 9], "time": 2.1}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 29, "nfaces": 63, "passed": 63, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], "time": 1.7}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 20, "nfaces": 46, "passed": 46, "open": [], "allgood_P": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "time": 1.0}
+{"fam": "TP", "seed": 1, "n": 13, "d": 6, "nV": 36, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 9, 10, 11, 12], "time": 0.5}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 27, "nfaces": 79, "passed": 79, "open": [], "allgood_P": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11], "time": 2.1}
+{"fam": "TP", "seed": 1, "n": 11, "d": 7, "nV": 52, "nfaces": 182, "passed": 178, "open": [[7, 52], [6, 30, [0, 1, 3, 5, 6, 8, 9, 11, 13, 14, 16, 17, 18, 21, 23, 24, 26, 27, 31, 33, 35, 37, 38, 39, 43, 45, 47, 49, 50, 51]], [5, 19, [1, 6, 8, 9, 14, 16, 17, 18, 23, 24, 27, 35, 37, 38, 39, 47, 49, 50, 51]], [6, 26, [1, 6, 7, 8, 9, 14, 15, 16, 17, 18, 22, 23, 24, 27, 34, 35, 36, 37, 38, 39, 46, 47, 48, 49, 50, 51]]], "allgood_P": [], "time": 5.6}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 23, "nfaces": 12, "passed": 12, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], "time": 1.8}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 36, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [1, 2, 3, 4, 5, 6, 7, 9, 11], "time": 0.4}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 33, "nfaces": 65, "passed": 65, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 1.6}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 48, "nfaces": 89, "passed": 89, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 2.3}
+{"fam": "TP", "seed": 1, "n": 10, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8], "time": 0.2}
+{"fam": "TP", "seed": 1, "n": 13, "d": 8, "nV": 48, "nfaces": 231, "passed": 231, "open": [], "allgood_P": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12], "time": 9.7}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 30, "nfaces": 72, "passed": 72, "open": [], "allgood_P": [0, 1, 3, 5, 6, 7, 8, 9, 10, 11], "time": 2.0}
+{"fam": "TP", "seed": 1, "n": 9, "d": 6, "nV": 24, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 7, 8], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 10, "d": 7, "nV": 54, "nfaces": 90, "passed": 90, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 2.6}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 52, "nfaces": 75, "passed": 75, "open": [], "allgood_P": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11], "time": 2.5}
+{"fam": "TP", "seed": 1, "n": 13, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 4, 5, 7, 8, 10, 11, 12], "time": 2.2}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 36, "nfaces": 83, "passed": 83, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11], "time": 2.5}
+{"fam": "TP", "seed": 1, "n": 12, "d": 8, "nV": 46, "nfaces": 425, "passed": 425, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11], "time": 13.1}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], "time": 1.7}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8, 10, 11], "time": 1.7}
+{"fam": "TP", "seed": 1, "n": 13, "d": 7, "nV": 23, "nfaces": 83, "passed": 83, "open": [], "allgood_P": [0, 2, 5, 6, 7, 8, 9, 10, 11, 12], "time": 2.7}
+{"fam": "TP", "seed": 1, "n": 12, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 2, 3, 6, 7, 8, 9, 11], "time": 0.3}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 20, "nfaces": 63, "passed": 63, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], "time": 1.6}
+{"fam": "TP", "seed": 1, "n": 12, "d": 9, "nV": 68, "nfaces": 2385, "passed": 2377, "open": [[9, 68], [7, 41, [0, 1, 2, 4, 5, 7, 15, 16, 17, 18, 19, 21, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 41, 42, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59, 61, 63, 64, 65, 66, 67]], [7, 35, [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 63, 64, 65, 66, 67]], [6, 27, [29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 41, 42, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 63, 64, 65, 66, 67]], [7, 40, [8, 9, 11, 12, 14, 22, 23, 24, 25, 26, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 41, 42, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 60, 62, 63, 64, 65, 66, 67]], [8, 54, [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 41, 42, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67]], [8, 52, [0, 1, 2, 3, 4, 5, 6, 7, 15, 16, 17, 18, 19, 20, 21, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 63, 64, 65, 66, 67]], [8, 51, [8, 9, 10, 11, 12, 13, 14, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 62, 63, 64, 65, 66, 67]]], "allgood_P": [], "time": 88.9}
+{"fam": "TP", "seed": 1, "n": 12, "d": 7, "nV": 69, "nfaces": 152, "passed": 152, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 9, 10, 11], "time": 5.8}
+{"fam": "GP", "seed": 1, "n": 11, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 3, 4, 5, 7, 8, 9, 10], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 24, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 32, "nfaces": 63, "passed": 63, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 8, 9, 10], "time": 1.6}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 23, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 3, 4, 6, 8, 9, 10, 11], "time": 0.4}
+{"fam": "GP", "seed": 1, "n": 13, "d": 8, "nV": 99, "nfaces": 554, "passed": 554, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "time": 32.7}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 20, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 7, 8, 9], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 31, "nfaces": 73, "passed": 73, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], "time": 1.9}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 18, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 9], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 50, "nfaces": 76, "passed": 76, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], "time": 2.9}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10], "time": 1.5}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 26, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 9, 11], "time": 0.4}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 3, 4, 6, 7, 9, 10, 11], "time": 1.8}
+{"fam": "GP", "seed": 1, "n": 13, "d": 7, "nV": 54, "nfaces": 66, "passed": 66, "open": [], "allgood_P": [0, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12], "time": 3.1}
+{"fam": "GP", "seed": 1, "n": 10, "d": 7, "nV": 32, "nfaces": 55, "passed": 55, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 1.3}
+{"fam": "GP", "seed": 1, "n": 11, "d": 6, "nV": 24, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [2, 3, 4, 5, 6, 8, 9, 10], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 20, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 3, 4, 5, 7, 8, 10, 11], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 36, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 7, 8, 9], "time": 0.4}
+{"fam": "GP", "seed": 1, "n": 9, "d": 6, "nV": 24, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 54, "nfaces": 66, "passed": 66, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 2.5}
+{"fam": "GP", "seed": 1, "n": 13, "d": 9, "nV": 150, "nfaces": 2519, "passed": 2519, "open": [], "allgood_P": [2, 12], "time": 238.3}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 7, 8, 9], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 24, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [2, 3, 4, 6, 9, 10, 11, 12], "time": 0.5}
+{"fam": "GP", "seed": 1, "n": 13, "d": 8, "nV": 108, "nfaces": 675, "passed": 675, "open": [], "allgood_P": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 40.2}
+{"fam": "GP", "seed": 1, "n": 11, "d": 6, "nV": 24, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 8, 9, 10], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 72, "nfaces": 103, "passed": 103, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], "time": 4.2}
+{"fam": "GP", "seed": 1, "n": 12, "d": 8, "nV": 72, "nfaces": 397, "passed": 397, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], "time": 13.7}
+{"fam": "GP", "seed": 1, "n": 13, "d": 7, "nV": 72, "nfaces": 103, "passed": 103, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], "time": 5.0}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 36, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 26, "nfaces": 90, "passed": 90, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10], "time": 1.6}
+{"fam": "GP", "seed": 1, "n": 13, "d": 8, "nV": 72, "nfaces": 286, "passed": 286, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time": 13.3}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 19, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [2, 3, 4, 5, 8, 10, 11, 12], "time": 0.5}
+{"fam": "GP", "seed": 1, "n": 11, "d": 6, "nV": 36, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [0, 1, 2, 3, 4, 6, 7, 8, 9], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 54, "nfaces": 90, "passed": 90, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 7, 8, 9, 10], "time": 2.2}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [1, 2, 3, 4, 5, 9, 10, 12], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 34, "nfaces": 15, "passed": 15, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 8, 9], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 9, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.1}
+{"fam": "GP", "seed": 1, "n": 13, "d": 9, "nV": 108, "nfaces": 1578, "passed": 1578, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time": 93.5}
+{"fam": "GP", "seed": 1, "n": 11, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 8, 9], "time": 0.1}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 8, 9, 10], "time": 1.2}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 9], "time": 0.1}
+{"fam": "GP", "seed": 1, "n": 10, "d": 7, "nV": 34, "nfaces": 65, "passed": 65, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 1.1}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 35, "nfaces": 64, "passed": 64, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8, 9, 11], "time": 1.6}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 48, "nfaces": 15, "passed": 15, "open": [], "allgood_P": [0, 2, 4, 5, 6, 7, 8, 9, 10, 11], "time": 0.5}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 36, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 9], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 10, "d": 7, "nV": 35, "nfaces": 64, "passed": 64, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time": 1.1}
+{"fam": "GP", "seed": 1, "n": 9, "d": 6, "nV": 23, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 9, "d": 6, "nV": 21, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.1}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 3, 6, 7, 8, 9, 10, 11], "time": 1.5}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 72, "nfaces": 103, "passed": 103, "open": [], "allgood_P": [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11], "time": 3.8}
+{"fam": "GP", "seed": 1, "n": 11, "d": 8, "nV": 48, "nfaces": 231, "passed": 231, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "time": 5.6}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 63, "nfaces": 113, "passed": 113, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "time": 3.3}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10], "time": 1.2}
+{"fam": "GP", "seed": 1, "n": 12, "d": 8, "nV": 45, "nfaces": 276, "passed": 276, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11], "time": 7.5}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 27, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [1, 2, 4, 5, 7, 8, 10, 11, 12], "time": 0.4}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 2, 4, 6, 7, 8, 9, 10, 11], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 12, "d": 8, "nV": 42, "nfaces": 319, "passed": 319, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "time": 8.3}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 27, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [2, 3, 4, 6, 7, 8, 9, 10, 11], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 11, "d": 6, "nV": 22, "nfaces": 11, "passed": 11, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 10], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 2, 3, 4, 6, 7, 8, 9, 11], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 35, "nfaces": 103, "passed": 103, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10], "time": 2.0}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 27, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 3, 5, 6, 7, 8, 9, 10, 11], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 13, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 2, 4, 5, 6, 7, 8, 9, 10, 12], "time": 2.1}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 11, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 9], "time": 0.1}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 24, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [2, 3, 4, 6, 7, 8, 9, 11], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 4, 5, 6, 7, 8, 11], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [2, 3, 5, 6, 7, 8, 10, 11], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 27, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 3, 5, 6, 8, 9, 12], "time": 0.4}
+{"fam": "GP", "seed": 1, "n": 9, "d": 6, "nV": 36, "nfaces": 14, "passed": 14, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 8], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 12, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 3, 4, 5, 6, 7, 8, 10, 11], "time": 1.4}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 5, 6, 8, 9, 10, 11], "time": 0.2}
+{"fam": "GP", "seed": 1, "n": 13, "d": 7, "nV": 36, "nfaces": 56, "passed": 56, "open": [], "allgood_P": [0, 1, 2, 3, 5, 7, 8, 9, 10, 12], "time": 2.0}
+{"fam": "GP", "seed": 1, "n": 9, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 2, 3, 4, 5, 6, 7, 8], "time": 0.1}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 24, "nfaces": 10, "passed": 10, "open": [], "allgood_P": [0, 1, 2, 4, 6, 7, 8, 9, 10], "time": 0.4}
+{"fam": "GP", "seed": 1, "n": 13, "d": 6, "nV": 36, "nfaces": 17, "passed": 17, "open": [], "allgood_P": [0, 1, 3, 5, 6, 7, 8, 10], "time": 0.7}
+{"fam": "GP", "seed": 1, "n": 11, "d": 7, "nV": 54, "nfaces": 90, "passed": 90, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 8, 9, 10], "time": 2.2}
+{"fam": "GP", "seed": 1, "n": 10, "d": 6, "nV": 35, "nfaces": 15, "passed": 15, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 6, 7, 9], "time": 0.3}
+{"fam": "GP", "seed": 1, "n": 13, "d": 7, "nV": 54, "nfaces": 90, "passed": 90, "open": [], "allgood_P": [1, 2, 4, 5, 6, 8, 9, 10, 11, 12], "time": 3.6}
+{"fam": "GP", "seed": 1, "n": 11, "d": 6, "nV": 16, "nfaces": 9, "passed": 9, "open": [], "allgood_P": [0, 1, 3, 6, 7, 8, 9, 10], "time": 0.1}
+{"fam": "GP", "seed": 1, "n": 13, "d": 7, "nV": 48, "nfaces": 65, "passed": 65, "open": [], "allgood_P": [0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12], "time": 2.6}
+{"fam": "GP", "seed": 1, "n": 12, "d": 6, "nV": 24, "nfaces": 13, "passed": 13, "open": [], "allgood_P": [0, 1, 2, 3, 4, 5, 7, 11], "time": 0.3}

@@ -1,0 +1,10 @@
+3 dmin 2 {}
+4 dmin 2 {'unsat': 2}
+5 dmin 2 {'unsat': 26}
+6 dmin 2 {'unsat': 151}
+7 dmin 2 {'unsat': 582}
+8 dmin 2 {'unsat': 1768}
+9 dmin 2 {'unsat': 4572}
+10 dmin 2 {'unsat': 10504}
+11 dmin 2 {'unsat': 22029}
+12 dmin 2 {'unsat': 42963}
