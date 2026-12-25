@@ -1,0 +1,12 @@
+sv it 0 sbo (True, True) |Q| 59 dim 7 {'DPvert': 456, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 335, 'beta=1': 85, 'beta=2': 11, 'ind=1': 478, 'ind=2': 2, 'multitight': 49, 'propB_ok': 431, 'pts': 6, 'vert': 480}
+sv it 1 sbo (True, True) |Q| 59 dim 7 {'DPvert': 461, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 298, 'beta=1': 99, 'beta=2': 9, 'ind=1': 480, 'multitight': 74, 'propB_ok': 406, 'pts': 6, 'vert': 480}
+sv it 2 sbo (True, True) |Q| 58 dim 7 {'DPvert': 453, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 289, 'beta=1': 95, 'beta=2': 19, 'ind=1': 478, 'ind=2': 2, 'multitight': 77, 'propB_ok': 403, 'pts': 6, 'vert': 480}
+sv it 3 sbo (True, True) |Q| 59 dim 7 {'DPvert': 456, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 330, 'beta=1': 86, 'beta=2': 13, 'ind=1': 479, 'ind=2': 1, 'multitight': 51, 'propB_ok': 429, 'pts': 6, 'vert': 480}
+sv it 4 sbo (True, True) |Q| 61 dim 7 {'DPvert': 469, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 396, 'beta=1': 45, 'beta=2': 4, 'ind=1': 480, 'multitight': 35, 'propB_ok': 445, 'pts': 6, 'vert': 480}
+sv it 5 sbo (True, True) |Q| 58 dim 7 {'DPvert': 451, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 276, 'beta=1': 118, 'beta=2': 14, 'ind=1': 480, 'multitight': 72, 'propB_ok': 408, 'pts': 6, 'vert': 480}
+sv it 6 sbo (True, True) |Q| 60 dim 7 {'DPvert': 454, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 330, 'beta=1': 90, 'beta=2': 13, 'ind=1': 477, 'ind=2': 3, 'multitight': 47, 'propB_ok': 433, 'pts': 6, 'vert': 480}
+sv it 7 sbo (True, True) |Q| 58 dim 7 {'DPvert': 436, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 273, 'beta=1': 132, 'beta=2': 19, 'ind=1': 476, 'ind=2': 4, 'multitight': 56, 'propB_ok': 424, 'pts': 6, 'vert': 480}
+sv it 8 sbo (True, True) |Q| 60 dim 7 {'DPvert': 462, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 334, 'beta=1': 85, 'beta=2': 2, 'ind=1': 480, 'multitight': 59, 'propB_ok': 421, 'pts': 6, 'vert': 480}
+sv it 9 sbo (True, True) |Q| 59 dim 7 {'DPvert': 443, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 338, 'beta=1': 97, 'beta=2': 8, 'ind=1': 476, 'ind=2': 4, 'multitight': 37, 'propB_ok': 443, 'pts': 6, 'vert': 480}
+sv it 10 sbo (True, True) |Q| 60 dim 7 {'DPvert': 467, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 329, 'beta=1': 88, 'beta=2': 4, 'ind=1': 479, 'ind=2': 1, 'multitight': 59, 'propB_ok': 421, 'pts': 6, 'vert': 480}
+sv it 11 sbo (True, True) |Q| 58 dim 7 {'DPvert': 452, 'SS_witnessed': 6, 'V_witnessed': 6, 'beta=0': 282, 'beta=1': 105, 'beta=2': 12, 'ind=1': 480, 'multitight': 81, 'propB_ok': 399, 'pts': 6, 'vert': 480}

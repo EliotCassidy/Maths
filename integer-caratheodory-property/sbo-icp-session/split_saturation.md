@@ -536,3 +536,40 @@ My first run reported spurious failures. Their cause was a non-linear LP perturb
 **Still open (the core):**
 - SS-conn with several caps on both sides;
 - pairs where neither matroid is sparse paving.
+
+## SS-conn agent: reduction to Conjecture V, and the anatomy of bad vertices (ssconn_REPORT.md)
+
+The agent did not prove SS-conn for several caps and found no counterexample. It proved a cleaner reduction instead.
+
+**Lemma G (proved; I checked it).** Let Q ⊆ P be 0/1 polytopes. A vertex of D^P_e(p) that lies in D^Q_e(p) is a vertex of D^Q_e(p), and index 1 for P implies index 1 for Q.
+- *Proof.* The minimal faces satisfy G_i^Q ⊆ G_i^P, so T_i^Q ⊆ T_i^P.
+- Then T_0^Q ∩ T_1^Q = 0.
+- An integer y ∈ T_0^Q ⊕ T_1^Q splits integrally in T_0^P ⊕ T_1^P, and that decomposition is unique.
+
+**Theorem V (proved; I checked it).** For **any** pair (M1, M2), Conjecture V implies a WUC on every face, hence affine ICP.
+- **Conjecture V:** for every face G = B(N1) ∩ B(N2), every p ∈ relint G and some fractional e, one of the two matroid split polytopes D^{B(N_i)}_e(p) has a vertex inside the other.
+- *Proof:* D^G = D^(1) ∩ D^(2). Such a vertex is good by Cor S1 plus Lemma G, and Theorem 1 finishes.
+- This is a statement about two matroid split polytopes only, with no lattice index. Conjecture V for all SBO pairs would answer GR Question 1.
+
+**Theorem SC, short proof (checked).** D^Q = D^P ∩ {q0(H) ≤ r−1} is non-empty. The vertex of D^P that minimises q0(H) lies in D^Q, so it is good by Lemma G. The degenerate U(2,4) case disappears.
+
+**Prop B (caps class, at most one tight cap per side).** ind = |det(c_j(H_i))|, where:
+- the c_j form an integral basis of Z = T(N0) ∩ T(N1);
+- the H_i are the tight caps.
+
+So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-unimodular slope. I did not check the algebra by hand; my exact-index check below agrees on 15,548 vertices.
+
+**Agent's exact evidence:**
+- **Main class:** 378 instances of (sparse paving SBO, SBO), all involving a non-gammoid (V8, V8 extensions, Vámos-type), with 2–4 caps and dimension 4–8. There were 0 SS-conn failures.
+- **Point-free AV-closed:** holds in all 89 instances.
+- **Controls:** 544 instances. Failures occur only when a non-SBO M1 contains the M(K₄) configuration; non-SBO M2 is harmless.
+- **Conjecture 2C** (|X| = 2, min-max rule): 2694 of 2694 sampled (p, e).
+- **Conjecture V:** holds at every exact hard witness of the hardest annealed general pairs.
+
+**My independent check** (`code/verify_ssproof/ssconn_check.py`). Pairs: V8 × relabelled V8; V8 × random sparse paving SBO; random sparse paving SBO × relabelled V8. All pairs are strictly SBO and Q has dimension 7. Over 36 instances, 216 random interior points and 17,280 sampled vertices of D^Q:
+- **Lemma G:** every vertex that is a vertex of a matroid split polytope (16,385) has index 1, with 0 failures.
+- **Prop B:** the determinant formula matches the exact index on all 15,548 single-tight vertices (β = 0, 1, 2), with 0 mismatches.
+- **Conjecture V** was witnessed at all 216 points. Bad (index-2) vertices do occur (62), and none is a matroid split vertex.
+- **Control** (M(K₄) × opposite-edge pairs, centroid): all 60 vertices have index 2 and Conjecture V is not witnessed, as predicted.
+
+**Open:** Conjecture V (or AV-closed, or 2C) for SBO pairs. The general conjecture remains open.

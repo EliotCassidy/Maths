@@ -151,3 +151,18 @@ The core, general SBO pairs containing a non-gammoid matroid, remains open. A de
 - Example A turns out to be a gammoid pair, which leaves Examples B and D of unknown status.
 
 Still open: several caps on both sides (SS-conn), and pairs where neither matroid is sparse paving. The general conjecture remains open.
+
+## Update: reduction of the whole conjecture to Conjecture V (SS-conn report)
+
+`subagents/ssconn_REPORT.md` proves **Theorem V** (I checked it line by line):
+- **Statement.** For any matroid pair, Conjecture V implies a WUC on every face, hence affine ICP.
+- **Conjecture V.** At every point of every face, for some element e, one of the two matroid split polytopes has a vertex inside the other.
+- **Why it matters.** Conjecture V needs no lattice index, so proving it for SBO pairs would settle GR Question 1.
+
+The report also gives a 3-line proof of Theorem SC and an exact index formula for bad vertices.
+
+**Evidence:**
+- **The agent:** 378 exact instances involving non-gammoid SBO matroids, with 0 failures. Its controls fail only for the non-SBO M(K₄) configuration.
+- **My own check:** 216 points and 17,280 vertices on Vámos pairs, with 0 failures, plus a control that fails as predicted.
+
+SS-conn with several caps is not proved, and no counterexample was found. The general conjecture remains open.
