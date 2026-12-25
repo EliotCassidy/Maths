@@ -1,0 +1,12 @@
+0 WUC-PROVED strata 230902 nodes 274835 single 185832 mix 327 general 12 simplex 0
+1 WUC-PROVED strata 236832 nodes 288858 single 188912 mix 429 general 0 simplex 0
+2 WUC-PROVED strata 236924 nodes 290743 single 189306 mix 456 general 12 simplex 0
+3 WUC-PROVED strata 232310 nodes 279898 single 186048 mix 273 general 0 simplex 0
+4 WUC-PROVED strata 235692 nodes 287636 single 188435 mix 442 general 0 simplex 0
+5 WUC-PROVED strata 232844 nodes 279957 single 186379 mix 292 general 0 simplex 0
+6 WUC-PROVED strata 230958 nodes 275594 single 186072 mix 319 general 0 simplex 0
+7 WUC-PROVED strata 231014 nodes 275086 single 185860 mix 341 general 0 simplex 0
+8 WUC-PROVED strata 232314 nodes 281479 single 186502 mix 270 general 0 simplex 0
+9 WUC-PROVED strata 232844 nodes 280321 single 186362 mix 292 general 0 simplex 0
+10 WUC-PROVED strata 233416 nodes 280764 single 186722 mix 289 general 0 simplex 0
+11 WUC-PROVED strata 232208 nodes 278110 single 185809 mix 291 general 0 simplex 0

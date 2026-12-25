@@ -1,0 +1,2 @@
+(SBO M1, SBO N, result): {(1, 1, 'WUC-PROVED'): 292, (0, 1, 'EXCEPTION'): 212, (1, 0, 'EXCEPTION'): 212, (1, 0, 'WUC-PROVED'): 31, (0, 0, 'EXCEPTION'): 26, (0, 1, 'WUC-PROVED'): 31, (0, 0, 'WUC-PROVED'): 13}
+{('M1 nonsimple', 1, 'WUC-PROVED'): 297, ('M1 nonsimple', 0, 'EXCEPTION'): 157, ('M1 nonsimple', 1, 'EXCEPTION'): 212, ('M1 simple', 1, 'WUC-PROVED'): 26, ('M1 simple', 0, 'EXCEPTION'): 81, ('M1 simple', 0, 'WUC-PROVED'): 4, ('M1 nonsimple', 0, 'WUC-PROVED'): 40}

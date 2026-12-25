@@ -1,0 +1,9 @@
+DONE n=4 part 0/1 classes 3..4: labelled N 11, orbits 5 (sum of orbit sizes 11), checked 5, exceptions 0, nodes 0 (single 0, mix 0), |Aut|=6
+DONE n=4 part 0/1 classes 3..4: labelled N 11, orbits 3 (sum of orbit sizes 11), checked 3, exceptions 0, nodes 8 (single 4, mix 0), |Aut|=24
+DONE n=5 part 0/1 classes 3..5: labelled N 106, orbits 26 (sum of orbit sizes 106), checked 26, exceptions 0, nodes 214 (single 107, mix 5), |Aut|=12
+EXC cls 1 2 4 8 16 lin 21 26 w 81 81 90 90 90 m 54
+DONE n=5 part 0/1 classes 3..5: labelled N 106, orbits 29 (sum of orbit sizes 106), checked 29, exceptions 1, nodes 258 (single 107, mix 15), |Aut|=8
+DONE n=6 part 0/1 classes 3..6: labelled N 1232, orbits 65 (sum of orbit sizes 1232), checked 65, exceptions 0, nodes 3217 (single 1020, mix 40), |Aut|=72
+DONE n=6 part 0/1 classes 3..6: labelled N 1232, orbits 265 (sum of orbit sizes 1232), checked 265, exceptions 0, nodes 20039 (single 5315, mix 805), |Aut|=6
+DONE n=7 part 0/1 classes 3..7: labelled N 22172, orbits 2191 (sum of orbit sizes 22172), checked 2191, exceptions 0, nodes 702313 (single 129343, mix 3710), |Aut|=12
+DONE n=8 part 0/1 classes 3..8: labelled N 803583, orbits 17719, checked 17719, exceptions 0, nodes 18465862 (single 2111441, mix 16619), |Aut|=48

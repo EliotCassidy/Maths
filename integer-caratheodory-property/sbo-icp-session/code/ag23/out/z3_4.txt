@@ -1,0 +1,6 @@
+# [5, 6, 7, 8] orbits 14 feasible 0
+# [0, 1, 3, 4] orbits 12 feasible 1
+# jobs 2
+{"i": 0, "S": [0, 1, 3, 4], "cube": ["none", []], "mode": "inc", "e": 0, "minrep": false, "r": "unsat", "it": 0, "t": 0.01}
+{"i": 1, "S": [0, 1, 3, 4], "cube": ["none", []], "mode": "om", "e": 0, "minrep": false, "r": "unsat", "it": 0, "t": 0.02}
+# DONE {'unsat': 2} 0.0

@@ -604,6 +604,35 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 - Controls: V holds for U(3,6) × pairs and at random points of the same two pairs, and fails for M(K₄) × pairs.
 
 **Open:**
-- Lemma SS, WUC and ICP for pairs containing a non-GC SBO matroid, starting with AG(2,3).
+- Lemma SS, WUC and ICP for pairs containing a non-GC SBO matroid. (Correction: ICP for rank ≤ 3, so also for AG(2,3), was already claimed in `../matroids/rank_three.md`. AG(2,3) is settled in the next section; the open range is rank and corank ≥ 4.)
 - Three or more caps. Conjecture 3C says that with at most 3 caps and any N, every fractional e has an index-1 split vertex; it has only sampled evidence.
 - The general conjecture.
+
+## AG(2,3) agent: peeling rules, AG(2,3) × every rank-3 matroid, and an exact single-pair prover (ag23_REPORT.md)
+
+**Prior status.** `../matroids/rank_three.md` (computer-assisted draft, checked internally only) already claims ICP for all SBO pairs of rank ≤ 3, and `../matroids/eight_elements.md` covers 8 elements. We overlooked this when we called AG(2,3) the smallest open case. **The open range is n ≥ 9 with rank and corank ≥ 4.** New below: WUC instead of ICP, no SBO assumption on N, and results inside the open range.
+
+**Peeling (proved; I checked every step).** Let m be the smallest of the p_x and the non-zero slacks 1 − p(K) of parallel classes, attained by a functional f.
+- **Rule 1:** if a common base v with f(v) = 1 satisfies all flat demands with weight m, remove m·v. The remainder lies in the face f = 0, and v can be added back to a saturated simplex without losing saturation.
+- **Rule 2:** the same with a mixture λu + (m−λ)v, where a flat G that becomes tight separates u from v.
+- **Rule 1′:** any common base v in the minimal face and any inequality g with slack 1 at v that is the first to become tight.
+- **Lemma P:** if a rule applies at every non-vertex point with all p_x < 1, for the pair and its contractions, then every face has a WUC. Rank ≤ 2 always works.
+
+**Theorem (computer-assisted).** For **every** rank-3 matroid N on the 9 points of AG(2,3), SBO or not, every face of B(AG(2,3)) ∩ B(N) has a WUC, hence affine ICP.
+- Program A is exact and solver-free. It treats all 70,820,187 loopless labelled N (169,068 orbits), and all N on smaller supports. Program B (z3, N symbolic) gives the same result.
+- One 5-point pair escapes the rules. It has 6 common bases, and all six of its full-dimensional simplices are unimodular (my check).
+
+**What I checked.**
+- I read Program A line by line. Its count 70,820,187 equals Σ_k S(9,k)(L(k) − 1), with S the Stirling numbers and L the numbers of labelled linear spaces.
+- I re-ran it on supports of 4 to 7 points in full, on 2 of 6 parts for 8 points, and on 726 of the 169,068 orbits for 9 points. The M(K₄) control stops at 6 matroids, as reported. I did not repeat the full 9-point run and only read Program B's logs.
+
+**Rank 4 and 5 (exact, one program, `peel.cpp`).** For a single pair it proves WUC at every real point of every face. 903 pairs were run and all proved, among them:
+- C10 × C10 in all 35 labellings. C10 is the free coextension of AG(2,3) (n = 10, r = 4), strictly SBO and not gammoid-covered, so this family lies **inside the open range with a non-GC matroid on both sides**.
+- C9 × C9 in all 180 labellings (n = 9, r = 4), and vfail1 and vfail2, where Conjecture V fails.
+
+**My independent check** (`code/verify_ssproof/ag23_check.py`, sampling). It tests integer points in the parallelepipeds of **non-unimodular** simplices of common bases, where any failure must show up.
+- 111,041 points on AG × AG, AG × random rank-3 N, C9 × C9, C10 × C10, the n = 10, r = 5 family, vfail1 and vfail2: **all covered** by an exactly verified saturated simplex.
+- Control M(K₄) ⊕ U(1,3) × pairs ⊕ U(1,3): 4 of 4 points uncovered.
+- C9, C10 and the rank-5 matroid are strictly SBO, and the double-coset counts 9, 35 and 180 are right.
+
+**Conjecture Peel (open).** For SBO pairs, Rule 2 or Rule 1′ applies at every non-vertex point with all p_x < 1. This would settle GR Question 1. The fallback (an explicit simplex) was never used in the 903 runs. Conjecture V also had a clean record on fixed pairs before a joint search over pair and point broke it, so this one needs the same adversarial test before anyone relies on it.

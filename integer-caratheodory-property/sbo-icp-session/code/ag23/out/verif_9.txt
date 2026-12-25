@@ -1,0 +1,9 @@
+DONE n=9 part 0/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21133, exceptions 0, nodes 58314443 (single 4361177, mix 6144), |Aut|=432
+DONE n=9 part 1/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21134, exceptions 0, nodes 58245378 (single 4357856, mix 5683), |Aut|=432
+DONE n=9 part 2/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21134, exceptions 0, nodes 58260127 (single 4358737, mix 5807), |Aut|=432
+DONE n=9 part 3/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21134, exceptions 0, nodes 58285618 (single 4360294, mix 5799), |Aut|=432
+DONE n=9 part 4/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21134, exceptions 0, nodes 58253244 (single 4357875, mix 6186), |Aut|=432
+DONE n=9 part 5/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21133, exceptions 0, nodes 58344459 (single 4363733, mix 6178), |Aut|=432
+DONE n=9 part 6/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21133, exceptions 0, nodes 58319880 (single 4361688, mix 6432), |Aut|=432
+DONE n=9 part 7/8 classes 3..9: labelled N 70820187, orbits 169068, checked 21133, exceptions 0, nodes 58297822 (single 4360026, mix 6178), |Aut|=432
+DONE n=9 part -1/1 classes 3..9: labelled N 70820187, orbits 169068 (sum of orbit sizes 70820187), checked 0, exceptions 0, nodes 0 (single 0, mix 0), |Aut|=432

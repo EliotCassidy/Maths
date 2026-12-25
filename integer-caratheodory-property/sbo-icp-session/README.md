@@ -175,6 +175,16 @@ SS-conn with several caps is not proved, and no counterexample was found. The ge
 - **Conjecture V is false**, even for a transversal × partition pair, so it cannot prove the main conjecture. ICP is not threatened at either failing point: both lie in many unimodular simplices.
 - **Theorem 2C:** for any matroid N and bases H, K with |H∩K| ≤ r−2, conv(B(N)∖{H,K}) has a WUC on every face, hence affine ICP.
 - **Theorem GC:** if both base polytopes are unions of gammoid base polytopes, the pair has affine ICP. The Vámos matroid has this property, so all pairs built from Vámos matroids and gammoids are settled.
-- **The core is now smaller and harder:** pairs containing an SBO matroid that is *not* gammoid-covered, such as AG(2,3). Earlier zero-failure counts on Vámos-type pairs say little about it.
+- **The core is now smaller and harder:** pairs containing an SBO matroid that is *not* gammoid-covered, such as AG(2,3) (rank 3 itself is covered by `../matroids/rank_three.md`; see the next update). Earlier zero-failure counts on Vámos-type pairs say little about it.
+
+The general conjecture remains open, and no counterexample was found.
+
+## Update: AG(2,3) with every rank-3 matroid, and first results inside the open range (AG(2,3) report)
+
+`subagents/ag23_REPORT.md`; I checked the lemmas by hand, read the main program, re-ran part of it and tested the results with my own code.
+- **Correction:** ICP for SBO pairs of rank ≤ 3 was already claimed in [`rank_three.md`](../matroids/rank_three.md). The open range is n ≥ 9 with rank and corank ≥ 4.
+- **Theorem (computer-assisted):** for every rank-3 matroid N, SBO or not, B(AG(2,3)) ∩ B(N) has a WUC on every face, hence affine ICP.
+- **Rank 4 and 5:** an exact prover settled all 903 pairs it was given. They include every labelling of C10 × C10 (n = 10, r = 4), a non-gammoid-covered SBO matroid on both sides. These runs rest on one program.
+- **Conjecture Peel** (open): for SBO pairs one of two simple peeling rules always applies. It would settle GR Question 1. It has not yet been tested adversarially.
 
 The general conjecture remains open, and no counterexample was found.

@@ -1,0 +1,18 @@
+AG(2,3) 72 matroid True strictly SBO True
+C9 118 matroid True strictly SBO True
+C10 198 matroid True strictly SBO True
+UNCOVERED 9 w(chart) [2, 0, 0, 1, 1, 1]
+UNCOVERED 9 w(chart) [2, -1, 0, 1, 1, 1]
+coext C9 244 matroid True strictly SBO True
+|AGL(2,3)| 432 double cosets: AGxAG in S9 9 C10xC10 in S10 35 C9xC9 in S9 180
+UNCOVERED 9 w(chart) [2, -1, 0, 1, 1, 1]
+UNCOVERED 9 w(chart) [2, -1, 0, 1, 1, 1]
+ctrl 1 {'pairs': 1, 'dim5': 1, 'points': 4, 'UNCOVERED': 4}
+agag 1 {'pairs': 3877, 'dim8': 3877, 'points': 15508, 'covered': 15508, 'maxtries': 13}
+c10 1 {'pairs': 3476, 'dim9': 3476, 'points': 13904, 'covered': 13904, 'maxtries': 21}
+agN 1 {'pairs': 3904, 'dim8': 3743, 'points': 15209, 'covered': 15209, 'maxtries': 13, 'no nonunimodular simplex in batch': 119, 'dim7': 161}
+c9 1 {'pairs': 4872, 'dim8': 4872, 'points': 19488, 'covered': 19488, 'maxtries': 16}
+vf 1 {'pairs': 2708, 'dim6': 2708, 'points': 16235, 'covered': 16235, 'maxtries': 12, 'no nonunimodular simplex in batch': 3}
+agN 2 {'pairs': 2928, 'dim8': 2813, 'points': 11433, 'covered': 11433, 'maxtries': 11, 'dim7': 115, 'no nonunimodular simplex in batch': 77}
+c10 2 {'pairs': 2620, 'dim9': 2620, 'points': 10480, 'covered': 10480, 'maxtries': 17}
+cc 1 {'pairs': 2196, 'dim9': 2196, 'points': 8784, 'covered': 8784, 'maxtries': 24}
