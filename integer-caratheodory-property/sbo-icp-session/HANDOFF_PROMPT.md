@@ -95,7 +95,7 @@ Let M1, M2 be SBO matroids of equal rank on the same finite set E. Let Q = B(M1)
 
 **Search evidence:** of 232 pairs with both matroids split-rigid, no common separation, a certified non-gammoid and dimension 7–12, 222 have a WUC at all points (one program). Ten timed out and are undecided.
 
-**Still running when this was written:** a second run, with the same program, of the 8,924 exact proofs behind Theorem 8 and these 222 pairs. The onesided section of `S/split_saturation.md` says whether it has finished. If it still says "in progress", those proofs have been run once, by the agent that produced them.
+The 8,924 exact proofs behind Theorem 8 and these 222 pairs were run a second time with the same program, and all were confirmed.
 
 ## 5. What is refuted (do not revive)
 

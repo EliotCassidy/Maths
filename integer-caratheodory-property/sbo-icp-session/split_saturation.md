@@ -853,7 +853,7 @@ So the certificate method can reach N = 9 at most. A proof for all N must use mo
 - `code/verify_ssproof/onesided_check.py` (own code): 150 points for Theorem 2, 60 for Theorem 3, 300 glued simplices for Theorem 5 (77 with two and 3 with three crossing blocks). All correct.
 - `code/verify_ssproof/ag_piece_count.py`: a Burnside count gives the same number of AG(2,3) pieces as the agent's lists in the eight kinds used in Theorem 8, 8,626 pairs in total.
 - Re-run with the agent's programs, all agree: the random tests of Lemma 1 and Theorems 2 to 4, the 80 glued points on X1 to X4, their exact facts, the n = 8 refutation, the SBO test of all 464 matroids of the 232 pairs, and the M(K₄) controls, which are rejected.
-- Re-run of the 8,924 exact cover proofs (all pieces of Theorem 8 and X4, and the 222 pairs): in progress at this checkpoint.
+- Re-run of the 8,924 exact cover proofs (all pieces of Theorem 8 and X4, and the 222 pairs) with the same program (`peelp.cpp`): all WUC-PROVED.
 - **Not repeated:** the z3 runs, the sampling for Conjecture M, the count of G1/G2 pairs with split-rigid matroids, and the 10 time-outs.
 
 ## Three crossing blocks and two rank-three summands (oct_REPORT.md)
