@@ -1,0 +1,6 @@
+('L1 converse: non-product, both halves matroids', False) 450
+('L1 split', True) 952
+('Th2 WUC of (M, |B cap S|<=1)', 'PROVED') 152
+('Th3 (tightened, relaxed)', 'PROVED', 'PROVED') 69
+control K4 x pairs: not proved   EXC id=30 r=3 S=63 T=7 inc=5 w 1 1 1 1 1 1 m 1
+K4 splits 0 stressed relaxed []

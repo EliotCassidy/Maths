@@ -1,0 +1,62 @@
+pair 0 WUC-PROVED 0 WUC-PROVED done 72210 strata 72210 nodes 106685 single 50567 mix 750 general 16 simplex 0
+pair 2 WUC-PROVED 0 WUC-PROVED done 80672 strata 80672 nodes 126970 single 55856 mix 809 general 16 simplex 0
+pair 4 WUC-PROVED 0 WUC-PROVED done 75168 strata 75168 nodes 112557 single 52862 mix 780 general 8 simplex 0
+pair 6 WUC-PROVED 0 WUC-PROVED done 251358 strata 251358 nodes 490316 single 176320 mix 1489 general 28 simplex 0
+pair 8 WUC-PROVED 0 WUC-PROVED done 210028 strata 210028 nodes 392139 single 141963 mix 2117 general 15 simplex 0
+pair 10 WUC-PROVED 0 WUC-PROVED done 266500 strata 266500 nodes 481825 single 189908 mix 1506 general 0 simplex 0
+pair 12 WUC-PROVED 0 WUC-PROVED done 695502 strata 695502 nodes 1725808 single 503776 mix 4526 general 217 simplex 0
+pair 14 WUC-PROVED 0 WUC-PROVED done 817796 strata 817796 nodes 2914690 single 634623 mix 8987 general 98 simplex 0
+pair 16 WUC-PROVED 0 WUC-PROVED done 712744 strata 712744 nodes 1570466 single 514001 mix 3142 general 9 simplex 0
+pair 18 WUC-PROVED 0 WUC-PROVED done 682941 strata 682941 nodes 1466616 single 478407 mix 3277 general 56 simplex 0
+pair 20 WUC-PROVED 0 WUC-PROVED done 739888 strata 739888 nodes 2889923 single 553198 mix 16048 general 216 simplex 0
+pair 22 WUC-PROVED 0 WUC-PROVED done 701768 strata 701768 nodes 1536801 single 504397 mix 3624 general 62 simplex 0
+pair 24 WUC-PROVED 0 WUC-PROVED done 677200 strata 677200 nodes 3644434 single 515454 mix 18424 general 1065 simplex 0
+pair 26 WUC-PROVED 0 WUC-PROVED done 822855 strata 822855 nodes 2902880 single 634228 mix 9592 general 550 simplex 0
+pair 28 WUC-PROVED 0 WUC-PROVED done 2395431 strata 2395431 nodes 9747178 single 1869157 mix 43310 general 592 simplex 0
+pair 30 WUC-PROVED 0 WUC-PROVED done 1758532 strata 1758532 nodes 6696255 single 1292031 mix 33680 general 4786 simplex 0
+pair 32 WUC-PROVED 0 WUC-PROVED done 2752437 strata 2752437 nodes 12005505 single 2366577 mix 31656 general 986 simplex 0
+pair 34 WUC-PROVED 0 WUC-PROVED done 2100119 strata 2100119 nodes 5818030 single 1516183 mix 10914 general 162 simplex 0
+pair 36 WUC-PROVED 0 WUC-PROVED done 2230457 strata 2230457 nodes 9123315 single 1695166 mix 25414 general 704 simplex 0
+pair 38 WUC-PROVED 0 WUC-PROVED done 1687150 strata 1687150 nodes 4505501 single 1181227 mix 14418 general 1629 simplex 0
+pair 40 WUC-PROVED 0 WUC-PROVED done 1749029 strata 1749029 nodes 6188775 single 1260459 mix 21629 general 830 simplex 0
+pair 42 WUC-PROVED 0 WUC-PROVED done 1747641 strata 1747641 nodes 3921841 single 1221304 mix 8691 general 102 simplex 0
+pair 44 WUC-PROVED 0 WUC-PROVED done 1917790 strata 1917790 nodes 8068004 single 1410137 mix 16701 general 297 simplex 0
+pair 46 WUC-PROVED 0 WUC-PROVED done 2118586 strata 2118586 nodes 5651041 single 1509787 mix 8095 general 129 simplex 0
+pair 48 WUC-PROVED 0 WUC-PROVED done 5970121 strata 5970121 nodes 16133659 single 4496177 mix 23546 general 91 simplex 0
+pair 50 WUC-PROVED 0 WUC-PROVED done 5980381 strata 5980381 nodes 15872000 single 4459554 mix 21405 general 255 simplex 0
+pair 52 TIMEOUT 
+pair 54 WUC-PROVED 0 WUC-PROVED done 6049559 strata 6049559 nodes 16167080 single 4503317 mix 19967 general 239 simplex 0
+pair 56 WUC-PROVED 0 WUC-PROVED done 5632575 strata 5632575 nodes 14832037 single 4250138 mix 18079 general 127 simplex 0
+pair 58 TIMEOUT 
+RRs.in part 0 of 2 {'WUC-PROVED': 28, 'TIMEOUT': 2} strata 0
+pair 1 WUC-PROVED 0 WUC-PROVED done 66368 strata 66368 nodes 91547 single 47742 mix 444 general 0 simplex 0
+pair 3 WUC-PROVED 0 WUC-PROVED done 69877 strata 69877 nodes 97305 single 49505 mix 589 general 24 simplex 0
+pair 5 WUC-PROVED 0 WUC-PROVED done 79684 strata 79684 nodes 125371 single 55342 mix 835 general 16 simplex 0
+pair 7 WUC-PROVED 0 WUC-PROVED done 198943 strata 198943 nodes 361574 single 133818 mix 1342 general 279 simplex 0
+pair 9 WUC-PROVED 0 WUC-PROVED done 261312 strata 261312 nodes 440640 single 190771 mix 1508 general 16 simplex 0
+pair 11 WUC-PROVED 0 WUC-PROVED done 265898 strata 265898 nodes 474162 single 189597 mix 1586 general 8 simplex 0
+pair 13 WUC-PROVED 0 WUC-PROVED done 791484 strata 791484 nodes 3289828 single 607006 mix 12433 general 207 simplex 0
+pair 15 WUC-PROVED 0 WUC-PROVED done 687023 strata 687023 nodes 1511692 single 488588 mix 3199 general 67 simplex 0
+pair 17 WUC-PROVED 0 WUC-PROVED done 758353 strata 758353 nodes 2323176 single 538450 mix 7486 general 37 simplex 0
+pair 19 WUC-PROVED 0 WUC-PROVED done 609605 strata 609605 nodes 1404394 single 431542 mix 4469 general 320 simplex 0
+pair 21 WUC-PROVED 0 WUC-PROVED done 714179 strata 714179 nodes 1664205 single 499686 mix 5247 general 75 simplex 0
+pair 23 WUC-PROVED 0 WUC-PROVED done 894353 strata 894353 nodes 3153599 single 703748 mix 7315 general 6 simplex 0
+pair 25 WUC-PROVED 0 WUC-PROVED done 769925 strata 769925 nodes 2780943 single 581539 mix 10689 general 171 simplex 0
+pair 27 WUC-PROVED 0 WUC-PROVED done 2211904 strata 2211904 nodes 8975695 single 1665612 mix 25246 general 95 simplex 0
+pair 29 WUC-PROVED 0 WUC-PROVED done 2961036 strata 2961036 nodes 14304459 single 2573250 mix 46428 general 860 simplex 0
+pair 31 WUC-PROVED 0 WUC-PROVED done 1963511 strata 1963511 nodes 4954289 single 1441513 mix 6432 general 36 simplex 0
+pair 33 WUC-PROVED 0 WUC-PROVED done 1912870 strata 1912870 nodes 7175740 single 1404113 mix 28657 general 768 simplex 0
+pair 35 WUC-PROVED 0 WUC-PROVED done 1873598 strata 1873598 nodes 7539660 single 1396850 mix 28448 general 1256 simplex 0
+pair 37 WUC-PROVED 0 WUC-PROVED done 1989131 strata 1989131 nodes 8344730 single 1487092 mix 28645 general 972 simplex 0
+pair 39 WUC-PROVED 0 WUC-PROVED done 2324663 strata 2324663 nodes 8842429 single 1782847 mix 41278 general 2075 simplex 0
+pair 41 WUC-PROVED 0 WUC-PROVED done 2191303 strata 2191303 nodes 8818732 single 1653354 mix 31172 general 578 simplex 0
+pair 43 WUC-PROVED 0 WUC-PROVED done 2909504 strata 2909504 nodes 13111183 single 2539324 mix 31019 general 615 simplex 0
+pair 45 TIMEOUT 
+pair 47 WUC-PROVED 0 WUC-PROVED done 6020900 strata 6020900 nodes 15786329 single 4459702 mix 18128 general 80 simplex 0
+pair 49 WUC-PROVED 0 WUC-PROVED done 5829395 strata 5829395 nodes 15569994 single 4399055 mix 18031 general 142 simplex 0
+pair 51 TIMEOUT 
+pair 53 TIMEOUT 
+pair 55 TIMEOUT 
+pair 57 WUC-PROVED 0 WUC-PROVED done 6239721 strata 6239721 nodes 17330091 single 4682080 mix 25958 general 150 simplex 0
+pair 59 TIMEOUT 
+RRs.in part 1 of 2 {'WUC-PROVED': 25, 'TIMEOUT': 5} strata 0

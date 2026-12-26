@@ -239,3 +239,14 @@ The general conjecture remains open, and no counterexample was found.
 - **No counterexample:** 245 further non-gammoid pairs outside this class have a WUC, each decided exactly at all points by one program.
 
 The general conjecture remains open. What is missing is a theorem for pairs with no common split.
+
+## Update: separations in one matroid only, and what a smallest counterexample looks like (onesided report)
+
+`subagents/onesided_REPORT.md`; I checked the hand proofs line by line and re-ran the computer part.
+- **Theorem 5 (by hand, any two matroids).** Theorem U now needs the split E1 | E2 in M1 only, if M2 is a direct sum whose summands that cross the split respect it, and at most two of them cross. Main case: M2 a partition matroid with two crossing blocks.
+- **Theorem 3 (by hand, any partner).** Relaxing a circuit-hyperplane, or a hyperplane whose r-subsets are all circuits, keeps a WUC and keeps ICP in every degree.
+- **Theorem 7 (by hand).** In a smallest SBO counterexample, neither base polytope can be cut along a level hyperplane into two SBO ones. Up to small exceptions, neither matroid has a free or cofree element or is a truncation of an SBO matroid, and all clones are parallel or in series. If M2 is a partition matroid (capacity 1), every split of M1 with both sides ≥ 3 is crossed by at least three blocks.
+- **New non-gammoid class (computer-assisted base cases):** 2-sums along trees, and truncated sums, of AG(2,3), small SBO matroids and gammoids, against partition matroids with at most two blocks crossing each split. Example: AG(2,3) ⊕₂ AG(2,3), 16 elements, rank 5, dim Q = 11.
+- **No counterexample:** of 232 pairs that none of these reductions touches, 222 have a WUC at all points (one program); 10 timed out and are undecided.
+
+The general conjecture remains open. What is missing: splits crossed by three or more blocks, and pairs with no split at all.

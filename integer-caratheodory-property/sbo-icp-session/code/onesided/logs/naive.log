@@ -1,0 +1,5 @@
+non-bases of N2 [(0, 2, 5), (0, 3, 4), (1, 2, 4), (1, 3, 5)] (four 3-point lines, two on each point: M(K4))
+glued: n 8 r 4 common bases 6
+integral points of 2Q that are no sum of two common bases: [(1, 1, 1, 1, 1, 1, 1, 1)]
+piece N1 + U24 n 6 r 3 0 WUC-PROVED done 64 strata 64 nodes 91 single 36 mix 0 gene
+piece N2 + U24 n 8 r 4 0 WUC-PROVED done 253 strata 253 nodes 703 single 152 mix 21

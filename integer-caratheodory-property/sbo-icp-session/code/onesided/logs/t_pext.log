@@ -1,0 +1,7 @@
+free extension: both formulas 1500
+truncation: both formulas 1500
+('M SBO, principal extension SBO', True) 60
+('free extension: both halves proper', False) 182
+('free extension: both halves proper', True) 1318
+('smaller flat F: level is a product', False) 231
+('smaller flat F: level is a product', True) 274

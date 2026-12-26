@@ -1,0 +1,6 @@
+leafpar: proved 87 of 87
+tr1: proved 54 of 54
+leafpar3: proved 32 of 32
+trpar: proved 54 of 54
+midpp: proved 343 of 343
+trser: proved 166 of 166

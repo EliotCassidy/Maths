@@ -1,0 +1,12 @@
+AG(2,3): each pair of points on exactly one 3-point line: True -> not real-representable (Sylvester-Gallai), so no gammoid
+X1 = AG 2sum AG x partition | comps 1 5 | paving False False | dim Q 11 corank 11
+   SBO M1 [True] M2 [True]
+X2 = ML 2sum ML x partition | comps 1 5 | paving False False | dim Q 9 corank 9
+   SBO M1 [True] M2 [True]
+X3 = T5(AG+AG) x partition | comps 1 5 | paving False False | dim Q 13 corank 13
+   SBO M1 [True] M2 [True]
+X4 = T5(AG+AG) x (L1+L2) | comps 1 2 | paving False False | dim Q 16 corank 13
+   SBO M1 [True] M2 [True]
+X1 has minor AG(2,3) (contract, delete masks): (3072, 61952)
+X2 has minor AG(2,3) minus a point: (1280, 14848)
+X3 has minor AG(2,3): contract 1536 True

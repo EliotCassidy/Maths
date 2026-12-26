@@ -1,0 +1,4 @@
+n 16 product separations M1 1 [ 255 ] M2 335 common 0 | level splits M1 0 M2 0
+n 14 product separations M1 1 [ 127 ] M2 241 common 0 | level splits M1 0 M2 0
+n 18 product separations M1 1 [ 511 ] M2 525 common 0 | level splits M1 24 M2 0
+n 18 product separations M1 1 [ 511 ] M2 513 common 0 | level splits M1 24 M2 574
