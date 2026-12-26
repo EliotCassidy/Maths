@@ -1,0 +1,5 @@
+bases 86 matroid True strictly SBO True connected True
+bases 100 matroid True strictly SBO True connected True
+common bases 67 inequalities tight at p but not on all of Q: 0 | Rule 1' bases 0 max lambda* 5/14 m 3/7 bits attaining it 9
+two-base windows (Rule 2) for the first bit: 422
+saturated simplex: (1, [(39, '2'), (92, '1'), (153, '1'), (330, '1'), (401, '1'), (480, '1')])

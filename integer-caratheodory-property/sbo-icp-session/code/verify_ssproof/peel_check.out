@@ -1,0 +1,29 @@
+control U(3,7) + T8: n=15 bases 1820,1750 connected [False, False] common 1365 min face 1365 | Rule 1' bases 700 max amount 108 | m=5/12 Rule 2 (f, eligible, pairs): [('x', 13, 805, 0)]
+P7 alone: n=7 bases 30,30 connected [True, True] common 26 min face 26 | Rule 1' bases 0 max amount 5/2 | m=3/7 Rule 2 (f, eligible, pairs): [('x', 0, 11, 45), ('x', 1, 11, 45), ('x', 2, 12, 52), ('x', 3, 11, 44), ('x', 4, 11, 45), ('x', 5, 11, 45), ('x', 6, 11, 44)]
+T8 alone: n=8 bases 52,50 connected [True, True] common 39 min face 39 | Rule 1' bases 20 max amount 16 | m=5/12 Rule 2 (f, eligible, pairs): [('x', 6, 23, 0)]
+U(3,7): n=7 bases 35,35 connected [True, True] common 35 min face 35 | Rule 1' bases 35 max amount 3 | m=3/7 Rule 2 (f, eligible, pairs): [('x', 0, 15, 120), ('x', 1, 15, 120), ('x', 2, 15, 120), ('x', 3, 15, 120), ('x', 4, 15, 120), ('x', 5, 15, 120), ('x', 6, 15, 120)]
+M(K4) x pairs: n=6 bases 16,8 connected [True, False] common 4 min face 4 | Rule 1' bases 0 max amount 1/2 | m=1/2 Rule 2 (f, eligible, pairs): [('x', 0, 2, 1), ('x', 1, 2, 1), ('x', 2, 2, 1), ('x', 3, 2, 1), ('x', 4, 2, 1), ('x', 5, 2, 1), ('K1', 32, 2, 1), ('K1', 1, 2, 1), ('K1', 2, 2, 1), ('K1', 4, 2, 1), ('K1', 8, 2, 1), ('K1', 16, 2, 1)]
+non-gammoid sum: n=15 bases 1560,1500 connected [False, False] common 1014 min face 1014 | Rule 1' bases 0 max amount 90 | m=5/12 Rule 2 (f, eligible, pairs): [('x', 13, 598, 0)]
+non-gammoid sum: listed simplex (13 bases): combination of p correct True, index in saturation 1
+gammoid sum: n=15 bases 1664,1550 connected [False, False] common 1092 min face 1092 | Rule 1' bases 0 max amount 90 | m=5/12 Rule 2 (f, eligible, pairs): [('x', 13, 644, 0)]
+gammoid sum: listed simplex (13 bases): combination of p correct True, index in saturation 1
+n=9 r=4: n=9 bases 86,100 connected [True, True] common 67 min face 67 | Rule 1' bases 0 max amount 5/2 | m=3/7 Rule 2 (f, eligible, pairs): [('x', 1, 26, 235), ('x', 2, 31, 325), ('x', 3, 29, 294), ('x', 4, 29, 304), ('x', 5, 30, 290), ('x', 6, 29, 349), ('x', 7, 30, 325), ('x', 8, 30, 300), ('K1', 1, 33, 422), ('K2', 1, 33, 422)]
+n=9 r=4: listed simplex (6 bases): combination of p correct True, index in saturation 1
+glued [(0, 10)]: n=15 bases 1680,1530 connected [False, False] common 534 min face 534 | Rule 1' bases 0 max amount 369/2 | m=17/42 Rule 2 (f, eligible, pairs): [('K1', 512, 337, 0), ('K2', 512, 337, 0)]
+glued [(0, 10)]: listed simplex (13 bases): combination of p correct True, index in saturation 1
+glued [(3, 10), (6, 12)]: n=15 bases 1680,1530 connected [False, False] common 437 min face 437 | Rule 1' bases 0 max amount 187 | m=17/42 Rule 2 (f, eligible, pairs): [('K1', 512, 278, 0), ('K2', 512, 278, 0)]
+glued [(3, 10), (6, 12)]: listed simplex (13 bases): combination of p correct True, index in saturation 1
+connected free products: n=15 bases 2877,2817 connected [True, True] common 2268 min face 1014 | Rule 1' bases 0 max amount 90 | m=5/12 Rule 2 (f, eligible, pairs): [('x', 13, 598, 0)]
+P7 M1 30 bases, pairs 435, exchange failures 0, SBO failures 0
+P7 M2 30 bases, pairs 435, exchange failures 0, SBO failures 0
+gam P7 M1 32 bases, pairs 496, exchange failures 0, SBO failures 0
+gam P7 M2 31 bases, pairs 465, exchange failures 0, SBO failures 0
+T8 M1 52 bases, pairs 1326, exchange failures 0, SBO failures 0
+T8 M2 50 bases, pairs 1225, exchange failures 0, SBO failures 0
+T8b M1 56 bases, pairs 1540, exchange failures 0, SBO failures 0
+T8b M2 51 bases, pairs 1275, exchange failures 0, SBO failures 0
+n9 M1 86 bases, pairs 3655, exchange failures 0, SBO failures 0
+n9 M2 100 bases, pairs 4950, exchange failures 0, SBO failures 0
+AG-free K4 control 16 bases, pairs 120, exchange failures 0, SBO failures 6
+free product 1 2877 bases, pairs 4137126, exchange failures 0, SBO failures 0
+free product 2 2817 bases, pairs 3966336, exchange failures 0, SBO failures 0

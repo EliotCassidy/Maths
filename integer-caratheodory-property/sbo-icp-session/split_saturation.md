@@ -635,4 +635,40 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 - Control M(K₄) ⊕ U(1,3) × pairs ⊕ U(1,3): 4 of 4 points uncovered.
 - C9, C10 and the rank-5 matroid are strictly SBO, and the double-coset counts 9, 35 and 180 are right.
 
-**Conjecture Peel (open).** For SBO pairs, Rule 2 or Rule 1′ applies at every non-vertex point with all p_x < 1. This would settle GR Question 1. The fallback (an explicit simplex) was never used in the 903 runs. Conjecture V also had a clean record on fixed pairs before a joint search over pair and point broke it, so this one needs the same adversarial test before anyone relies on it.
+**Correction: Conjecture Peel is false; see the next section.** Original text: **Conjecture Peel (open).** For SBO pairs, Rule 2 or Rule 1′ applies at every non-vertex point with all p_x < 1. This would settle GR Question 1. The fallback (an explicit simplex) was never used in the 903 runs. Conjecture V also had a clean record on fixed pairs before a joint search over pair and point broke it, so this one needs the same adversarial test before anyone relies on it.
+
+## Peel agent: Conjecture Peel refuted, and what replaces it (peel_REPORT.md)
+
+**Conjecture Peel is false (exact, confirmed by my own code).** The counterexample is a direct sum with n = 15, r = 7 and p = w/252, w = (108⁷, 7·(19,19,19,20,16,20,15,16)).
+- *P7 part (rank 3):* M1 has lines 012 034 135 236 456, M2 has lines 013 245 236 146 056. Both are strictly SBO and are **not gammoids** (short proof with Mason's criterion; checked).
+- *T8 part (rank 4):* a strictly SBO pair with 52 and 50 bases (masks in `code/peel/refute.py`).
+- *Mechanism (proved; checked).* P7 has no Rule 1′ base, and no base can be removed there with weight above 5/14. Every Rule 1′ step of T8 needs more than 5/14. The smallest slack m = 5/12 comes from T8, where no two bases work for Rule 2. So the parts block each other.
+- **WUC and ICP are not threatened:** p lies in an explicit saturated simplex of 13 common bases.
+
+**Peel also fails** for a gammoid pair (where WUC is a theorem), for pairs with no common separator, and for a pair of connected matroids (free products, 2877 and 2817 bases; p is then on a facet). No failure is known at a relatively interior point of a connected pair.
+
+**Question in `../matroids/rank_four.md`: the answer is no.** It asks whether, for connected pairs with n ≥ 8, every target strictly inside all facets has a single base whose removal ends on a facet of slack one. A connected strictly SBO pair with n = 9, r = 4 and p = (4,3,3,3,3,3,3,3,3)/7 has none. Rule 2 works there, and p lies in a saturated simplex.
+
+**Proved (I checked every step):**
+- **Lemma K.** Rule k\*: remove k common bases with positive weights so that the inequalities vanishing at the remainder have k×k minors with gcd 1. If some Rule k\* applies at every non-vertex point, every face has a WUC, hence affine ICP.
+- **Theorem H.** The converse holds: a saturated simplex through p gives a Rule k\*. So with k unrestricted this only restates WUC. The useful question is a **bound on k**.
+- **Theorem C1.** For any two matroids: if at most one non-tight flat is critical, Rule 1 applies.
+- **Proposition C2.** With exactly two critical flats, Rule 1 or 2 applies, unless a Pareto edge between consecutive points has both coordinate differences ≥ 2.
+- **Proposition C3.** Rank 3, f = x_e, no tight proper flat, exactly two critical flats, one line on each side: Rule 1 or 2 applies.
+- C1–C3 do not use SBO, so they cannot settle the conjecture alone.
+
+> **Gap in a side remark.** After C2 the report says that for SBO pairs "exactly one cycle moves π". The argument only shows that no swap lands strictly between π(u) and π(v). Swaps may land beyond them on the same edge line (for example moves 2D and −D with sum D), so the claim is unproved unless the edge has no further points of π(E). Nothing else uses it.
+
+**Conjecture Peel 2\* (open).** For SBO pairs, some Rule k\* with k ≤ 2 applies at every non-vertex point. It implies WUC, so it would settle GR Question 1. No example needing k ≥ 3 is known, and no bound on k is proved. Evidence only:
+- Nine 7-element pairs, all relatively interior points (z3, one program; I read the log only).
+- 652 direct sums of two blocked parts, and short annealing runs, without failure (agent only).
+- 1267 hard SBO pairs, n = 7 to 10: `peel.cpp` proves WUC for 1265 on all faces, one program. Two pairs with n = 10, r = 5 hit the node cap and are **undecided**. I re-ran 60 random proved ones and got identical output, which tests reproducibility, not the program's correctness.
+
+**My independent check** (`code/verify_ssproof/peel_check.py`, `peel_sbo.cpp`, `peel2_check.py`, with .out files; only the instance data is shared with the agent's code).
+- No Rule 1′ base and no Rule 2 pair at the non-gammoid sum (1014 common bases, 598 eligible), the gammoid sum (1092, 644), both glued pairs (534 and 437) and the connected pair (1014 in the minimal face, 598 eligible).
+- n = 9: no Rule 1′ base; Rule 2 applies for every minimising functional.
+- All matroids pass base exchange and strict SBO over all pairs of bases, including the two large free products. Planted failures and M(K₄) are caught.
+- The listed simplices contain p and have index 1 (not re-checked for the connected pair, whose minimal face is the direct sum).
+- **New: Peel 2\* holds at the refuting points themselves.** It applies for about 44% of 40,000 random base pairs at each of the three n = 15 points, and for 1450 of 2211 pairs at the n = 9 point. The M(K₄) control has none.
+
+**Not done:** a second exact program for C10 × C10.

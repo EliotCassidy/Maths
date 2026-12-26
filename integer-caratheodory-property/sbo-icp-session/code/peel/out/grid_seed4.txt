@@ -1,0 +1,47 @@
+comp 0 good1 0 good2 63 feasible2 5680 maxl 79
+comp 1 good1 0 good2 62 feasible2 5770 maxl 80
+comp 2 good1 0 good2 72 feasible2 5872 maxl 80
+comp 3 good1 0 good2 45 feasible2 6315 maxl 84
+comp 4 good1 0 good2 64 feasible2 5895 maxl 81
+comp 5 good1 0 good2 72 feasible2 5805 maxl 80
+comp 6 good1 0 good2 64 feasible2 5776 maxl 79
+comp 7 good1 0 good2 51 feasible2 5895 maxl 81
+comp 8 good1 2 good2 46 feasible2 4900 maxl 70
+comp 9 good1 1 good2 0 feasible2 11024 maxl 105
+comp 10 good1 5 good2 93 feasible2 9471 maxl 100
+comp 11 good1 6 good2 132 feasible2 11388 maxl 112
+comp 12 good1 6 good2 123 feasible2 11968 maxl 112
+comp 13 good1 7 good2 143 feasible2 10989 maxl 105
+comp 14 good1 4 good2 36 feasible2 13485 maxl 121
+comp 15 good1 5 good2 89 feasible2 9933 maxl 103
+comp 16 good1 5 good2 144 feasible2 5956 maxl 82
+comp 17 good1 2 good2 18 feasible2 4900 maxl 70
+comp 18 good1 3 good2 50 feasible2 8855 maxl 96
+comp 19 good1 4 good2 46 feasible2 6234 maxl 93
+comp 20 good1 0 good2 42 feasible2 5820 maxl 81
+comp 21 good1 0 good2 64 feasible2 5489 maxl 78
+comp 22 good1 0 good2 34 feasible2 6029 maxl 87
+comp 23 good1 0 good2 118 feasible2 6084 maxl 87
+comp 24 good1 0 good2 46 feasible2 6029 maxl 87
+comp 25 good1 0 good2 99 feasible2 6018 maxl 86
+pairs without rule 1': 144
+0 62 : 22 9
+0 68 : 20 9
+0 72 : 24 22
+0 73 : 9 3
+0 78 : 9 7
+0 81 : 24 9
+0 91 : 9 0
+0 91 : 9 6
+0 109 : 9 22 24
+0 132 : 1 9 14
+0 144 : 7 9 14
+0 227 : 7 9 22 24
+0 234 : 0 9 12 14
+0 241 : 1 9 22 24
+0 305 : 1 9 14 22 24
+0 344 : 0 3 9 12 14
+0 351 : 7 9 14 22 24
+0 438 : 1 4 9 14 22 24
+0 451 : 1 2 9 14 22 24
+0 459 : 1 7 9 14 22 24

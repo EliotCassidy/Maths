@@ -1,0 +1,5 @@
+part 0/1 bases 2877 pairs 4137126 exchange ok SBO ok
+part 0/1 bases 2817 pairs 3966336 exchange ok SBO ok
+connected: True
+connected: True
+common bases 2268 in the minimal face 1014 Rule 1' bases 0 m 5/12 [('x', 8192)] eligible, windows: [(598, 0)]

@@ -185,6 +185,17 @@ The general conjecture remains open, and no counterexample was found.
 - **Correction:** ICP for SBO pairs of rank ≤ 3 was already claimed in [`rank_three.md`](../matroids/rank_three.md). The open range is n ≥ 9 with rank and corank ≥ 4.
 - **Theorem (computer-assisted):** for every rank-3 matroid N, SBO or not, B(AG(2,3)) ∩ B(N) has a WUC on every face, hence affine ICP.
 - **Rank 4 and 5:** an exact prover settled all 903 pairs it was given. They include every labelling of C10 × C10 (n = 10, r = 4), a non-gammoid-covered SBO matroid on both sides. These runs rest on one program.
-- **Conjecture Peel** (open): for SBO pairs one of two simple peeling rules always applies. It would settle GR Question 1. It has not yet been tested adversarially.
+- **Conjecture Peel** (open): for SBO pairs one of two simple peeling rules always applies. It would settle GR Question 1. **Correction: it is false; see the next update.**
+
+The general conjecture remains open, and no counterexample was found.
+
+## Update: Conjecture Peel is false; the question becomes a bound on k (Peel report)
+
+`subagents/peel_REPORT.md`; I checked the proofs line by line and the counterexamples with my own exact code.
+- **Conjecture Peel is false**, for a strictly SBO pair with n = 15, r = 7 containing non-gammoids, and even for a gammoid pair, where a WUC is a theorem. ICP is not threatened: the failing point lies in an explicit saturated simplex.
+- **The question in [`rank_four.md`](../matroids/rank_four.md) has answer no:** a connected strictly SBO pair with n = 9, r = 4 has an interior target with no single removable base.
+- **Proved:** removing k bases at a time (Rule k\*) is, with k unrestricted, equivalent to a WUC. Removing one base is enough whenever at most one non-tight flat is critical, for any two matroids.
+- **Conjecture Peel 2\*** (open): for SBO pairs, k ≤ 2 is always enough. It would settle GR Question 1. It holds at all the points that refute Peel, but has only sampled evidence in general.
+- **Two pairs with n = 10, r = 5 are undecided:** the exact prover ran out of its node budget on them.
 
 The general conjecture remains open, and no counterexample was found.

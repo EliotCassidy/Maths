@@ -1,0 +1,11 @@
+P7 M1 bases 30 matroid True strictly SBO True
+P7 M2 bases 30 matroid True strictly SBO True
+T8 M1 bases 52 matroid True strictly SBO True
+T8 M2 bases 50 matroid True strictly SBO True
+P7: common bases 26 m 3/7 Rule 1' bases 0 max lambda* 5/14
+T8: common bases 39 m 5/12 attained by [('x', 64)] Rule 1' amounts ['13/36', '4/9', '5/12']
+T8 windows for ('x', 64) : eligible bases 23 pairs with a window 0
+SUM n=15 r=7: bases 1560 1500 common 1014 Rule 1' bases 0 max lambda* 5/14 m 5/12 attained by [('x', 8192)]
+SUM windows (direct, --full only): eligible None pairs None
+saturated simplex through p: (190, [(3530, '6'), (3924, '29'), (6556, '4'), (7438, '24'), (7468, '27'), (11420, '15'), (11874, '7'), (12721, '28'), (21187, '57'), (25029, '9'), (25251, '14'), (25912, '6'), (26168, '26')])
+control U(3,7): Rule 1' bases 35

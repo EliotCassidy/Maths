@@ -1,0 +1,4 @@
+{'sbo ok': 634, 'both matroids connected': 312, 'no common separator': 317, 'a side disconnected': 5}
+{'sbo ok': 634, 'both matroids connected': 314, 'no common separator': 317, 'a side disconnected': 3}
+{'sbo ok': 634, 'both matroids connected': 314, 'no common separator': 317, 'a side disconnected': 3}
+{'sbo ok': 632, 'both matroids connected': 314, 'no common separator': 316, 'a side disconnected': 2}

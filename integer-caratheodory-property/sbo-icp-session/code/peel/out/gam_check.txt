@@ -1,0 +1,9 @@
+P7 nongammoid M1 | neither strict gammoid nor transversal
+P7 nongammoid M2 | neither strict gammoid nor transversal
+P7 gammoid M1 | strict gammoid transversal
+P7 gammoid M2 | strict gammoid 
+T8 M1 | transversal
+T8 M2 | strict gammoid transversal
+n=9 M1 | strict gammoid 
+n=9 M2 | strict gammoid 
+control M(K4) | neither strict gammoid nor transversal
