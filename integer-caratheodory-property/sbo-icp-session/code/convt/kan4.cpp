@@ -1,0 +1,35 @@
+// joint annealing of a direct sum of components against Rule 1' and Rule 2* (det +-1 only, floating point; zero hits are verified exactly elsewhere)
+// usage: kan seed seconds file(s)  ; each file: one line "n k1 B1.. k2 B2.. p ..", optional prefix "T" = component keeps M2 fixed and M1 may be mutated by general SBO moves, "P" only p moves
+#include "mat.hpp"
+#include <map>
+#include <tuple>
+typedef double D; const D E=1e-9; struct Ln{int a,b;D s;}; typedef vector<Ln> Pg;
+struct Cp{ int n,r; Mat A,B; Sys Y; vd p; bool mut; vector<Pg> P; vector<array<D,3>> O; vector<D> R1; D LM,ms; vector<pair<Ln,vector<int>>> G; };
+static bool in(const Pg&p,D x,D y){ for(auto&l:p) if(l.a*x+l.b*y>l.s+E) return false; return true; }
+static D dep(const Pg&p,D x,D y,const Ln*A=0,const Ln*B=0){ D m=9; for(auto&l:p){ if(A&&l.a==A->a&&l.b==A->b) continue; if(B&&l.a==B->a&&l.b==B->b) continue; m=min(m,l.s-l.a*x-l.b*y); if(m<-E) return -1; } return max(m,0.); }
+static D inR(const Cp&c,D x,D y){ D m=-1; for(auto&p:c.P) m=max(m,dep(p,x,y)); return m; }
+static double wt(D d){ return .3+.7*min(1.,6*d); }
+bool build(Cp&c){ n=c.n;r=c.r; int I=c.Y.S.size(),N=c.Y.h.size(); vd s(I); c.ms=9; for(int i=0;i<I;i++){ double t=0; for(int x=0;x<n;x++) if(c.Y.S[i]>>x&1) t+=c.p[x]; s[i]=i<n?t:c.Y.q[i]-t; if(!c.Y.z[i]){ if(s[i]<.05) return false; c.ms=min(c.ms,s[i]); } }
+  c.P.clear();c.O.clear();c.R1.clear();c.G.clear();c.LM=0; vector<int> R; for(int i=0;i<I;i++) if(!c.Y.z[i]) R.push_back(i);
+  for(int b=0;b<N;b++){ D l=9; for(int g:R) if(c.Y.h[b][g]) l=min(l,s[g]/c.Y.h[b][g]); c.LM=max(c.LM,l); for(int g:R) if(c.Y.h[b][g]==1&&s[g]<=l+E){ c.R1.push_back(l); break; } }
+  static D M[16][16]; map<tuple<int,int,long>,int> id; map<pair<long,long>,int> seen;
+  for(int i=0;i<N;i++) for(int j=0;j<=i;j++){ for(auto&w:M) for(D&z:w) z=9; for(int g:R){ int a=c.Y.h[i][g],b=c.Y.h[j][g]; if(a|b) M[a][b]=min(M[a][b],s[g]); }
+     Pg p; for(int a=15;a>=0;a--) for(int b=15;b>=0;b--){ if(M[a][b]>8) continue; bool dom=false; for(auto&l:p) if(l.a>=a&&l.b>=b&&l.s<=M[a][b]){dom=true;break;} if(!dom) p.push_back({a,b,M[a][b]}); }
+     for(int sw=0;sw<(i==j?1:2);sw++){ if(sw) for(auto&l:p) swap(l.a,l.b); int t=c.P.size(); c.P.push_back(p); for(auto&l:p){ auto k=make_tuple(l.a,l.b,lround(l.s*1e10)); auto it=id.find(k); if(it==id.end()){ it=id.insert({k,(int)c.G.size()}).first; c.G.push_back({l,{}}); } c.G[it->second].second.push_back(t);} 
+       if(i!=j) for(size_t a=0;a<p.size();a++) for(size_t b=0;b<a;b++){ auto&l=p[a],&q=p[b]; int d=l.a*q.b-l.b*q.a; if(d!=1&&d!=-1) continue; D x=(l.s*q.b-l.b*q.s)*d,y=(l.a*q.s-l.s*q.a)*d; if(x<E||y<E||x+y>1-E||x>y+E||!in(p,x,y)) continue; { auto&sn=seen[{lround(x*1e9),lround(y*1e9)}]; D dd=dep(p,x,y,&l,&q); if(sn){ c.O[sn-1][2]=max(c.O[sn-1][2],dd); continue; } sn=c.O.size()+1; } c.O.push_back({x,y,dep(p,x,y,&l,&q)}); } } }
+  return true; }
+struct Res{ int o,r; double w; };
+Res score(const vector<Cp*>&c){ int m=c.size(); Res z{0,0,0}; D L=9; for(auto*x:c) L=min(L,x->LM); for(auto*x:c) for(D l:x->R1) if(l<=L+E) z.r++;
+  for(int i=0;i<m;i++) for(auto&o:c[i]->O){ D d=o[2],w=.5+.5*wt(d); for(int t=0;t<m&&d>=0;t++) if(t!=i){ D q=inR(*c[t],o[0],o[1]); if(q<0) d=-1; else w*=.2+.8*min(1.,8*q); } if(d>=0){ z.o++; z.w+=w;}  }
+  for(int i=0;i<m;i++) for(int j=0;j<i;j++) for(auto&A:c[i]->G) for(auto&B:c[j]->G){ auto&l=A.first,&q=B.first; int d=l.a*q.b-l.b*q.a; if(d!=1&&d!=-1) continue; D x=(l.s*q.b-l.b*q.s)*d,y=(l.a*q.s-l.s*q.a)*d; if(x<E||y<E||x+y>1-E||x>y+E) continue; D d1=-1; for(int t:B.second) d1=max(d1,dep(c[j]->P[t],x,y,&q)); if(d1<0) continue; D d2=-1; for(int t:A.second) d2=max(d2,dep(c[i]->P[t],x,y,&l)); D d3=min(d1,d2); for(int t=0;t<m&&d3>=0;t++) if(t!=i&&t!=j) d3=min(d3,inR(*c[t],x,y)); if(d3>=0){ z.o++; z.w+=wt(d3);} }
+  return z; }
+void pr(const char*t,Cp&c){ if(c.A.tv.size()){ printf("tv"); for(int x:c.A.tv) printf(" %d",x); printf(" tw"); for(int x:c.B.tv) printf(" %d",x); printf(" ; "); } printf("%s | %d %zu",t,c.n,c.A.L.size()); for(int x:c.A.L) printf(" %d",x); printf(" %zu",c.B.L.size()); for(int x:c.B.L) printf(" %d",x); printf(" p"); for(double x:c.p) printf(" %.10f",x); puts(""); }
+bool inside(const Sys&Y,const vd&q){ for(size_t j=0;j<Y.S.size();j++){ double t=0; for(int x=0;x<n;x++) if(Y.S[j]>>x&1) t+=q[x]; if((int)j<n? t<0: t>Y.q[j]) return false; } return true; }
+int main(int c,char**v){ rng.seed(atoll(v[1])); double T=atof(v[2]); int m=c-3; vector<Cp> X(m); setvbuf(stdout,0,_IOLBF,0);
+  for(int i=0;i<m;i++){ char fl=v[3+i][0]; FILE*f=fopen(v[3+i]+1,"r"); int ch; string pre; while((ch=fgetc(f))!=EOF&&ch!='|') pre+=(char)ch; size_t t1=pre.find("tv "),t2=pre.find(" tw"),t3=pre.find(" ;"); if(ch==EOF) rewind(f); int k,x; vector<int> a,b; if(fscanf(f,"%d %d",&n,&k)!=2) return 1; while(k--){ if(fscanf(f,"%d",&x)!=1) return 1; a.push_back(x);} if(fscanf(f,"%d",&k)!=1) return 1; while(k--){ if(fscanf(f,"%d",&x)!=1) return 1; b.push_back(x);} vd p; double z; if(fscanf(f," p%lf",&z)==1){ p.push_back(z); while(fscanf(f,"%lf",&z)==1) p.push_back(z);} fclose(f); r=pc(a[0]); X[i].n=n;X[i].r=r; setb(X[i].A,a); setb(X[i].B,b); if(ch!=EOF&&t1!=string::npos){ auto rd=[&](string z,Mat&M){ const char*q=z.c_str(); int o,w; M.tv.clear(); while(sscanf(q,"%d%n",&w,&o)==1){ M.tv.push_back(w); q+=o; } }; rd(pre.substr(t1+3,t2-t1-3),X[i].A); rd(pre.substr(t2+3,t3-t2-3),X[i].B); } X[i].mut=fl=='T'; if(!mk(X[i].A,X[i].B,X[i].Y)) return 2; X[i].Y.proj(p); X[i].p=p; if(!build(X[i])){puts("bad start");return 3;} }
+  auto ptr=[&](){ vector<Cp*> q; for(auto&x:X) q.push_back(&x); return q; }; auto val=[&](Res z){ return log(1e-3+z.w+8.*z.r); };
+  Res R=score(ptr()); double f=val(R),best=f; printf("start o %d r %d\n",R.o,R.r); auto t0=chrono::steady_clock::now(); auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();}; vector<double> st(m,.02); long steps=0;
+  while(el()<T){ steps++; int i=rng()%m; Cp W=X[i]; n=W.n;r=W.r; string nm; bool mv=false; if(W.mut&&U()<.1){ Mat N; if(!move(W.A,N,nm)) continue; if(!N.tv.size()&&!sbo(N)) continue; Sys Z; if(!mk(N,W.B,Z)) continue; W.A=N; W.Y=Z; if(!inside(Z,W.p)){ vd q=W.p,c0(n,0); for(int b:Z.Q) for(int x=0;x<n;x++) if(b>>x&1) c0[x]+=1./Z.Q.size(); bool ok=false; for(double e=.02;e<.5&&!ok;e*=1.6){ for(int x=0;x<n;x++) q[x]=(1-e)*W.p[x]+e*c0[x]; ok=inside(Z,q);} if(!ok) continue; W.p=q; } mv=true; }
+    else { vd q=W.p; int k=1+rng()%4; double s=st[i]*pow(10,-3*U()); while(k--){ int a=W.Y.Q[rng()%W.Y.Q.size()],b=W.Y.Q[rng()%W.Y.Q.size()]; double z=s*(2*U()-1)*2; for(int x=0;x<n;x++) q[x]+=z*((a>>x&1)-(b>>x&1)); } if(!inside(W.Y,q)) continue; W.p=q; }
+    if(!build(W)) continue; auto q=ptr(); q[i]=&W; Res z=score(q); double g=val(z); double Tm=.15*(1-el()/T)*(1-el()/T)+.01; if(g<=f||U()<exp((f-g)/Tm)){ X[i]=W; f=g; R=z; if(f<best-1e-3||z.o+z.r==0){ best=f; printf("best v %.4f o %d r %d",f,z.o,z.r); printf("  t %.0f steps %ld ms",el(),steps); for(auto&x:X) printf(" %.4f",x.ms); puts(""); if(z.o<=2||m==1) for(int t=0;t<m;t++) pr(z.o+z.r==0?"ZERO":"LOW",X[t]); if(z.o+z.r==0) return 0; } } }
+  printf("END steps %ld best %.0f\n",steps,best); }

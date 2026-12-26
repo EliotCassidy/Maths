@@ -1,0 +1,28 @@
+start o 69 r 0
+best v 3.7628 o 58 r 0  t 22 steps 2482 ms 0.3978 0.4142
+best v 3.7261 o 53 r 0  t 22 steps 2484 ms 0.3976 0.4142
+best v 3.7199 o 53 r 0  t 25 steps 3035 ms 0.4175 0.3557
+best v 3.7153 o 53 r 0  t 25 steps 3037 ms 0.4174 0.3557
+best v 3.7073 o 49 r 0  t 25 steps 3105 ms 0.3826 0.3941
+best v 3.6861 o 45 r 0  t 25 steps 3118 ms 0.3863 0.3785
+best v 3.6846 o 45 r 0  t 25 steps 3119 ms 0.3863 0.3770
+best v 3.6829 o 45 r 0  t 25 steps 3121 ms 0.3863 0.3716
+best v 3.6627 o 45 r 0  t 25 steps 3130 ms 0.3950 0.3624
+best v 3.6576 o 45 r 0  t 34 steps 4270 ms 0.4103 0.3960
+best v 3.6402 o 45 r 0  t 34 steps 4292 ms 0.4246 0.3916
+best v 3.5991 o 43 r 0  t 40 steps 5130 ms 0.4401 0.3586
+best v 3.5980 o 43 r 0  t 40 steps 5136 ms 0.4401 0.3579
+best v 3.5861 o 42 r 0  t 41 steps 5160 ms 0.4525 0.3661
+best v 3.5840 o 41 r 0  t 42 steps 5262 ms 0.4519 0.3653
+best v 3.5393 o 36 r 0  t 42 steps 5264 ms 0.4519 0.3653
+best v 3.5382 o 36 r 0  t 42 steps 5268 ms 0.4506 0.3646
+best v 3.5370 o 36 r 0  t 42 steps 5269 ms 0.4506 0.3632
+best v 3.5220 o 36 r 0  t 42 steps 5350 ms 0.4635 0.3630
+best v 3.5207 o 36 r 0  t 42 steps 5355 ms 0.4643 0.3612
+best v 3.5192 o 36 r 0  t 43 steps 5358 ms 0.4642 0.3601
+best v 3.4817 o 34 r 0  t 66 steps 7950 ms 0.4713 0.3585
+best v 3.4698 o 34 r 0  t 89 steps 10571 ms 0.4598 0.3447
+best v 3.4684 o 34 r 0  t 90 steps 10622 ms 0.4606 0.3437
+best v 3.4668 o 34 r 0  t 90 steps 10719 ms 0.4641 0.3432
+best v 3.4656 o 34 r 0  t 91 steps 10755 ms 0.4635 0.3420
+END steps 12279 best 3

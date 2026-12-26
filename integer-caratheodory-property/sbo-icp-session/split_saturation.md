@@ -699,7 +699,9 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 - In 1123 of the 1267 pairs one base always suffices there, so **only 144 are real tests**. For those 144, `allf.py` proves WUC and κ ≤ 2 on all faces, a second proof next to `peel.cpp`.
 - n = 6, rank 3: of 30,289 pairs, SBO or not, the t₀ = 0 case fails only for M(K₄) × opposite pairs.
 
-**Conjecture T (open).** T and T_f hold at every non-vertex point for SBO pairs. It implies Peel 2\*, WUC and GR Question 1. It is a better induction statement than κ ≤ 2, because it is known to survive direct sums. Evidence only: rank ≤ 5, n ≤ 10 (12 in a few runs), mostly relatively interior points.
+> **Correction (convt report):** Conjecture T is **false**. T_f fails for a gammoid pair with n = 12, r = 6, and for a pair of non-gammoids with n = 20. The half called T (all common bases) is not refuted. See the next section.
+
+**Conjecture T (false as stated).** T and T_f hold at every non-vertex point for SBO pairs. It implies Peel 2\*, WUC and GR Question 1. It is a better induction statement than κ ≤ 2, because it is known to survive direct sums. Evidence only: rank ≤ 5, n ≤ 10 (12 in a few runs), mostly relatively interior points.
 
 **My independent check** (`code/verify_ssproof/t_check.py`, `peel2_misc.py`, with .out files).
 - I read `allf.py`, `lev.py`, `tee.py` and `allt.py`: each added clause is the exact negation of one rule instance, and z3's "unknown" is never counted as proved. The split run of `peel.cpp` covers all 113,372 and 132,047 strata.
@@ -709,3 +711,34 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 - All 336 matroids given to `allf.py`, and the four of the settled pairs, are strictly SBO. The line counts behind both non-gammoid certificates are right.
 
 **Where a proof is stuck.** Every blocked SBO point found has 2 < 1/m < 3 and many critical flats. SBO is used so far only for integral points; the gap is passing from an integral point near p/m to p itself.
+
+## convt agent: Conjecture T is false; the weaker Property S′; saturated simplices for N ≤ 6 (convt_REPORT.md)
+
+**Conjecture T is false as stated: its part T_f fails (exact; the agent's two programs and mine).**
+- **Pair F12**, n = 12, r = 6. M1 is transversal on six coordinate points a, b, c, d, e, g: elements 0,1,2,3,10,11 are these points, and 4, 6, 8, 5, 7, 9 are generic on ab, cd, dg, bde, ace, bcg. M2 is the partition into pairs {i, i+6}.
+- **Point** p = (35,29,36,33,29,29,29,35,28,31,35,35)/64. The smallest slack is m = 28/64, attained only by f = x₈.
+- **Why it fails:** no single base containing 8 can be removed with weight m. Exactly 9 unordered pairs of such bases can, and every tight inequality at the ends of their windows changes by 2 or more, so there is no odd point.
+- **Non-gammoid version:** add the Vámos matroid to both sides, at the point (p, ½·1), n = 20, r = 10. Both matroids are then non-gammoids and T_f still fails (75,456 ordered feasible pairs, none odd). The Vámos part is only a bystander. **No connected non-gammoid failure is known.**
+- **WUC and ICP are not threatened.** At p one base, {0,1,2,3,10,11}, can be removed with weight 29/64 by Rule 1′, and p lies in a saturated simplex (the simplex is from the agent). F12 is a gammoid pair, where a WUC is a theorem.
+- **Cause:** T_f looks only at the *smallest* slack. Here the second smallest slack works.
+
+**Also refuted (exact, two agent programs and mine):** for an SBO matroid and a partition into pairs, Rule 1′ need not apply. Eight gammoid examples with n = 14, r = 7; in five of them no base can be removed even with weight m. Rule 2\* works at all eight (agent); my S′ test below also gives κ ≤ 2 there.
+
+**Property S′.** For *some* inequality f with level μ = f(p) < 1, not necessarily the smallest slack, T_f holds at level μ, and T holds at every level μ′ ≤ μ. Inequalities now include 1 − x_e and all subsets, not only flats.
+- **Theorem S (proved, any two matroids; I checked every step).** S′ at p implies κ(p) ≤ 2. S′ passes to direct sums, duals, and the minors that arise when some p_e is 0 or 1. So S′ at all non-vertex points gives Peel 2\* and WUC.
+- **Conjecture S′ (open).** S′ holds at every non-vertex point for SBO pairs. It is weaker than Conjecture T read at all levels μ ≤ m(p). Evidence is sampling only, see below.
+
+**Corollary I6 (computer-assisted proof; uses SBO).** For every SBO pair, in every rank and including non-gammoids: if Np is integral for some N ≤ 6, then p lies in a saturated simplex of common bases. This was N ≤ 4 before.
+- *Idea.* Write Np as a sum of N common bases. If they do not already span a saturated simplex, some fractional combination of them is again an integral point of a dilate. SBO splits it into new common bases, which replace some old ones. The certificates are finite lists of such steps (3, 7 and 22 states for N = 4, 5, 6) that always end in a saturated simplex.
+- *Where M(K₄) breaks it:* the splitting step is false there, and all three certificates are rejected without that step.
+- **N = 7 is open.** The search runs into cycles. That is not a counterexample, since it assumes the worst splitting every time.
+- For ICP alone this is weaker than the degree-11 claim in `../README.md`. New is the *saturated* simplex. A version for **all** N would give WUC at every rational point, and so affine ICP for all SBO pairs.
+
+**My independent check** (`code/verify_ssproof/convt_check.py`, `i6_check.py`, with .out files; only instance data is shared with the agent's code).
+- F12: same 9 pairs and windows over all 2¹² subsets, no odd point, m attained by one function. The n = 20 sum gives the same 75,456 pairs and no odd one, so it now has two programs. Vámos and M1 are strictly SBO. The M(K₄) control fails and the P7 centroid passes.
+- n = 14: no Rule 1′ base in any of the eight; no base removable at weight m in exactly five.
+- S′ has a second program now. It held at 432 points near the hard points of the 144 hard pairs (289 of them blocked), at the eight n = 14 points, and at F12. Lower levels were sampled. None of these 432 points separates S′ from T_f, so this is weak evidence.
+- Certificates for I6: I read the agent's checker and wrote my own; both accept N = 4, 5, 6. Of 40 planted errors, 38 were rejected and the other two were valid changes. An exhaustive search found a saturated simplex at all 4,452 random integral points with N = 5, 6 (168 hard pairs, the two (10,5) pairs, F12). On M(K₄) × pairs it failed at 103 of 300.
+- **Not repeated:** the agent's annealing runs, its three further failing points (`f4.txt`), the second N = 5 derivation, and its S′ runs.
+
+**Still missing:** a proof of S′, of T over all bases, or of any bound on κ for general SBO pairs. Conjectures V, Peel and T were all refuted, each time already by gammoid pairs, where a WUC is a theorem. So a refutation of such a rule says little about the main conjecture, and S′ should be attacked on gammoid pairs with n = 12 to 16 before anyone tries to prove it.

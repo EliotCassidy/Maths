@@ -11,12 +11,12 @@ def lines_of(M,n,contract,keep,dual):
     assert R(K)==3 and all(R(1<<a|1<<b)==2 for a,b in itertools.combinations(keep,2))     # simple of rank 3
     fl=[S for S in range(1<<n) if S&~K==0 and R(S)==2 and all(S>>x&1 or R(S|1<<x)==3 for x in keep)]
     return [tuple(i for i in range(n) if S>>i&1) for S in fl if pc[S]>2]
-def i4(fn,seed,count):
+def i4(fn,seed,count,Ns=(2,3,4)):
     rng=random.Random(seed); done=bad=nt=0
     for n,M1,M2 in pairs(fn):
         Q=sorted(set(M1)&set(M2)); X={b:[1]+[b>>i&1 for i in range(n)] for b in Q}
         for _ in range(count):
-            N=rng.choice([2,3,4]); vs=[rng.choice(Q) for _ in range(N)]; w=[sum(X[v][i] for v in vs) for i in range(n+1)]
+            N=rng.choice(Ns); vs=[rng.choice(Q) for _ in range(N)]; w=[sum(X[v][i] for v in vs) for i in range(n+1)]
             # any decomposition into N common bases; look for one whose distinct bases have index 1
             ok=False; seen=0
             def rec(rem,k,st,used):
@@ -27,7 +27,7 @@ def i4(fn,seed,count):
                     if all(a>=b for a,b in zip(rem,x)) and rec([a-b for a,b in zip(rem,x)],k-1,i,used+[Q[i]]): return True
                 return False
             ok=rec(w,N,0,[]); done+=1; bad+=not ok; nt+=index_of([X[b] for b in sorted(set(vs))])!=1
-    print(f'I4 {fn.split("/")[-1]}: integral points {done}, first simplex already non-saturated {nt}, failures {bad}',flush=True)
+    print(f'I4 N={tuple(Ns)} {fn.split("/")[-1]}: integral points {done}, first simplex already non-saturated {nt}, failures {bad}',flush=True)
 if __name__=='__main__':
     D=H+'/../peel2/'
     if sys.argv[1]=='sbo':
@@ -41,4 +41,4 @@ if __name__=='__main__':
         for n,A,B in pairs(D+'allfaces_input.txt'):
             for M in (A,B): bad+=not sbo(M,n,1).endswith('failures 0'); m+=1
         print(m,'matroids,',bad,'not strictly SBO')
-    else: i4(D+sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))
+    else: i4(sys.argv[1] if "/" in sys.argv[1] else D+sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),*([list(map(int,sys.argv[4].split(",")))] if len(sys.argv)>4 else []))

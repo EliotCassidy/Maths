@@ -1,0 +1,53 @@
+== f12
+bases 485 64 common 25 inequalities 1388 m 7/16 attained by 1 function(s); equals x8: [True]
+f-bases 16 feasible pairs 18 (T_f, single, odd) (False, False, 0)
+   1 3 4 5 6 8 | 0 7 8 9 10 11 | [13/28, 17/28] diffs [2] [3]
+   0 3 4 5 7 8 | 6 7 8 9 10 11 | [13/28, 33/56] diffs [2] [2]
+   3 4 5 6 7 8 | 0 1 8 9 10 11 | [13/28, 55/84] diffs [2] [3]
+   3 4 5 6 7 8 | 0 7 8 9 10 11 | [13/28, 33/56] diffs [2] [2]
+   0 3 5 7 8 10 | 4 6 7 8 9 11 | [13/28, 33/56] diffs [2] [2]
+   3 5 6 7 8 10 | 0 4 7 8 9 11 | [13/28, 61/112] diffs [2] [4]
+   3 5 6 7 8 10 | 0 1 8 9 10 11 | [13/28, 61/112] diffs [2] [4]
+   0 1 5 8 9 10 | 3 4 5 6 7 8 | [29/56, 15/28] diffs [2] [2]
+   0 5 7 8 9 10 | 1 3 4 5 6 8 | [29/56, 15/28] diffs [2] [2]
+T over all bases at m: (True, True, 4)
+S': (True, 29, 'all levels (a single base works)')
+Rule 1' base 0 1 2 3 10 11 amount 29/64
+== ctrl
+M(K4) x pairs centroid T_f per f: [False, False, False, False, False, False, False, False, False, False] S' (False, 1, 'T fails')
+P7 centroid T_f per f: [True, True, True, True, True, True, True] S' (True, 3, True)
+== sum
+V8 65 min slack part 2 32
+sum: ordered feasible pairs 75456 odd or single 0
+== r14
+n 14 common 51 Rule 1' bases 0 removable at m 2 min slack>0 True
+n 14 common 49 Rule 1' bases 0 removable at m 1 min slack>0 True
+n 14 common 43 Rule 1' bases 0 removable at m 1 min slack>0 True
+n 14 common 45 Rule 1' bases 0 removable at m 0 min slack>0 True
+n 14 common 46 Rule 1' bases 0 removable at m 0 min slack>0 True
+n 14 common 47 Rule 1' bases 0 removable at m 0 min slack>0 True
+n 14 common 51 Rule 1' bases 0 removable at m 0 min slack>0 True
+n 14 common 51 Rule 1' bases 0 removable at m 0 min slack>0 True
+== same
+fast == slow in 120 cases
+== sprime (8 parts)
+0 {'points': 54, 'blocked': 38, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 14 s
+1 {'points': 54, 'blocked': 38, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 15 s
+2 {'points': 54, 'blocked': 33, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 14 s
+3 {'points': 54, 'blocked': 33, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 14 s
+4 {'points': 54, 'blocked': 37, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 15 s
+5 {'points': 54, 'blocked': 33, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 16 s
+6 {'points': 54, 'blocked': 40, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 17 s
+7 {'points': 54, 'blocked': 37, 'LCf false, S ok': 0, 'S fails': 0} last pair index reached in 14 s
+== sprime14
+n=14: S' (True, 395682610, 'all levels (a single base works)') m 395682610
+n=14: S' (True, 400762119, 'all levels (a single base works)') m 400762119
+n=14: S' (True, 404779400, 'all levels (a single base works)') m 404779400
+n=14: S' (True, 406484988, True) m 406484988
+n=14: S' (True, 414655213, True) m 414655213
+n=14: S' (True, 409278186, True) m 409278186
+n=14: S' (True, 409278186, True) m 409278186
+n=14: S' (True, 404435625, True) m 404435625
+== strict SBO (pairs, exchange failures, SBO failures): Vamos, M1 of F12
+2080 0 0
+117370 0 0

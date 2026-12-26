@@ -1,0 +1,12 @@
+N 4 accepted; states 3 max columns 4 {'merge': 1, 'shift': 0, 'dec': 1}
+N 5 accepted; states 7 max columns 5 {'merge': 24, 'shift': 4, 'dec': 13}
+N 6 accepted; states 22 max columns 6 {'merge': 130, 'shift': 32, 'dec': 200}
+planted errors rejected 38 of 40
+(the 2 accepted plants redirect a move to a larger state containing the right one, so they are valid)
+== exhaustive simplex search, N = 5,6
+I4 N=(5, 6) allfaces_input.txt: (seed 5) integral points 2016, first simplex already non-saturated 76, failures 0
+I4 N=(5, 6) allfaces_input.txt: (seed 6) integral points 2016, first simplex already non-saturated 77, failures 0
+I4 N=(5, 6) u87.txt: integral points 60, first simplex already non-saturated 2, failures 0
+I4 N=(5, 6) u990.txt: integral points 60, first simplex already non-saturated 0, failures 0
+I4 N=(5, 6) f12pair.txt: integral points 300, first simplex already non-saturated 34, failures 0
+I4 N=(5, 6) control M(K4) x pairs: integral points 300, failures 103

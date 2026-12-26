@@ -206,7 +206,16 @@ The general conjecture remains open, and no counterexample was found.
 - **Both undecided pairs (n = 10, r = 5) have a WUC on every face**, hence affine ICP, by two independent programs. Each contains a certified non-gammoid. All 1267 hard pairs are now settled; the 1123 easier ones rest on `peel.cpp` alone.
 - **Peel 2\* was not broken, and is not proved.**
 - **Property T** (new) implies Peel 2\* at a point and is proved to pass to direct sums of any matroid pairs. This rules out the blocking that broke Conjecture Peel for any parts that have it, including the parts that were used there.
-- **Conjecture T** (open): every SBO pair has Property T. It would settle GR Question 1. It holds in every case tested, but only 144 of the 1267 pairs are real tests of it.
+- **Conjecture T** (open): every SBO pair has Property T. It would settle GR Question 1. It holds in every case tested, but only 144 of the 1267 pairs are real tests of it. **Correction: it is false; see the next update.**
 - **Proved for all SBO pairs:** every point p with Np integral for some N ≤ 4 lies in a saturated simplex. For ICP alone this is weaker than the degree-11 result already claimed in [`../README.md`](../README.md).
+
+The general conjecture remains open, and no counterexample was found.
+
+## Update: Conjecture T is false; saturated simplices for denominators up to 6 (convt report)
+
+`subagents/convt_REPORT.md`; I checked the proofs by hand and the counterexamples and certificates with my own exact code.
+- **Conjecture T is false as stated**, for a gammoid pair with n = 12, r = 6, and for a pair of non-gammoids with n = 20 (the non-gammoid part there is only a bystander). ICP is not threatened: one base can be removed at the failing point.
+- **Property S′** replaces it. It may use any slack instead of the smallest one, it still implies Peel 2\* and a WUC, and it is proved to pass to direct sums and duals. **Conjecture S′** (open): it holds for all SBO pairs. Evidence is sampling only.
+- **Proved for all SBO pairs, in every rank (computer-assisted, two checkers):** every point p with Np integral for some N ≤ 6 lies in a saturated simplex. For ICP alone this is weaker than the degree-11 result already claimed in [`../README.md`](../README.md). The same statement for all N would settle GR Question 1. N = 7 is open.
 
 The general conjecture remains open, and no counterexample was found.
