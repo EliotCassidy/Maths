@@ -1,0 +1,161 @@
+0 base 8 pe | n 10 r 4 |M1| 186 |M2| 175 common 155
+1 base 24 cope pe pe | n 12 r 5 |M1| 695 |M2| 722 common 631
+2 base 32 cope pe pe swap3 | n 12 r 5 |M1| 684 |M2| 701 common 611
+3 base 0 cope cope swap8 dual | n 11 r 5 |M1| 429 |M2| 410 common 380
+4 base 34 pe cope | n 11 r 5 |M1| 322 |M2| 415 common 289
+5 base 11 pe cope swap8 | n 11 r 5 |M1| 415 |M2| 389 common 346
+6 base 13 cope cope cope dual | n 12 r 5 |M1| 674 |M2| 688 common 588
+7 base 26 pe cope | n 11 r 5 |M1| 434 |M2| 436 common 411
+8 base 25 pe cope swap8 | n 11 r 5 |M1| 405 |M2| 355 common 309
+9 base 13 cope cope swap6 dual | n 11 r 5 |M1| 359 |M2| 420 common 333
+10 base 4 cope pe swap6 | n 11 r 5 |M1| 376 |M2| 390 common 320
+11 base 10 pe swap3 | n 10 r 4 |M1| 162 |M2| 172 common 133
+12 base 20 pe swap3 | n 10 r 4 |M1| 171 |M2| 169 common 140
+13 base 39 cope pe pe | n 12 r 5 |M1| 724 |M2| 649 common 586
+14 base 17 cope swap5 | n 10 r 5 |M1| 195 |M2| 211 common 162
+15 base 4 pe pe swap8 | n 11 r 4 |M1| 288 |M2| 268 common 227
+16 base 10 cope | n 10 r 5 |M1| 181 |M2| 210 common 152
+17 base 25 pe cope swap8 | n 11 r 5 |M1| 374 |M2| 329 common 257
+18 base 20 cope cope cope dual | n 12 r 5 |M1| 726 |M2| 738 common 683
+19 base 36 pe | n 10 r 4 |M1| 180 |M2| 173 common 149
+20 base 6 cope pe | n 11 r 5 |M1| 366 |M2| 402 common 312
+21 base 10 pe pe | n 11 r 4 |M1| 255 |M2| 265 common 203
+22 base 19 cope pe pe swap8 | n 12 r 5 |M1| 762 |M2| 683 common 655
+23 base 0 cope pe cope swap1 | n 12 r 6 |M1| 871 |M2| 825 common 776
+24 base 37 pe pe pe swap4 | n 12 r 4 |M1| 434 |M2| 463 common 404
+25 base 39 cope pe swap6 | n 11 r 5 |M1| 417 |M2| 415 common 373
+26 base 15 cope swap0 | n 10 r 5 |M1| 199 |M2| 197 common 154
+27 base 13 pe swap7 | n 10 r 4 |M1| 170 |M2| 163 common 132
+28 base 24 cope pe | n 11 r 5 |M1| 389 |M2| 404 common 336
+29 base 20 cope pe cope swap4 | n 12 r 6 |M1| 784 |M2| 826 common 694
+30 base 12 pe cope pe | n 12 r 5 |M1| 719 |M2| 585 common 535
+31 base 32 cope cope pe swap3 | n 12 r 6 |M1| 782 |M2| 673 common 606
+32 base 32 pe cope swap5 | n 11 r 5 |M1| 396 |M2| 336 common 289
+33 base 8 pe swap5 | n 10 r 4 |M1| 186 |M2| 187 common 166
+34 base 20 pe | n 10 r 4 |M1| 180 |M2| 169 common 148
+35 base 16 cope cope dual | n 11 r 5 |M1| 417 |M2| 372 common 333
+36 base 16 pe pe pe swap6 | n 12 r 4 |M1| 464 |M2| 433 common 405
+37 base 36 pe | n 10 r 4 |M1| 171 |M2| 183 common 149
+38 base 24 cope pe pe swap2 | n 12 r 5 |M1| 762 |M2| 738 common 710
+39 base 30 pe | n 10 r 4 |M1| 181 |M2| 170 common 146
+40 base 6 cope pe cope | n 12 r 6 |M1| 695 |M2| 873 common 656
+41 base 34 cope pe swap3 | n 11 r 5 |M1| 378 |M2| 341 common 267
+42 base 26 cope swap7 | n 10 r 5 |M1| 227 |M2| 224 common 202
+43 base 15 pe pe swap1 | n 11 r 4 |M1| 250 |M2| 287 common 215
+44 base 14 cope pe swap4 | n 11 r 5 |M1| 364 |M2| 329 common 267
+45 base 9 pe swap1 | n 10 r 4 |M1| 178 |M2| 188 common 159
+46 base 8 pe cope cope swap8 | n 12 r 6 |M1| 786 |M2| 855 common 721
+47 base 13 cope pe cope | n 12 r 6 |M1| 797 |M2| 860 common 744
+48 base 0 cope | n 10 r 5 |M1| 223 |M2| 210 common 186
+49 base 7 cope swap4 | n 10 r 5 |M1| 220 |M2| 196 common 170
+50 base 21 cope cope pe | n 13 r 6 |M1| 1236 |M2| 1294 common 899
+51 base 21 cope cope | n 12 r 6 |M1| 807 |M2| 775 common 678
+52 base 32 cope cope dual | n 11 r 5 |M1| 344 |M2| 349 common 254
+53 base 4 pe cope swap4 | n 11 r 5 |M1| 357 |M2| 428 common 329
+54 base 29 cope cope dual | n 11 r 5 |M1| 417 |M2| 413 common 376
+55 base 16 pe cope swap1 | n 11 r 5 |M1| 404 |M2| 396 common 345
+56 base 9 pe swap6 | n 10 r 4 |M1| 186 |M2| 188 common 165
+57 base 22 pe pe swap2 | n 11 r 4 |M1| 282 |M2| 280 common 237
+58 base 6 cope | n 10 r 5 |M1| 221 |M2| 222 common 193
+59 base 16 cope | n 10 r 5 |M1| 206 |M2| 198 common 158
+60 base 17 pe cope pe | n 12 r 5 |M1| 727 |M2| 683 common 620
+61 base 37 pe | n 10 r 4 |M1| 159 |M2| 188 common 140
+62 base 4 pe cope cope swap5 | n 12 r 6 |M1| 707 |M2| 765 common 580
+63 base 35 cope swap2 | n 10 r 5 |M1| 211 |M2| 223 common 182
+64 base 37 cope cope dual | n 11 r 5 |M1| 427 |M2| 434 common 401
+65 base 8 cope pe | n 11 r 5 |M1| 429 |M2| 413 common 383
+66 base 35 cope | n 10 r 5 |M1| 211 |M2| 224 common 186
+67 base 23 pe cope pe swap4 | n 12 r 5 |M1| 685 |M2| 654 common 554
+68 base 37 cope cope pe | n 12 r 6 |M1| 892 |M2| 808 common 779
+69 base 29 pe cope swap5 | n 11 r 5 |M1| 351 |M2| 327 common 246
+70 base 19 pe | n 10 r 4 |M1| 168 |M2| 174 common 134
+71 base 38 pe cope | n 11 r 5 |M1| 347 |M2| 374 common 282
+72 base 15 pe pe cope swap3 | n 12 r 5 |M1| 708 |M2| 709 common 637
+73 base 3 cope | n 10 r 5 |M1| 227 |M2| 209 common 187
+74 base 1 pe | n 10 r 4 |M1| 168 |M2| 177 common 140
+75 base 17 cope pe swap4 | n 11 r 5 |M1| 435 |M2| 318 common 293
+76 base 6 cope swap1 | n 10 r 5 |M1| 210 |M2| 222 common 182
+77 base 28 cope cope swap5 dual | n 11 r 5 |M1| 418 |M2| 384 common 353
+78 base 29 cope cope cope dual | n 12 r 5 |M1| 751 |M2| 708 common 675
+79 base 8 pe pe swap0 | n 11 r 4 |M1| 304 |M2| 305 common 281
+80 base 12 cope pe | n 11 r 5 |M1| 429 |M2| 369 common 342
+81 base 14 cope cope dual | n 11 r 5 |M1| 335 |M2| 391 common 291
+82 base 37 pe pe cope | n 12 r 5 |M1| 675 |M2| 765 common 650
+83 base 3 pe pe swap4 | n 11 r 4 |M1| 304 |M2| 300 common 275
+84 base 19 pe cope pe | n 12 r 5 |M1| 690 |M2| 766 common 666
+85 base 5 pe swap5 | n 10 r 4 |M1| 172 |M2| 185 common 150
+86 base 3 cope cope swap3 dual | n 11 r 5 |M1| 404 |M2| 412 common 360
+87 base 39 pe swap2 | n 10 r 4 |M1| 189 |M2| 169 common 152
+88 base 39 pe cope | n 11 r 5 |M1| 418 |M2| 402 common 362
+89 base 11 pe pe cope swap8 | n 12 r 5 |M1| 759 |M2| 677 common 644
+90 base 14 cope pe pe | n 12 r 5 |M1| 722 |M2| 614 common 558
+91 base 23 cope pe | n 11 r 5 |M1| 435 |M2| 430 common 405
+92 base 21 cope cope swap6 | n 12 r 6 |M1| 778 |M2| 751 common 620
+93 base 13 cope cope dual | n 11 r 5 |M1| 384 |M2| 377 common 325
+94 base 5 cope cope cope swap7 dual | n 12 r 5 |M1| 595 |M2| 746 common 564
+95 base 37 pe cope cope | n 12 r 6 |M1| 829 |M2| 813 common 721
+96 base 21 pe | n 11 r 4 |M1| 246 |M2| 263 common 192
+97 base 13 pe pe | n 11 r 4 |M1| 278 |M2| 283 common 239
+98 base 37 cope | n 10 r 5 |M1| 203 |M2| 196 common 159
+99 base 15 pe | n 10 r 4 |M1| 157 |M2| 168 common 126
+100 base 30 cope | n 10 r 5 |M1| 226 |M2| 183 common 162
+101 base 26 cope cope dual | n 11 r 5 |M1| 433 |M2| 338 common 315
+102 base 15 pe swap5 | n 10 r 4 |M1| 148 |M2| 171 common 131
+103 base 30 cope pe cope | n 12 r 6 |M1| 872 |M2| 855 common 809
+104 base 36 cope cope swap0 dual | n 11 r 5 |M1| 409 |M2| 428 common 377
+105 base 12 pe pe swap4 | n 11 r 4 |M1| 266 |M2| 284 common 227
+106 base 3 pe | n 10 r 4 |M1| 177 |M2| 180 common 149
+107 base 27 pe cope pe | n 12 r 5 |M1| 752 |M2| 742 common 708
+108 base 8 cope pe | n 11 r 5 |M1| 395 |M2| 403 common 340
+109 base 25 cope pe pe | n 12 r 5 |M1| 567 |M2| 648 common 438
+110 base 20 cope cope dual | n 11 r 5 |M1| 409 |M2| 334 common 306
+111 base 14 cope cope dual | n 11 r 5 |M1| 392 |M2| 312 common 265
+112 base 7 cope pe swap3 | n 11 r 5 |M1| 427 |M2| 391 common 360
+113 base 33 cope pe swap2 | n 11 r 5 |M1| 372 |M2| 376 common 301
+114 base 39 pe swap2 | n 10 r 4 |M1| 176 |M2| 169 common 140
+115 base 20 cope | n 10 r 5 |M1| 217 |M2| 198 common 173
+116 base 33 pe pe cope | n 12 r 5 |M1| 740 |M2| 695 common 649
+117 base 17 cope pe | n 11 r 5 |M1| 381 |M2| 394 common 316
+118 base 25 pe pe swap6 | n 11 r 4 |M1| 287 |M2| 266 common 232
+119 base 37 pe pe pe | n 12 r 4 |M1| 467 |M2| 446 common 421
+120 base 14 cope pe | n 11 r 5 |M1| 327 |M2| 410 common 294
+121 base 39 pe cope swap8 | n 11 r 5 |M1| 423 |M2| 291 common 261
+122 base 39 pe pe swap6 | n 11 r 4 |M1| 309 |M2| 262 common 245
+123 base 10 pe cope | n 11 r 5 |M1| 413 |M2| 394 common 357
+124 base 16 pe pe cope | n 12 r 5 |M1| 753 |M2| 686 common 652
+125 base 27 pe cope swap2 | n 11 r 5 |M1| 330 |M2| 423 common 299
+126 base 25 pe pe cope swap4 | n 12 r 5 |M1| 619 |M2| 572 common 447
+127 base 12 pe pe cope | n 12 r 5 |M1| 621 |M2| 661 common 525
+128 base 25 cope | n 10 r 5 |M1| 208 |M2| 216 common 181
+129 base 22 pe cope swap8 | n 11 r 5 |M1| 373 |M2| 385 common 309
+130 base 8 cope swap0 | n 10 r 5 |M1| 227 |M2| 220 common 200
+131 base 7 pe swap1 | n 10 r 4 |M1| 171 |M2| 186 common 150
+132 base 2 pe | n 11 r 4 |M1| 272 |M2| 263 common 214
+133 base 10 cope pe swap3 | n 11 r 5 |M1| 347 |M2| 357 common 263
+134 base 19 cope pe swap7 | n 11 r 5 |M1| 406 |M2| 374 common 323
+135 base 22 pe cope | n 11 r 5 |M1| 370 |M2| 350 common 273
+136 base 31 pe cope | n 11 r 5 |M1| 404 |M2| 373 common 329
+137 base 1 pe pe | n 11 r 4 |M1| 304 |M2| 297 common 274
+138 base 16 cope pe cope | n 12 r 6 |M1| 834 |M2| 643 common 580
+139 base 13 cope pe pe swap5 | n 12 r 5 |M1| 630 |M2| 748 common 594
+140 base 9 pe pe | n 11 r 4 |M1| 295 |M2| 303 common 271
+141 base 33 cope cope pe | n 12 r 6 |M1| 875 |M2| 743 common 701
+142 base 37 pe swap1 | n 10 r 4 |M1| 186 |M2| 188 common 166
+143 base 11 cope pe | n 11 r 5 |M1| 432 |M2| 379 common 353
+144 base 4 cope pe swap4 | n 11 r 5 |M1| 420 |M2| 415 common 374
+145 base 39 cope cope dual | n 11 r 5 |M1| 354 |M2| 400 common 307
+146 base 2 pe cope | n 12 r 5 |M1| 606 |M2| 570 common 410
+147 base 22 pe pe | n 11 r 4 |M1| 256 |M2| 280 common 217
+148 base 12 cope pe pe swap3 | n 12 r 5 |M1| 761 |M2| 734 common 708
+149 base 8 pe swap6 | n 10 r 4 |M1| 186 |M2| 187 common 164
+150 base 17 pe cope | n 11 r 5 |M1| 381 |M2| 411 common 341
+151 base 36 cope cope swap2 dual | n 11 r 5 |M1| 415 |M2| 414 common 370
+152 base 3 cope | n 10 r 5 |M1| 227 |M2| 224 common 201
+153 base 18 pe cope | n 11 r 5 |M1| 424 |M2| 293 common 266
+154 base 27 cope swap2 | n 10 r 5 |M1| 227 |M2| 189 common 167
+155 base 1 cope cope cope dual | n 12 r 5 |M1| 750 |M2| 757 common 719
+156 base 30 pe pe | n 11 r 4 |M1| 292 |M2| 286 common 253
+157 base 2 pe pe | n 12 r 4 |M1| 431 |M2| 329 common 276
+158 base 25 cope cope dual | n 11 r 5 |M1| 396 |M2| 356 common 308
+159 base 26 pe pe | n 11 r 4 |M1| 290 |M2| 293 common 256
+rejected {'reducible': 4}

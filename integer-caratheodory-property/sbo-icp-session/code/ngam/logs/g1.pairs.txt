@@ -1,0 +1,149 @@
+M1 C10=AG free coext n 10 r 4 bases 198 comp 1
+M1 T4(AG+U23) n 12 r 4 bases 324 comp 1
+M1 T4(AG+U22) n 11 r 4 bases 180 comp 1
+M1 C10+pe(0129) n 11 r 4 bases 314 comp 1
+M1 C10+pe+pe n 12 r 4 bases 475 comp 1
+M1 T4(AG+pe(line)+U22) n 12 r 4 bases 255 comp 1
+M1 V8+pe(0123) n 9 r 4 bases 117 comp 1
+M1 V8+2pe n 10 r 4 bases 197 comp 1
+M1 V8+pe+pe(line) n 10 r 4 bases 187 comp 1
+M1 V8+3pe n 11 r 4 bases 298 comp 1
+M1 T5(V8+U22) n 10 r 5 bases 186 comp 1
+M1 P7 2sum T6 n 11 r 5 bases 300 comp 1
+M1 T5(P7+U34) n 11 r 5 bases 264 comp 1
+M1 T4(P7+U23) n 10 r 4 bases 153 comp 1
+M1 C10=AG free coext dual n 10 r 6 bases 198 comp 1
+M1 T4(AG+U23) dual n 12 r 8 bases 324 comp 1
+M1 T4(AG+U22) dual n 11 r 7 bases 180 comp 1
+M1 C10+pe(0129) dual n 11 r 7 bases 314 comp 1
+M1 C10+pe+pe dual n 12 r 8 bases 475 comp 1
+M1 T4(AG+pe(line)+U22) dual n 12 r 8 bases 255 comp 1
+M1 V8+pe(0123) dual n 9 r 5 bases 117 comp 1
+M1 V8+2pe dual n 10 r 6 bases 197 comp 1
+M1 V8+pe+pe(line) dual n 10 r 6 bases 187 comp 1
+M1 V8+3pe dual n 11 r 7 bases 298 comp 1
+M1 T5(V8+U22) dual n 10 r 5 bases 186 comp 1
+M1 P7 2sum T6 dual n 11 r 6 bases 300 comp 1
+M1 T5(P7+U34) dual n 11 r 6 bases 264 comp 1
+M1 T4(P7+U23) dual n 10 r 6 bases 153 comp 1
+0 | T4(AG+U22) | partition [[0,2,6,9,10],[1,3,8],[4,5,7]][1,2,1] | perm [5, 9, 10, 3, 8, 1, 4, 6, 7, 2, 0] | n 11 r 4 common 31 dim 8
+1 | C10+pe(0129) dual | partition [[4,6,7,9,10],[0,1,3,8],[2,5]][3,3,1] | perm [0, 4, 2, 1, 6, 7, 8, 5, 9, 3, 10] | n 11 r 7 common 78 dim 8
+2 | V8+pe+pe(line) dual | C10=AG free coext dual | perm [9, 8, 5, 3, 6, 0, 7, 1, 2, 4] | n 10 r 6 common 175 dim 9
+3 | V8+pe(0123) dual | V8+pe(0123) dual | perm [3, 4, 7, 1, 6, 2, 0, 5, 8] | n 9 r 5 common 108 dim 8
+4 | C10=AG free coext dual | transversal [(1,2,3,9),(1,4,8,9),(0,1,2,3,6,8,9),(3,6,7),(0,6),(0,3,5)] | perm [2, 1, 9, 5, 4, 3, 0, 7, 6, 8] | n 10 r 6 common 134 dim 9
+5 | V8+3pe dual | V8+3pe dual | perm [0, 9, 10, 1, 6, 3, 4, 7, 5, 8, 2] | n 11 r 7 common 268 dim 10
+6 | V8+pe+pe(line) dual | V8+2pe dual | perm [6, 3, 0, 9, 8, 2, 1, 5, 4, 7] | n 10 r 6 common 176 dim 9
+7 | V8+3pe dual | T4(AG+U22) dual | perm [1, 7, 0, 6, 8, 2, 3, 5, 9, 10, 4] | n 11 r 7 common 168 dim 10
+8 | C10+pe+pe | partition [[2,4],[0,11],[1,3,5,6,7,8,9,10]][1,1,2] | perm [6, 4, 0, 7, 3, 10, 5, 11, 8, 2, 9, 1] | n 12 r 4 common 108 dim 9
+9 | C10=AG free coext dual | V8+pe+pe(line) dual | perm [4, 5, 6, 2, 1, 7, 9, 8, 0, 3] | n 10 r 6 common 176 dim 9
+10 | C10=AG free coext | C10=AG free coext | perm [9, 7, 6, 3, 5, 1, 4, 0, 2, 8] | n 10 r 4 common 188 dim 9
+11 | T4(AG+U23) dual | transversal [(0,1,2,5,8,9),(4,11),(0,2,3,4,6,7,8,10),(0,1,6,10),(3,6,8,11),(0,2,4,5,6,8,9,11),(0,1,5,7,9,10),(0,3,5,10)] | perm [5, 0, 4, 9, 2, 7, 8, 3, 11, 1, 6, 10] | n 12 r 8 common 282 dim 11
+12 | V8+2pe | T4(P7+U23) | perm [0, 5, 1, 7, 3, 6, 2, 9, 8, 4] | n 10 r 4 common 145 dim 9
+13 | T5(V8+U22) | T5(V8+U22) dual | perm [4, 9, 3, 7, 6, 2, 1, 5, 0, 8] | n 10 r 5 common 128 dim 9
+14 | T4(AG+pe(line)+U22) dual | T4(AG+U23) dual | perm [0, 7, 3, 8, 9, 4, 10, 6, 1, 11, 2, 5] | n 12 r 8 common 179 dim 11
+15 | C10+pe+pe | partition [[2,3,4,7,9,11],[0,1,5,6,8,10]][3,1] | perm [0, 5, 4, 3, 9, 7, 11, 10, 8, 1, 2, 6] | n 12 r 4 common 111 dim 10
+16 | C10+pe(0129) dual | partition [[0,1,2,3,5,6,9],[4,7,8,10]][5,2] | perm [8, 2, 10, 1, 5, 3, 7, 4, 9, 0, 6] | n 11 r 7 common 120 dim 9
+17 | P7 2sum T6 dual | transversal [(0,3,5,7,9),(0,1,2,4,5,6,7,8),(0,3,6,7,8,9),(0,1,7,10),(0,2,4,8),(2,7,8,9,10)] | perm [2, 9, 1, 5, 10, 0, 4, 3, 7, 6, 8] | n 11 r 6 common 289 dim 10
+18 | V8+3pe dual | C10+pe(0129) dual | perm [1, 4, 2, 3, 0, 9, 10, 8, 7, 6, 5] | n 11 r 7 common 284 dim 10
+19 | V8+2pe dual | C10=AG free coext dual | perm [8, 5, 6, 3, 7, 1, 2, 9, 0, 4] | n 10 r 6 common 185 dim 9
+20 | C10=AG free coext | transversal [(0,1,2,4,5,6,7,8),(0,2,3,5,6,7,8),(2,4,5,6,9),(1,4,6,7,9)] | perm [1, 4, 0, 2, 9, 6, 3, 5, 8, 7] | n 10 r 4 common 185 dim 9
+21 | V8+pe(0123) | V8+pe(0123) | perm [0, 7, 6, 1, 5, 2, 3, 4, 8] | n 9 r 4 common 109 dim 8
+22 | T4(P7+U23) dual | T4(P7+U23) dual | perm [7, 8, 1, 5, 2, 0, 9, 4, 3, 6] | n 10 r 6 common 109 dim 9
+23 | V8+pe+pe(line) dual | T4(P7+U23) dual | perm [5, 2, 8, 4, 7, 1, 9, 3, 6, 0] | n 10 r 6 common 134 dim 9
+24 | T4(P7+U23) dual | T4(P7+U23) dual | perm [8, 1, 9, 2, 6, 3, 0, 7, 4, 5] | n 10 r 6 common 111 dim 9
+25 | T5(V8+U22) dual | T5(V8+U22) dual | perm [2, 6, 8, 5, 3, 1, 7, 0, 4, 9] | n 10 r 5 common 146 dim 9
+26 | V8+3pe dual | T4(AG+U22) dual | perm [1, 4, 5, 8, 0, 10, 7, 3, 2, 6, 9] | n 11 r 7 common 159 dim 10
+27 | C10+pe+pe dual | partition [[1,3,5,9,10,11],[0,2,4,6,7,8]][4,4] | perm [9, 7, 0, 2, 5, 11, 3, 10, 1, 8, 6, 4] | n 12 r 8 common 218 dim 10
+28 | T4(P7+U23) | V8+pe+pe(line) | perm [8, 5, 9, 6, 4, 0, 2, 7, 1, 3] | n 10 r 4 common 133 dim 9
+29 | T4(AG+U22) dual | transversal [(0,2,3,4,9),(5,9,10),(1,2,3,6,7,9),(1,4,7,9,10),(3,4,5,7,8),(0,4,6,8,10),(0,2,6,9)] | perm [8, 7, 0, 1, 5, 2, 9, 4, 10, 6, 3] | n 11 r 7 common 177 dim 10
+30 | T4(AG+pe(line)+U22) dual | T4(AG+U23) dual | perm [7, 9, 11, 6, 3, 4, 8, 2, 5, 0, 1, 10] | n 12 r 8 common 180 dim 11
+31 | V8+2pe | transversal [(0,1,2,3,5,7),(2,3,4,5,7,9),(1,3,6,7,9),(2,6,8,9)] | perm [8, 4, 0, 6, 9, 2, 7, 1, 5, 3] | n 10 r 4 common 173 dim 9
+32 | T4(AG+U22) dual | C10+pe(0129) dual | perm [1, 0, 8, 3, 5, 9, 4, 6, 7, 2, 10] | n 11 r 7 common 173 dim 10
+33 | T4(AG+U22) dual | V8+3pe dual | perm [2, 0, 9, 6, 8, 10, 4, 7, 5, 3, 1] | n 11 r 7 common 162 dim 10
+34 | T4(AG+U22) | V8+3pe | perm [0, 6, 1, 9, 7, 3, 2, 8, 5, 10, 4] | n 11 r 4 common 159 dim 10
+35 | T4(AG+pe(line)+U22) dual | T4(AG+pe(line)+U22) dual | perm [8, 2, 9, 0, 6, 3, 10, 11, 4, 1, 5, 7] | n 12 r 8 common 118 dim 11
+36 | T4(AG+U23) dual | transversal [(0,2,3,11),(0,1,2,4,5,6,8,9,10,11),(0,4,7,11),(2,3,9,10),(3,7,8,9,10,11),(2,4,5,6,8,9,11),(0,1,2,4,9),(4,8,11)] | perm [2, 11, 1, 3, 5, 0, 4, 6, 9, 7, 8, 10] | n 12 r 8 common 312 dim 11
+37 | C10+pe(0129) | T4(AG+U22) | perm [4, 5, 10, 6, 0, 9, 8, 3, 1, 7, 2] | n 11 r 4 common 172 dim 10
+38 | T5(V8+U22) dual | transversal [(1,2,5,6,7,8,9),(1,4,8),(0,1,3,7,9),(2,6,7),(0,1,2,3,4,5,8,9)] | perm [7, 4, 2, 5, 6, 0, 8, 3, 1, 9] | n 10 r 5 common 156 dim 9
+39 | C10+pe+pe | C10+pe+pe | perm [2, 9, 5, 4, 8, 3, 0, 10, 7, 11, 6, 1] | n 12 r 4 common 455 dim 11
+40 | T4(AG+U23) | T4(AG+pe(line)+U22) | perm [5, 7, 4, 3, 9, 1, 11, 6, 0, 2, 8, 10] | n 12 r 4 common 182 dim 11
+41 | T4(AG+pe(line)+U22) dual | transversal [(0,2,5,7,8,10),(1,4,5,6,7),(0,1,3,5,8),(0,3,8,9,11),(0,3,7,8,11),(2,4,5,7,10,11),(1,3,5,10),(2,4,5,8,9,10,11)] | perm [11, 5, 4, 10, 6, 7, 8, 2, 1, 3, 9, 0] | n 12 r 8 common 254 dim 11
+42 | C10=AG free coext | V8+2pe | perm [4, 9, 2, 0, 6, 8, 7, 3, 1, 5] | n 10 r 4 common 186 dim 9
+43 | C10+pe(0129) dual | T4(AG+U22) dual | perm [4, 9, 8, 1, 10, 3, 6, 2, 7, 0, 5] | n 11 r 7 common 173 dim 10
+44 | T4(AG+pe(line)+U22) dual | T4(AG+U23) dual | perm [1, 9, 0, 3, 6, 5, 10, 11, 8, 2, 4, 7] | n 12 r 8 common 149 dim 11
+45 | V8+pe(0123) | V8+pe(0123) | perm [2, 4, 8, 3, 0, 5, 7, 1, 6] | n 9 r 4 common 108 dim 8
+46 | V8+3pe | C10+pe(0129) | perm [9, 0, 2, 5, 6, 1, 10, 7, 4, 3, 8] | n 11 r 4 common 287 dim 10
+47 | T4(P7+U23) dual | V8+pe+pe(line) dual | perm [2, 6, 3, 9, 8, 1, 7, 0, 5, 4] | n 10 r 6 common 139 dim 9
+48 | T4(AG+U22) | transversal [(0,4,6,8),(1,2,3,7,10),(0,3,8),(2,5,7,9,10)] | perm [5, 9, 4, 2, 6, 10, 3, 0, 7, 8, 1] | n 11 r 4 common 66 dim 10
+49 | C10+pe+pe | partition [[0,1,3,6,10,11],[2,4,5,7,8,9]][3,1] | perm [11, 5, 10, 1, 9, 8, 4, 0, 2, 3, 7, 6] | n 12 r 4 common 116 dim 10
+50 | V8+pe(0123) | partition [[2,3,7,8],[0,1,4,5,6]][1,3] | perm [4, 6, 2, 5, 8, 3, 1, 0, 7] | n 9 r 4 common 38 dim 7
+51 | T4(AG+U23) dual | transversal [(0,1,4,5,9,11),(0,3,4,11),(0,1,4,5),(0,2,4,10),(0,1,3,4,5,6,7,8,9,11),(0,1,3,6,10,11),(5,7,8),(5,7,9,10,11)] | perm [5, 10, 2, 0, 4, 9, 1, 11, 8, 6, 3, 7] | n 12 r 8 common 315 dim 11
+52 | V8+3pe dual | C10+pe(0129) dual | perm [6, 5, 8, 0, 1, 9, 10, 4, 3, 2, 7] | n 11 r 7 common 284 dim 10
+53 | T4(P7+U23) | C10=AG free coext | perm [8, 9, 7, 5, 1, 6, 0, 4, 2, 3] | n 10 r 4 common 145 dim 9
+54 | T4(AG+U22) dual | V8+3pe dual | perm [10, 2, 4, 1, 3, 6, 5, 7, 8, 0, 9] | n 11 r 7 common 163 dim 10
+55 | T4(P7+U23) dual | T4(P7+U23) dual | perm [6, 3, 7, 0, 2, 5, 9, 1, 4, 8] | n 10 r 6 common 108 dim 9
+56 | V8+3pe | C10+pe(0129) | perm [3, 9, 6, 4, 0, 10, 2, 7, 8, 1, 5] | n 11 r 4 common 283 dim 10
+57 | P7 2sum T6 | T5(P7+U34) | perm [8, 0, 9, 7, 3, 5, 6, 10, 1, 4, 2] | n 11 r 5 common 163 dim 10
+58 | V8+pe+pe(line) dual | V8+pe+pe(line) dual | perm [0, 4, 9, 7, 8, 1, 3, 6, 5, 2] | n 10 r 6 common 165 dim 9
+59 | T4(P7+U23) | transversal [(2,4),(1,5,7),(0,2,3,4,5,6,7,8),(2,3,5,8,9)] | perm [8, 3, 2, 4, 9, 1, 6, 7, 5, 0] | n 10 r 4 common 73 dim 9
+60 | V8+pe(0123) | partition [[3,4,6,8],[0,1,2,5,7]][1,3] | perm [4, 7, 2, 6, 5, 8, 3, 1, 0] | n 9 r 4 common 38 dim 7
+61 | C10+pe+pe | C10+pe+pe | perm [5, 6, 11, 3, 10, 8, 9, 7, 1, 0, 2, 4] | n 12 r 4 common 455 dim 11
+62 | V8+3pe | C10+pe(0129) | perm [10, 2, 0, 8, 6, 3, 5, 4, 9, 1, 7] | n 11 r 4 common 284 dim 10
+63 | T4(AG+U22) | transversal [(1,2,3,5,6,7,9),(0,1,3,5,10),(0,2,3,4,7,8),(1,2,3,4,5,7,8,10)] | perm [2, 1, 5, 7, 6, 3, 10, 8, 9, 4, 0] | n 11 r 4 common 138 dim 10
+64 | T5(V8+U22) dual | T5(V8+U22) dual | perm [0, 6, 3, 1, 8, 2, 5, 9, 7, 4] | n 10 r 5 common 130 dim 9
+65 | C10+pe+pe dual | transversal [(0,2,5,8,11),(0,4,6,7,8),(0,1,2,3,4,6,7,10,11),(1,3,4,8,9,10,11),(5,7,8,10),(0,1,2,4,6,8,9,10),(1,2,4,5,6,10),(0,2,4,8,9,10,11)] | perm [5, 6, 2, 11, 4, 8, 10, 3, 9, 0, 1, 7] | n 12 r 8 common 475 dim 11
+66 | V8+3pe dual | C10+pe(0129) dual | perm [10, 0, 8, 1, 9, 4, 7, 5, 6, 2, 3] | n 11 r 7 common 284 dim 10
+67 | C10+pe+pe dual | C10+pe+pe dual | perm [10, 0, 5, 6, 11, 2, 8, 7, 1, 9, 3, 4] | n 12 r 8 common 456 dim 11
+68 | C10=AG free coext dual | transversal [(1,2,8),(0,1,5,6),(0,3,4,5,6,7,8,9),(2,3,7,8),(0,1,3,4,5,6,7),(0,3,7,9)] | perm [2, 3, 9, 5, 6, 0, 7, 1, 8, 4] | n 10 r 6 common 187 dim 9
+69 | T4(AG+U22) dual | partition [[1,4,6,7,9],[0,2,3,5,8,10]][2,5] | perm [7, 5, 10, 1, 8, 4, 3, 6, 0, 9, 2] | n 11 r 7 common 34 dim 9
+70 | V8+pe(0123) dual | V8+pe(0123) dual | perm [6, 0, 4, 7, 3, 5, 8, 1, 2] | n 9 r 5 common 108 dim 8
+71 | T4(AG+pe(line)+U22) | T4(AG+pe(line)+U22) | perm [4, 2, 0, 9, 8, 11, 5, 10, 1, 6, 3, 7] | n 12 r 4 common 117 dim 11
+72 | T4(AG+U23) | transversal [(0,3,4,7,8,9,10,11),(2,3,7,8),(0,6,7,8,9),(1,3,5,8,9,10,11)] | perm [5, 11, 8, 4, 6, 3, 1, 9, 10, 2, 0, 7] | n 12 r 4 common 245 dim 11
+73 | T4(AG+U22) dual | transversal [(4,6,7,8),(2,3,4,7,9,10),(0,1,4,7,9,10),(0,3,4,5,6,7,10),(0,3,4,6,7,10),(0,1,4,6,9,10),(0,2,3,5,6,8,10)] | perm [0, 7, 8, 10, 5, 3, 6, 4, 9, 1, 2] | n 11 r 7 common 179 dim 10
+74 | C10+pe(0129) | V8+3pe | perm [3, 10, 0, 9, 5, 6, 4, 8, 2, 7, 1] | n 11 r 4 common 285 dim 10
+75 | T4(AG+U22) | transversal [(0,2,3,4,6),(1,3,6,9,10),(3,5,6,7,9),(1,2,5,6,7,8,9)] | perm [10, 5, 8, 2, 1, 3, 9, 0, 4, 6, 7] | n 11 r 4 common 135 dim 10
+76 | C10+pe+pe dual | transversal [(2,6,8,11),(0,1,3,4,9),(1,5,9),(1,2,4,9),(0,2,7,8,9),(3,6,8,10),(0,3,4,10),(10,11)] | perm [0, 11, 6, 7, 4, 2, 8, 1, 5, 10, 9, 3] | n 12 r 8 common 414 dim 11
+77 | C10+pe+pe | C10+pe+pe | perm [11, 1, 5, 10, 2, 9, 3, 4, 8, 7, 0, 6] | n 12 r 4 common 455 dim 11
+78 | V8+3pe | partition [[0,1,2,4,5,8,9,10],[3,6,7]][2,2] | perm [2, 7, 5, 0, 9, 4, 10, 8, 3, 1, 6] | n 11 r 4 common 75 dim 9
+79 | T4(P7+U23) | transversal [(0,3,5),(2,5,7,8),(0,1,3,5,7),(3,4,6,9)] | perm [1, 8, 6, 7, 5, 0, 4, 2, 9, 3] | n 10 r 4 common 76 dim 9
+80 | V8+3pe | C10+pe(0129) | perm [5, 6, 2, 9, 10, 3, 4, 8, 0, 1, 7] | n 11 r 4 common 284 dim 10
+81 | V8+2pe | transversal [(2,3,5,6,7,8),(0,2,3,4),(0,1,6,7,9),(1,6,7,9)] | perm [8, 0, 2, 5, 9, 1, 6, 3, 4, 7] | n 10 r 4 common 129 dim 9
+82 | T4(AG+U22) | C10+pe(0129) | perm [1, 5, 0, 10, 4, 3, 6, 2, 7, 8, 9] | n 11 r 4 common 172 dim 10
+83 | V8+3pe | C10+pe(0129) | perm [10, 9, 3, 6, 7, 2, 8, 0, 1, 5, 4] | n 11 r 4 common 283 dim 10
+84 | T5(P7+U34) | P7 2sum T6 | perm [10, 3, 0, 9, 6, 7, 8, 5, 1, 2, 4] | n 11 r 5 common 166 dim 10
+85 | V8+3pe | partition [[3,7,10],[0,1,4,5,6],[2,8,9]][1,2,1] | perm [4, 5, 7, 6, 3, 2, 9, 8, 10, 1, 0] | n 11 r 4 common 76 dim 8
+86 | V8+pe(0123) dual | V8+pe(0123) dual | perm [2, 1, 3, 8, 6, 5, 4, 7, 0] | n 9 r 5 common 113 dim 8
+87 | V8+2pe dual | V8+pe+pe(line) dual | perm [8, 3, 2, 0, 1, 7, 9, 4, 5, 6] | n 10 r 6 common 175 dim 9
+88 | V8+2pe dual | C10=AG free coext dual | perm [8, 6, 4, 9, 3, 7, 5, 2, 1, 0] | n 10 r 6 common 186 dim 9
+89 | V8+pe(0123) | transversal [(1,2,5,6,7,8),(0,1,2,3,5,6,8),(2,3,4,5,8),(1,2,4,8)] | perm [8, 5, 6, 4, 1, 7, 2, 0, 3] | n 9 r 4 common 110 dim 8
+90 | C10=AG free coext dual | C10=AG free coext dual | perm [8, 1, 5, 7, 4, 2, 3, 6, 0, 9] | n 10 r 6 common 189 dim 9
+91 | V8+3pe | C10+pe(0129) | perm [3, 1, 5, 10, 7, 0, 4, 2, 9, 6, 8] | n 11 r 4 common 283 dim 10
+92 | T4(P7+U23) dual | V8+2pe dual | perm [0, 7, 9, 2, 4, 5, 3, 6, 1, 8] | n 10 r 6 common 143 dim 9
+93 | T4(AG+U23) dual | T4(AG+pe(line)+U22) dual | perm [4, 1, 8, 2, 7, 10, 3, 11, 9, 6, 0, 5] | n 12 r 8 common 155 dim 11
+94 | C10=AG free coext dual | transversal [(1,2,6),(0,1,4,5,6,8),(1,2,3,5,7,8,9),(2,4,5,7),(4,8),(0,3,5,8,9)] | perm [5, 8, 2, 6, 4, 3, 7, 1, 9, 0] | n 10 r 6 common 165 dim 9
+95 | V8+pe(0123) dual | V8+pe(0123) dual | perm [4, 6, 3, 8, 0, 5, 1, 2, 7] | n 9 r 5 common 109 dim 8
+96 | T4(AG+U23) dual | T4(AG+U23) dual | perm [4, 9, 1, 5, 11, 7, 2, 6, 0, 8, 3, 10] | n 12 r 8 common 213 dim 11
+97 | T4(AG+U23) dual | C10+pe+pe dual | perm [10, 7, 0, 6, 5, 4, 9, 11, 2, 1, 8, 3] | n 12 r 8 common 313 dim 11
+98 | C10=AG free coext | partition [[4,6,7],[0,1,3,5,9],[2,8]][2,1,1] | perm [9, 2, 4, 0, 6, 7, 8, 1, 3, 5] | n 10 r 4 common 29 dim 7
+99 | T4(AG+U23) | T4(AG+pe(line)+U22) | perm [2, 11, 8, 5, 6, 0, 7, 4, 10, 3, 1, 9] | n 12 r 4 common 180 dim 11
+100 | V8+3pe dual | T4(AG+U22) dual | perm [4, 8, 1, 5, 3, 9, 6, 0, 10, 7, 2] | n 11 r 7 common 162 dim 10
+101 | C10+pe+pe | partition [[1,2,4,8,11],[0,3,5,6,7,9,10]][1,3] | perm [2, 8, 0, 11, 7, 9, 1, 10, 6, 4, 5, 3] | n 12 r 4 common 163 dim 10
+102 | T4(AG+pe(line)+U22) | C10+pe+pe | perm [9, 3, 7, 1, 10, 6, 8, 11, 0, 4, 2, 5] | n 12 r 4 common 248 dim 11
+103 | C10+pe(0129) dual | V8+3pe dual | perm [10, 8, 1, 6, 7, 0, 9, 5, 4, 2, 3] | n 11 r 7 common 284 dim 10
+104 | T4(AG+U23) dual | C10+pe+pe dual | perm [11, 0, 6, 10, 1, 9, 8, 4, 5, 2, 3, 7] | n 12 r 8 common 310 dim 11
+105 | T4(AG+U22) dual | transversal [(3,5,6,8,10),(0,3,5,10),(1,2,3,5,6,7),(1,2,4,6,10),(0,2,4,6,7,9,10),(5,6,7),(0,1,3,4,5,10)] | perm [7, 0, 5, 1, 3, 8, 10, 4, 6, 9, 2] | n 11 r 7 common 173 dim 10
+106 | P7 2sum T6 | transversal [(2,10),(1,2,3,8,10),(1,2,6,7,10),(0,2,3,4,5,7,10),(3,4,6,9)] | perm [1, 6, 0, 3, 2, 9, 7, 4, 5, 8, 10] | n 11 r 5 common 148 dim 10
+107 | T4(AG+U22) dual | partition [[4,6,7,8,9],[0,1,3,10],[2,5]][4,2,1] | perm [1, 0, 2, 9, 8, 10, 3, 5, 6, 7, 4] | n 11 r 7 common 42 dim 8
+108 | T4(AG+U23) dual | T4(AG+U23) dual | perm [11, 9, 1, 6, 0, 7, 3, 2, 4, 5, 8, 10] | n 12 r 8 common 212 dim 11
+109 | T4(AG+U22) | C10+pe(0129) | perm [10, 6, 8, 0, 2, 7, 3, 4, 5, 1, 9] | n 11 r 4 common 173 dim 10
+110 | T4(AG+U23) | C10+pe+pe | perm [1, 9, 10, 8, 2, 4, 0, 5, 11, 6, 3, 7] | n 12 r 4 common 311 dim 11
+111 | T4(AG+pe(line)+U22) dual | transversal [(4,9),(0,7,8,9,10,11),(1,6,8),(2,3,4,5,9),(0,3,6,8,9,11),(1,2,3,4,6,7,8,10),(0,1,4,5,7,9,11),(4,6,8)] | perm [0, 2, 7, 8, 9, 11, 1, 5, 3, 4, 6, 10] | n 12 r 8 common 224 dim 11
+112 | C10=AG free coext dual | V8+pe+pe(line) dual | perm [8, 0, 7, 1, 4, 6, 5, 9, 2, 3] | n 10 r 6 common 176 dim 9
+113 | P7 2sum T6 | T5(P7+U34) | perm [3, 9, 5, 6, 0, 7, 10, 4, 1, 2, 8] | n 11 r 5 common 163 dim 10
+114 | T4(P7+U23) dual | V8+2pe dual | perm [7, 3, 2, 5, 4, 6, 1, 8, 0, 9] | n 10 r 6 common 142 dim 9
+115 | T4(AG+U23) | T4(AG+U23) | perm [4, 10, 1, 9, 11, 7, 0, 8, 3, 6, 5, 2] | n 12 r 4 common 201 dim 11
+116 | C10+pe(0129) | partition [[3,4,6,9],[5,7,8,10],[0,1,2]][2,1,1] | perm [0, 1, 2, 6, 4, 8, 9, 5, 10, 7, 3] | n 11 r 4 common 67 dim 8
+117 | T4(AG+U22) dual | T4(AG+U22) dual | perm [9, 3, 2, 5, 4, 0, 6, 8, 7, 1, 10] | n 11 r 7 common 122 dim 10
+118 | C10+pe(0129) | T4(AG+U22) | perm [0, 6, 1, 10, 3, 8, 5, 4, 9, 7, 2] | n 11 r 4 common 170 dim 10
+119 | V8+pe+pe(line) dual | partition [[1,2,3,5,9],[0,4,6,7,8]][4,2] | perm [4, 6, 8, 5, 0, 1, 7, 9, 2, 3] | n 10 r 6 common 45 dim 8
+rejected {'disconnected': 29, 'product separation': 58, 'dim': 3}

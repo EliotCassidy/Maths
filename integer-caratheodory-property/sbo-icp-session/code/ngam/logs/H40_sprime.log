@@ -1,0 +1,80 @@
+END line 0 n 9 N 70 G 578 steps 14367 blocked-evals 3695 S'-tests 168 best 7.317
+END line 1 n 9 N 81 G 563 steps 59748 blocked-evals 3184 S'-tests 146 best 7.648
+END line 2 n 10 N 106 G 1169 steps 140457 blocked-evals 2406 S'-tests 98 best 6.955
+END line 3 n 9 N 82 G 563 steps 35525 blocked-evals 2984 S'-tests 136 best 7.744
+END line 4 n 9 N 76 G 571 steps 9808 blocked-evals 3294 S'-tests 144 best 7.310
+END line 5 n 9 N 73 G 578 steps 38278 blocked-evals 3366 S'-tests 142 best 7.448
+END line 6 n 9 N 81 G 564 steps 25446 blocked-evals 3047 S'-tests 142 best 7.652
+END line 7 n 9 N 81 G 563 steps 14663 blocked-evals 3177 S'-tests 144 best 7.663
+END line 8 n 9 N 86 G 556 steps 61809 blocked-evals 3061 S'-tests 134 best 7.765
+END line 9 n 9 N 87 G 555 steps 97727 blocked-evals 7076 S'-tests 337 best 5.820
+END line 10 n 9 N 66 G 585 steps 14946 blocked-evals 3718 S'-tests 145 best 6.905
+END line 11 n 9 N 70 G 579 steps 19501 blocked-evals 3464 S'-tests 150 best 7.302
+END line 12 n 9 N 72 G 576 steps 11283 blocked-evals 3715 S'-tests 166 best 7.307
+END line 13 n 9 N 67 G 582 steps 25382 blocked-evals 4019 S'-tests 135 best 6.867
+END line 14 n 9 N 67 G 583 steps 10684 blocked-evals 3684 S'-tests 139 best 6.948
+END line 15 n 9 N 62 G 590 steps 39299 blocked-evals 3899 S'-tests 176 best 7.066
+END line 16 n 9 N 70 G 578 steps 12942 blocked-evals 3639 S'-tests 160 best 7.304
+END line 17 n 9 N 82 G 563 steps 23946 blocked-evals 3110 S'-tests 138 best 7.701
+END line 18 n 9 N 70 G 578 steps 11679 blocked-evals 3768 S'-tests 165 best 7.269
+END line 19 n 9 N 86 G 557 steps 25202 blocked-evals 3031 S'-tests 132 best 7.781
+END line 20 n 9 N 72 G 573 steps 20131 blocked-evals 3446 S'-tests 160 best 7.378
+END line 21 n 10 N 101 G 1176 steps 658489 blocked-evals 1898 S'-tests 86 best 6.971
+END line 22 n 9 N 59 G 596 steps 15189 blocked-evals 4146 S'-tests 178 best 6.834
+END line 23 n 9 N 81 G 564 steps 11490 blocked-evals 3157 S'-tests 136 best 7.657
+END line 24 n 9 N 86 G 557 steps 41424 blocked-evals 3092 S'-tests 147 best 7.780
+END line 25 n 9 N 70 G 581 steps 42247 blocked-evals 3487 S'-tests 139 best 7.076
+END line 26 n 9 N 86 G 556 steps 15086 blocked-evals 2969 S'-tests 131 best 7.786
+END line 27 n 9 N 78 G 567 steps 11470 blocked-evals 3196 S'-tests 143 best 7.521
+END line 28 n 9 N 86 G 556 steps 85663 blocked-evals 2860 S'-tests 129 best 7.707
+END line 29 n 9 N 72 G 574 steps 22077 blocked-evals 3395 S'-tests 149 best 7.447
+END line 30 n 9 N 72 G 579 steps 8784 blocked-evals 3380 S'-tests 138 best 7.199
+END line 31 n 9 N 76 G 570 steps 51030 blocked-evals 3287 S'-tests 140 best 7.565
+END line 32 n 9 N 66 G 585 steps 22957 blocked-evals 3599 S'-tests 131 best 6.953
+END line 33 n 9 N 75 G 576 steps 21989 blocked-evals 3265 S'-tests 135 best 7.302
+END line 34 n 9 N 67 G 584 steps 9763 blocked-evals 3378 S'-tests 149 best 7.206
+END line 35 n 9 N 72 G 580 steps 32337 blocked-evals 3136 S'-tests 136 best 7.342
+END line 36 n 9 N 79 G 566 steps 31618 blocked-evals 2980 S'-tests 133 best 7.553
+END line 37 n 9 N 86 G 557 steps 45958 blocked-evals 2783 S'-tests 128 best 7.779
+END line 38 n 9 N 70 G 581 steps 15841 blocked-evals 3236 S'-tests 135 best 7.421
+END line 39 n 9 N 75 G 572 steps 14291 blocked-evals 3322 S'-tests 140 best 7.551
+best line 0 E 7.317 rule1' 0 odd 1505 S' 1 ok at level #1 152/420 | 420 212 185 152 187 197 178 193 192 184
+best line 1 E 7.648 rule1' 0 odd 2096 S' 1 ok at level #1 160/420 | 420 213 188 160 177 201 171 189 186 195
+best line 2 E 6.955 rule1' 0 odd 1047 S' 1 ok at level #1 161/420 | 420 184 186 173 0 161 170 220 208 203 175
+best line 3 E 7.744 rule1' 0 odd 2306 S' 1 ok at level #1 167/420 | 420 238 169 170 172 202 167 197 194 171
+best line 4 E 7.310 rule1' 0 odd 1494 S' 1 ok at level #1 147/420 | 420 194 205 147 153 208 157 203 191 222
+best line 5 E 7.448 rule1' 0 odd 1715 S' 1 ok at level #1 158/420 | 420 201 184 194 170 203 168 198 158 204
+best line 6 E 7.652 rule1' 0 odd 2103 S' 1 ok at level #1 162/420 | 420 194 162 190 185 207 174 197 192 179
+best line 7 E 7.663 rule1' 0 odd 2128 S' 1 ok at level #1 160/420 | 420 210 160 200 185 202 172 187 190 174
+best line 8 E 7.765 rule1' 0 odd 2356 S' 1 ok at level #1 161/420 | 420 230 173 174 177 210 161 195 195 165
+best line 9 E 5.820 rule1' 0 odd 336 S' 1 ok at level #1 156/420 | 420 201 168 203 179 191 156 0 420 162
+best line 10 E 6.905 rule1' 0 odd 996 S' 1 ok at level #1 145/420 | 420 201 214 151 186 158 203 200 222 145
+best line 11 E 7.302 rule1' 0 odd 1482 S' 1 ok at level #1 163/420 | 420 163 167 171 199 210 200 196 180 194
+best line 12 E 7.307 rule1' 0 odd 1490 S' 1 ok at level #1 147/420 | 420 221 192 147 195 172 198 217 179 159
+best line 13 E 6.867 rule1' 0 odd 959 S' 1 ok at level #1 156/420 | 420 157 188 204 156 199 205 197 156 218
+best line 14 E 6.948 rule1' 0 odd 1040 S' 1 ok at level #1 148/420 | 420 199 216 158 183 157 198 203 218 148
+best line 15 E 7.066 rule1' 0 odd 1171 S' 1 ok at level #1 150/420 | 420 211 203 191 155 202 150 194 221 153
+best line 16 E 7.304 rule1' 0 odd 1485 S' 1 ok at level #1 143/420 | 420 226 181 143 199 177 202 205 169 178
+best line 17 E 7.701 rule1' 0 odd 2209 S' 1 ok at level #1 162/420 | 420 196 197 168 162 196 182 187 199 193
+best line 18 E 7.269 rule1' 0 odd 1434 S' 1 ok at level #1 150/420 | 420 207 157 193 150 209 192 176 196 200
+best line 19 E 7.781 rule1' 0 odd 2394 S' 1 ok at level #1 158/420 | 420 203 158 191 185 212 169 186 194 182
+best line 20 E 7.378 rule1' 0 odd 1600 S' 1 ok at level #1 163/420 | 420 202 195 166 205 168 163 209 171 201
+best line 21 E 6.971 rule1' 0 odd 1064 S' 1 ok at level #1 157/420 | 420 192 195 165 0 205 163 167 183 214 196
+best line 22 E 6.834 rule1' 0 odd 928 S' 1 ok at level #1 152/420 | 420 175 155 203 195 196 192 159 180 225
+best line 23 E 7.657 rule1' 0 odd 2114 S' 1 ok at level #1 160/420 | 420 206 190 160 185 204 171 182 189 193
+best line 24 E 7.780 rule1' 0 odd 2392 S' 1 ok at level #1 161/420 | 420 221 163 186 183 229 161 178 194 165
+best line 25 E 7.076 rule1' 0 odd 1182 S' 1 ok at level #1 150/420 | 420 150 196 211 196 157 152 200 221 197
+best line 26 E 7.786 rule1' 0 odd 2405 S' 1 ok at level #1 160/420 | 420 216 180 177 166 222 160 183 201 175
+best line 27 E 7.521 rule1' 0 odd 1845 S' 1 ok at level #1 149/420 | 420 185 183 194 149 210 186 192 193 188
+best line 28 E 7.707 rule1' 0 odd 2222 S' 1 ok at level #1 161/420 | 420 161 193 197 196 163 182 194 195 199
+best line 29 E 7.447 rule1' 0 odd 1713 S' 1 ok at level #1 176/420 | 420 180 188 197 178 176 206 179 183 193
+best line 30 E 7.199 rule1' 0 odd 1337 S' 1 ok at level #1 146/420 | 420 205 210 201 147 199 148 204 220 146
+best line 31 E 7.565 rule1' 0 odd 1929 S' 1 ok at level #1 170/420 | 420 196 172 170 197 171 175 189 215 195
+best line 32 E 6.953 rule1' 0 odd 1045 S' 1 ok at level #1 151/420 | 420 198 201 189 154 196 218 152 214 158
+best line 33 E 7.302 rule1' 0 odd 1482 S' 1 ok at level #1 148/420 | 420 152 213 196 203 148 155 206 211 196
+best line 34 E 7.206 rule1' 0 odd 1346 S' 1 ok at level #1 155/420 | 420 202 198 206 203 176 183 166 174 172
+best line 35 E 7.342 rule1' 0 odd 1543 S' 1 ok at level #1 158/420 | 420 188 200 189 187 176 186 202 158 194
+best line 36 E 7.553 rule1' 0 odd 1906 S' 1 ok at level #1 156/420 | 420 156 192 195 189 176 187 204 197 184
+best line 37 E 7.779 rule1' 0 odd 2389 S' 1 ok at level #1 161/420 | 420 231 168 174 173 222 161 197 184 170
+best line 38 E 7.421 rule1' 0 odd 1669 S' 1 ok at level #1 150/420 | 420 194 187 159 222 205 160 150 217 186
+best line 39 E 7.551 rule1' 0 odd 1901 S' 1 ok at level #1 163/420 | 420 197 171 170 198 163 199 195 178 209

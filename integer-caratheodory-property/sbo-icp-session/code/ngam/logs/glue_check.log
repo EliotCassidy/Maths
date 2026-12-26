@@ -1,0 +1,7 @@
+T4(AG+U23) x T4(piAG+U23) n 12 r 4 |M1|,|M2| 324 324 common 294 dim Q 11 components 1 1 result {'ok': 25} max simplex 12
+T4(AG+U24) x T4(piAG+transv) n 13 r 4 |M1|,|M2| 504 468 common 432 dim Q 12 components 1 1 result {'ok': 25} max simplex 13
+AG+2AG x piAG+2pi'AG n 16 r 5 |M1|,|M2| 2304 2304 common 1660 dim Q 15 components 1 1 result {'ok': 25} max simplex 16
+T5(P7a+P7a) x T5(P7b+P7b) n 14 r 5 |M1|,|M2| 1260 1260 common 1071 dim Q 13 components 1 1 result {'ok': 25} max simplex 14
+V8+2V8 x pairs+2pairs n 14 r 7 |M1|,|M2| 2112 128 common 91 dim Q 7 components 1 7 result {'ok': 25} max simplex 8
+CONTROL M(K4)+2U24 x pairs+2U24 glue: ('piece not covered', 0) exhaustive over all simplices {index:count}: ({2: 15}, None)
+CONTROL non-product E1={0,1,2}+...: product_sep = False False

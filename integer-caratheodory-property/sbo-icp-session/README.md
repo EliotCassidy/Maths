@@ -229,3 +229,13 @@ The general conjecture remains open, and no counterexample was found.
 - **Lemma H:** facet normals of projected faces have entries 0, ±1. This is what separates common-base polytopes from the known ten-vertex ICP counterexample.
 
 The general conjecture remains open, and no counterexample was found.
+
+## Update: a reduction theorem, and connected non-gammoid pairs of unbounded rank and dimension (ngam report)
+
+`subagents/ngam_REPORT.md`; I checked the hand proofs line by line and re-ran the computer part.
+- **Theorem U (by hand, any two matroids).** Suppose the ground set splits as E1 | E2 so that, in both matroids, bases with the same |B ∩ E1| can be recombined freely. Then a WUC, or ICP in every degree, follows from smaller pairs, which are minors of the two matroids.
+- **Consequence:** a smallest SBO counterexample has no such common split with both sides of size ≥ 2. In particular, no two elements are clones in both matroids.
+- **New non-gammoid class (gluing by hand, base cases computer-assisted):** common truncations of direct sums of AG(2,3) pairs (any relabelling), one P7 pair, 40 hard rank-4 pairs, and any gammoids. Rank, corank and dimension are unbounded. Smallest example: 12 elements, rank 4, dim Q = 11, both matroids connected.
+- **No counterexample:** 245 further non-gammoid pairs outside this class have a WUC, each decided exactly at all points by one program.
+
+The general conjecture remains open. What is missing is a theorem for pairs with no common split.

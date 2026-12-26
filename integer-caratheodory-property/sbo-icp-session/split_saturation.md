@@ -786,3 +786,31 @@ So the certificate method can reach N = 9 at most. A proof for all N must use mo
 - B4: 664 index-2 quadruples (640 in pairs with dim Q > 6) and all 12,128 of their degree-2 splits, no failure.
 - Controls: the ten-vertex polytope at N = 10 and M(K₄) × pairs at its centre are not covered, as they should be.
 - **Not repeated:** the agent's N = 7 searches and its S′ runs. The agent's claim that D = 7 has about 1.5 million classes is an estimate.
+
+## ngam agent: product separations, a reduction theorem, and new non-gammoid classes (ngam_REPORT.md)
+
+**Definition.** E = E1 ⊔ E2 is a *product separation* of M if bases B, B′ with |B∩E1| = |B′∩E1| always give a base (B∩E1) ∪ (B′∩E2). Examples: direct sums, truncations of direct sums, 2-sums, a pair of clones, partition matroids with at most one block crossing.
+
+**Theorem U (proved by hand, any two matroids; I checked every step).** If E1 is a product separation of both M1 and M2, a WUC [ICP in every degree] for (M1,M2) follows from the same for the pieces. The pieces are minors of M1 and M2 on E1+e and E2+e.
+- *Proof idea:* only the two levels around p(E1) are needed (Edmonds' intersection theorem), so one binary coordinate e records the level. Saturated simplices on the two sides are matched greedily within each level. The matched pairs form a forest, and peeling leaves shows that the glued simplex is again saturated.
+- *Earlier work:* `../higher/dimension_five.md` already glued ICP along one binary coordinate. New here are the reduction from many levels to two, the WUC version, and that the pieces are minors.
+
+**Corollary U3 (proved).** An SBO counterexample with |E| minimal has no common product separation with both sides of size ≥ 2. So no two elements are clones in both matroids.
+
+**Theorem U5 (gluing proved; base cases computer-assisted).** T_r(⊕A_s ⊕ G) × T_r(⊕B_s ⊕ G′) has a WUC for every r and all gammoids G, G′, where each (A_s,B_s) is (AG(2,3), any relabelling), the P7 pair of peel_REPORT, or one of 40 hard rank-4 pairs. This contains connected, strictly SBO, non-gammoid, non-paving pairs with unbounded rank, corank and dim Q. Smallest example: T_4(AG ⊕ U_{2,3}) on both sides, n = 12, dim Q = 11.
+- *Programs:* the AG(2,3) cases have two independent ones; P7 and the 40 pairs have one (`peel.cpp`/`peelp.cpp`).
+
+**Corollary U4 (proved, but it rests on the draft `../matroids/rank_three.md`).** ICP in every degree for common truncations of direct sums of SBO pairs of rank ≤ 3.
+
+**Exact, pair by pair.** 245 more certified non-gammoid pairs with no common product separation and dim Q ≥ 7 have a WUC at all points (n up to 14, rank up to 8). One program; a second one confirmed only one of them.
+
+**Property S′: still open.** It held at 5,860 points of the 40 hard pairs where no single base can be removed by Rule 1′; lower levels were only sampled. On most larger pairs the search never reached such a point, so S′ was not really tested there.
+
+**Not settled.** SBO pairs with a non-gammoid, no common product separation, and a face of dimension ≥ 7. The star 2a+b+c+d+e = 3(u₁+u₂) is not closed. The report explains why exchanging along the SBO bijections of just two bases does not close it. Undecided pairs: one time-out and 74 not run in family G2; one time-out and 8 not run at rank 8.
+
+**My checks.**
+- Hand proofs of U1, U2, Theorem U, U3 to U6: read line by line, no gap found. U4 and U6(ii) inherit whatever their cited inputs assume.
+- `code/verify_ssproof/ngam_check.py` (own code, no LP, no shared modules): on 95 random pairs of truncated sums, all 596 pieces are matroids and all 149 glued simplices are saturated simplices of common bases with the right weights.
+- Re-run with the agent's programs: the AG(2,3) and P7 base cases, the 125 glued points, the example facts, and the SBO test of all 720 matroids of G1, G2, G4 and the 40 hard pairs. All agree. The prover rejects M(K₄) × opposite pairs, as it must.
+- Re-run of the 325 exact cover proofs (G1, G2, G4, free extensions of the 40 hard pairs) with the same program: in progress at this checkpoint.
+- **Not repeated:** the z3 runs, the S′ attack, and the sampled WUC points.
