@@ -32,9 +32,8 @@ M.~Caoduro, M.~Neuwohner, and J.~Paat.
 \bibitem{CassidyExt}
 E.~Cassidy.
 \newblock Unit extensions and minimal obstructions to box-perfection.
-\newblock
-  \href{https://github.com/EliotCassidy/Maths/blob/main/box-perfect-graphs/extensions/extensions.pdf}{Companion
-  preprint}.
+\newblock Companion preprint.
+  \url{https://github.com/EliotCassidy/Maths/blob/main/box-perfect-graphs/extensions/extensions.pdf}.
 
 \bibitem{CG24}
 P.~Chervet and R.~Grappe.
@@ -45,17 +44,13 @@ P.~Chervet and R.~Grappe.
 P.~Chervet, R.~Grappe, M.~Lacroix, F.~Pisanu, and R.~Wolfler~Calvo.
 \newblock Hard problems on box-totally dual integral polyhedra.
 \newblock {\em Discrete Optimization}, 50:100810, 2023.
-\newblock \href{https://doi.org/10.1016/j.disopt.2023.100810}{Published
-  version}.
 
 \bibitem{CGR21}
 P.~Chervet, R.~Grappe, and L.-H. Robert.
 \newblock Box-total dual integrality, box-integrality, and equimodular
   matrices.
 \newblock {\em Mathematical Programming}, 188(1):319--349, 2021.
-\newblock
-  \href{https://www.lamsade.dauphine.fr/~rgrappe/papers/box-tdi.pdf}{Published
-  version}, \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
+\newblock \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
 
 \bibitem{SPGT}
 M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas.
@@ -71,8 +66,6 @@ V.~Chv{\'a}tal.
 W.~Cook.
 \newblock On box totally dual integral polyhedra.
 \newblock {\em Mathematical Programming}, 34:48--61, 1986.
-\newblock \href{https://www.math.uwaterloo.ca/~bico/papers/boxtdi.pdf}{Author's
-  copy}.
 
 \bibitem{DZZ18}
 G.~Ding, W.~Zang, and Q.~Zhao.

@@ -9,9 +9,8 @@ K.~Cameron.
 \bibitem{CassidyRec}
 E.~Cassidy.
 \newblock Characterisation and recognition complexity of box-perfect graphs.
-\newblock
-  \href{https://github.com/EliotCassidy/Maths/blob/main/box-perfect-graphs/recognition/recognition.pdf}{Companion
-  preprint}.
+\newblock Companion preprint.
+  \url{https://github.com/EliotCassidy/Maths/blob/main/box-perfect-graphs/recognition/recognition.pdf}.
 
 \bibitem{CG24}
 P.~Chervet and R.~Grappe.
@@ -23,9 +22,7 @@ P.~Chervet, R.~Grappe, and L.-H. Robert.
 \newblock Box-total dual integrality, box-integrality, and equimodular
   matrices.
 \newblock {\em Mathematical Programming}, 188(1):319--349, 2021.
-\newblock
-  \href{https://www.lamsade.dauphine.fr/~rgrappe/papers/box-tdi.pdf}{Published
-  version}, \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
+\newblock \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
 
 \bibitem{SPGT}
 M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas.
@@ -41,8 +38,6 @@ V.~Chv{\'a}tal.
 W.~Cook.
 \newblock On box totally dual integral polyhedra.
 \newblock {\em Mathematical Programming}, 34:48--61, 1986.
-\newblock \href{https://www.math.uwaterloo.ca/~bico/papers/boxtdi.pdf}{Author's
-  copy}.
 
 \bibitem{DZZ18}
 G.~Ding, W.~Zang, and Q.~Zhao.
@@ -52,11 +47,10 @@ G.~Ding, W.~Zang, and Q.~Zhao.
 
 \bibitem{LAMSADE}
 {LAMSADE}.
-\newblock
-  \href{https://www.lamsade.dauphine.fr/fileadmin/mediatheque/lamsade/documents/proposition_sujet_theses_2026/sujet_these_box-perfect_VO2026_Denis.pdf}{Box-perfect
-  graphs}.
+\newblock Box-perfect graphs.
 \newblock Doctoral research proposal, Universit{\'e} Paris Dauphine--PSL, 2026.
-\newblock Advisor D.~Cornaz, Question~1.
+\newblock Question~1, advisor D.~Cornaz.
+  \url{https://www.lamsade.dauphine.fr/fileadmin/mediatheque/lamsade/documents/proposition_sujet_theses_2026/sujet_these_box-perfect_VO2026_Denis.pdf}.
 
 \bibitem{Lov72}
 L.~Lov{\'a}sz.

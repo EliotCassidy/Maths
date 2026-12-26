@@ -197,8 +197,8 @@ hardness on weakly chordal graphs. Section~\ref{sec:fourtri} establishes
 the four-triangle threshold.
 
 This paper and its companion~\cite{CassidyExt} grew out of one
-manuscript. Both give the face criterion and the elementary matrix
-facts used here. The companion studies unit columns and constructions
+manuscript. Both include the face criterion, the TDI argument and the
+facts about regular subspaces and minimally non-TU matrices used here. The companion studies unit columns and constructions
 of minimal obstructions. Neither paper relies on results from the other.
 
 \section{From bad faces to certificates}\label{sec:direct}
@@ -252,12 +252,12 @@ Take a complete flag $F=F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_r=\STAB(G)
 For the second, take a complete flag from a vertex of $F$ up to $F$. At each step choose a defining inequality of $\STAB(G)$ tight before the step and slack at a new vertex of the larger face. Its slack on that vertex is one, since a stable set meets any clique at most once and coordinates are binary. Evaluating these affine slacks, together with the constant one, on the initial vertex and the chosen new vertices gives a triangular matrix with diagonal one. This proves independence modulo two. The chosen vertices affinely span $F$, so they cover all graph vertices.
 \end{proof}
 
-For a face of codimension $r$ in $\mathbb R^m$ as in
+For a face of codimension $r$ in $\mathbb R^n$ as in
 Lemma~\ref{lem:flag}, write $B$ for the chosen clique basis. Then
 $L=\ker B$ over the reals. The integer right inverse gives rank $r$
 over $\mathbb F_2$ as well. The differences from the first of the
 chosen stable sets span the binary kernel of $B$, since they lie in it
-and have rank $m-r$.
+and have rank $n-r$.
 
 Call a nonzero vector in a subspace \emph{elementary} if its support
 is inclusion-minimal there. A space is \emph{regular} if all elementary
@@ -282,14 +282,13 @@ magnitude one.
 \end{lemma}
 \begin{proof}
 By minimal support $L\cap\mathbb R^D=\mathbb R d$, since two
-independent vectors would allow cancellation of a coordinate. Thus
-\[
-                        U_i=L_i\cap\mathbb R^D
-                  \quad\text{has dimension two}.
-\]
-It contains $d$ and has dimension at most two. If it had dimension one,
-$d$ would remain elementary in $L_i$, a contradiction. Consequently
-$L_i=L+U_i$ and $L+\mathbb R^D=\mathbb R^m$. Counting dimensions gives
+independent vectors would allow cancellation of a coordinate.
+Put $U_i=L_i\cap\mathbb R^D$. The quotient $U_i/\mathbb R d$
+embeds in $L_i/L$, so $\dim U_i\le2$. If $U_i=\mathbb R d$,
+then $d$ would remain elementary in $L_i$. Its unequal nonzero
+magnitudes contradict the regularity of $L_i$. Thus $\dim U_i=2$
+and $L_i=L+U_i$. Since the $L_i$ span $\mathbb R^m$, we have
+$L+\mathbb R^D=\mathbb R^m$. Counting dimensions gives
 $|D|=r+1$. With $U=\sum_i U_i$ we have
 \[
  \mathbb R^D=(L+U)\cap\mathbb R^D=(L\cap\mathbb R^D)+U=U,
@@ -525,12 +524,12 @@ Call a clique $Q$ \emph{odd} if $|Q\cap C|$ is odd. For each such clique put
 \]
 The pair is \emph{admissible} if every $\mathcal T_Q$ is nonempty. For an admissible pair put
 \[
- D(C,\mathcal R)=\bigcup_{Q\ {\rm odd}}\ \bigcap_{S\in\mathcal T_Q} S .
+ \Phi(C,\mathcal R)=\bigcup_{Q\ {\rm odd}}\ \bigcap_{S\in\mathcal T_Q} S .
 \]
-Thus $v\in D$ if a single odd clique forces every stable transversal avoiding it to use $v$.
+Thus $v\in\Phi(C,\mathcal R)$ if some odd clique forces every stable transversal avoiding it to use $v$.
 \end{definition}
 
-Every mark $c$ is forced. Indeed, take $K\in\mathcal R$ containing $c$ and use the odd clique $K\setminus\{c\}$. Also $D\subseteq\bigcup\mathcal R$, by trimming transversals to this union.
+Every mark $c$ is forced. Indeed, take $K\in\mathcal R$ containing $c$ and use the odd clique $K\setminus\{c\}$. Also $\Phi(C,\mathcal R)\subseteq\bigcup\mathcal R$, by trimming transversals to this union.
 
 \begin{theorem}[Containment and intrinsic minimality]\label{thm:forced}
 Let $G$ be perfect.
@@ -538,7 +537,7 @@ Let $G$ be perfect.
 \item For any $W\subseteq V(G)$, $G[W]$ is non-box-perfect if and only if $G$ has a parity pair for which each $\mathcal T_Q$ has a member contained in $W$.
 \item $G$ is non-box-perfect if and only if it has an admissible pair. When it does, the intersection of the vertex sets of all its minimal induced obstructions is
 \[
-                  \bigcap_{(C,\mathcal R)\ {\rm admissible}} D(C,\mathcal R).
+                  \bigcap_{(C,\mathcal R)\ {\rm admissible}} \Phi(C,\mathcal R).
 \]
 In particular a completion retained in Definition~\ref{def:pattern} is minimal if and only if \emph{every} admissible pair forces every vertex.
 \item All these tests may restrict $\mathcal R$ to maximal cliques of $G$. For the avoidance tests it suffices to use odd maximal cliques and one $K\setminus\{c\}$ as above for each mark.
@@ -560,7 +559,7 @@ This gives all the required choices without changing the marks.
 
 Each selected $K$ can now be extended to a maximal clique of $G$. No new mark can enter, since $K$ together with such a mark would be an unavoidable odd clique. Thus the traces stay distinct and all the choices remain valid. This proves part 1 even with the maximality restriction.
 
-Taking $W=V(G)$ gives existence. For fixed admissible data, $v\notin D$ means that the choices can all be made avoiding $v$, independently for each $Q$. By part 1 this is possible for some pair exactly when an induced obstruction misses $v$. Every obstruction contains a minimal one, proving part 2.
+Taking $W=V(G)$ gives existence. For fixed admissible data, $v\notin\Phi(C,\mathcal R)$ means that the choices can all be made avoiding $v$, independently for each $Q$. By part 1 this is possible for some pair exactly when an induced obstruction misses $v$. Every obstruction contains a minimal one, proving part 2.
 
 Finally extend any odd $Q$ to a maximal clique $M$. If $M$ is odd, avoiding $M$ suffices. Otherwise there is a mark $c\in M\setminus Q$. A transversal containing $c$ avoids $Q$ by stability, and such transversals are precisely those avoiding the designated $K\setminus\{c\}$. This works with any prescribed $W$ and preserves the union of forced sets.
 \end{proof}
@@ -575,7 +574,7 @@ For a fixed template let $X$ be the free pairs selected as edges. Let $P(A)$ mea
  \bigwedge_{\substack{S\subseteq V\setminus(Q\cup\{v\})\\
                       |S\cap K|=1\ \forall K\in\mathcal R}} E(S)\right).
 \]
-Indeed, once the rows are cliques, every stable transversal meets each exactly once. The consequent says that for some odd clique no stable transversal avoids both it and $v$. This holds automatically for inadmissible pairs. For admissible pairs it says exactly $v\in D$. Theorem~\ref{thm:pattern} supplies non-box-perfection. All lists in the formula depend only on the labels and prescriptions. No previously generated obstructions are needed. This is a Boolean description. Explicit expansion enumerates
+Indeed, once the rows are cliques, every stable transversal meets each exactly once. The consequent says that for some odd clique no stable transversal avoids both it and $v$. This holds automatically for inadmissible pairs. For admissible pairs it says exactly $v\in\Phi(C,\mathcal R)$. Theorem~\ref{thm:pattern} supplies non-box-perfection. All lists in the formula depend only on the labels and prescriptions. No previously generated obstructions are needed. This is a Boolean description. Explicit expansion enumerates
 exponentially many subsets even for the odd-clique tests alone.
 
 For fixed rows, one can also test avoidance of a set $A$ by assigning each vertex weight equal to its number of selected rows. A stable set disjoint from $A$ has weight at most $|\mathcal R|$, with equality precisely for a transversal. Thus the reduced tests use at most $(n+1)(|C|+q_{\rm odd})$ maximum-weight stable-set queries per pair, where $q_{\rm odd}$ is the number of odd maximal cliques. Take $A=Q$ or $A=Q\cup\{v\}$ for each test clique $Q$.
@@ -819,8 +818,7 @@ The restricted rows are distinct zero-sum pairs or triples for $d_D$, span $d_D^
 \end{corollary}
 \begin{proof}
 
-Choose a bad elementary direction $d$, which exists by regularity
-duality. Theorem~\ref{thm:normal}(1) gives $|D|=r+1$ and the
+Let $d$ be as in the statement. Theorem~\ref{thm:normal}(1) gives $|D|=r+1$ and the
 magnitudes $1,\ldots,1,2$ after rescaling. By Lemma~\ref{lem:planes},
 $L+\mathbb R^D=\mathbb R^V$. Hence restriction to $D$ is injective
 on $W=L^\perp$, and has image $d_D^\perp$ by dimension. It transports
@@ -928,8 +926,10 @@ Fix one optimal point $s$. Maintain two initially zero rational spaces $\Delta$ 
 Simply reducing an arbitrary rational basis modulo two can lose rank. Instead, while the integral difference rows are dependent modulo two, replace one row of a nonempty binary dependence by half the sum of its participating rows. The new row is integral, remains in the direction space and halves any fixed nonzero full-row minor in absolute value. Initially its magnitude is at most $n^{n/2}$, so there are $O(n\log n)$ steps. Each increases bit lengths by at most $O(\log n)$. The final rows reduce to $d$ independent vectors annihilated by all tight equations. They therefore span exactly the binary kernel identified above, even when the pair is inadmissible. Test membership of $\chi(C)$ by binary elimination.
 
 For the forced set, all marks are forced. For each $v\notin C$, delete $v$ before all oracle calls in the repeated test, restricting the
-selected rows to the remaining vertices and keeping their indices. This tests exactly the
-transversals avoiding $v$. This restriction gives the additional face equation $x_v=0$. The same binary criterion applies because the argument uses no size bound on the new support. If the restricted family is empty or fails the membership test, some odd clique cannot be avoided together with $v$. This is precisely $v\in D(C,\mathcal R)$.
+selected rows to the remaining vertices and keeping their indices.
+Each $K\setminus\{v\}$ is nonempty because $K$ meets $C$ and $v\notin C$.
+This tests exactly the
+transversals avoiding $v$. This restriction gives the additional face equation $x_v=0$. The same binary criterion applies because the argument uses no size bound on the new support. If the restricted family is empty or fails the membership test, some odd clique cannot be avoided together with $v$. This is precisely $v\in \Phi(C,\mathcal R)$.
 \end{proof}
 
 \subsection{A clique with a matching outside it}
@@ -1111,9 +1111,10 @@ unbounded degree in the construction.
 
 \paragraph{Generating obstructions.}
 Can one generate the minimal obstructions without testing every
-admissible pair as in Theorem~\ref{thm:forced}? The companion paper~\cite{CassidyExt} shows that the
-feasible positive numbers of unit columns form an interval, but
-minimising that number need not give a minimal obstruction.
+admissible pair as in Theorem~\ref{thm:forced}? For a binary minimally non-totally unimodular matrix, the feasible
+positive numbers of distinct unit columns form an interval
+\cite[Theorem~5.9]{CassidyExt}. An optimal positive extension can
+still contain a smaller obstruction~\cite[Proposition~6.5]{CassidyExt}.
 
 \appendix
 \section{An alternative proof for the four-triangle reduction}
@@ -1124,36 +1125,34 @@ Otherwise subtract its row from $csp$ and $ctq$, obtaining $p-t$ and $q-s$ in co
 
 \section*{Data and code availability}
 \pdfbookmark[1]{Data and code availability}{data-code}
-The \href{https://github.com/EliotCassidy/Maths/blob/013b637f77ba5224fdb1acbef2c4e7a9262d6ba4/box-perfect-graphs/replication/box-perfect-replication.zip}{verification archive}
-contains code, inputs, logs and instructions.
-The repository snapshot is fixed at commit~\texttt{013b637f77ba5224fdb1acbef2c4e7a9262d6ba4}.
+The verification archive contains the programs, inputs, logs and
+instructions, a SHA-256 checksum manifest and an MIT licence for
+the original code. The following URL identifies the exact revision
+in the project repository.\par
+{\small\raggedright\url{https://github.com/EliotCassidy/Maths/blob/013b637f77ba5224fdb1acbef2c4e7a9262d6ba4/box-perfect-graphs/replication/box-perfect-replication.zip}\par}
 
 \section*{Research methods}
 \pdfbookmark[1]{Research methods}{research-methods}
-The proofs are deductive and use no census as an assumption.
-OpenAI's ChatGPT and Codex contributed to the mathematical development,
-including the exact-cover argument, the comparison of regular spaces,
-the projection of tight cliques, the induced-minor example,
-the certificate and minimality criteria, the verification algorithm,
-the recognition reductions and
-the design of verification programs. Small examples were checked by
-enumerating faces and comparing maximal minors using integer arithmetic.
-The replication material also includes tests of the reductions on
-small Boolean formulas.
+No proof relies on a census. OpenAI's ChatGPT and Codex contributed to
+the exact-cover argument, regular subspace comparison, clique projection,
+induced-minor example, certificate and minimality criteria, verification
+algorithm, hardness reductions and test programs. The programs enumerate
+faces and compare maximal minors in integer arithmetic for small graphs.
+They also test the reductions on small Boolean formulas.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 \pdfbookmark[1]{Declaration of generative AI use}{ai-use}
-OpenAI's ChatGPT and Codex assisted with drafting, editing, preparing
-the \LaTeX{} source and figures, and reviewing the arguments. These
-internal reviews do not constitute external peer review. Responsibility
-for the mathematics and the manuscript rests with the author.
+OpenAI's ChatGPT and Codex assisted with writing, editing, \LaTeX{}
+typesetting, figures and internal review. The author has personally
+checked every proof and takes responsibility for the manuscript.
+These internal checks do not constitute external peer review.
 
 \begingroup
 \small\raggedright
 \let\standardbibliography\thebibliography
 \renewcommand{\thebibliography}[1]{%
   \standardbibliography{#1}%
-  \setlength{\itemsep}{2pt}%
+  \setlength{\itemsep}{1pt}%
   \setlength{\parskip}{0pt}}
 \pdfbookmark[1]{References}{references}
 \bibliographystyle{abbrv}

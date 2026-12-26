@@ -82,9 +82,9 @@ We determine the minimum for odd cycles and several dense families,
 and give an order-eight example where the lower bound is strict.
 We construct infinite families of minimal obstructions and show that
 an optimal extension need not be minimal as an induced subgraph.
-A ten-vertex example with a unique bad face refutes a proposed
-generation rule based on unit columns and three graph operations
-with specified witness conditions.
+We formulate a generation rule based on unit columns and three
+graph operations with specified witness conditions. We disprove
+it with a ten-vertex graph having a unique bad face.
 \end{abstract}
 
 \begin{quotation}
@@ -108,11 +108,12 @@ it remains TDI after adjoining arbitrary rational lower and upper bounds on
 the variables. A graph is \emph{box-perfect} if its clique inequalities,
 together with $x\ge 0$, form a box-TDI system.
 
-A construction problem motivates our examples. Given a minimally
+A construction problem motivates our examples. Given a binary minimally
 non-totally unimodular matrix, how many unit columns must we append
 to obtain a clique description of a face of the stable-set polytope
-of some perfect graph? We specify the convention below. The question
-originates in a LAMSADE doctoral research proposal~\cite{LAMSADE}.
+of some perfect graph? This is the binary case of Question~1 in the
+LAMSADE doctoral research proposal on box-perfect graphs~\cite{LAMSADE}.
+We specify the convention on defining rows below.
 
 An extension using the fewest columns is optimal for its matrix.
 Minimality of a graph asks instead whether every proper induced subgraph
@@ -124,8 +125,8 @@ all sizes from the positive minimum to the order are feasible. Section~\ref{sec:
 uses these constructions to separate the two notions of minimality.
 Section~\ref{sec:census9} shows why even a broader rule for generating
 obstructions fails. This paper and its companion on recognition~\cite{CassidyRec} grew out
-of one manuscript. They share the face criterion and elementary matrix
-facts. Each gives the arguments it needs independently.
+of one manuscript. Both include the face criterion, the TDI argument and the
+facts about regular subspaces and minimally non-TU matrices used here. Each gives the arguments it needs independently.
 
 \paragraph{The polyhedral criterion.}
 For a graph $G=(V,E)$ let $\STAB(G)$ be the convex hull of the incidence
@@ -181,7 +182,8 @@ An integer matrix is \emph{totally unimodular} (TU) if all its square subdetermi
 
 Write $[m]=\{1,\ldots,m\}$. In a matrix argument $C_m$ denotes the
 edge--vertex incidence matrix of the cycle of length $m$.
-In a graph argument it denotes the cycle itself. We sometimes write
+In a graph argument it denotes the cycle itself. In $\Sigma_m$
+the index likewise counts the core vertices, excluding the three ears. We sometimes write
 sets of single-digit vertex labels by concatenation, so $012$
 denotes $\{0,1,2\}$.
 
@@ -321,8 +323,9 @@ $m-|s|=\one^\top A x_s$ and every column of $A$ has even weight.
 
 We claim that four affinely independent points of $P$ lie on a
 coordinate hyperplane $s_i=\varepsilon$ for some $\varepsilon\in\{0,1\}$.
-If necessary, flip one coordinate to work in odd parity. This
-preserves the claim. The eight odd points form four complementary
+If necessary, flip one coordinate to work in odd parity. This affine
+bijection preserves affine independence and maps coordinate
+hyperplanes of this form to one another. The eight odd points form four complementary
 pairs $\{e_j,\one-e_j\}$, $j\in R$. Each pair lies on a line
 through the centre of the cube. Missing a pair would confine the
 points to at most three such directions. Thus all pairs occur, and
@@ -347,9 +350,11 @@ would vanish on the entire hyperplane $s_i=1$. The three coefficients
 with $h\ne i$ would be zero, contradicting Lemma~\ref{lem:camion}.
 
 Thus $s_i=0$ on four affinely independent points. Delete the unused
-unit vertex. The corresponding stable sets survive and their remaining
-three unit coordinates span affinely in dimension three. The new graph
-is perfect by heredity, so the triple is feasible. The assertions on
+unit vertex $t_i$. Each of the four stable sets meets row $i$ in
+an old vertex, so all four still meet every row of $M_{R\setminus\{i\}}$
+exactly once. Their remaining unit coordinates affinely span dimension
+three, the dimension of the equation space since $A$ is nonsingular.
+The new graph is perfect by heredity, so the triple is feasible. The assertions on
 the minima now follow from Proposition~\ref{prop:basic}.
 \end{proof}
 
@@ -454,7 +459,9 @@ unique maximum row, different values of $r$ and the same value of $r^+$.
 \begin{theorem}[Interval of feasible sizes]\label{thm:interval}
 The feasible positive sizes are exactly $r^+(A),r^+(A)+1,\ldots,m$.
 If $m\ge4$ and $G(A)$ is perfect, every superset of every nonempty
-feasible set is feasible.
+feasible set is feasible. If $G(A)$ is an odd hole, every superset
+of the triple $\{e_0,e_1,e_2\}$ in the labelling of
+Theorem~\ref{thm:cycles} is feasible.
 \end{theorem}
 \begin{proof}
 Suppose first that $m\ge4$ and $H=G(A)$ is perfect.
@@ -473,7 +480,7 @@ For necessity, average the stable vertices of a witnessing face and
 restrict to the old coordinates. Every old coordinate varies by the
 proof of Theorem~\ref{thm:lower}, and every new coordinate varies
 by Lemma~\ref{lem:red}. Thus the average is positive in all coordinates.
-The new coordinates are precisely the slacks on $R$.
+The new coordinates are the slacks $s_i=1-(A_R x)_i$ for $i\in R$.
 
 Conversely, a point as on the right of~\eqref{eq:strict} has a
 neighbourhood relative to $A_Sx=\one$ contained in $\STAB(H)$.
@@ -495,9 +502,9 @@ Finally, if $G(A)$ is imperfect, Lemma~\ref{lem:omega} gives an odd
 hole, so $m\ge5$.
 Use the core with chord $02$ and the three units of
 Theorem~\ref{thm:cycles}. The average of the four displayed packings
-is positive in every old coordinate, with strict slack on the three
-augmented rows. The triangle $012$ is slack as well, since one
-packing misses it. This is the only additional maximal-clique
+is positive in every old coordinate, with slack $1/2$ on each
+augmented row. The triangle $012$ has slack $1/4$, since exactly
+one packing misses it. This is the only additional maximal-clique
 inequality needed beyond $Ax\le\one$. The same perturbation preserves
 its strict slack for small $\epsilon$. The neighbourhood and lifting
 argument therefore works for every superset of this particular triple,
@@ -601,21 +608,33 @@ a singular matrix. This observation concerns the cited version only.
 \end{remark}
 
 \paragraph{Census.}
-We count minimal non-box-perfect \emph{perfect} graphs throughout these
-censuses. It suffices to consider connected graphs since stable-set
-polytopes multiply over components and tight bases can be taken block
-diagonal. Through order seven the only examples are $S_3$ and
-$\bar S_3^+$ (the complement of $S_3$ with a universal vertex).
+We count minimal non-box-perfect \emph{perfect} graphs by computer
+search, up to isomorphism. It suffices to consider connected graphs
+since stable-set polytopes multiply over components and tight bases
+can be taken block diagonal. The search starts at order six. Indeed,
+a bad face in a minimal obstruction has full support by heredity of
+badness under deletion of zero coordinates. Its codimension is at
+least three, since a binary clique basis with at most two rows is TU.
+Its dimension is also at least three. Otherwise subtract the first
+stable vertex of an affine basis from the others and reverse signs
+in its occupied coordinates. This gives a binary basis with at most
+two rows for the direction space up to column signs, implying regularity.
 
-Filtering the $11\,117$ connected graphs of order eight generated by
-\texttt{geng} for perfection gives nine minimal obstructions after the
-face and deletion tests. None belongs to $\mathcal{R}_{\rm DZZ}$. Without the
-perfection restriction even $C_5$ would be an obstruction.
+Through order seven the only examples
+are $S_3$ and $\bar S_3^+$ (the complement of $S_3$ with a universal
+vertex). Filtering the $11\,117$ connected graphs of order eight
+generated by \texttt{geng} for perfection gives nine minimal obstructions
+after the face and deletion tests. None belongs to
+$\mathcal{R}_{\rm DZZ}$. Without the perfection restriction even $C_5$
+would be an obstruction.
 
-A separate exact search regenerated these counts from connected
-perfect graphs and matched the stored graphs up to isomorphism.
-The graph6 strings and construction types refer to the stored
-representatives. We give the search details in the verification archive.
+A separate exact search using \texttt{geng} from nauty 2.9.3
+reproduced the obstruction counts through order nine and the
+$K_4$-free count at order ten. The verification archive contains the
+program \texttt{code/audit/census.py} and its log \texttt{audit/census.log}.
+The program generates connected perfect graphs and compares the
+resulting obstructions with the stored representatives up to isomorphism.
+We retain the graph6 labels of the stored representatives.
 
 \begin{table}[htbp]
 \centering
@@ -702,8 +721,12 @@ are precisely
 Their projections onto $c,p,q$ are affinely independent. This gives
 the required dimension three. The cycle block has determinant magnitude
 two and replacing a cycle column by an ear unit gives magnitude one.
-Thus both families are non-box-perfect. Minimality for $k\le4$ was
-checked by enumeration.
+Thus both families are non-box-perfect. Enumeration verified
+minimality for $1\le k\le4$. The two graphs at $k=4$ have twelve
+vertices and occur in \texttt{data/cens9\_bigcheck\_out.txt} in the
+verification archive as \verb|KhCGGF~is?_I| and \verb|KhCGGF~~s?_I|,
+respectively. They belong to the twelve additional examples in
+Section~\ref{sec:census9}, outside the eight- and ten-vertex sample.
 
 More generally, for $M=[A\mid U\mid W]$ with $A$ nonsingular, normalise
 to $[I\mid A^{-1}(U\ W)]$. Each minor of the right block extends to
@@ -730,15 +753,18 @@ positive even weight, hence weight two as the clique number is at
 most three. Counting ones gives weight two in every column as well.
 The incidence graph is a union of cycles. Nonsingularity rules out
 a component with an even number of columns (alternate signs on the
-columns), and minimality rules out multiple components. Thus the
-rows trace a single odd cycle on the chosen columns.
+columns). A component with an odd number of columns has determinant
+of magnitude two by expansion along a row. If there were several
+components, one alone would give a proper non-TU submatrix.
+Thus the rows trace a single odd cycle on the chosen columns.
 
 A surviving ear belongs to just one maximal clique and cannot be a
 chosen column. In the core the only possible odd cycles are the
 triangle $012$ and the original $m$-cycle, since the chord $02$
-closes an even cycle on the other side. The triangle is impossible.
-When all three vertices survive, every maximal clique containing
-$0,2$ also contains $1$, so there is no trace $\{0,2\}$ on them.
+closes an even cycle on the other side. If any of $0,1,2$ was
+deleted, the triangle is absent. If all three survive, every maximal
+clique containing $0,2$ also contains $1$, so the triangle cannot
+have the required trace $\{0,2\}$ on its three columns.
 Hence all core vertices survive and are chosen. The traces
 $\{0,1\}$ and $\{1,2\}$ require their respective ears, leaving
 only $t_c$ as the deleted vertex. Along the path
@@ -795,9 +821,17 @@ added core edges and therefore does not concern $r_{\mathrm{strict}}$.
 
 \section{Limits of a generation rule}\label{sec:census9}
 
-\paragraph{Census through nine vertices.} An exhaustive search over all connected perfect graphs, with deletion filters and exact face tests, gives the number of minimally non-box-perfect perfect graphs: $1,1,9,27$ for $n=6,7,8,9$ and none for $n\le5$. That is $38$ graphs in all. The separate exact search also recovered all $27$ classes at order nine. Starting with a perfect non-box-perfect graph, the following
+\paragraph{Census through nine vertices.}
+The computer search of Section~\ref{sec:minimal}, reproduced with
+nauty 2.9.3 by \texttt{code/audit/census.py}, gives $1,1,9,27$
+minimal obstructions at orders $6,7,8,9$ respectively. These $38$ classes motivate the generation rule we
+formulate and refute in this section. It is distinct from the
+Ding--Zang--Zhao conjecture discussed in Section~\ref{sec:minimal}.
+
+Starting with a perfect non-box-perfect graph, the following
 operations preserve non-box-perfection. In applying them to our
 census we also require a perfect output.
+
 \begin{itemize}
 \item unfolding~\cite[Lemma~8]{CGR21}, which splits $v$ with
 $X\cup Y=N(v)$ and no edge between $X\setminus Y$ and
@@ -829,7 +863,9 @@ excluding a split from a bad face by the lift in Lemma~\ref{lem:split}.
 The conjecture also holds for twelve further examples on ten and twelve
 vertices, five of which occur in the next sample.
 
-\paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free perfect graphs on $8$ and $10$ vertices. The separate search regenerated the $80$ classes on ten vertices with a $K_4$-free input restriction. The construction tests use the archived representatives. The counts are as follows.
+\paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free perfect graphs on $8$ and $10$ vertices. The same program with nauty 2.9.3 recovered the six classes at order
+eight and generated the $80$ at order ten by restricting the latter
+search to connected $K_4$-free perfect graphs. The construction tests use the archived representatives. The counts are as follows.
 \begin{itemize}
 \item every one of the $86$ has \emph{exactly one} bad face;
 \item for $85$ of them this face is a $3$-simplex; the exception \verb|I?B@c\mFo|, the extension $[C_5\mid I_5]$, has a $5$-dimensional bad face;
@@ -988,7 +1024,9 @@ requirements unchanged?
 rows determine $r^+$? Proposition~\ref{prop:maxrows} settles the
 corresponding question for $r$ negatively.
 \item Is $r^+(A)\le\wmax(A)+1$ always? For odd $m$, is
-$r^+(A)=\max(3,\wmax(A)-1)$?
+$r^+(A)=\max(3,\wmax(A)-1)$? The enumeration in
+Appendix~\ref{app:enum} verifies this last equality for odd orders
+through seven.
 
 \item For which binary mnTU matrices are all optimal positive extensions
 minimal obstructions (cf.\ Proposition~\ref{prop:nonminimal})?
@@ -1029,7 +1067,7 @@ edges of the hole, each occurring once by nonsingularity.
 \begin{proof}[Proof of Proposition~\ref{prop:basic}]
 (a) Take $R=[m]$ and $H$ complete. The points $s=\one$ and $s=\one-Ae_j$ affinely span $\mathbb R^m$ because $A$ is nonsingular. For a rectangular matrix the stable points with empty or singleton core choices are affinely independent by their core projections, giving the required dimension as well. The resulting $G$ is a split graph; for $A=C_3$ it is the $3$-sun.
 (b) If $R=\emptyset$, the face is the single point $A^{-1}\one$. Conversely, use the complete split graph whose stable side is $\supp(A^{-1}\one)$.
-(c) If $x_s$ is integral, then $\sum_jc_jx_j=\one^\top Ax_s=m-|s|$ with all column weights $c_j$ even, so $|s|\equiv m\pmod 2$. For $d=|R|>0$, a parity class in $\{0,1\}^d$ affinely spans $\mathbb R^d$ only if $d\ge3$. For $d=3$ all four of its points are needed, and for $m$ even these include $s=000$, i.e.\ an exact cover.
+(c) If $x_s$ is integral, then $\sum_jc_jx_j=\one^\top Ax_s=m-|s|$ with all column weights $c_j$ even, so $|s|\equiv m\pmod 2$. For $p=|R|>0$, a parity class in $\{0,1\}^p$ affinely spans $\mathbb R^p$ only if $p\ge3$. For $p=3$ all four of its points are needed, and for $m$ even these include $s=000$, i.e.\ an exact cover.
 
 \end{proof}
 
@@ -1198,9 +1236,11 @@ The corresponding log is \texttt{audit/second/maxima.log}.
 
 \section*{Data and code availability}
 \pdfbookmark[1]{Data and code availability}{data-code}
-The \href{https://github.com/EliotCassidy/Maths/blob/013b637f77ba5224fdb1acbef2c4e7a9262d6ba4/box-perfect-graphs/replication/box-perfect-replication.zip}{verification archive}
-contains code, inputs, logs and instructions.
-The repository snapshot is fixed at commit~\texttt{013b637f77ba5224fdb1acbef2c4e7a9262d6ba4}.
+The verification archive contains the programs, inputs, logs and
+instructions, a SHA-256 checksum manifest and an MIT licence for
+the original code. The following URL identifies the exact revision
+in the project repository.\par
+{\small\raggedright\url{https://github.com/EliotCassidy/Maths/blob/013b637f77ba5224fdb1acbef2c4e7a9262d6ba4/box-perfect-graphs/replication/box-perfect-replication.zip}\par}
 
 \section*{Research methods}
 \pdfbookmark[1]{Research methods}{research-methods}
@@ -1217,10 +1257,10 @@ orders only. The general theorems do not assume their completeness.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 \pdfbookmark[1]{Declaration of generative AI use}{ai-use}
-OpenAI's ChatGPT and Codex assisted with drafting, editing, preparing
-the \LaTeX{} source and figures, and reviewing the arguments. These
-internal reviews do not constitute external peer review. Responsibility
-for the mathematics and the manuscript rests with the author.
+OpenAI's ChatGPT and Codex assisted with writing, editing, \LaTeX{}
+typesetting, figures and internal review. The author has personally
+checked every proof and takes responsibility for the manuscript.
+These internal checks do not constitute external peer review.
 
 \begingroup
 \small\raggedright

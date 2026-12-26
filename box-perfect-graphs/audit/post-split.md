@@ -68,3 +68,33 @@ censuses. Both arXiv archives compiled locally in clean directories
 using the offline Tectonic cache. The extracted sources matched the
 distributed files, and the rebuilt PDFs matched the distributed copies
 in text and rendered pixels. Server processing by arXiv remains untested.
+
+## Follow-up to the two manuscript reviews
+
+The follow-up concerns the [26- and 21-page preprints](https://github.com/EliotCassidy/Maths/tree/debd128371886c6a90f2b5a24e22b88aef037b7e/box-perfect-graphs).
+Both papers now print the companion and verification URLs, identify
+the shared preliminaries and describe the checksum manifest and code
+licence. The declarations record the author's personal check of the
+proofs. The repository links provide access pending any formal deposit.
+
+- **Recognition.** Lemma 2.2 derives the plane dimension explicitly.
+  The forced set now uses $\Phi$ throughout. Corollary 5.6 takes an
+  arbitrary bad direction, and Theorem 6.2 explains why deleting an
+  unmarked vertex leaves every row nonempty. Section 8 cites the
+  companion's Theorem 5.9 and Proposition 6.5. The citation to
+  [Caoduro, Neuwohner and Paat](https://arxiv.org/abs/2411.10593v3)
+  retains the version containing the quoted Theorem 1.1.
+- **Extensions.** Question 1 of the public
+  [LAMSADE proposal](https://www.lamsade.dauphine.fr/fileadmin/mediatheque/lamsade/documents/proposition_sujet_theses_2026/sujet_these_box-perfect_VO2026_Denis.pdf)
+  motivates the binary problem. The paper formulates its own generation
+  rule in Section 7. Theorems 3.4, 5.9 and 6.4 now spell out the
+  coordinate flip and row deletion, the scope of the odd-hole
+  construction, and the cycle and triangle exclusions. The odd-order
+  equality in Section 8 has been tested through order seven.
+- **Computations.** The text distinguishes the nauty 2.9.3 rerun from
+  the original generation and explains the lower cutoff of six. Both
+  twelve-vertex zigzags occur in the [larger sample](../data/cens9_bigcheck_out.txt).
+  All seven commands in the [bundle guide](../replication/README.md)
+  ran from a fresh extraction. All 53 manifest entries verified before
+  and after the checks. The two clean archive builds again matched the
+  text and rendered pages of the accompanying PDFs.
