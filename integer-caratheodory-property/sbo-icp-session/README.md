@@ -262,3 +262,7 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 ## Arbitrarily long rank-three lines
 
 **COMPUTER-ASSISTED.** [Theorem L](subagents/long_REPORT.md) removes the sparse paving assumption from Theorem O for simple rank-three SBO summands. All eight new cases passed Z3 and cvc5 on one encoding. Direct sums with more summands reduce recursively if the current partition permits cuts with at most two crossing blocks, down to leaves of one or two such summands. Parallel copies within a block can be restored. Arbitrary parallel classes, unrestricted cuts and the full question remain open. [Checks](code/long/README.md).
+
+## Removing a summand meeting four blocks
+
+**PROVED.** A rank-three SBO summand meeting four current blocks can be removed, merging the surviving portions of those blocks. Parallel classes may span several blocks. [Proof and example](subagents/four_REPORT.md) · [Check](code/four/README.md). This gives an iterative rule for more than two summands. In the 27-point example all three cuts have at least four crossing blocks. The general question remains open.
