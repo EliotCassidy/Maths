@@ -742,3 +742,12 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 - **Not repeated:** the agent's annealing runs, its three further failing points (`f4.txt`), the second N = 5 derivation, and its S′ runs.
 
 **Still missing:** a proof of S′, of T over all bases, or of any bound on κ for general SBO pairs. Conjectures V, Peel and T were all refuted, each time already by gammoid pairs, where a WUC is a theorem. So a refutation of such a rule says little about the main conjecture, and S′ should be attacked on gammoid pairs with n = 12 to 16 before anyone tries to prove it.
+
+### Limit of the method behind Corollary I6 (my own check, exact)
+
+The proof of I6 uses only two facts: vertices are 0/1 vectors, and integral points of dQ are sums of d vertices (IDP). It therefore holds for every 0/1 polytope with IDP. **For that class the statement is false at N = 10.**
+- Example: the 0/1 form of the ten-vertex polytope of Bruns, Gubeladze, Henk, Martin and Weismantel (`../higher/binary_obstruction.py`). It has IDP and dimension 5, and it is not a common-base polytope.
+- At w = (6,5,4,4,4), N = 10, exactly 25 affinely independent vertex sets contain w/10 in their hull. None is saturated (indices 2 and 3). Five have integral weights, so ICP still holds there. At N = 20 ICP fails as well.
+- For N ≤ 9 every integral point of this polytope lies in a unimodular simplex.
+
+So the certificate method can reach N = 9 at most. A proof for all N must use more of the matroid structure than IDP, for example integrality of box slices or the SBO exchange cycles between two common bases. The same holds for the degree-11 method, whose limit for ICP lies below degree 20. Program: `code/verify_ssproof/idp_limit.py`, with .out file.

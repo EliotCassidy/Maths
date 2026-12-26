@@ -1,0 +1,16 @@
+full simplices 185 unimodular 120
+degree 1 lattice points 10 all sums of vertices: True
+degree 2 lattice points 55 all sums of vertices: True
+degree 3 lattice points 210 all sums of vertices: True
+degree 4 lattice points 620 all sums of vertices: True
+degree 5 lattice points 1526 all sums of vertices: True
+degree 6 points tested 3290 without a unimodular simplex 0
+degree 7 points tested 6420 without a unimodular simplex 0
+degree 8 points tested 11595 without a unimodular simplex 0
+degree 9 points tested 19690 without a unimodular simplex 0
+degree 10 points tested 31801 without a unimodular simplex 1
+degree 11 points tested 49270 without a unimodular simplex 0
+degree 12 points tested 73710 without a unimodular simplex 0
+degree 20 points tested 1 without a unimodular simplex 1
+degree-10 point w = [6, 5, 4, 4, 4]
+independent vertex sets containing p 25 ; with index 1: 0 ; with integral weights (ICP): 5 ; indices [2, 3]
