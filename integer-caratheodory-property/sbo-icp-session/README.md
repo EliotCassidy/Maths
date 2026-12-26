@@ -258,3 +258,7 @@ The general conjecture remains open. What is missing: splits crossed by three or
 The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the onesided list, leaving seven RR timeouts. The general question is open.
 
 [The octahedron example](subagents/oct_REPORT.md) rules out requiring matching state weights from two saturated simplices. **PROVED and checked exactly** on a 2-sum of two affine planes. The point has a global saturated simplex.
+
+## Arbitrarily long rank-three lines
+
+**COMPUTER-ASSISTED.** [Theorem L](subagents/long_REPORT.md) removes the sparse paving assumption from Theorem O for simple rank-three SBO summands. All eight new cases passed Z3 and cvc5 on one encoding. Direct sums with more summands reduce recursively if the current partition permits cuts with at most two crossing blocks, down to leaves of one or two such summands. Parallel copies within a block can be restored. Arbitrary parallel classes, unrestricted cuts and the full question remain open. [Checks](code/long/README.md).
