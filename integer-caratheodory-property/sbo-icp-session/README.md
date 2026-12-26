@@ -251,6 +251,10 @@ The general conjecture remains open. What is missing is a theorem for pairs with
 
 The general conjecture remains open. What is missing: splits crossed by three or more blocks, and pairs with no split at all.
 
-## Three crossing blocks
+## Three crossing blocks and two rank-three summands
+
+**COMPUTER-ASSISTED.** [Theorem O and Corollary O2](subagents/oct_REPORT.md) give a WUC, hence ICP in every degree, for a direct sum or 2-sum of two simple rank-three sparse paving SBO matroids against any capacity-one partition of the same rank. This covers two copies of AG(2,3) with any number of crossing blocks. The proofs use the lightest element and one or two bases meeting the critical line demands. Z3 and cvc5 both checked the same six systems. [Reproduction instructions](code/oct/README.md).
+
+The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the onesided list, leaving seven RR timeouts. The general question is open.
 
 [The octahedron example](subagents/oct_REPORT.md) rules out requiring matching state weights from two saturated simplices. **PROVED and checked exactly** on a 2-sum of two affine planes. The point has a global saturated simplex.
