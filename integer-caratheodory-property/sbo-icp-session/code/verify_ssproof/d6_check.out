@@ -1,0 +1,36 @@
+D=3 classes 1; simplices through 0: degenerate 6 unimodular 28 index>=2 1; table entries 1; missing 0
+leaves 4, splits 1, hyperplanes 0, failing classes 0 -> ACCEPTED
+D=4 classes 4; simplices through 0: degenerate 425 unimodular 835 index>=2 105; table entries 105; missing 0
+leaves 20, splits 3, hyperplanes 1, failing classes 0 -> ACCEPTED
+D=5 classes 75; simplices through 0: degenerate 65625 unimodular 80856 index>=2 23430; table entries 23430; missing 0
+leaves 760, splits 64, hyperplanes 11, failing classes 0 -> ACCEPTED
+D=5 without the hyperplane move:
+D=5 classes 48; simplices through 0: degenerate 65625 unimodular 80856 index>=2 23430; table entries 13098; missing 10332
+leaves 538, splits 53, hyperplanes 0, failing classes 0 -> REJECTED
+planted error type 1 seed 1: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 1 seed 2: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 1 seed 3: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 1 seed 4: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 1 seed 5: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 2 seed 1: leaves 709, splits 62, hyperplanes 10, failing classes 2 -> REJECTED
+planted error type 2 seed 2: leaves 744, splits 63, hyperplanes 11, failing classes 0 -> REJECTED
+planted error type 2 seed 3: leaves 744, splits 63, hyperplanes 11, failing classes 0 -> REJECTED
+planted error type 2 seed 4: leaves 744, splits 63, hyperplanes 11, failing classes 0 -> REJECTED
+planted error type 2 seed 5: leaves 756, splits 63, hyperplanes 11, failing classes 0 -> REJECTED
+planted error type 3 seed 1: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 3 seed 2: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 3 seed 3: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 3 seed 4: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 3 seed 5: leaves 760, splits 64, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 4 seed 1: leaves 761, splits 63, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 4 seed 2: leaves 761, splits 63, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 4 seed 3: leaves 761, splits 63, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 4 seed 4: leaves 761, splits 63, hyperplanes 11, failing classes 1 -> REJECTED
+planted error type 4 seed 5: leaves 761, splits 63, hyperplanes 11, failing classes 1 -> REJECTED
+D=6 planted error type 1: leaves 167891, splits 5902, hyperplanes 3278, failing classes 1 -> REJECTED
+D=6 planted error type 2: leaves 167508, splits 5897, hyperplanes 3241, failing classes 12 -> REJECTED
+D=6 planted error type 3: leaves 167891, splits 5902, hyperplanes 3278, failing classes 1 -> REJECTED
+D=6 planted error type 4: leaves 167892, splits 5901, hyperplanes 3278, failing classes 1 -> REJECTED
+D=6 classes 3913; simplices through 0: degenerate 27894671 unimodular 25666809 index>=2 14384041; table entries 14384041; missing 0
+leaves 167891, splits 5902, hyperplanes 3278, failing classes 0 -> ACCEPTED
+$B/d6c6 $B/d6.txt 7  12.22s user 0.09s system 495% cpu 2.481 total

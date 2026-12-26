@@ -1,0 +1,15 @@
+B4 11 4-sets 360721 index 2: 664 (of these in pairs with dim Q>6: 640 ) index>2: 0 splittings 12128 without saturated simplex 0
+BD 11 points 10368 first split unbalanced 3148 without balanced split 0
+BD 12 points 10368 first split unbalanced 3179 without balanced split 0
+C10P at (6,5,4,4,4)/10: covered None first index 2
+C10P d=q=2: points of 4P 620 without balanced split 12 [(1, 2, 0, 2, 2), (1, 2, 1, 2, 2), (2, 2, 0, 2, 1)]
+K4: common bases 4 index 2 centre covered None
+D6 11 points by face dim {4: 491, 5: 1148, 6: 2359} first simplex not saturated 498 not covered 0
+D6 12 points by face dim {4: 463, 5: 1140, 6: 2408} first simplex not saturated 481 not covered 0
+n=10 matroid True SBO True
+n=12: bases 614
+VAM
+  11
+  (10, 4, 'dims', [5, 6], 'points', 760, 'first not saturated', 83, 'not covered', 0)
+  (11, 5, 'dims', [5, 6], 'points', 768, 'first not saturated', 104, 'not covered', 0)
+  (12, 6, 'dims', [3, 4, 5, 6], 'points', 752, 'first not saturated', 87, 'not covered', 0)

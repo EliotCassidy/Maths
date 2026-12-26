@@ -1,0 +1,71 @@
+2-sets: 6 classes
+3-sets: 16 classes
+4-sets: 103 classes
+5-sets: 497 classes
+6-sets: 3253 classes
+7-sets: 19735 classes
+index 1: 5979 classes
+index 2: 2726 classes
+index 3: 678 classes
+index 4: 361 classes
+index 5: 79 classes
+index 6: 46 classes
+index 7: 11 classes
+index 8: 10 classes
+index 9: 2 classes
+non-network hyperplanes 151488
+IDP only: left 2939 time 21.6
+essential 1: index 2 pts 000000 111100 111010 100110 000001 100001 010001 type 2 : 0 2 0 -1 -1 -1 -2 branches 8 nodes 9 -> left 2937 time 28.9
+essential 2: index 2 pts 000000 111100 011010 010110 000001 100001 110001 type 2 : 0 0 2 -1 -1 -1 -2 branches 8 nodes 9 -> left 2935 time 35.3
+essential 3: index 3 pts 000000 111000 110100 101100 100010 010010 100001 type 2 : 0 2 -1 -1 -1 -2 -2 branches 4 nodes 5 -> left 2923 time 49.6
+essential 4: index 3 pts 000000 111000 110100 011100 100010 010010 100001 type 2 : 0 1 1 -2 -2 -1 -1 branches 5 nodes 6 -> left 2876 time 71.8
+essential 5: index 2 pts 000000 010000 111100 111010 100110 000001 100001 type 2 : 0 2 0 -1 -1 -1 -2 branches 8 nodes 9 -> left 2874 time 77.5
+essential 6: index 2 pts 000000 101100 111100 111010 100110 000001 110001 type 2 : 0 2 0 -1 -1 -1 -2 branches 8 nodes 9 -> left 2873 time 83.5
+essential 7: index 3 pts 000000 110000 101000 011100 011010 010110 100001 type 2 : 0 1 -1 -1 2 2 0 branches 8 nodes 9 -> left 2858 time 93.7
+essential 8: index 5 pts 000000 111000 110100 110010 101110 100001 010001 type 2 : 0 1 1 -2 -2 -2 -1 branches 4 nodes 5 -> left 2857 time 102.3
+essential 9: index 4 pts 000000 111000 110100 100010 101110 100001 010001 type 2 : 0 1 1 -2 -2 -1 -1 branches 5 nodes 6 -> left 2855 time 110.7
+essential 10: index 2 pts 000000 111000 010100 101100 100010 010010 000001 type 1 : branches 8 nodes 17 -> left 2800 time 139.7
+essential 11: index 2 pts 000000 101100 101010 110110 100001 010001 001001 type 2 : 0 2 0 -1 -1 -1 -2 branches 8 nodes 9 -> left 2798 time 145.8
+essential 12: index 3 pts 000000 111000 110100 100010 010010 111110 000001 type 2 : 0 1 1 -2 -2 -1 0 branches 8 nodes 9 -> left 2767 time 163.5
+essential 13: index 2 pts 000000 110100 111100 000010 111010 100001 010001 type 1 : branches 64 nodes 94 -> left 2766 time 180.7
+essential 14: index 2 pts 000000 001000 111100 101010 101110 100001 010001 type 1 : branches 52 nodes 69 -> left 2765 time 198.4
+essential 15: index 2 pts 000000 111100 100010 101010 101110 100001 010001 type 2 : 0 1 1 -2 0 -1 -1 branches 10 nodes 27 -> left 2764 time 216.1
+essential 16: index 2 pts 000000 111100 101010 100110 101110 100001 010001 type 2 : 0 2 0 -1 -1 -1 -2 branches 8 nodes 17 -> left 2762 time 233.9
+essential 17: index 2 pts 000000 011000 101100 001010 001110 000001 110001 type 2 : 0 1 -1 1 -2 -1 0 branches 10 nodes 27 -> left 2760 time 253.6
+essential 18: index 2 pts 000000 111100 001010 101010 000110 100001 110001 type 1 : branches 62 nodes 115 -> left 2758 time 272.5
+essential 19: index 2 pts 000000 001000 111100 100010 001110 100001 110001 type 2 : 0 1 -2 0 1 -1 -1 branches 10 nodes 27 -> left 2757 time 291.4
+essential 20: index 2 pts 000000 111000 111100 100010 001110 100001 110001 type 2 : 0 1 -2 1 0 -1 -1 branches 10 nodes 27 -> left 2756 time 310.4
+essential 21: index 2 pts 000000 110100 111100 101010 001110 100001 110001 type 2 : 0 1 -2 0 1 -1 -1 branches 10 nodes 27 -> left 2755 time 329.4
+essential 22: index 2 pts 000000 111100 101010 000110 001110 100001 110001 type 2 : 0 1 -2 0 1 -1 -1 branches 10 nodes 27 -> left 2754 time 348.5
+essential 23: index 2 pts 000000 001000 101100 101010 011110 100001 110001 type 2 : 0 1 2 0 -1 -1 -3 branches 16 nodes 77 -> left 2753 time 367.7
+essential 24: index 2 pts 000000 001000 101100 100010 110110 110001 001001 type 2 : 0 1 -1 -2 1 -1 0 branches 10 nodes 27 -> left 2752 time 387.3
+essential 25: index 2 pts 000000 111100 100010 100110 110110 110001 001001 type 2 : 0 1 0 1 -2 -1 -1 branches 10 nodes 27 -> left 2751 time 407.0
+essential 26: index 2 pts 000000 101100 110010 100110 110110 110001 001001 type 2 : 0 1 0 1 -2 -1 -1 branches 10 nodes 25 -> left 2747 time 432.1
+essential 27: index 2 pts 000000 111100 110010 100110 110110 110001 001001 type 2 : 0 1 0 1 -2 -1 -1 branches 10 nodes 27 -> left 2746 time 451.8
+essential 28: index 2 pts 000000 101100 001010 100110 110110 110001 001001 type 1 : branches 8 nodes 17 -> left 2745 time 471.5
+essential 29: index 2 pts 000000 011100 001010 001110 101110 110001 001001 type 2 : 0 0 1 1 -2 -1 -1 branches 10 nodes 27 -> left 2744 time 492.2
+essential 30: index 2 pts 000000 111100 001010 001110 101110 110001 001001 type 2 : 0 1 0 1 -2 -1 -1 branches 10 nodes 27 -> left 2743 time 512.8
+essential 31: index 2 pts 000000 111100 101010 001110 101110 110001 001001 type 2 : 0 0 1 1 -2 -1 -1 branches 10 nodes 27 -> left 2741 time 538.6
+essential 32: index 2 pts 000000 000100 000010 111110 100001 110001 001001 type 2 : 1 2 0 -1 -1 -1 0 branches 16 nodes 305 -> left 2740 time 559.8
+essential 33: index 2 pts 000000 010100 010010 001110 101110 110001 111001 type 2 : 0 0 1 2 -1 -1 -3 branches 16 nodes 81 -> left 2736 time 587.7
+essential 34: index 3 pts 000000 111000 110100 000010 101110 100001 010001 type 2 : 0 1 1 -2 -2 0 -1 branches 8 nodes 19 -> left 2734 time 613.9
+essential 35: index 2 pts 000000 111000 100100 000010 101110 100001 010001 type 2 : 0 1 1 -2 -1 0 -1 branches 10 nodes 29 -> left 2726 time 644.4
+essential 36: index 2 pts 000000 011100 110010 101010 101110 100001 010001 type 1 : branches 16 nodes 25 -> left 2723 time 663.3
+essential 37: index 2 pts 000000 111100 010010 101010 101110 100001 010001 type 1 : branches 16 nodes 41 -> left 2720 time 681.1
+essential 38: index 3 pts 000000 111000 111100 110010 101110 100001 010001 type 2 : 0 1 1 -2 0 -2 -1 branches 8 nodes 19 -> left 2715 time 713.5
+essential 39: index 3 pts 000000 101000 111100 110010 101110 100001 010001 type 2 : 0 1 1 -1 -1 -2 -1 branches 6 nodes 7 -> left 2708 time 727.4
+essential 40: index 4 pts 000000 111000 101100 101010 110110 110001 001001 type 2 : 0 3 -1 -2 -1 -1 -2 branches 9 nodes 10 -> left 2707 time 735.5
+essential 41: index 3 pts 000000 011000 100100 100010 001110 110001 001001 type 2 : 0 1 -2 2 -1 -1 -2 branches 10 nodes 11 -> left 2704 time 743.2
+essential 42: index 2 pts 000000 111000 111100 100010 101110 100001 010001 type 2 : 0 1 1 -2 0 -1 -1 branches 10 nodes 29 -> left 2702 time 760.7
+essential 43: index 2 pts 000000 001000 111100 011010 101110 100001 010001 type 1 : branches 8 nodes 17 -> left 2701 time 778.1
+essential 44: index 2 pts 000000 001000 101100 100010 111110 000001 110001 type 1 : branches 55 nodes 88 -> left 2700 time 796.6
+essential 45: index 3 pts 000000 111100 110010 101010 101110 100001 010001 type 2 : 0 2 -1 -1 0 -1 -2 branches 8 nodes 17 -> left 2699 time 822.2
+essential 46: index 2 pts 000000 011000 101100 100010 111110 000001 110001 type 2 : -1 2 1 0 -1 -1 -2 branches 8 nodes 18 -> left 2698 time 840.6
+essential 47: index 3 pts 000000 101100 101010 100110 110110 110001 001001 type 2 : 0 1 0 1 -2 -2 -1 branches 8 nodes 65 -> left 2697 time 867.0
+essential 48: index 2 pts 000000 111100 100010 001010 001110 110001 001001 type 2 : 0 1 0 1 -2 -1 -1 branches 10 nodes 31 -> left 2696 time 886.4
+essential 49: index 3 pts 000000 011100 011010 001110 101110 110001 001001 type 2 : 0 0 1 -2 1 1 2 branches 8 nodes 19 -> left 2694 time 913.0
+essential 50: index 2 pts 000000 011100 110010 001110 101110 110001 001001 type 1 : branches 16 nodes 33 -> left 2693 time 933.1
+essential 51: index 2 pts 000000 100100 100010 110110 111110 110001 001001 type 2 : 0 1 1 0 -1 -1 -2 branches 10 nodes 29 -> left 2691 time 953.5
+essential 52: index 2 pts 000000 101100 110010 011110 100001 110001 001001 type 1 : branches 16 nodes 25 -> left 2689 time 974.2
+essential 53: index 2 pts 000000 011100 001010 010110 110110 110001 101001 type 1 : branches 8 nodes 17 -> left 2688 time 995.1
+essential 54: index 2 pts 000000 111100 001010 010110 110110 110001 101001 type 1 : branches 16 nodes 25 -> left 2687 time 1016.2

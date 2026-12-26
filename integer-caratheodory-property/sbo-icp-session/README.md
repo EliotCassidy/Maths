@@ -219,3 +219,13 @@ The general conjecture remains open, and no counterexample was found.
 - **Proved for all SBO pairs, in every rank (computer-assisted, two checkers):** every point p with Np integral for some N ≤ 6 lies in a saturated simplex. For ICP alone this is weaker than the degree-11 result already claimed in [`../README.md`](../README.md). The same statement for all N would settle GR Question 1. N = 7 is open. **Limit:** the proof uses only 0/1 coordinates and IDP, and with these alone the statement is false at N = 10 (exact example in `split_saturation.md`). A proof for all N needs more matroid structure.
 
 The general conjecture remains open, and no counterexample was found.
+
+## Update: affine ICP in every degree on all faces of dimension ≤ 6 (all-N report)
+
+`subagents/alln_REPORT.md`; I checked the hand proofs line by line and the computer part with my own checker.
+- **Theorem D6 (computer-assisted):** for every SBO pair, in any rank and including non-gammoids, every face of dimension ≤ 6 of the common-base polytope has a WUC, hence affine ICP in every degree. Before, all degrees were known only up to dimension 5. A counterexample now needs a face of dimension ≥ 7.
+- **Family:** any SBO matroid of corank ≤ 6 with any partition matroid with capacity-1 blocks. This contains connected non-gammoids in every rank ≥ 4.
+- **Theorem BD (by hand, every rank):** for SBO pairs, integral points of dqQ split into q points of dQ whose entries differ by at most 1.
+- **Lemma H:** facet normals of projected faces have entries 0, ±1. This is what separates common-base polytopes from the known ten-vertex ICP counterexample.
+
+The general conjecture remains open, and no counterexample was found.

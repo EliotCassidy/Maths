@@ -1,0 +1,4 @@
+faces 63 ( dim4:8 dim5:19 dim6:36 ) points 2520 non-trivial 155 uncovered 0; faces failing IDP2 0; faces with a projected normal >1: 0
+faces 64 ( dim4:6 dim5:28 dim6:30 ) points 2560 non-trivial 124 uncovered 0; faces failing IDP2 0; faces with a projected normal >1: 0
+faces 63 ( dim4:12 dim5:19 dim6:32 ) points 2520 non-trivial 91 uncovered 0; faces failing IDP2 0; faces with a projected normal >1: 0
+faces 63 ( dim4:9 dim5:17 dim6:37 ) points 2520 non-trivial 222 uncovered 0; faces failing IDP2 0; faces with a projected normal >1: 0

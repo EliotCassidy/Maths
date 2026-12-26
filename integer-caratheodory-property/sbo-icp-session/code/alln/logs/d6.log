@@ -1,0 +1,38 @@
+2-sets: 6 classes
+3-sets: 16 classes
+4-sets: 103 classes
+5-sets: 497 classes
+6-sets: 3253 classes
+7-sets: 19735 classes
+index 1: 5979 classes
+index 2: 2726 classes
+index 3: 678 classes
+index 4: 361 classes
+index 5: 79 classes
+index 6: 46 classes
+index 7: 11 classes
+index 8: 10 classes
+index 9: 2 classes
+non-network hyperplanes 151488
+level 0 proved 224 (total 224) left 3689 time 1.4
+level 0 proved 9 (total 233) left 3680 time 3.1
+level 1 proved 493 (total 726) left 3187 time 4.4
+level 1 proved 170 (total 896) left 3017 time 5.3
+level 1 proved 38 (total 934) left 2979 time 6.1
+level 2 proved 11 (total 945) left 2968 time 6.8
+level 3 proved 93 (total 1038) left 2875 time 11.2
+level 4 proved 384 (total 1422) left 2491 time 25.6
+level 4 proved 507 (total 1929) left 1984 time 39.9
+level 3 proved 219 (total 2148) left 1765 time 43.4
+level 3 proved 665 (total 2813) left 1100 time 46.1
+level 2 proved 150 (total 2963) left 950 time 46.6
+level 2 proved 3 (total 2966) left 947 time 47.0
+level 3 proved 61 (total 3027) left 886 time 48.6
+level 3 proved 28 (total 3055) left 858 time 50.1
+level 4 proved 205 (total 3260) left 653 time 54.6
+level 3 proved 103 (total 3363) left 550 time 55.7
+level 3 proved 76 (total 3439) left 474 time 56.5
+level 3 proved 30 (total 3469) left 444 time 57.3
+level 3 proved 16 (total 3485) left 428 time 58.1
+level 4 proved 365 (total 3850) left 63 time 59.1
+level 3 proved 63 (total 3913) left 0 time 59.1

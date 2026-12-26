@@ -751,3 +751,38 @@ The proof of I6 uses only two facts: vertices are 0/1 vectors, and integral poin
 - For N ≤ 9 every integral point of this polytope lies in a unimodular simplex.
 
 So the certificate method can reach N = 9 at most. A proof for all N must use more of the matroid structure than IDP, for example integrality of box slices or the SBO exchange cycles between two common bases. The same holds for the degree-11 method, whose limit for ICP lies below degree 20. Program: `code/verify_ssproof/idp_limit.py`, with .out file.
+
+## alln agent: weak unimodular covers on all faces of dimension ≤ 6; balanced splits; at most four bases (alln_REPORT.md)
+
+**Theorem D6 (computer-assisted; the finite part has two independent checkers, the agent's and mine).** Let Q be the common-base polytope of two matroids and let it have IDP, as it does for every SBO pair. Then every face of Q of dimension ≤ 6 has a WUC. So affine ICP holds in **every degree** at every point whose minimal face has dimension ≤ 6.
+- *New compared with earlier results:* for ICP in all degrees the limit was dimension 5, with dimension 6 only through degree 15 (`../README.md`, draft). For a WUC it was dimension 4. **A counterexample to the conjecture now needs a face of dimension ≥ 7.**
+- *Proof.* A cotree chart turns a face into a full-dimensional 0/1 polytope P in {0,1}^D. Two facts about P are used: IDP, and Lemma H. A finite check then shows that every non-unimodular simplex of P is covered by unimodular ones. There are 1, 4, 75 and 3,913 classes of such simplices for D = 3, 4, 5, 6.
+
+**Lemma H (proved, any two matroids, every dimension; I checked it).** If a supporting hyperplane of P has primitive normal a with support I, and the face it cuts out projects to codimension 1 in R^I, then all entries of a are 0 or ±1.
+- *Reason:* the direction space of a face is the circulation space of a graph. Projecting to I contracts edges, and codimension 1 leaves a single cut, whose vector has entries 0, ±1.
+- **This is the matroid property that the ten-vertex polytope lacks** (it has a normal with entry 2). IDP alone leaves 27 of the 75 classes open at D = 5, as it must. M(K₄) × opposite pairs already fails IDP.
+
+**Theorem BD (proved by hand, uses SBO, every rank; I checked every step).** For an SBO pair and integral y ∈ dqQ, y is a sum of q integral points z_j of dQ with every z_j(e) equal to ⌊y(e)/q⌋ or ⌈y(e)/q⌉.
+- *Proof idea:* the SBO bijections of both matroids form one network, the flow ½ on every exchange arc is feasible, so an integral flow exists.
+- The ten-vertex polytope lacks this as well: 12 of the 620 integral points of 4P have no balanced split. BD is not known to imply a WUC.
+
+**Theorem B4 (proved by hand, needs IDP only in degree 2; I checked every step).** Every point of a simplex with at most 4 common bases lies in a saturated simplex, in any rank and dimension.
+
+**Consequences of D6.** WUC and affine ICP in all degrees hold for:
+- every SBO pair with dim Q ≤ 6;
+- every SBO matroid of corank ≤ 6, in any rank, with any partition matroid whose blocks have capacity 1; also the duals, and direct sums of all these pairs.
+
+> **Correction of the report's example (mine).** The report uses Vámos ⊕ U_{k,k+2} to get non-gammoids in every rank. The theorem applies, but the direct sum gives one more equation, so dim Q ≤ 5 there, where ICP was already claimed. A better example is the **truncation of Vámos ⊕ U_{k,k+1}** (k ≥ 1): connected, rank k + 3, corank 6, and a non-gammoid, because Vámos is a minor. With partitions into rank-many blocks it does reach dimension 6 (k = 1, 2, 3 tested).
+> *Truncation keeps SBO:* let I, J be bases of the truncation, extend them to bases I+a, J+b, and take an SBO bijection σ with σ(a) = j and σ(i) = b. Sending i to j, and otherwise using σ, works for I, J. If σ(a) = b, restrict σ.
+
+**Not settled.** The conjecture for faces of dimension ≥ 7. N = 7 for a saturated simplex: by D6 and B4 only points with minimal face of dimension ≥ 7 that are no combination of ≤ 4 bases remain. The smallest open pattern is 2a+b+c+d+e = 3(u₁+u₂). N = 8, 9 were not tried. Property S′ got only very short new runs, without a failure.
+
+**Conjecture C (open).** Every common-base polytope with IDP has a WUC. It would settle the whole conjecture. True for dimension ≤ 6 by D6.
+
+**My independent check** (`code/verify_ssproof/d6_check.cpp`, `alln_check.py`, with .out files).
+- My checker for D6 shares no code with the agent's two programs and tests completeness differently: the orbits of the 3,913 classes contain 14,384,041 simplices through 0, exactly my own count of the non-unimodular ones, none missing. All 3,913 trees are accepted. It rejects all 24 planted errors and the D = 5 certificate without the hyperplane move.
+- D6 on SBO pairs, without the chart: 8,009 points on faces of dimension 4 to 6 of the 144 hard pairs, 979 of them not trivial, all covered. For the corrected Vámos examples (n = 10, 11, 12): 2,280 points, 274 not trivial, all covered.
+- BD: 20,736 points, 6,327 with an unbalanced first split, no failure. My count for the ten-vertex polytope is also 12 of 620.
+- B4: 664 index-2 quadruples (640 in pairs with dim Q > 6) and all 12,128 of their degree-2 splits, no failure.
+- Controls: the ten-vertex polytope at N = 10 and M(K₄) × pairs at its centre are not covered, as they should be.
+- **Not repeated:** the agent's N = 7 searches and its S′ runs. The agent's claim that D = 7 has about 1.5 million classes is an estimate.

@@ -1,0 +1,66 @@
+top stuck states 39
+it 467 nodes 9311 proved 28 open top 17 pn 153.0 depth 3 timeouts 1 time 10.4
+it 618 nodes 15473 proved 28 open top 17 pn 205.4 depth 3 timeouts 2 time 21.1
+it 654 nodes 17795 proved 28 open top 17 pn 232.1 depth 1 timeouts 9 time 31.4
+it 740 nodes 20430 proved 29 open top 17 pn 300.0 depth 2 timeouts 14 time 41.4
+it 810 nodes 22232 proved 32 open top 17 pn 311.5 depth 2 timeouts 20 time 51.4
+it 972 nodes 23652 proved 33 open top 17 pn 366.7 depth 3 timeouts 24 time 61.7
+it 1197 nodes 24405 proved 34 open top 17 pn 475.1 depth 3 timeouts 26 time 71.8
+it 1214 nodes 25190 proved 34 open top 17 pn 476.9 depth 3 timeouts 33 time 82.0
+it 1236 nodes 25983 proved 34 open top 17 pn 477.6 depth 4 timeouts 37 time 92.3
+it 1365 nodes 27761 proved 34 open top 17 pn 517.1 depth 7 timeouts 42 time 103.0
+it 1392 nodes 28913 proved 34 open top 17 pn 569.6 depth 1 timeouts 47 time 113.1
+it 1455 nodes 30371 proved 34 open top 17 pn 577.2 depth 2 timeouts 51 time 123.1
+it 1483 nodes 31185 proved 34 open top 17 pn 582.6 depth 4 timeouts 58 time 133.4
+it 1570 nodes 32116 proved 35 open top 17 pn 627.5 depth 4 timeouts 63 time 143.7
+it 1589 nodes 32561 proved 35 open top 17 pn 628.8 depth 4 timeouts 70 time 154.1
+it 1643 nodes 32981 proved 35 open top 17 pn 632.6 depth 5 timeouts 76 time 164.7
+it 1770 nodes 33355 proved 36 open top 17 pn 629.9 depth 4 timeouts 81 time 174.7
+it 1910 nodes 33643 proved 37 open top 17 pn 630.2 depth 10 timeouts 85 time 184.8
+it 1927 nodes 34071 proved 37 open top 17 pn 630.8 depth 4 timeouts 91 time 195.3
+it 2048 nodes 34552 proved 38 open top 17 pn 631.3 depth 4 timeouts 94 time 205.3
+it 2124 nodes 35318 proved 38 open top 17 pn 632.1 depth 4 timeouts 100 time 215.8
+it 2208 nodes 35851 proved 39 open top 17 pn 634.2 depth 4 timeouts 109 time 226.1
+it 2244 nodes 36206 proved 39 open top 17 pn 636.4 depth 10 timeouts 114 time 236.4
+it 2398 nodes 36519 proved 40 open top 17 pn 637.2 depth 5 timeouts 118 time 247.0
+it 2414 nodes 36845 proved 40 open top 17 pn 640.6 depth 5 timeouts 126 time 257.3
+it 2428 nodes 36981 proved 40 open top 17 pn 640.6 depth 5 timeouts 135 time 267.7
+it 2449 nodes 37309 proved 42 open top 17 pn 646.8 depth 5 timeouts 143 time 278.3
+it 2468 nodes 37580 proved 42 open top 17 pn 646.9 depth 4 timeouts 149 time 288.4
+it 2494 nodes 37834 proved 42 open top 17 pn 647.1 depth 5 timeouts 157 time 299.0
+it 2506 nodes 38060 proved 42 open top 17 pn 647.1 depth 5 timeouts 166 time 309.2
+it 2520 nodes 38191 proved 42 open top 17 pn 647.1 depth 5 timeouts 176 time 319.9
+it 2533 nodes 38468 proved 42 open top 17 pn 648.1 depth 6 timeouts 186 time 330.0
+it 2599 nodes 39105 proved 45 open top 17 pn 651.8 depth 5 timeouts 194 time 340.8
+it 2611 nodes 39268 proved 45 open top 17 pn 651.8 depth 5 timeouts 203 time 350.9
+it 2687 nodes 39886 proved 45 open top 17 pn 647.2 depth 8 timeouts 211 time 361.7
+it 2748 nodes 40788 proved 45 open top 17 pn 648.6 depth 8 timeouts 219 time 372.3
+it 2812 nodes 41797 proved 45 open top 17 pn 654.1 depth 4 timeouts 225 time 382.3
+it 3049 nodes 42342 proved 51 open top 16 pn 633.4 depth 4 timeouts 226 time 392.5
+it 3096 nodes 43085 proved 51 open top 16 pn 692.1 depth 10 timeouts 231 time 402.5
+it 3205 nodes 43786 proved 51 open top 16 pn 708.1 depth 9 timeouts 236 time 413.4
+it 3341 nodes 44281 proved 51 open top 16 pn 711.3 depth 2 timeouts 239 time 423.5
+it 3396 nodes 45384 proved 52 open top 16 pn 860.8 depth 4 timeouts 243 time 433.5
+it 3452 nodes 46019 proved 52 open top 16 pn 860.9 depth 10 timeouts 247 time 443.7
+it 3539 nodes 46252 proved 53 open top 16 pn 858.2 depth 5 timeouts 253 time 454.2
+it 3644 nodes 46777 proved 54 open top 16 pn 855.3 depth 11 timeouts 258 time 464.4
+it 3673 nodes 47002 proved 54 open top 16 pn 861.7 depth 5 timeouts 264 time 475.0
+it 3766 nodes 47527 proved 55 open top 16 pn 865.9 depth 10 timeouts 268 time 485.2
+it 3821 nodes 47713 proved 55 open top 16 pn 866.2 depth 10 timeouts 275 time 495.3
+it 3847 nodes 48185 proved 55 open top 16 pn 869.8 depth 4 timeouts 282 time 506.2
+it 3961 nodes 48722 proved 59 open top 16 pn 866.1 depth 5 timeouts 288 time 516.3
+it 4022 nodes 48892 proved 60 open top 16 pn 862.1 depth 6 timeouts 295 time 526.6
+it 4051 nodes 49214 proved 60 open top 16 pn 871.2 depth 5 timeouts 304 time 537.6
+it 4151 nodes 49451 proved 60 open top 16 pn 867.0 depth 9 timeouts 308 time 547.6
+it 4212 nodes 49754 proved 60 open top 16 pn 869.2 depth 2 timeouts 315 time 557.8
+OPEN n=7 m=1111111 R= 0110000 0101000 0011000 0110100 0101100 0011100 0110010 0101010 0011010 0000110 0110110 0101110 0011110 0110001 0101001 0011001 0000101 0110101 0101101 0011101 0000011 0110011 0101011 0011011 0000111 0110111 0101111 0011111 pn 24.9
+OPEN n=5 m=22111 R= 01100 00110 00101 01011 pn 28.2
+OPEN n=6 m=112111 R= 010100 001100 010010 001010 011110 010001 001001 011101 011011 000111 pn 27.2
+OPEN n=6 m=111112 R= 011100 010010 001010 000110 011001 010101 001101 000011 pn 48.2
+OPEN n=6 m=111112 R= 010010 001110 011101 001011 000111 pn 25.1
+OPEN n=7 m=1111111 R= 0110000 0101000 0100100 0011100 0010010 0001010 0111010 0000110 0110110 0101110 0110001 0101001 0100101 0011101 0010011 0001011 0111011 0000111 0110111 0101111 pn 170.3
+OPEN n=7 m=1111111 R= 0111000 0110100 0101100 0011100 0100010 0010010 0001010 0000110 0111110 0100001 0010001 0001001 0000101 0111101 0110011 0101011 0011011 0100111 0010111 0001111 pn 24.9
+OPEN n=7 m=1111111 R= 0111000 0111100 0111010 0000110 0111110 0100001 0010001 0001001 0100101 0010101 0001101 0100011 0010011 0001011 0100111 0010111 0001111 pn 91.7
+OPEN n=7 m=1111111 R= 0110000 0101000 0010110 0001110 0111110 0010101 0001101 0111101 0010011 0001011 0111011 0100111 pn 60.9
+OPEN n=7 m=1111111 R= 0100100 0011100 0100010 0011010 0111110 0100001 0011001 0111101 0111011 0010111 0001111 pn 60.9
+NOT PROVED
