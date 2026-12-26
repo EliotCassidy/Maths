@@ -16,9 +16,9 @@ A repository dedicated to solving or refuting open problems and conjectures in s
 Two standalone preprints by Eliot Cassidy are available for discussion and await independent review.
 
 - [**Characterisation and recognition complexity of box-perfect graphs**](./box-perfect-graphs/recognition/recognition.pdf) answers the forbidden-configuration formulation of the Cameron–Edmonds question. It gives short certificates of non-box-perfection, a test for induced minimality and a polynomial algorithm on chordal graphs. Recognition is coNP-complete even on $K_4$-free perfect graphs with exactly four triangles.
-- [**Unit extensions and minimal obstructions to box-perfection**](./box-perfect-graphs/extensions/extensions.pdf) proves that feasible positive numbers of distinct unit columns form an interval and that every feasible set of four contains a feasible triple. It constructs infinite families of minimal obstructions and refutes a generation rule requiring splits on bad faces.
+- [**Unit extensions and minimal obstructions to box-perfection**](./box-perfect-graphs/extensions/extensions.pdf) characterises the nonempty sets of unit columns that can be added to a binary minimally non-TU matrix to define a stable-set face. Feasibility is preserved under enlargement and is polynomial-time decidable for a prescribed set. On an odd cycle, at least three gaps between selected edges must be odd, and this suffices. The paper also constructs infinite families of minimal obstructions.
 
-[Sources and arXiv archives](./box-perfect-graphs/README.md) · [Verification bundle](./box-perfect-graphs/replication/box-perfect-replication.zip) · [Revision notes](./box-perfect-graphs/audit/post-split.md)
+[Sources and arXiv archives](./box-perfect-graphs/README.md) · [Verification bundle](./box-perfect-graphs/replication/box-perfect-replication.zip) · [Revision notes](./box-perfect-graphs/audit/positive-feasibility.md)
 
 ### [`integer-caratheodory-property/`](./integer-caratheodory-property/) — `[STILL OPEN]`
 

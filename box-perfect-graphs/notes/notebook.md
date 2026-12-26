@@ -892,3 +892,17 @@ about enlarging each particular feasible set is proved for perfect
 column-intersection graphs of order at least four. The odd-hole argument
 starts from one specified triple. See the [revision note](../audit/post-split.md)
 for the scope of the finite checks and Section 8 for the remaining questions.
+
+## 29. Positive feasibility for arbitrary row sets
+
+Theorem 5.9 now extends the enlargement assertion in §28 to every binary
+mnTU matrix. For nonempty sets, the packing test is equivalent to both
+interpretations, allowing a different host. For odd cycles, a packing
+missing at least three edges gives at least three odd gaps. Conversely
+three such gaps supply a triple. Joining the endpoint sets of the
+three remaining paths gives a perfect core that works for every
+superset of that triple (Theorem 5.10).
+
+Corollary 5.11 decides feasibility of a given nonempty set in polynomial
+time. The complexity of minimising its size remains open. See the
+[proof and verification notes](../audit/positive-feasibility.md).

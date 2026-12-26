@@ -62,6 +62,12 @@ V.~Chv{\'a}tal.
 \newblock On certain polytopes associated with graphs.
 \newblock {\em Journal of Combinatorial Theory, Series B}, 18:138--154, 1975.
 
+\bibitem{CCZ04}
+M.~Conforti, G.~Cornu{\'e}jols, and G.~Zambelli.
+\newblock Bicolorings and equitable bicolorings of matrices.
+\newblock In M.~Gr{\"o}tschel, editor, {\em The Sharpest Cut}, pages 33--37.
+  SIAM, Philadelphia, 2004.
+
 \bibitem{Cook86}
 W.~Cook.
 \newblock On box totally dual integral polyhedra.
@@ -77,6 +83,12 @@ G.~Ding, W.~Zang, and Q.~Zhao.
 M.~Gr{\"o}tschel, L.~Lov{\'a}sz, and A.~Schrijver.
 \newblock Polynomial algorithms for perfect graphs.
 \newblock {\em Annals of Discrete Mathematics}, 21:325--356, 1984.
+
+\bibitem{Hoang87}
+C.~T. Ho{\`a}ng.
+\newblock On a conjecture of {Meyniel}.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 42(3):302--312,
+  1987.
 
 \bibitem{Karp72}
 R.~M. Karp.

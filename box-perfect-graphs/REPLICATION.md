@@ -21,6 +21,7 @@ python3 code/audit/pools.py
 python3 code/audit/chordal.py
 python3 code/audit/feasible_sets.py
 python3 code/audit/split_examples.py
+python3 code/audit/final_checks.py
 python3 code/audit/census.py
 ```
 
@@ -60,6 +61,14 @@ The sixth command reconstructs all eight exceptional zigzags, checks the
 five overlaps between samples and tests the three complement parents,
 the split at a good face and the six points of $J$. See the
 [graph checks](audit/split_examples.log).
+
+The seventh command compares the packing and gap criteria on all 2,723
+nonempty row sets of odd cycles of lengths 3 to 11. It checks all
+16,245 pairs of a qualifying triple and a superset in the corresponding
+105 cores. It also checks the uniqueness of the bad face of $J$ and
+the recognition paper’s Theorem 6.3 for all 516 labelled graphs with
+partial edge pairings on one to four vertices. See the [log](audit/final_checks.log)
+and [test details](replication/README.md#testing-the-gap-criterion-and-the-graph-constructions).
 
 The last command additionally requires nauty 2.9.3. It regenerated all
 minimal obstructions among perfect graphs through order nine and K₄-free

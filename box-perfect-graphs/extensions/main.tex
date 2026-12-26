@@ -62,7 +62,8 @@
 
 \title{\bfseries\LARGE Unit extensions and minimal obstructions\\[.12em]
        to box-perfection}
-\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL}
+\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL\\[.12em]
+\small\href{mailto:eliot.cassidy@dauphine.eu}{\texttt{eliot.cassidy@dauphine.eu}}}
 \date{}
 
 \begin{document}
@@ -73,18 +74,21 @@ How many unit columns must be added to a minimally non-totally
 unimodular binary matrix to make its rows tight cliques defining a
 face of the stable-set polytope of a perfect graph? Every positive
 extension of this kind certifies failure of box-perfection.
-For a matrix of order $m$, the feasible positive numbers of distinct
-unit columns form an interval ending at $m$. Every feasible set of
-four units contains a feasible triple, so the minimum is never four.
-For $m\ge4$ the positive minimum lies between $\max(3,w-1)$ and $m-1$,
-where $w$ is the largest row weight.
-We determine the minimum for odd cycles and several dense families,
-and give an order-eight example where the lower bound is strict.
-We construct infinite families of minimal obstructions and show that
-an optimal extension need not be minimal as an induced subgraph.
-We formulate a generation rule based on unit columns and three
-graph operations with specified witness conditions. We disprove
-it with a ten-vertex graph having a unique bad face.
+We characterise the feasible nonempty sets of distinct unit columns.
+They are closed under taking supersets, and every such set has a
+realisation in which the displayed rows are exactly the tight maximal
+cliques. A prescribed set can be tested in polynomial time.
+For an odd cycle the test is particularly simple. At least three
+cyclic distances between successive selected edges must be odd,
+and this condition suffices.
+Every feasible set of four units contains a feasible triple.
+For order $m\ge4$ the positive minimum lies between $\max(3,w-1)$
+and $m-1$, where $w$ is the largest row weight. We determine it for
+several infinite families and show that an optimal extension can
+contain a smaller obstruction. We also construct infinite families of
+minimal obstructions and give a ten-vertex counterexample to a
+generation rule formulated here.
+
 \end{abstract}
 
 \begin{quotation}
@@ -96,7 +100,9 @@ stable set polytopes, unit columns, minimal obstructions.
 
 For a graph $G$, a \emph{stable set} is a set of pairwise nonadjacent
 vertices. We write $\chi(S)$ for the incidence vector of a set $S$
-and $x(S)=\sum_{v\in S}x_v$. A graph is \emph{perfect} if in every
+and $x(S)=\sum_{v\in S}x_v$. Write $A[S,:]$ and $A[:,Q]$ for
+restriction to rows in $S$ and columns in $Q$, respectively.
+A graph is \emph{perfect} if in every
 induced subgraph the chromatic number equals the clique number.
 
 For a perfect graph, the clique inequalities and nonnegativity describe the
@@ -118,10 +124,13 @@ We specify the convention on defining rows below.
 An extension using the fewest columns is optimal for its matrix.
 Minimality of a graph asks instead whether every proper induced subgraph
 is box-perfect. We study both questions. Sections~2--5 give bounds
-and exact values for the extension problem. Two results describe
-the possible sizes. Theorem~\ref{thm:fourunits} reduces any feasible
-four-element set to a triple. Theorem~\ref{thm:interval} shows that
-all sizes from the positive minimum to the order are feasible. Section~\ref{sec:minimal}
+and exact values for the extension problem. Theorem~\ref{thm:fourunits} reduces any feasible
+four-element set to a triple. Theorem~\ref{thm:interval} characterises
+the individual nonempty feasible sets by packings and proves upward
+closure. For odd cycles we give an explicit construction from the
+positions of the selected edges (Theorem~\ref{thm:gaps}). For all
+other matrices a linear programme tests a prescribed set
+(Corollary~\ref{cor:decision}). Section~\ref{sec:minimal}
 uses these constructions to separate the two notions of minimality.
 Section~\ref{sec:census9} shows why even a broader rule for generating
 obstructions fails. This paper and its companion on recognition~\cite{CassidyRec} grew out
@@ -211,7 +220,13 @@ $F$ is automatically a face (an intersection of faces of valid inequalities), an
 and $r^+(A)$ as the same minimum over $R\neq\emptyset$. We call
 $R$ \emph{feasible} if such a perfect host exists. Unless explicitly
 stated otherwise, feasibility and the two minima refer to
-Interpretation~I with distinct unit columns. We also define $r_{\mathrm{strict}}(A)$ by forcing $G$ to be the column-intersection graph of $M_R$. A stronger \emph{Interpretation~II} additionally requires the rows of $M_R$ to be exactly the maximal cliques of $G$ that are tight on $F$; see Remark~\ref{rem:II}. Repeating a unit column never helps (Lemma~\ref{lem:red}), so the minimum is over sets.
+Interpretation~I with distinct unit columns. Repeated units cannot
+improve this minimum (Lemma~\ref{lem:red}).
+\emph{Interpretation~II} adds to Definition~\ref{def:I} the requirement
+that the rows of $M_R$ be exactly the maximal cliques of $G$ tight
+on $F$ (Remark~\ref{rem:II}). It still allows the host to vary.
+Separately, $r_{\mathrm{strict}}(A)$ is the minimum under
+Interpretation~I when $G$ must be the column-intersection graph of $M_R$.
 
 An \emph{extension graph} for $A,R$ will mean a perfect host satisfying
 Definition~\ref{def:I}. In a \emph{simplicial attachment} the added
@@ -236,6 +251,9 @@ positive extension need not be a minimal obstruction
 The first lemma will also be used for the minimality proof in
 Section~\ref{sec:minimal}. The other proofs in this section are in
 Appendix~\ref{app:unit}.
+
+We recall the classical result of Camion and Gomory
+(see~\cite{CCZ04}). We include a proof for the case used here.
 
 \begin{lemma}\label{lem:camion}
 Let $A\in\{0,\pm1\}^{m\times m}$, $m\ge2$, be mnTU. Then $|\det A|=2$ and $A^{-1}\in\{\pm\frac12\}^{m\times m}$. If $A$ is $0/1$, every row and every column of $A$ has even weight.
@@ -287,6 +305,10 @@ r(A)=r_{\mathrm{strict}}(A)=\min\bigl\{|R|:\{\chi_R(U(P)): P \text{ packing},\ U
 \end{equation}
 
 Here $\chi_R$ denotes the incidence vector on the ground set $R$.
+We call the affine span condition in~\eqref{eq:rho} the \emph{packing test}.
+Theorem~\ref{thm:interval} extends the test for nonempty $R$ to
+imperfect $G(A)$. The equality with $r_{\mathrm{strict}}$
+still requires the perfection hypothesis.
 
 \begin{proposition}\label{prop:basic}
 Let $A$ be a $0/1$ mnTU matrix of order $m$.
@@ -306,6 +328,10 @@ Let $A$ be binary mnTU and $G$ perfect. If $M_R$ describes a face $F$ of $\STAB(
 \begin{proof}
 The basis $A$ has $|\det|=2$. Replacing column $j$ of $A$ by $e_i$ ($i\in R$) gives $|\det|=|\text{cofactor}_{ij}|=1$ by Lemma~\ref{lem:camion}. Equimodularity is invariant under $M\mapsto TM$ for nonsingular $T$, so no face-defining matrix of $F$ is equimodular. By~\cite[Theorem~2]{CGR21}, $\STAB(G)$ is not box-TDI.
 \end{proof}
+The related column-extension criterion of Chervet, Grappe and
+Vall\'ee~\cite[Lemma~5.8]{CGV25} concerns total equimodularity, which
+requires equimodularity on every independent set of rows. Here the
+two minors already witness failure on the full row basis.
 For $R=\emptyset$ the face is a vertex and gives no such certificate.
 Appendix~\ref{app:unit} also gives an explicit fractional vertex of
 a boxed dilation under additional hypotheses on the core and row weights.
@@ -456,60 +482,167 @@ even at fixed order and with the column labels specified.
 Appendix~\ref{app:unit} gives two matrices of order six with the same
 unique maximum row, different values of $r$ and the same value of $r^+$.
 
-\begin{theorem}[Interval of feasible sizes]\label{thm:interval}
-The feasible positive sizes are exactly $r^+(A),r^+(A)+1,\ldots,m$.
-If $m\ge4$ and $G(A)$ is perfect, every superset of every nonempty
-feasible set is feasible. If $G(A)$ is an odd hole, every superset
-of the triple $\{e_0,e_1,e_2\}$ in the labelling of
-Theorem~\ref{thm:cycles} is feasible.
+\subsection{Which sets of units are feasible?}
+
+\begin{theorem}[Positive feasibility]\label{thm:interval}
+For a binary mnTU matrix $A$ of order $m$ and a nonempty row set
+$R\subseteq[m]$, the following are equivalent.
+\begin{enumerate}
+\item[(i)] $R$ passes the packing test in~\eqref{eq:rho}.
+\item[(ii)] $R$ is feasible under Interpretation~I.
+\item[(iii)] $R$ is feasible under Interpretation~II with a simplicial attachment.
+\end{enumerate}
+Every superset of a nonempty feasible set is feasible.
+Thus the positive sizes form the interval $r^+(A),\ldots,m$.
+\end{theorem}
+
+The host in (iii) may differ from a given witness in (ii).
+The restriction to positive size matters by Remark~\ref{rem:II}.
+
+\paragraph{Lifting a positive point.}
+Let $H$ be a perfect core containing $G(A)$ on the old columns.
+Put $S=[m]\setminus R$. Suppose $x>0$ satisfies
+\[
+ A[S,:]x=\one,\qquad A[R,:]x<\one,
+\]
+and the supports of the rows in $S$ are exactly the maximal cliques
+of $H$ tight at $x$, with every other maximal clique strictly slack.
+By perfection $x\in\STAB(H)$. A neighbourhood of $x$ relative to
+the displayed equalities stays in $\STAB(H)$. Thus the core face
+they define has dimension $m-|S|=|R|$ by nonsingularity.
+
+In the simplicial attachment, lift each stable vertex of this face
+by taking the units of the missed rows in $R$. The injective affine map
+$y\mapsto(y,\one-A[R,:]y)$ preserves dimension. All lifted points
+satisfy $M_R z=\one$, whose solution space has dimension $|R|$.
+Every new vertex lies in just one maximal clique, its augmented row.
+The lift of $x$ is positive, so each tight row is maximal.
+Every remaining maximal clique lies in the core and is slack there
+by hypothesis. This proves (iii).
+
+\paragraph{Gaps on a cycle.}
+Label the edges of an odd cycle of length $m$ in cyclic order.
+The gaps of a nonempty set $R$ of edges are the forward distances in
+edge positions between consecutive members, including the return to
+the first. Adjacent edges give a gap of one. A singleton has gap $m$.
+
+\begin{theorem}[Odd gaps]\label{thm:gaps}
+For $A=C_m$ with $m\ge3$ odd, each of (i)--(iii) in
+Theorem~\ref{thm:interval} holds exactly when $R$ has at least three
+odd gaps. Equivalently, $R$ contains a triple with all three gaps odd.
 \end{theorem}
 \begin{proof}
-Suppose first that $m\ge4$ and $H=G(A)$ is perfect.
-Every clique of $H$ lies in a row of $A$, by Lemma~\ref{lem:helly}
-on proper column subsets and Lemma~\ref{lem:omega}(a) in the complete
-case. Thus $\STAB(H)=\{x\ge0:Ax\le\one\}$.
+For every $A$, (iii) implies (ii), and (ii) implies (i) by projection
+in Lemma~\ref{lem:red}, since every stable core choice is a packing.
+We prove that (i) forces the gap condition and construct (iii) from
+any such triple.
 
-Let $\varnothing\ne R\subseteq[m]$, put $S=[m]\setminus R$ and
-in this proof write $A_S,A_R$ for the row submatrices on $S,R$.
-We have
+Each packing misses an odd number of edges, since every selected
+vertex covers two. If every packing with $U(P)\subseteq R$ missed
+only one edge, the vectors in~\eqref{eq:rho} would lie in the
+hyperplane of coordinate sum one. Thus (i) gives a packing with at
+least three misses. Between successive misses the endpoints of the
+intervening path are unchosen and the covered edges force alternation.
+The number of intervening edges is therefore even, possibly zero.
+Each distance between consecutive misses is odd and is a sum of gaps
+of $R$. These sums partition the gaps, so at least three gaps are odd.
+
+The gaps sum to $m$, so the number of odd gaps is odd. Starting
+at an odd gap, cut the cyclic list just before each of the first
+three odd gaps. The three resulting runs have odd sums, since the
+first two each contain one odd gap. The three boundary edges form
+the required triple $T$. Conversely each odd gap of $T$ must contain
+an odd gap of any set containing $T$.
+
+Remove the three edges of $T$ from the cycle. The remaining three
+paths have even lengths, allowing singleton paths. For each path take
+its set of endpoints, a singleton in the degenerate case. Join each
+endpoint set completely to the other two, retaining the path edges
+and adding no other edges. This restores $T$ and gives a core $H$
+containing $G(A)$.
+
+The endpoints induce a complete tripartite graph. A hole using a
+path interior must traverse the entire path, since its internal
+vertices have degree two. Its return has length two. Indeed the
+endpoints are nonadjacent and have identical neighbours outside the
+path, so a longer return gives a chord. Such a hole is even. An
+antihole of length at least seven cannot use a degree-two interior
+vertex, and a five-antihole is a five-hole. Since the endpoint graph
+is perfect, so is $H$ by the strong perfect graph theorem.
+
+On each path assign alternately $1/4,3/4,1/4,\ldots,1/4$, starting
+with $1/4$ also on a singleton. Call the resulting vector $x$.
+The maximal cliques of $H$ are the path edges and the triangles
+choosing one endpoint from each set. Indeed the two neighbours of
+any internal vertex are nonadjacent. Path edges are tight, edges
+of $T$ have slack $1/2$ and endpoint triangles have slack $1/4$.
+
+For any $R\supseteq T$ put
+\[
+ x'=x-\frac{1}{8m}A^{-1}\chi(R\setminus T).
+\]
+Each coordinate changes by at most $1/16$ by Lemma~\ref{lem:camion},
+so positivity persists and every triangle retains slack at least
+$1/4-3/16>0$. Among the path edges precisely those of $R\setminus T$
+become slack, and the edges of $T$ retain their slack. Applying the
+lifting argument to $x'$ proves (iii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+Theorem~\ref{thm:gaps} handles cycles, including order three, and
+its triple criterion gives upward closure there. At orders at most
+three, parity and nonsingularity force $C_3$ up to permutations
+(Lemma~\ref{lem:camion}). In all remaining cases $m\ge4$ and
+$H=G(A)$ is perfect by Lemma~\ref{lem:omega}. Every clique of $H$ lies in a row,
+by Lemma~\ref{lem:helly} on proper column sets and
+Lemma~\ref{lem:omega}(a) in the complete case. Therefore
+$\STAB(H)=\{x\ge0:Ax\le\one\}$.
+
+For $S=[m]\setminus R$, we claim
 \begin{equation}\label{eq:strict}
  R\text{ is feasible}\quad\Longleftrightarrow\quad
- \exists\,x>0\quad A_Sx=\one,\quad A_Rx<\one .
+ \exists\,x>0\quad A[S,:]x=\one,\quad A[R,:]x<\one .
 \end{equation}
-For necessity, average the stable vertices of a witnessing face and
+Indeed (i) gives (ii) by Lemma~\ref{lem:red} on this perfect core.
+For (ii), average the stable vertices of any witnessing face and
 restrict to the old coordinates. Every old coordinate varies by the
 proof of Theorem~\ref{thm:lower}, and every new coordinate varies
 by Lemma~\ref{lem:red}. Thus the average is positive in all coordinates.
-The new coordinates are the slacks $s_i=1-(A_R x)_i$ for $i\in R$.
-
-Conversely, a point as on the right of~\eqref{eq:strict} has a
-neighbourhood relative to $A_Sx=\one$ contained in $\STAB(H)$.
-The face defined by these equalities has dimension $m-|S|=|R|$.
-Its stable vertices lift to the simplicial attachment by selecting
-the units of the missed rows in $R$. Their affine span retains that
-dimension under the map $x\mapsto(x,\one-A_Rx)$, proving feasibility.
+The new coordinates are the slacks $s_i=1-(Ax)_i$ for $i\in R$.
+Conversely, at such a positive point no proper subset of a row
+can be tight. Thus the tight maximal cliques are exactly the rows
+in $S$. Lifting gives (iii), which implies (ii) and hence (i).
 
 For $T\subseteq S$ and sufficiently small $\epsilon>0$ put
-\[
- x'=x-\epsilon A^{-1}\chi(T).
-\]
-Then $x'>0$ and $Ax'=Ax-\epsilon\chi(T)$, so exactly the additional
-rows in $T$ become slack. Apply~\eqref{eq:strict} to $R\cup T$.
-
-At order three the only possibility is $C_3$ up to permutations by
-Lemma~\ref{lem:camion}, and only size three is positive and feasible.
-Finally, if $G(A)$ is imperfect, Lemma~\ref{lem:omega} gives an odd
-hole, so $m\ge5$.
-Use the core with chord $02$ and the three units of
-Theorem~\ref{thm:cycles}. The average of the four displayed packings
-is positive in every old coordinate, with slack $1/2$ on each
-augmented row. The triangle $012$ has slack $1/4$, since exactly
-one packing misses it. This is the only additional maximal-clique
-inequality needed beyond $Ax\le\one$. The same perturbation preserves
-its strict slack for small $\epsilon$. The neighbourhood and lifting
-argument therefore works for every superset of this particular triple,
-realising all sizes from three to $m$.
+$x'=x-\epsilon A^{-1}\chi(T)$. Then $x'>0$ and
+$Ax'=Ax-\epsilon\chi(T)$, so exactly the additional rows in $T$
+become slack. Apply~\eqref{eq:strict} to $R\cup T$.
 \end{proof}
+
+\begin{corollary}[Testing a prescribed set]\label{cor:decision}
+For a binary mnTU matrix one can decide feasibility of a given nonempty
+row set in polynomial time under either interpretation. For a cycle
+given in cyclic order the test takes linear time.
+\end{corollary}
+\begin{proof}
+If all rows have weight two, every column has weight two by parity
+and counting. The resulting cycles form a single odd cycle by
+minimality and nonsingularity. Traverse it and count odd gaps.
+Otherwise put $S=[m]\setminus R$ and use~\eqref{eq:strict}. Maximise $\delta$ subject to
+\[
+ x\ge\delta\one,\qquad A[S,:]x=\one,\qquad
+ A[R,:]x\le(1-\delta)\one,\qquad \delta\ge0 .
+\]
+Accept exactly when the programme is feasible with positive optimum.
+The optimum is bounded above since $R\ne\emptyset$. The formulation
+has polynomial size, so polynomial-time linear programming
+suffices~\cite{Sch86}.
+\end{proof}
+
+Thus the minimum over row sets passing the packing test in~\eqref{eq:rho} gives $r(A)$ for
+every binary mnTU matrix, including the empty-set test of
+Proposition~\ref{prop:basic}(b). For an odd hole this does not yield
+$r_{\mathrm{strict}}(A)$, which is infinite by Theorem~\ref{thm:cycles}.
 
 \paragraph{Strictness of the lower bound.}
 For $m\le7$ equality $r^+(A)=\max(3,\wmax(A)-1)$ always holds.
@@ -554,7 +687,9 @@ edges. Their ear vectors are the three units and $\one$, affinely
 independent. This graph has 13 edges. The second graph, $\Sigma_5$
 of Theorem~\ref{thm:cycles}, has 12. Its core $C_5+02$ contains the
 induced path $1234$. This is the graph $H$ obtained by deleting $9,0$
-in the construction of~\cite[Fig.~2.2]{DZZ18}.
+in the construction of Ding, Zang and Zhao, who already state
+the minimality of $H$ in the discussion of~\cite[Fig.~2.2]{DZZ18}.
+We give a uniform proof of minimality for all odd $m\ge5$.
 
 \paragraph{Exact tests.}
 For small perfect graphs we enumerate faces of $\STAB(G)$ by
@@ -863,9 +998,14 @@ excluding a split from a bad face by the lift in Lemma~\ref{lem:split}.
 The conjecture also holds for twelve further examples on ten and twelve
 vertices, five of which occur in the next sample.
 
-\paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free perfect graphs on $8$ and $10$ vertices. The same program with nauty 2.9.3 recovered the six classes at order
-eight and generated the $80$ at order ten by restricting the latter
-search to connected $K_4$-free perfect graphs. The construction tests use the archived representatives. The counts are as follows.
+\paragraph{The $86$ $K_4$-free obstructions on $8$ and $10$ vertices.} We tested the conjecture on all $6+80=86$ minimally non-box-perfect $K_4$-free perfect graphs on $8$ and $10$ vertices. The census in
+\texttt{code/audit/census.py} with nauty 2.9.3 recovered six classes
+up to isomorphism at order eight and $80$ at order ten, restricting
+the latter search to connected $K_4$-free perfect graphs.
+For the separate construction tests, \texttt{code/audit/second/verify.py}
+uses the fixed graph6 labels in \texttt{data/k4f\_classify\_out.txt}.
+We obtained the following counts.
+
 \begin{itemize}
 \item every one of the $86$ has \emph{exactly one} bad face;
 \item for $85$ of them this face is a $3$-simplex; the exception \verb|I?B@c\mFo|, the extension $[C_5\mid I_5]$, has a $5$-dimensional bad face;
@@ -1012,11 +1152,17 @@ Columns $1,2,6$ are unit columns. On the other columns in increasing order the d
 
 \section{Open problems}\label{sec:open}
 
-Theorem~\ref{thm:fourunits} excludes four as either minimum, and
-Theorem~\ref{thm:interval} settles the interval question.
-In the remaining questions on extensions, $A$ is a binary mnTU matrix of order $m$.
+Theorem~\ref{thm:fourunits} excludes four as either minimum.
+For nonempty sets the two interpretations agree, possibly on different
+hosts, and feasibility is preserved under enlargement
+(Theorem~\ref{thm:interval}). In the questions below, $A$ is a binary
+mnTU matrix of order $m$.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
+\item Can $r^+(A)$ be computed in polynomial time? Given $b$, a
+nonempty feasible set of size at most $b$ certifies $r^+(A)\le b$
+in polynomial time by Corollary~\ref{cor:decision}. For cycles
+$r^+=3$, so it suffices to consider perfect $G(A)$.
 \item Does Conjecture~\ref{conj:structure} hold if the split may use
 arbitrary $X,Y\subseteq N(v)$ with no face condition and all other
 requirements unchanged?
@@ -1046,7 +1192,7 @@ In a minimal counterexample $Q$, each $Q\setminus q$ has a common row $i_q\not\n
 \begin{proof}[Proof of Lemma~\ref{lem:omega}]
 (a) For each column $q$, Lemma~\ref{lem:helly} applied to $A_{-q}$ gives a row $i_q$ containing all columns except possibly $q$. If no $i_q$ is all-ones, $A=J-I$ up to permutation and $m-1=|\det A|=2$.
 (b) A clique of $G(A)$ that is not the whole column set lies in a TU column-submatrix, hence in a row; otherwise use (a).
-(c) The empty restriction is perfect. For a nonempty proper column subset $Q$, the polytope $\{x\ge0: A_Qx\le\one\}$ is integral by Hoffman--Kruskal and equals $\mathrm{QSTAB}(G(A)[Q])$ by Lemma~\ref{lem:helly}. Hence $G(A)[Q]$ is perfect by Chv\'atal~\cite{Chv75} and Lov\'asz~\cite{Lov72}. A minimally imperfect graph is an odd hole or antihole~\cite{SPGT}.
+(c) The empty restriction is perfect. For a nonempty proper column subset $Q$, the polytope $\{x\ge0: A[:,Q]x\le\one\}$ is integral by Hoffman--Kruskal and equals $\mathrm{QSTAB}(G(A)[Q])$ by Lemma~\ref{lem:helly}. Hence $G(A)[Q]$ is perfect by Chv\'atal~\cite{Chv75} and Lov\'asz~\cite{Lov72}. A minimally imperfect graph is an odd hole or antihole~\cite{SPGT}.
 
 Suppose $G(A)=\overline{C}_{2k+1}$ with $k\ge3$. Every maximal
 clique is a proper subset of the columns, so by (b) and its proof it
@@ -1121,12 +1267,12 @@ Combine Theorems~\ref{thm:lower} and~\ref{thm:m-1} with $\wmax=m$. Every packing
 
 \begin{proof}[Proof of Theorem~\ref{thm:m-2}]
 The lower bound follows from Theorem~\ref{thm:lower}, and $r\ne0$ since $m$ is odd. For the upper bound, let $l_0$ be the unique column outside the heavy row $k$. Write $J$ for the support of $k$. The closed neighbourhood $N[l_0]$ is a clique because $N(l_0)\subseteq J$. It is a proper subset of the columns by Lemma~\ref{lem:omega}(a), so by Lemma~\ref{lem:helly} some row $d\ne k$ contains it.
-Identify $d$ with its support in the following set operations. With $D=\{k,d\}$, the packings $\{j\}$ ($j\in J\cap d$) and $\{j,l_0\}$ ($j\in J\setminus d$) cover $D$ exactly. Their $J$-projections are distinct unit vectors, so these $m-1$ points span the $(m-2)$-dimensional space $\{A_Dx=\one\}$. Take $H=K_m$ minus the star $\{l_0j: j\in J\setminus d\}$.
+Identify $d$ with its support in the following set operations. With $D=\{k,d\}$, the packings $\{j\}$ ($j\in J\cap d$) and $\{j,l_0\}$ ($j\in J\setminus d$) cover $D$ exactly. Their $J$-projections are distinct unit vectors, so these $m-1$ points span the $(m-2)$-dimensional space $\{A[D,:]x=\one\}$. Take $H=K_m$ minus the star $\{l_0j: j\in J\setminus d\}$.
 
 Its complement is a star with possible isolated vertices, so $H$
 is perfect. The deleted edges avoid $G(A)$ and the displayed packings
 are stable in $H$. With $R=[m]\setminus D$ the affine isomorphism
-$x\mapsto\one-A_Rx$ transports their span to $\mathbb R^R$.
+$x\mapsto\one-A[R,:]x$ transports their span to $\mathbb R^R$.
 Apply Lemma~\ref{lem:red}.
 \end{proof}
 
@@ -1223,12 +1369,19 @@ formula even if the unrestricted optimum $r$ is zero. In all violating classes, 
 
 \paragraph{Observations for $m\le8$.}
 We find $\wmax-1\le r^+\le\wmax+1$, with $r^+=\max(3,\wmax-1)$
-at odd orders. The separate check in \texttt{code/audit/feasible\_sets.py}
+at odd orders. The check in \texttt{code/audit/feasible\_sets.py}
 tests every nonempty row subset on the prescribed cores for all $2606$
-arrays, counting equivalent arrays separately. It finds $42\,335$
+arrays, counting equivalent arrays separately. For an odd hole it uses
+one fixed distance-two chord. On these cores it finds $42\,335$
 feasible sets. Each of the $5323$ sets of size four contains a feasible
 triple. In each parity class of the four-cube all $65$ full-dimensional
 subsets satisfy the hyperplane assertion of Theorem~\ref{thm:fourunits}.
+
+The separate check in \texttt{code/audit/final\_checks.py} compares
+the gap and packing tests on all $2723$ nonempty sets for odd cycle
+lengths from three to eleven. It checks the construction for all
+$16\,245$ pairs of a qualifying triple and a superset, and finds one
+bad face among the $13\,263$ nonempty faces for $J$.
 
 The script \texttt{code/audit/second/maxima.py} independently recovers
 the distribution of $r$ for the $111$ supplied order-eight classes.
@@ -1240,13 +1393,13 @@ The verification archive contains the programs, inputs, logs and
 instructions, a SHA-256 checksum manifest and an MIT licence for
 the original code. The following URL identifies the exact revision
 in the project repository.\par
-{\small\raggedright\url{https://github.com/EliotCassidy/Maths/blob/013b637f77ba5224fdb1acbef2c4e7a9262d6ba4/box-perfect-graphs/replication/box-perfect-replication.zip}\par}
+{\small\raggedright\url{https://github.com/EliotCassidy/Maths/blob/33b48a8fab31cbb7b2ebf8d523b46edff7eeec2f/box-perfect-graphs/replication/box-perfect-replication.zip}\par}
 
 \section*{Research methods}
 \pdfbookmark[1]{Research methods}{research-methods}
 OpenAI's ChatGPT and Codex contributed to the development of the
 extension bounds, constructions and proofs, including the four-unit
-reduction, the interval theorem, the Split Lemma,
+reduction, upward closure, the odd-gap criterion, the Split Lemma,
 the minimality argument for $\Sigma_m$, the optimal extension of $C_9$
 that fails minimality and the ten-vertex counterexample, and to
 writing and testing the verification programs. We used exact determinant

@@ -62,7 +62,8 @@
 
 \title{\bfseries\LARGE Characterisation and recognition complexity\\[.12em]
        of box-perfect graphs}
-\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL}
+\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL\\[.12em]
+\small\href{mailto:eliot.cassidy@dauphine.eu}{\texttt{eliot.cassidy@dauphine.eu}}}
 \date{}
 
 \begin{document}
@@ -652,6 +653,9 @@ the nodes and these subtrees. For disconnected graphs join the component clique 
 
 An integer matrix is \emph{totally unimodular} (TU) if all its square subdeterminants lie in $\{0,\pm1\}$. It is \emph{minimally non-TU} (mnTU) if it is not TU but all of its proper submatrices are. A square submatrix with determinant of magnitude at least two must be the whole matrix, so an mnTU matrix is square. If its order is $m\ge2$, its entries lie in $\{0,\pm1\}$; the $1\times1$ matrices $[a]$, $|a|\ge2$, are the only other mnTU matrices.
 
+We recall the classical result of Camion and Gomory
+(see~\cite{CCZ04}). We include a proof for the case used here.
+
 \begin{lemma}\label{lem:camion}
 Let $A\in\{0,\pm1\}^{m\times m}$, $m\ge2$, be mnTU. Then $|\det A|=2$ and $A^{-1}\in\{\pm\frac12\}^{m\times m}$. If $A$ is $0/1$, every row and every column of $A$ has even weight.
 \end{lemma}
@@ -700,6 +704,27 @@ in the proof of Theorem~\ref{thm:ears}.
 \begin{theorem}[Exact covers by subtrees]\label{thm:Y}
 Under (N): (Y1) every member of $\mathcal F$ lies in some exact cover of $I$; (Y2) the incidence vectors of the exact covers of $I$ affinely span $H(I)$.
 \end{theorem}
+
+This theorem also follows from Ho\`ang's characterisation of very
+strongly perfect graphs~\cite{Hoang87}. Indeed, the intersection graph
+of the indexed subtrees is chordal~\cite{BP93}, hence Meyniel (every
+odd cycle of length at least five has at least two chords). By the
+Helly property for subtrees, its maximal cliques are the distinct
+inclusion-maximal nonempty $S(x)$, including all those required by
+(N). Ho\`ang's theorem gives, through any specified vertex, a stable
+set meeting every maximal clique. This proves (Y1).
+
+For (Y2), average such covers to obtain positivity. For each distinct
+maximal clique not required by $I$, separately add a simplicial vertex
+adjacent precisely to that clique. The graph stays chordal and the
+required cliques stay maximal. A stable set through the added vertex
+meeting all maximal cliques restricts to a cover missing the chosen
+clique. Include these covers in the average. All unrequired maximal
+clique inequalities are now strict. The clique description therefore
+gives a relative neighbourhood in $H(I)$ contained in the convex hull
+of the covers. The empty family is immediate.
+
+We give a direct tree proof as well.
 \begin{lemma}\label{lem:Z}
 Assume (N), and that (Y1) holds for every family on $T$. If $p\notin I$ and no $x\in I$ has $S(x)\subseteq S(p)$, some exact cover of $I$ contains no member through $p$.
 \end{lemma}
@@ -904,7 +929,7 @@ The even columns lie in the even-weight hyperplane. Spanning it says precisely t
 Make the $m$ marks a clique. Add $k$ independent vertices $a_i$, joining $a_i$ to mark $j$ exactly when $i\in N_j$. Select the maximal cliques consisting of $a_i$ and its neighbours. All the $a_i$ together form a stable transversal. For each mark $j$, replace the $a_i$ with $i\in N_j$ by $j$ to get another. These transversals cover the graph. Every maximal clique is a selected row or the whole marked clique, and the latter is missed by the first transversal. Thus the pair is admissible by the reduced tests of Theorem~\ref{thm:forced}. The construction is split, hence perfect.
 \end{proof}
 
-Equivalently, start with any binary basis of the even-weight hyperplane, append any number of nonzero even columns, and append their total symmetric difference as the last column. Discard zero last columns and totals other than two modulo four. If all marks have degree two, suppressing them gives exactly the connected loopless Eulerian multigraphs with an odd number of edges on $k\ge3$ vertices. Indeed, the row dependencies then correspond to unions of components. Requiring degree two on both sides leaves the cycles of length $2\bmod 4$.
+Equivalently, start with any binary basis of the even-weight hyperplane, append any number of nonzero even columns, and append their total symmetric difference as the last column. Discard the entire list if the last column is zero or if the total number of ones is not two modulo four. If all marks have degree two, suppressing them gives exactly the connected loopless Eulerian multigraphs with an odd number of edges on $k\ge3$ vertices. Indeed, the row dependencies then correspond to unions of components. Requiring degree two on both sides leaves the cycles of length $2\bmod 4$.
 
 \begin{theorem}[Polynomial verification]\label{thm:verify}
 Let $(C,\mathcal R)$ be a parity pair in a perfect graph. It is admissible exactly when $C$ is the symmetric difference of an even number of stable transversals of $\mathcal R$. At most $n+1$ transversals suffice. Admissibility can be decided with at most $2n+1$ maximum-weight stable-set calls and polynomial additional bit complexity. For an admissible pair the entire forced set can be computed with at most $(n-|C|+1)(2n+1)$ calls.
@@ -1111,10 +1136,12 @@ unbounded degree in the construction.
 
 \paragraph{Generating obstructions.}
 Can one generate the minimal obstructions without testing every
-admissible pair as in Theorem~\ref{thm:forced}? For a binary minimally non-totally unimodular matrix, the feasible
-positive numbers of distinct unit columns form an interval
-\cite[Theorem~5.9]{CassidyExt}. An optimal positive extension can
-still contain a smaller obstruction~\cite[Proposition~6.5]{CassidyExt}.
+admissible pair as in Theorem~\ref{thm:forced}? For a binary minimally
+non-TU matrix, feasibility of a nonempty set of unit columns is
+preserved under enlargement and can be tested in polynomial time
+\cite[Theorem~5.9 and Corollary~5.11]{CassidyExt}. Even a smallest
+positive extension can contain a smaller obstruction
+\cite[Proposition~6.5]{CassidyExt}.
 
 \appendix
 \section{An alternative proof for the four-triangle reduction}
@@ -1129,16 +1156,20 @@ The verification archive contains the programs, inputs, logs and
 instructions, a SHA-256 checksum manifest and an MIT licence for
 the original code. The following URL identifies the exact revision
 in the project repository.\par
-{\small\raggedright\url{https://github.com/EliotCassidy/Maths/blob/013b637f77ba5224fdb1acbef2c4e7a9262d6ba4/box-perfect-graphs/replication/box-perfect-replication.zip}\par}
+{\small\raggedright\url{https://github.com/EliotCassidy/Maths/blob/33b48a8fab31cbb7b2ebf8d523b46edff7eeec2f/box-perfect-graphs/replication/box-perfect-replication.zip}\par}
 
 \section*{Research methods}
 \pdfbookmark[1]{Research methods}{research-methods}
 No proof relies on a census. OpenAI's ChatGPT and Codex contributed to
-the exact-cover argument, regular subspace comparison, clique projection,
+the exact-cover arguments (including the derivation from Ho\`ang's
+theorem), regular subspace comparison, clique projection,
 induced-minor example, certificate and minimality criteria, verification
 algorithm, hardness reductions and test programs. The programs enumerate
 faces and compare maximal minors in integer arithmetic for small graphs.
 They also test the reductions on small Boolean formulas.
+The script \texttt{code/audit/final\_checks.py} checks Theorem~\ref{thm:ears}
+on all $516$ labelled choices of a graph on one to four vertices
+and a matching on its edge set.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 \pdfbookmark[1]{Declaration of generative AI use}{ai-use}

@@ -24,6 +24,11 @@ P.~Chervet, R.~Grappe, and L.-H. Robert.
 \newblock {\em Mathematical Programming}, 188(1):319--349, 2021.
 \newblock \href{https://arxiv.org/abs/1804.08977}{arXiv:1804.08977}.
 
+\bibitem{CGV25}
+P.~Chervet, R.~Grappe, and M.~Vall{\'e}e.
+\newblock Totally equimodular matrices: decomposition and triangulation, 2025.
+\newblock \href{https://arxiv.org/abs/2504.05930v2}{arXiv:2504.05930v2}.
+
 \bibitem{SPGT}
 M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas.
 \newblock The strong perfect graph theorem.
@@ -33,6 +38,12 @@ M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas.
 V.~Chv{\'a}tal.
 \newblock On certain polytopes associated with graphs.
 \newblock {\em Journal of Combinatorial Theory, Series B}, 18:138--154, 1975.
+
+\bibitem{CCZ04}
+M.~Conforti, G.~Cornu{\'e}jols, and G.~Zambelli.
+\newblock Bicolorings and equitable bicolorings of matrices.
+\newblock In M.~Gr{\"o}tschel, editor, {\em The Sharpest Cut}, pages 33--37.
+  SIAM, Philadelphia, 2004.
 
 \bibitem{Cook86}
 W.~Cook.
