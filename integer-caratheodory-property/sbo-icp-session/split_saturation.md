@@ -855,3 +855,7 @@ So the certificate method can reach N = 9 at most. A proof for all N must use mo
 - Re-run with the agent's programs, all agree: the random tests of Lemma 1 and Theorems 2 to 4, the 80 glued points on X1 to X4, their exact facts, the n = 8 refutation, the SBO test of all 464 matroids of the 232 pairs, and the M(K₄) controls, which are rejected.
 - Re-run of the 8,924 exact cover proofs (all pieces of Theorem 8 and X4, and the 222 pairs): in progress at this checkpoint.
 - **Not repeated:** the z3 runs, the sampling for Conjecture M, the count of G1/G2 pairs with split-rigid matroids, and the 10 time-outs.
+
+## Three crossing blocks and two rank-three summands (oct_REPORT.md)
+
+**PROVED, exact example.** Equal state weights for two independent side supports can fail at t = 3, s = 3/2. In [the example](subagents/oct_REPORT.md) one side forces a corner of the triangle and the other excludes all corners. The checker in `code/oct/state.py` finds 7 and 3 saturated distributions, none shared, and verifies a global saturated simplex. Conjecture M and the general problem remain open.

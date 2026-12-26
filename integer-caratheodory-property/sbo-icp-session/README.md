@@ -250,3 +250,7 @@ The general conjecture remains open. What is missing is a theorem for pairs with
 - **No counterexample:** of 232 pairs that none of these reductions touches, 222 have a WUC at all points (one program); 10 timed out and are undecided.
 
 The general conjecture remains open. What is missing: splits crossed by three or more blocks, and pairs with no split at all.
+
+## Three crossing blocks
+
+[The octahedron example](subagents/oct_REPORT.md) rules out requiring matching state weights from two saturated simplices. **PROVED and checked exactly** on a 2-sum of two affine planes. The point has a global saturated simplex.
