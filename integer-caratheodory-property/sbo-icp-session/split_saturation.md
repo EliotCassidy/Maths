@@ -798,7 +798,7 @@ So the certificate method can reach N = 9 at most. A proof for all N must use mo
 **Corollary U3 (proved).** An SBO counterexample with |E| minimal has no common product separation with both sides of size ≥ 2. So no two elements are clones in both matroids.
 
 **Theorem U5 (gluing proved; base cases computer-assisted).** T_r(⊕A_s ⊕ G) × T_r(⊕B_s ⊕ G′) has a WUC for every r and all gammoids G, G′, where each (A_s,B_s) is (AG(2,3), any relabelling), the P7 pair of peel_REPORT, or one of 40 hard rank-4 pairs. This contains connected, strictly SBO, non-gammoid, non-paving pairs with unbounded rank, corank and dim Q. Smallest example: T_4(AG ⊕ U_{2,3}) on both sides, n = 12, dim Q = 11.
-- *Programs:* the AG(2,3) cases have two independent ones; P7 and the 40 pairs have one (`peel.cpp`/`peelp.cpp`).
+- *Programs:* the AG(2,3) cases, P7 and the rank-3 pieces of the 40 pairs have two independent ones; the rank-4 pieces of the 40 pairs have one (`peelp.cpp`).
 
 **Corollary U4 (proved, but it rests on the draft `../matroids/rank_three.md`).** ICP in every degree for common truncations of direct sums of SBO pairs of rank ≤ 3.
 
@@ -812,5 +812,6 @@ So the certificate method can reach N = 9 at most. A proof for all N must use mo
 - Hand proofs of U1, U2, Theorem U, U3 to U6: read line by line, no gap found. U4 and U6(ii) inherit whatever their cited inputs assume.
 - `code/verify_ssproof/ngam_check.py` (own code, no LP, no shared modules): on 95 random pairs of truncated sums, all 596 pieces are matroids and all 149 glued simplices are saturated simplices of common bases with the right weights.
 - Re-run with the agent's programs: the AG(2,3) and P7 base cases, the 125 glued points, the example facts, and the SBO test of all 720 matroids of G1, G2, G4 and the 40 hard pairs. All agree. The prover rejects M(K₄) × opposite pairs, as it must.
-- Re-run of the 325 exact cover proofs (G1, G2, G4, free extensions of the 40 hard pairs) with the same program: in progress at this checkpoint.
-- **Not repeated:** the z3 runs, the S′ attack, and the sampled WUC points.
+- Re-run of the 325 exact cover proofs (G1, G2, G4, free extensions of the 40 hard pairs) with the same program: all WUC-PROVED, with counters identical to the agent's logs.
+- Second program (z3, `code/peel2/allf.py`, no shared code) on base cases that had only one: it proves the P7 piece and all 40 rank-3 pieces of the hard pairs, and rejects M(K₄) × pairs. The 40 rank-4 pieces are too slow for it: 8 were started, none finished within the time allowed (at most 250 s).
+- **Not repeated:** the agent's z3 runs on AG(2,3), the S′ attack, and the sampled WUC points.
