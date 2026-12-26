@@ -1,0 +1,18 @@
+== p7.in
+0 7 3 ineq 35 T all faces PROVED  T_f all faces PROVED its 321 1.2
+== p7g.in
+0 7 3 ineq 42 T all faces PROVED  T_f all faces PROVED its 395 1.8
+== t8.in
+0 8 4 ineq 83 T all faces PROVED  T_f all faces PROVED its 1238 13.3
+== nine.txt
+0 7 3 ineq 42 T all faces PROVED  T_f all faces PROVED its 395 1.8
+1 7 3 ineq 40 T all faces PROVED  T_f all faces PROVED its 381 1.7
+2 7 3 ineq 40 T all faces PROVED  T_f all faces PROVED its 377 1.7
+3 7 3 ineq 39 T all faces PROVED  T_f all faces PROVED its 350 1.6
+4 7 3 ineq 37 T all faces PROVED  T_f all faces PROVED its 335 1.4
+5 7 3 ineq 38 T all faces PROVED  T_f all faces PROVED its 360 1.6
+6 7 3 ineq 38 T all faces PROVED  T_f all faces PROVED its 350 1.5
+7 7 3 ineq 35 T all faces PROVED  T_f all faces PROVED its 304 1.3
+8 7 3 ineq 35 T all faces PROVED  T_f all faces PROVED its 325 1.2
+== k4.in
+0 6 3 ineq 16 T all faces FAIL (['1', '1', '1', '1', '1', '1'], '2', '0') T_f all faces ('NOT', 16, [(('x', 1, 0), ('FAIL', (['1', '1', '1', '1', '1', '1'], '2', '0'))), (('x', 2, 0), ('FAIL', (['1', '1', '1', '1', '1', '1'], '2', '0')))]) its 17 0.0

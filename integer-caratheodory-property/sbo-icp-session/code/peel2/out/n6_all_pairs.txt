@@ -1,0 +1,11 @@
+labelled 1232 types 25
+Counter({(True, 'PROVED'): 7257, (False, 'PROVED'): 308})
+labelled 1232 types 25
+24 True False FAIL 6 8 7 11 21 25 38 42 52 56 16 11 13 14 19 21 22 26 28 35 37 38 41 44 49 50 56
+Counter({(True, 'PROVED'): 7254, (False, 'PROVED'): 308, (True, 'FAIL'): 1})
+labelled 1232 types 25
+4 False True FAIL 6 16 11 13 14 19 21 22 26 28 35 37 38 41 44 49 50 56 8 7 11 21 25 38 42 52 56
+Counter({(True, 'PROVED'): 7273, (False, 'PROVED'): 307, (False, 'FAIL'): 1})
+labelled 1232 types 25
+24 True False FAIL 6 8 7 11 21 25 38 42 52 56 16 7 13 14 19 22 25 26 28 35 37 41 42 44 49 50 52
+Counter({(True, 'PROVED'): 7271, (False, 'PROVED'): 308, (True, 'FAIL'): 1})

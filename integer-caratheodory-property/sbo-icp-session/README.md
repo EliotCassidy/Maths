@@ -196,6 +196,17 @@ The general conjecture remains open, and no counterexample was found.
 - **The question in [`rank_four.md`](../matroids/rank_four.md) has answer no:** a connected strictly SBO pair with n = 9, r = 4 has an interior target with no single removable base.
 - **Proved:** removing k bases at a time (Rule k\*) is, with k unrestricted, equivalent to a WUC. Removing one base is enough whenever at most one non-tight flat is critical, for any two matroids.
 - **Conjecture Peel 2\*** (open): for SBO pairs, k ≤ 2 is always enough. It would settle GR Question 1. It holds at all the points that refute Peel, but has only sampled evidence in general.
-- **Two pairs with n = 10, r = 5 are undecided:** the exact prover ran out of its node budget on them.
+- **Two pairs with n = 10, r = 5 are undecided:** the exact prover ran out of its node budget on them. (Settled in the next update.)
+
+The general conjecture remains open, and no counterexample was found.
+
+## Update: the two undecided pairs are settled, and Property T (Peel2 report)
+
+`subagents/peel2_REPORT.md`; I checked the proofs line by line, read the new prover, and tested its main claims with my own exact code.
+- **Both undecided pairs (n = 10, r = 5) have a WUC on every face**, hence affine ICP, by two independent programs. Each contains a certified non-gammoid. All 1267 hard pairs are now settled; the 1123 easier ones rest on `peel.cpp` alone.
+- **Peel 2\* was not broken, and is not proved.**
+- **Property T** (new) implies Peel 2\* at a point and is proved to pass to direct sums of any matroid pairs. This rules out the blocking that broke Conjecture Peel for any parts that have it, including the parts that were used there.
+- **Conjecture T** (open): every SBO pair has Property T. It would settle GR Question 1. It holds in every case tested, but only 144 of the 1267 pairs are real tests of it.
+- **Proved for all SBO pairs:** every point p with Np integral for some N ≤ 4 lies in a saturated simplex. For ICP alone this is weaker than the degree-11 result already claimed in [`../README.md`](../README.md).
 
 The general conjecture remains open, and no counterexample was found.

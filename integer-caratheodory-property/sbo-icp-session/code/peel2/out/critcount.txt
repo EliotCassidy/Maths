@@ -1,0 +1,6 @@
+blocked points 146 smallest c/k (2.0, 4, 2.0, 6)
+p7.in I4: integral points tested, failures (1475, 0)
+t8.in I4: integral points tested, failures (1481, 0)
+u87.txt I4: integral points tested, failures (1492, 0)
+u990.txt I4: integral points tested, failures (1492, 0)
+control M(K4) x pairs, w=1, N=2: Rule 1 base exists: False

@@ -1,0 +1,12 @@
+== nine.txt
+0 7 3 ineq 42 ALL-FACES PROVED 0 its 575 max 17  1.6
+1 7 3 ineq 40 ALL-FACES PROVED 0 its 529 max 17  1.5
+2 7 3 ineq 40 ALL-FACES PROVED 0 its 561 max 17  1.3
+3 7 3 ineq 39 ALL-FACES PROVED 0 its 547 max 17  1.4
+4 7 3 ineq 37 ALL-FACES PROVED 0 its 498 max 17  1.3
+5 7 3 ineq 38 ALL-FACES PROVED 0 its 496 max 16  1.3
+6 7 3 ineq 38 ALL-FACES PROVED 0 its 520 max 17  1.3
+7 7 3 ineq 35 ALL-FACES PROVED 0 its 455 max 16  1.1
+8 7 3 ineq 35 ALL-FACES PROVED 0 its 470 max 16  1.0
+== k4.in
+0 6 3 ineq 16 ALL-FACES NOT 16 its 16 max 1 [(('x', 1, 0), ('FAIL', (['1', '1', '1', '1', '1', '1'], '2'))), (('x', 2, 0), ('FAIL', (['1', '1', '1', '1', '1', '1'], '2')))] 0.0

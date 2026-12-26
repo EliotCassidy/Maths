@@ -662,7 +662,7 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 **Conjecture Peel 2\* (open).** For SBO pairs, some Rule k\* with k ≤ 2 applies at every non-vertex point. It implies WUC, so it would settle GR Question 1. No example needing k ≥ 3 is known, and no bound on k is proved. Evidence only:
 - Nine 7-element pairs, all relatively interior points (z3, one program; I read the log only).
 - 652 direct sums of two blocked parts, and short annealing runs, without failure (agent only).
-- 1267 hard SBO pairs, n = 7 to 10: `peel.cpp` proves WUC for 1265 on all faces, one program. Two pairs with n = 10, r = 5 hit the node cap and are **undecided**. I re-ran 60 random proved ones and got identical output, which tests reproducibility, not the program's correctness.
+- 1267 hard SBO pairs, n = 7 to 10: `peel.cpp` proves WUC for 1265 on all faces, one program. Two pairs with n = 10, r = 5 hit the node cap and are **undecided** (settled in the next section). I re-ran 60 random proved ones and got identical output, which tests reproducibility, not the program's correctness.
 
 **My independent check** (`code/verify_ssproof/peel_check.py`, `peel_sbo.cpp`, `peel2_check.py`, with .out files; only the instance data is shared with the agent's code).
 - No Rule 1′ base and no Rule 2 pair at the non-gammoid sum (1014 common bases, 598 eligible), the gammoid sum (1092, 644), both glued pairs (534 and 437) and the connected pair (1014 in the minimal face, 598 eligible).
@@ -672,3 +672,40 @@ So a bad vertex is an edge or 2-face of D^P crossing a cap hyperplane at a non-u
 - **New: Peel 2\* holds at the refuting points themselves.** It applies for about 44% of 40,000 random base pairs at each of the three n = 15 points, and for 1450 of 2211 pairs at the n = 9 point. The M(K₄) control has none.
 
 **Not done:** a second exact program for C10 × C10.
+
+## Peel2 agent: the two undecided pairs settled, Peel 2* not broken, and Property T (peel2_REPORT.md)
+
+**The two undecided pairs are settled (exact, two programs).** Both (10,5) pairs (lines 87 and 990 of `code/peel/pairs1267.txt`, counting from 1) have a WUC on every face, hence affine ICP.
+- Each contains a certified non-gammoid, so both are inside the open core. All four matroids are strictly SBO.
+- Program 1 is `peel.cpp` with the work split up; the old failure was only its global node budget. Program 2 (`code/peel2/allf.py`, z3) shares no code with it and also proves κ(p) ≤ 2 at every non-vertex point of every face.
+
+**Peel 2\* was not broken, and is not proved.** Here κ(p) is the least k for which a Rule k\* applies. No point with κ ≥ 3 is known.
+
+**Property T.** Let m be the smallest positive slack at p over all flats, and 0 < μ ≤ m. W(p,μ) is the set of t for which some common bases u, v can be removed with weights tμ and (1−t)μ. A value t in (0,1) is *odd* if this can be done with some inequality g becoming tight and |g(u) − g(v)| = 1. T says: every t₀ ∈ [0,1/2] lies in W, or some odd t₁ satisfies t₀ < t₁ ≤ 1/2. T_f is the same at μ = m with bases satisfying f(v) = 1, where f attains m.
+
+**Proved (I checked every step):**
+- **Proposition A.** T_f at p gives κ(p) ≤ 2.
+- **Theorem D (any matroids).** T and T_f pass to direct sums. So parts with Property T cannot block each other the way they did for Conjecture Peel.
+- **Theorem N (any two matroids).** If at most 1/μ inequalities are critical at level μ, one base can be removed with weight μ. That base need not satisfy f(v) = 1, so this feeds T, not Rule 1′.
+- **Theorem I (uses SBO).** If w ∈ NQ is integral and has an inequality with slack 1, one base can be removed from w with slack 1. The proof decomposes w into N common bases (Davies–McDiarmid; the proof in the report is complete).
+- **Corollary I4 (uses SBO, any rank).** If Np is integral for some N ≤ 4, p lies in a saturated simplex of common bases.
+- **Proposition E (uses SBO).** If a suitable integral point near p/m exists, two bases can be removed with weight m/2 each. Its existence was only sampled.
+
+> **What I4 does not add.** `../README.md` already claims affine ICP for all SBO pairs through degree 11 (draft, checked internally), and it already contains the argument of Theorem I (slack one gives an integer endpoint). So I4 gives nothing new for ICP. New is only the stronger conclusion, a *saturated* simplex. The agent did not mention this.
+
+**Computer-assisted (one program each unless stated):**
+- T and T_f on all faces for the nine P7-type pairs, the gammoid P7 pair and the T8 pair. With Theorem D: κ ≤ 2 at every non-vertex point of every direct sum of copies of these. These parts include the ones that refuted Conjecture Peel.
+- T and T_f at relatively interior points for all 1267 hard pairs, C9 × C9 in all 180 labellings, and AG(2,3) × 9 matroids.
+- In 1123 of the 1267 pairs one base always suffices there, so **only 144 are real tests**. For those 144, `allf.py` proves WUC and κ ≤ 2 on all faces, a second proof next to `peel.cpp`.
+- n = 6, rank 3: of 30,289 pairs, SBO or not, the t₀ = 0 case fails only for M(K₄) × opposite pairs.
+
+**Conjecture T (open).** T and T_f hold at every non-vertex point for SBO pairs. It implies Peel 2\*, WUC and GR Question 1. It is a better induction statement than κ ≤ 2, because it is known to survive direct sums. Evidence only: rank ≤ 5, n ≤ 10 (12 in a few runs), mostly relatively interior points.
+
+**My independent check** (`code/verify_ssproof/t_check.py`, `peel2_misc.py`, with .out files).
+- I read `allf.py`, `lev.py`, `tee.py` and `allt.py`: each added clause is the exact negation of one rule instance, and z3's "unknown" is never counted as proved. The split run of `peel.cpp` covers all 113,372 and 132,047 strata.
+- I re-ran 85 of the 593 z3 queries for the two pairs (all proved), and `allt.py` on P7, T8 and M(K₄) (same results). I did not repeat the full runs.
+- My own T-tester uses no z3 and none of the agent's code. On the 144 hard pairs it tested 21,104 points, 1,917 of them blocked (no single base works). T and T_f held every time. The M(K₄) control fails.
+- On the two settled pairs and the C9 and AG families, none of my 28,245 points was blocked, so those runs say little about T.
+- All 336 matroids given to `allf.py`, and the four of the settled pairs, are strictly SBO. The line counts behind both non-gammoid certificates are right.
+
+**Where a proof is stuck.** Every blocked SBO point found has 2 < 1/m < 3 and many critical flats. SBO is used so far only for integral points; the gap is passing from an integral point near p/m to p itself.

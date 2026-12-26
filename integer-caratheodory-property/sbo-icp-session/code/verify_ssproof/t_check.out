@@ -1,0 +1,8 @@
+M(K4) x pairs centroid (T, LC, single): (False, False, False)
+P7 centroid: (True, True, False)
+pairs used 144 {'starts used': 144, 'points': 5161, 'faces': 2314, 'blocked': 474, 'maxinv*100': 275, 'Tf tests': 2605, 'Tf blocked': 426}
+pairs used 144 {'starts used': 144, 'points': 5300, 'faces': 2458, 'blocked': 487, 'maxinv*100': 277, 'Tf tests': 2643, 'Tf blocked': 422}
+pairs used 144 {'starts used': 144, 'points': 5194, 'faces': 2339, 'blocked': 480, 'maxinv*100': 276, 'Tf tests': 2624, 'Tf blocked': 424}
+pairs used 144 {'starts used': 144, 'points': 5449, 'faces': 2676, 'Tf tests': 2738, 'Tf blocked': 413, 'blocked': 476, 'maxinv*100': 274}
+pairs used 2 {'points': 13784, 'faces': 12335, 'Tf tests': 6864, 'Tf blocked': 0}
+pairs used 189 {'points': 14461, 'faces': 12785, 'Tf tests': 7172, 'Tf blocked': 0}

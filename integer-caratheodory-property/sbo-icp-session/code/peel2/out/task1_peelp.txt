@@ -1,0 +1,4 @@
+0 WUC-PROVED done 56686 strata 113372 nodes 1903280 single 42974 mix 43405 general 5360 simplex 0
+0 WUC-PROVED done 56686 strata 113372 nodes 6442589 single 44458 mix 114884 general 11055 simplex 0
+0 WUC-PROVED done 66023 strata 132047 nodes 2091775 single 47895 mix 36313 general 4613 simplex 0
+0 WUC-PROVED done 66024 strata 132047 nodes 4828313 single 53063 mix 80350 general 6628 simplex 0

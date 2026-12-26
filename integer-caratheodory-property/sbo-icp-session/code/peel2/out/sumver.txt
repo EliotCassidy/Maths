@@ -1,0 +1,3 @@
+nongammoid u,v 3469 3477 amounts/252 2 89 remainder in Q: True gcd of 2x2 minors 1 tight rows [(0, 0), (1, 1), (1, 2), (2, 3)]
+gammoid u,v 3467 3469 amounts/252 2 89 remainder in Q: True gcd of 2x2 minors 1 tight rows [(0, 0), (1, 1), (1, 2)]
+nongammoid u,v 3469 3477 amounts/252 3 88 remainder in Q: True gcd of 2x2 minors 0 tight rows [(0, 0), (1, 1)]

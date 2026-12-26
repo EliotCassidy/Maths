@@ -1,0 +1,7 @@
+u87 is that line of pairs1267: True | M1 149 bases, pairs 11026, exchange failures 0, SBO failures 0 | M2 158 bases, pairs 12403, exchange failures 0, SBO failures 0
+  lines [(1, 2, 4), (2, 3, 5), (3, 4, 6), (1, 3, 8), (5, 6, 8)] sum(|L|-2) = 5 > q-3 = 4
+u990 is that line of pairs1267: True | M1 185 bases, pairs 17020, exchange failures 0, SBO failures 0 | M2 138 bases, pairs 9453, exchange failures 0, SBO failures 0
+  lines [(0, 2, 5), (1, 5, 6), (2, 3, 8), (0, 3, 6, 9), (1, 8, 9)] sum(|L|-2) = 6 > q-3 = 5
+strict SBO of all 144+24 hard inputs: 336 matroids, 0 not strictly SBO
+I4 u87.txt: integral points 1500, first simplex already non-saturated 5, failures 0
+I4 allfaces_input.txt: integral points 504, first simplex already non-saturated 0, failures 0
