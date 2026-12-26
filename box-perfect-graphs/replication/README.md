@@ -25,6 +25,7 @@ python3 code/audit/pools.py
 python3 code/audit/chordal.py
 python3 code/audit/feasible_sets.py
 python3 code/audit/split_examples.py
+python3 code/audit/final_checks.py
 python3 code/audit/census.py
 ```
 
@@ -53,6 +54,22 @@ and checks the overlap with its larger examples. It also tests the split
 at a good face, the stable sets of J and the three complement parents.
 The reference outputs are in [feasible_sets.log](../audit/feasible_sets.log)
 and [split_examples.log](../audit/split_examples.log).
+
+## Testing the gap criterion and the graph constructions
+
+The seventh command compares affine ranks on all cycle packings against
+the odd-gap test for all 2,723 nonempty row sets of odd cycles of lengths
+3 through 11. It builds 105 perfect cores, tests for odd holes and
+antiholes, and enumerates maximal cliques. For every qualifying triple
+and every superset, it checks affine rank in that core and solves the
+perturbed edge equations in integers after scaling by $16m$. This tests
+the strict inequalities on endpoint triangles in all 16,245 cases.
+
+The same file checks the six-vertex bad face of $J$ among 13,263 nonempty
+faces and the matching construction on all 516 labelled base graphs with
+partial edge pairings on one through four vertices. It uses exact integer
+elimination independently of the earlier suites. See
+[final_checks.log](../audit/final_checks.log).
 
 ## Regenerating the graph censuses
 

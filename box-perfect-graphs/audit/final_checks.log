@@ -1,0 +1,7 @@
+cycle 3 sets 7 positive 1 cores 1 triple-superset tests 1
+cycle 5 sets 31 positive 11 cores 5 triple-superset tests 20
+cycle 7 sets 127 positive 71 cores 14 triple-superset tests 224
+cycle 9 sets 511 positive 367 cores 30 triple-superset tests 1920
+cycle 11 sets 2047 positive 1695 cores 55 triple-superset tests 14080
+J 13263 nonempty faces 1 bad
+matching hosts Counter({(4, True): 312, (4, False): 187, (3, False): 13, (2, False): 2, (1, False): 1, (3, True): 1})
