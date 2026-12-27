@@ -939,3 +939,11 @@ The example with five crossing blocks and separated copies in both planes has 87
 **COMPUTER-ASSISTED.** JR+ applies to rank-four seeds on two different paths, producing split-rigid pairs with neither a gammoid partner nor a common nontrivial product separation. [The two twelve-edge matching checks](code/routing/README.md) covered 245,944 and 251,712 minimum-bit domains in each of two orders.
 
 **PROVED with EXACT inputs.** JX bounds what a single edge projection can do. A product face on t seed blocks forces at least t+1 components containing non-gammoid minors after contracting hidden edges in the graph of tight blocks. A conflict test forces both matroid factors at every visible block to be non-gammoids. The same test applies to G. Arbitrary split-rigid pairs and the general SBO conjecture remain open.
+
+## JC — Matching lifts without individual product separations
+
+**PROVED.** [Theorem JC](subagents/cycle_REPORT.md) uses two systems of transfers with distinct gate symbols. Reverse the second system. If one return arc closes an acyclic source-to-sink graph, every common base uses either no transfers or one path closed by that arc. Take a vertex of the matching fibre to recover hidden totals on its minimal face. Couple local matchings in topological order by the single arriving edge or inactivity. Forest couplings recover the signed coefficients integrally.
+
+**PROVED.** On an oriented cycle with at least three edges in each traversal class, activations missing an edge in each class are unique among nonnegative flows of the same imbalance. The same holds for sums whose joint support misses both classes in this sense. With the seed hypotheses of the cycle lemma, swaps then rule out all nontrivial product cuts and prevent any split into SBO halves from strictly separating the retained bases. A finite descent preserves them.
+
+**COMPUTER-ASSISTED, JC+.** For even t ≥ 8 two cycles force every common base to survive the descent in both partners. The resulting connected split-rigid non-gammoid SBO pairs have no individual product cuts, rank 4t, corank 5t, dimension 9t−1 and WUC. The exposed product of t seed factors gives JX cost at least t+1. [Exact verification](code/cycle/README.md) reuses the JR star covers and checks the physical transfers. Multiple simultaneous paths and arbitrary SBO pairs remain open.

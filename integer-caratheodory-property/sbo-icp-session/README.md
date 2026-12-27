@@ -326,3 +326,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **COMPUTER-ASSISTED, JR+.** [Two exact cover checks](code/routing/README.md) give WUC for all even t ≥ 4 in a family of rank 4t and dimension 9t−1. Both partners are connected split-rigid non-gammoid SBO with different 2-sum separations and no shared product cut. At t = 4 there are 68,906,250 common bases.
 
 **PROVED with EXACT inputs, JX.** A single matching lift by edge coordinates and complements needs at least t+1 non-gammoid summands if each has rank or corank at most five. For G one such summand plus any gammoids cannot suffice. Other lifts and the general SBO question remain open.
+
+## Local matching lifts without product separations
+
+**PROVED, [JC and the cycle lemma](subagents/cycle_REPORT.md).** When reversing the second transfer system and deleting one return arc gives an acyclic graph from its head to its tail, one pending edge suffices to assemble the local covers. A vertex of the matching fibre supplies the transfer totals. On suitable cycles a split-rigid descendant retains every activation that omits an arc in each traversal class.
+
+**COMPUTER-ASSISTED, JC+.** For every even t ≥ 8 this gives WUC and affine ICP in every degree for pairs of connected split-rigid non-gammoid SBO matroids of rank 4t on 9t elements, with no nontrivial product separation in either partner. Descent preserves the whole intersection of dimension 9t−1. [Exact checks](code/cycle/README.md) include a separate determinant replay for 72 elements. The general SBO question remains open.
