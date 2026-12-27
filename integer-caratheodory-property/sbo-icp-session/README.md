@@ -274,3 +274,7 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 ## Two arbitrary rank-three summands
 
 **COMPUTER-ASSISTED.** [Theorem R](subagents/multi_REPORT.md) removes the simplicity assumption from Theorem L. Arbitrarily long lines and parallel classes spanning any blocks are allowed in either summand. Direct sums and 2-sums have WUC against all capacity-one partitions of matching rank. Z3 and cvc5 checked all 18 cases on the same encoding. [Checks and 24-element example](code/multi/README.md). Arbitrary systems with at least three summands remain open.
+
+## Two connected non-gammoid partners
+
+**PROVED.** [Theorem H2](subagents/opposite_REPORT.md) applies H1 to two different 2-sums, each joining an SBO matroid of rank or corank at most three to a gammoid. A rank and overlap bound controls the number of ports used in unrestricted matchings. The [17-element example](code/opposite/README.md) has two connected non-gammoids with no common product separation. All 3,649 common bases were recovered exactly. The general case remains open.
