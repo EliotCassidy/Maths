@@ -955,3 +955,11 @@ The example with five crossing blocks and separated copies in both planes has 87
 **COMPUTER-ASSISTED.** For every h ≥ 1, JS+ treats a ring of h blocks visited twice and 8h branching or merging blocks. A common link bit reduces the calculation to the JR stars and one thirteen-edge graph. The cycle descent now permits two arcs in a traversal class by retaining additional double transfers with all other gate pairs in their initial positions. The resulting connected split-rigid non-gammoid SBO pairs have no individual product cuts and WUC in dimension 81h−1.
 
 **EXACT.** [Two checks](code/switch/README.md) verify a degree-four obstruction to using independent local supports on the unpaired incident bits alone. The extra path coordinates resolve it. Without restrictions on the remaining matching problem, even two retained blocks encode arbitrary SBO pairs. The general question is open.
+
+## JT — Maximizing the common double mass
+
+**PROVED.** [Theorem JT](subagents/lanes_REPORT.md) handles multiple visits to shared blocks in cyclic order with two arcs between stages. In a six-state stage the three opposite pairs have known weight differences. The free weights form a triangle with individual upper bounds. Maximize the common double mass across all stages. At a limiting stage the other two bounds are redundant, so it accepts any closing table of single transitions. For binary flow connectors the same conclusion follows from a tight cut that fixes every crossing bit on the single terms. Signed recovery first determines the double mass, then the open chain and finally the closing stage.
+
+**COMPUTER-ASSISTED.** The rank-four hub of JS+ passes the six-state test. The [tagged cone checker](code/lanes/README.md) covers 198 columns in two orders. JT+ gives split-rigid non-gammoid SBO pairs with no individual product cuts and WUC for every number of shared hubs h, keeping the minimum number of return arcs at two. At h = 2 the dimension is 161.
+
+**EXACT obstruction.** A degree-two hub target has maximum crossed-pair remainder 1/2. JT uses the empty-double and straight maxima, both recovered integrally. Arbitrary two-return networks without the indicated decomposition and the general SBO question remain open.

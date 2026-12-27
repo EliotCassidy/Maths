@@ -340,3 +340,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **COMPUTER-ASSISTED, JS+.** For every h ≥ 1 a ring of h modules requires 2h return arcs and can use all of them simultaneously, visiting each hub twice. The split-rigid representatives on 81h elements have rank 36h, dimension 81h−1, no nontrivial product cuts in either partner and WUC. Both partners are connected non-gammoid SBO. The construction uses descent preserving the full intersection.
 
 **EXACT.** [A degree-four witness](code/switch/README.md) forces four dependent states at a hub if one records only incident arc and diagonal bits. Keeping the pairing gives a saturated global support. Arbitrary networks with two returns and the general SBO conjecture remain open.
+
+## Two return arcs through many shared blocks
+
+**PROVED, [JT](subagents/lanes_REPORT.md).** For stages joined in a ring by pairs of arcs, maximize the common mass using both lanes. At a stage attaining the smallest upper bound, any single-path pairing with the right margins works. This opens the ring for forest couplings. The proof covers arbitrary binary flow connectors with integral balances and shared blocks satisfying a six-state test.
+
+**COMPUTER-ASSISTED, JT+.** For every h ≥ 1 just two return arcs can carry simultaneous paths through h shared blocks. The connected split-rigid non-gammoid SBO representatives have no individual product cuts, rank 36h, dimension 81h−1 and WUC. They exist by finite descent. [Exact verification](code/lanes/README.md) includes 390 transfer states at h = 2 and a half-integral maximum for a different state pairing at degree two. Unrestricted interactions between shared blocks and the general SBO question remain open.

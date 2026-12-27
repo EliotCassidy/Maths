@@ -1,0 +1,18 @@
+normal
+tag sizes 90 8 25 26 22 27 facets 97
+opposite slopes [((0, 0, 0), 33), ((0, 1, 1), 14), ((1, 0, 1), 11), ((1, 1, 0), 27), ((2, 2, 0), 6)]
+degree 2 0 [(58, 80), (90, 48)]
+degree 2 1 [(56, 82), (88, 50)]
+degree 2 2 []
+rows 14 columns 198 facets 97 simplices 1210642 nonunit 9309 max 3 search 9803 depth 1 covered 1
+reverse
+tag sizes 90 8 25 26 22 27 facets 97
+opposite slopes [((0, 0, 0), 33), ((0, 1, 1), 14), ((1, 0, 1), 11), ((1, 1, 0), 27), ((2, 2, 0), 6)]
+degree 2 0 [(58, 80), (90, 48)]
+degree 2 1 [(56, 82), (88, 50)]
+degree 2 2 []
+rows 14 columns 198 facets 97 simplices 1210248 nonunit 9703 max 3 search 10222 depth 1 covered 1
+graphic
+rows 4 columns 4 facets 4 simplices 1 nonunit 1 max 2 search 341 depth 4 covered 0
+ten
+rows 6 columns 10 facets 27 simplices 17 nonunit 5 max 3 search 18369 depth 5 covered 0

@@ -1,0 +1,11 @@
+DAG degree 2 targets 137 flexible 7 strict 7
+DAG degree 3 targets 697 flexible 75 strict 75
+DAG degree 4 targets 2626 flexible 411 strict 411
+cyclic degree 2 targets 87 flexible 1 strict 1
+cyclic degree 3 targets 354 flexible 8 strict 8
+cyclic degree 4 targets 1106 flexible 35 strict 35
+cyclic degree 5 targets 2884 flexible 112 strict 112
+balances degree 2 targets 87 flexible 1 strict 1
+balances degree 3 targets 354 flexible 8 strict 8
+balances degree 4 targets 1106 flexible 35 strict 35
+balances degree 5 targets 2884 flexible 112 strict 112
