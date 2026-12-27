@@ -1,0 +1,32 @@
+n 13 bases 362 matroid 1 SBO 1 pairs 65341 bad 0
+n 13 bases 374 matroid 1 SBO 1 pairs 69751 bad 0
+hub normal
+13 4 206 26
+q 1 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 2 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 3 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 4 faces 4704 tests 35320 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 5 faces 8735 tests 86950 nodes 35120 single 4724 pair 6684 alt 556 altPair 0 fail 0
+q 6 faces 10228 tests 122736 nodes 157259 single 53130 pair 15482 alt 579 altPair 0 fail 0
+q 7 faces 8579 tests 120106 nodes 461045 single 113282 pair 37551 alt 3277 altPair 130 fail 0
+q 8 faces 5239 tests 83824 nodes 739767 single 147185 pair 40902 alt 2178 altPair 0 fail 0
+q 9 faces 2309 tests 41562 nodes 1003236 single 127640 pair 41700 alt 4120 altPair 163 fail 0
+q 10 faces 715 tests 14300 nodes 845548 single 76252 pair 24287 alt 4229 altPair 7 fail 0
+q 11 faces 147 tests 3234 nodes 422544 single 30381 pair 8207 alt 976 altPair 0 fail 0
+q 12 faces 18 tests 432 nodes 113120 single 7203 pair 962 alt 0 altPair 0 fail 0
+q 13 faces 1 tests 26 nodes 14968 single 781 pair 54 alt 0 altPair 0 fail 0
+hub reverse
+13 4 206 26
+q 1 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 2 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 3 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 4 faces 4704 tests 35320 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 5 faces 8735 tests 86950 nodes 42980 single 6084 pair 8589 alt 556 altPair 0 fail 0
+q 6 faces 10228 tests 122736 nodes 164338 single 53329 pair 17236 alt 611 altPair 0 fail 0
+q 7 faces 8579 tests 120106 nodes 521457 single 117500 pair 47370 alt 3681 altPair 93 fail 0
+q 8 faces 5239 tests 83824 nodes 778645 single 147232 pair 47483 alt 2176 altPair 0 fail 0
+q 9 faces 2309 tests 41562 nodes 1037400 single 126994 pair 46239 alt 3832 altPair 84 fail 0
+q 10 faces 715 tests 14300 nodes 810236 single 74865 pair 22898 alt 2769 altPair 6 fail 0
+q 11 faces 147 tests 3234 nodes 396829 single 29837 pair 6996 alt 487 altPair 0 fail 0
+q 12 faces 18 tests 432 nodes 107381 single 7197 pair 538 alt 0 altPair 0 fail 0
+q 13 faces 1 tests 26 nodes 16624 single 899 pair 36 alt 0 altPair 0 fail 0

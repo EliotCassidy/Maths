@@ -332,3 +332,11 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, [JC and the cycle lemma](subagents/cycle_REPORT.md).** When reversing the second transfer system and deleting one return arc gives an acyclic graph from its head to its tail, one pending edge suffices to assemble the local covers. A vertex of the matching fibre supplies the transfer totals. On suitable cycles a split-rigid descendant retains every activation that omits an arc in each traversal class.
 
 **COMPUTER-ASSISTED, JC+.** For every even t ≥ 8 this gives WUC and affine ICP in every degree for pairs of connected split-rigid non-gammoid SBO matroids of rank 4t on 9t elements, with no nontrivial product separation in either partner. Descent preserves the whole intersection of dimension 9t−1. [Exact checks](code/cycle/README.md) include a separate determinant replay for 72 elements. The general SBO question remains open.
+
+## Several simultaneous paths
+
+**PROVED, [JS and JS2](subagents/switch_REPORT.md).** A unit-capacity cut test allows local JC covers at every block that no binary circulation can visit twice. The rest form a smaller matching problem. In branching and merging trees the matching edges record entire paths between the remaining blocks.
+
+**COMPUTER-ASSISTED, JS+.** For every h ≥ 1 a ring of h modules requires 2h return arcs and can use all of them simultaneously, visiting each hub twice. The split-rigid representatives on 81h elements have rank 36h, dimension 81h−1, no nontrivial product cuts in either partner and WUC. Both partners are connected non-gammoid SBO. The construction uses descent preserving the full intersection.
+
+**EXACT.** [A degree-four witness](code/switch/README.md) forces four dependent states at a hub if one records only incident arc and diagonal bits. Keeping the pairing gives a saturated global support. Arbitrary networks with two returns and the general SBO conjecture remain open.
