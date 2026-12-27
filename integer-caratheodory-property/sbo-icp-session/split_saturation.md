@@ -905,3 +905,9 @@ The example with five crossing blocks and separated copies in both planes has 87
 ## Four critical lines in three summands
 
 **Theorem T4 (COMPUTER-ASSISTED).** [Proof](subagents/double_REPORT.md) · [Verification](code/double/README.md). In a minimal three-summand failure with four critical lines the two single-line demands must sum to strictly less than two. The proof accounts for one further crossing line in the weighted inequality. Z3 and cvc5 checked the same 72-row system. A further [step comparison](subagents/double_REPORT.md#5-excluding-a-surviving-table) rules out a four-row table below the threshold. The full smaller-sum regime, more critical lines and general SBO pairs remain open.
+
+## Theorem J — Recovering state weights before coupling
+
+**PROVED.** [Full proof](subagents/histogram_REPORT.md) · [Checks](code/histogram/README.md). With conditional choices given by independent matroid base families, private rank inequalities characterize the possible state weights exactly. Integral recovery on a supporting face suffices for WUC by forest elimination within the private sums and then within the couplings. For fixed-size subsets of four labels with each factor seeing at most three, the only nontrivial case reduces to edge weights of known degrees and total with individual bounds. This gives affine ICP for arbitrary matroids M,N admitting a partition X,Y,T with Y interchangeable in M, X interchangeable in N and |T| ≤ 2.
+
+**EXACT.** A rank-six connected non-gammoid SBO pair has 1,349 common bases, dimension 13 and no shared product cut. At degree six there are seven and three saturated local state distributions and no common one. Even a degree-903 interior point admits no matching independent local representations. Both points have explicit saturated global supports. Section 5 extends the construction to rank 6+t and corank 8+t. The example refutes independent local matching only. Unrestricted SBO pairs remain open.

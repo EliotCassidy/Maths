@@ -294,3 +294,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 ## Four critical lines in three summands
 
 **Theorem T4 (COMPUTER-ASSISTED).** [Proof](subagents/double_REPORT.md) · [Verification](code/double/README.md). In a minimal three-summand failure with four critical lines the two single-line demands must sum to strictly less than two. The proof accounts for one further crossing line in the weighted inequality. Z3 and cvc5 checked the same 72-row system. A further [step comparison](subagents/double_REPORT.md#5-excluding-a-surviving-table) rules out a four-row table below the threshold. The full smaller-sum regime, more critical lines and general SBO pairs remain open.
+
+## Choosing state weights first
+
+**PROVED, Theorem J.** [Proof](subagents/histogram_REPORT.md) · [Verification](code/histogram/README.md). Suppose X,Y,T partition the ground set, M permits all permutations of Y and N all permutations of X. For at most two elements in T the common bases have a WUC in arbitrary rank. The proof chooses feasible state weights by private rank inequalities, recovers them integrally from tight equations and only then constructs independent supports. No SBO hypothesis is needed.
+
+**EXACT example and PROVED extension.** A connected non-gammoid SBO pair of rank six, corank eight and dimension 13 has no common product separation. Independent local representations cannot agree on state weights even at an explicit interior point of degree 903. The global simplex there is saturated. The phenomenon extends on faces to unbounded ranks and coranks. General SBO pairs and the seven historical RR timeouts remain open here.
