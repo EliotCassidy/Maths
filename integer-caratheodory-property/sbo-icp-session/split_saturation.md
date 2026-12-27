@@ -919,3 +919,9 @@ The example with five crossing blocks and separated copies in both planes has 87
 **PROVED.** [Theorem JF](subagents/marked_REPORT.md) balances the total on three or four marked elements by testing the edges of the intersection. After verifying that each conditional common-base family is a matroid, opposite rank sums give a box with a fixed sum for three marks. For four marks one chooses a matching objective and uses a tight chain to obtain integral recovery on five labels.
 
 **EXACT.** [Data and verification](code/marked/README.md) cover six split-rigid pairs with neither partner admitting a product cut. Pair D realizes all three matching penalties. A seventh pair G requires at least nine fixed simultaneously roundable affine labels to leave matroid families in the original coordinates. This rules out that five-label strategy on G. It leaves WUC and ICP there undecided by this argument.
+
+## JA — Adaptive recovery on G
+
+**COMPUTER-ASSISTED.** [Theorem JA](subagents/adaptive_REPORT.md) proves WUC and affine ICP for G. The nine-label lower bound survives for fixed simultaneously roundable labels leaving matroid families. At a given target one can instead remove the full mass of a selected coordinate state using one vertex or two with a unit slack difference. The remaining face has one more fixed bit. [The checker](code/adaptive/README.md) verifies every rejected region by an exact linear contradiction. It covered all 4,045,120 minimum-bit domains in each of two label orders.
+
+**EXACT.** At degree 54 the least frequent varying bit forces two binary marginals of masses one and two within a state of mass four, ruling out two representatives. Changing the bit gives a saturated eight-base decomposition. No general adaptive theorem for all SBO pairs is claimed.

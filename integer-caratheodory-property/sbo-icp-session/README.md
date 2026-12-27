@@ -308,3 +308,7 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, [Theorem JF](subagents/marked_REPORT.md).** Mark three or four elements. If the total changes by at most one on every edge, the nonempty conditional families form matroid bases for all bit patterns, and the rank tests hold, there is a WUC in arbitrary rank. The proof uses the common bases themselves and requires no interchangeable sets.
 
 **EXACT.** [Six examples](code/marked/README.md) pass, including a rank-six pair of dimension twelve. Both partners in each are connected split-rigid non-gammoid SBO matroids without any nontrivial product separation. For a seventh pair every fixed list of simultaneously roundable integer affine labels leaving a matroid at every state has at least nine entries. The general conjecture and the seven historical RR timeouts remain open here.
+
+## Pair G and adaptive coordinates
+
+**COMPUTER-ASSISTED, [Theorem JA](subagents/adaptive_REPORT.md).** Pair G has a WUC and affine ICP in every degree. At each step choose a coordinate or its complement, represent its whole positive state by at most two common bases, and recurse on the opposite coordinate face. The proof permits nonmatroid conditional families. [Exact verification](code/adaptive/README.md) passed for both label orders. A degree-54 example needs at least three bases for the unique smallest bit, while a different bit works with two. The general SBO conjecture and the seven historical RR timeouts remain open here.

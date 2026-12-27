@@ -1,0 +1,13 @@
+q 1 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 2 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 3 faces 0 tests 0 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 4 faces 52423 tests 292136 nodes 0 single 0 pair 0 alt 0 altPair 0 fail 0
+q 5 faces 99538 tests 871390 nodes 112114 single 14274 pair 23618 alt 340 altPair 0 fail 0
+q 6 faces 102984 tests 1194672 nodes 635830 single 295674 pair 42253 alt 208 altPair 0 fail 0
+q 7 faces 68805 tests 958440 nodes 1823567 single 746225 pair 65492 alt 5168 altPair 2 fail 0
+q 8 faces 31308 tests 500768 nodes 3492897 single 999305 pair 87057 alt 5914 altPair 0 fail 0
+q 9 faces 9864 tests 177552 nodes 5075392 single 801738 pair 112912 alt 24751 altPair 750 fail 0
+q 10 faces 2139 tests 42780 nodes 9517738 single 465267 pair 327546 alt 91514 altPair 0 fail 0
+q 11 faces 306 tests 6732 nodes 6808000 single 195646 pair 176359 alt 28002 altPair 0 fail 0
+q 12 faces 26 tests 624 nodes 2736987 single 54682 pair 44028 alt 782 altPair 0 fail 0
+q 13 faces 1 tests 26 nodes 407638 single 7055 pair 1959 alt 0 altPair 0 fail 0
