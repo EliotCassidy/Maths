@@ -290,3 +290,7 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 ## Three active rank-three port summands
 
 **Theorem T3 (COMPUTER-ASSISTED).** [Proof](subagents/trinet_REPORT.md) · [Verification](code/trinet/README.md). In a minimal failure with three arbitrary rank-three SBO summands in a matching graph, all three must be active and at least one must have multiple critical lines. A weighted inequality for one flat per summand works in arbitrary rank under a crossing-slack hypothesis. For three single critical lines a 27-row test checked by Z3 and cvc5 forces three extremal rows and a missing intermediate count. Strong exchanges then force incompatible class weights. This restricts a minimal failure because the residual point can change the critical lines. The multiple-line cases and the general SBO question remain open.
+
+## Four critical lines in three summands
+
+**Theorem T4 (COMPUTER-ASSISTED).** [Proof](subagents/double_REPORT.md) · [Verification](code/double/README.md). In a minimal three-summand failure with four critical lines the two single-line demands must sum to strictly less than two. The proof accounts for one further crossing line in the weighted inequality. Z3 and cvc5 checked the same 72-row system. Below the threshold a candidate count table remains unverified as a matching instance. More critical lines and general SBO pairs also remain open.
