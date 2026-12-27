@@ -1,6 +1,6 @@
 # Integer Carathéodory for rooted trees and common matroid bases
 
-Research report • Updated 26 December 2026
+Research report • Updated 27 December 2026
 
 **Rooted arborescences admit an affirmative proof.** The unrestricted two-matroid assertion fails on six elements. The question actually posed for two strongly base orderable matroids remains unresolved in this investigation. The arguments here are research drafts. They have been checked internally and have not undergone outside peer review. No priority claim is made.
 
@@ -16,6 +16,7 @@ Research report • Updated 26 December 2026
 | Binary IDP polytopes with affine circuits of size at most six | Yes in every degree | [Proof draft](higher/short_circuits.md) and [verification script](higher/short_circuits.py) |
 | Direct sum or 2-sum of two simple rank-three SBO matroids with arbitrary line sizes against a capacity-one partition | All degrees, every partition of matching rank, including all crossing patterns for two copies of AG(2,3) | [Computer-assisted proof](sbo-icp-session/subagents/long_REPORT.md) and [checks](sbo-icp-session/code/long/README.md) |
 | More rank-three SBO summands against capacity-one partitions | Iterative elimination of summands meeting at most four current blocks, even with arbitrary parallel classes, down to a covered remainder | [Reduction and example](sbo-icp-session/subagents/four_REPORT.md) |
+| Direct sums of SBO matroids of rank or corank at most three against a gammoid | All degrees under a recursive rank test. Includes three affine planes sharing five partition blocks | [Hall cut proof](sbo-icp-session/subagents/onechoice_REPORT.md) and [checks](sbo-icp-session/code/onechoice/README.md) |
 | Sparse paving pairs, common bases | Yes in every degree for arbitrary rank and corank | [Finite certificates](matroids/README.md) and [proof by induction](matroids/extension.md) |
 
 The [SBO research notes](sbo-icp-session/README.md) include all-degree reductions and exact checks. The new two-summand theorem resolves the three MS-AG timeouts, bringing the onesided list to 225 of 232 covered pairs. Seven RR cases remain undecided. A [three-block example](sbo-icp-session/subagents/oct_REPORT.md) shows that matching independent local supports can fail even when a saturated simplex exists globally.

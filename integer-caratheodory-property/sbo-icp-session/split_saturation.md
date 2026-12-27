@@ -873,3 +873,9 @@ So the certificate method can reach N = 9 at most. A proof for all N must use mo
 ## Rank-three summands meeting four blocks (four_REPORT.md)
 
 **PROVED.** A rank-three SBO summand meeting four blocks skips exactly one. Represent the skipped block by a required matching vertex on that side and merge the outside portions on the other. The skip probabilities agree by the block equations. The remaining summands need no new elements. Arbitrary parallel copies are allowed in the removed summand. This can be iterated with the previous cut rules. [Proof](subagents/four_REPORT.md) · [Exact check](code/four/README.md). The example has cuts with 4, 7 and 7 crossing blocks and 1,349 common bases. A summand meeting five blocks would skip two, so this reduction by itself does not cover it.
+
+## Cutting a gammoid by rank (onechoice_REPORT.md)
+
+**Theorem H1 (proved).** For M a direct sum of SBO matroids of rank or corank at most three against a gammoid G of equal rank, recursively split the summands. At each split one child C must have r_G(C) ≤ r_M(C)+1 or the analogous inequality on E−C. Gammoid leaves are allowed too. Hall deficiency gives a matching cut with zero or one incoming edge. Label that edge by its endpoint and discard labels without opposite witnesses. This ensures unrestricted full matchings on either child extend to the parent, so later cuts can use the original rank bounds. The single-leaf proof uses the hand argument through six ports.
+
+For a partition this allows any number of rank-three summands with two internal blocks and one arbitrary rank-three summand. In the 27-point example all three cuts have five crossing blocks. The partition and transversal examples give 1,190 and 13,848 common bases respectively. [Proof and limitations](subagents/onechoice_REPORT.md) · [Checks](code/onechoice/README.md).

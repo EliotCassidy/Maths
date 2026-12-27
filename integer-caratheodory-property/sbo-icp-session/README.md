@@ -266,3 +266,7 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 ## Removing a summand meeting four blocks
 
 **PROVED.** A rank-three SBO summand meeting four current blocks can be removed, merging the surviving portions of those blocks. Parallel classes may span several blocks. [Proof and example](subagents/four_REPORT.md) · [Check](code/four/README.md). This gives an iterative rule for more than two summands. In the 27-point example all three cuts have at least four crossing blocks. The general question remains open.
+
+## A rank test for a gammoid partner
+
+**PROVED.** [Theorem H1](subagents/onechoice_REPORT.md) gives WUC for direct sums of arbitrarily many SBO matroids of rank or corank at most three against a gammoid when a recursive rank test holds. At each split one child must have gammoid rank exceeding its prescribed rank by at most one, or its complement must satisfy that bound. The proof uses a Hall cut in the matching graph. For a partition, rank-three summands with two internal blocks can be split off even if they touch many shared blocks. [Exact checks](code/onechoice/README.md) include three affine planes sharing five blocks and a nonpartition transversal. Unrestricted cuts remain open.
