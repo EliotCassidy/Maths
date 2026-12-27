@@ -26,3 +26,7 @@ with open(sys.argv[1], 'w') as f:
 PY
 timeout 90 "$work/sbo" < "$work/input"
 ```
+
+## Five labels
+
+[Theorem J5](../../subagents/fivelabel_REPORT.md) uses the same rank checks and a separate example. Run `timeout 45 python3 -B five.py`. This includes the six-point obstruction, all 32 private contractions per side, the two 1,080-base attachments, their 717 common bases and the two decompositions at degree three. To repeat the C++ check above use `from five import M5, N5` and loop over `[(13,M5), (13,N5)]`. The two lines should each give 582,660 pairs and zero failures.
