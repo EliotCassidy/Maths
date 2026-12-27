@@ -277,8 +277,12 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 
 ## Two connected non-gammoid partners
 
-**PROVED.** [Theorem H2](subagents/opposite_REPORT.md) applies H1 to two different 2-sums, each joining an SBO matroid of rank or corank at most three to a gammoid. A rank and overlap bound controls the number of ports used in unrestricted matchings. The [17-element example](code/opposite/README.md) has two connected non-gammoids with no common product separation. All 3,649 common bases were recovered exactly. The general case remains open.
+**PROVED.** [Theorem H2](subagents/opposite_REPORT.md) applies H1 to two different 2-sums, each joining an SBO matroid of rank or corank at most three to a gammoid. A rank and overlap bound controls the number of ports used in unrestricted matchings. The [17-element example](code/opposite/README.md) has two connected non-gammoids with no common product separation. All 3,649 common bases were recovered exactly. See TF below for the unrestricted attachment result.
 
 ## Two rank-three port summands in an arbitrary matching graph
 
 **Theorem TN (COMPUTER-ASSISTED).** [Proof](subagents/twonet_REPORT.md) · [Verification](code/twonet/README.md). Two rank-three SBO summands have WUC against any gammoid of matching rank. Short integral slack representations and alternating paths bound the possible line counts. A removal can use three matchings. All 15 systems passed Z3 and cvc5 on one encoding. H1 can now stop at pairs of rank-three summands. For three, one passing cut suffices. Refining a partition at the target also covers arbitrary capacities if at most three blocks cross a summand, including a three-plane example with 40,824 common bases. In a minimal failure with three rank-three port summands all three must have critical lines. Unrestricted triples and general SBO pairs remain open.
+
+## Two cores on either side of the graph
+
+**Theorem TF (COMPUTER-ASSISTED).** [Proof](subagents/facing_REPORT.md) · [Verification](code/facing/README.md). Two SBO port summands of rank or corank at most three, in any orientation, suffice for WUC with arbitrary additional gammoid summands. This extends the two-summand stopping rule of H1 to mixed pairs and removes the numerical assumptions of H2. Opposite orientations use the same count systems as TN, with D6 for a seven-path case. The independent D6 checker accepted all 3,913 classes again. An 18-element example has two connected non-gammoids, no common product separation and 5,136 common bases. Its unrestricted counts range from one to five. Three arbitrary cores and the general SBO question remain open.
