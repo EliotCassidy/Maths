@@ -302,3 +302,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **EXACT example and PROVED extension.** A connected non-gammoid SBO pair of rank six, corank eight and dimension 13 has no common product separation. Independent local representations cannot agree on state weights even at an explicit interior point of degree 903. The global simplex there is saturated. The phenomenon extends on faces to unbounded ranks and coranks. General SBO pairs and the seven historical RR timeouts remain open here.
 
 **PROVED, [Theorem J5](subagents/fivelabel_REPORT.md).** For SBO partners the remainder T can have three elements. Two distinct effective pairings of four active labels on the same side would force an M(K₄) minor. Minimizing the sum of the effective pairing weights gives a vertex permitting integral recovery. The proof needs only exclusion of this minor in both partners. A [13-element example](code/histogram/five.py) shows exactly why arbitrary vertex selection fails. Four remaining elements and the general conjecture remain open here.
+
+## State weights on split-rigid pairs
+
+**PROVED, [Theorem JF](subagents/marked_REPORT.md).** Mark three or four elements. If the total changes by at most one on every edge, the nonempty conditional families form matroid bases for all bit patterns, and the rank tests hold, there is a WUC in arbitrary rank. The proof uses the common bases themselves and requires no interchangeable sets.
+
+**EXACT.** [Six examples](code/marked/README.md) pass, including a rank-six pair of dimension twelve. Both partners in each are connected split-rigid non-gammoid SBO matroids without any nontrivial product separation. For a seventh pair every fixed list of simultaneously roundable integer affine labels leaving a matroid at every state has at least nine entries. The general conjecture and the seven historical RR timeouts remain open here.
