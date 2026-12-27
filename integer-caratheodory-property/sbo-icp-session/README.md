@@ -318,3 +318,11 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED with finite exact checks, [JP+ and JL](subagents/prefix_REPORT.md).** For each d ≥ 3 there are connected non-gammoid SBO pairs of rank 4d−1 with no common product separation and an open set of interior targets where every coordinate and every complement needs at least d distinct bases in any representation. Thus increasing JA's two-base allowance to any fixed number cannot suffice. A matching lift proves WUC for the entire family. Split rigidity is not asserted. The general SBO conjecture remains open.
 
 **EXACT.** [Two programs](code/prefix/README.md) check the 25-element example at degree 736. Every state weighs at least 240 and any base weighs at most 118. A full-dimensional saturated simplex contains the target.
+
+## Local matching lifts for two trees of 2-sums
+
+**PROVED, [JR](subagents/routing_REPORT.md).** Under a balance and directed path test the two trees can use one matching proof per block. The cuts of the second tree recover how much of each route traverses an edge of the first. This gives a reduction for WUC and for affine ICP at any fixed degree.
+
+**COMPUTER-ASSISTED, JR+.** [Two exact cover checks](code/routing/README.md) give WUC for all even t ≥ 4 in a family of rank 4t and dimension 9t−1. Both partners are connected split-rigid non-gammoid SBO with different 2-sum separations and no shared product cut. At t = 4 there are 68,906,250 common bases.
+
+**PROVED with EXACT inputs, JX.** A single matching lift by edge coordinates and complements needs at least t+1 non-gammoid summands if each has rank or corank at most five. For G one such summand plus any gammoids cannot suffice. Other lifts and the general SBO question remain open.

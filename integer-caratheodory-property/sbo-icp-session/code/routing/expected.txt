@@ -1,0 +1,13 @@
+seed common 90 missing 36 largest 36 edges there 53 colour sizes 18 18
+minor 2 505 long lines [49, 168, 193, 265, 336] excess 5 limit 4
+minor 256 239 long lines [38, 67, 104, 140, 161] excess 5 limit 4
+G common 1086 missing 630 largest 492 edges there 1021 colour sizes 242 250
+minor 162 4893 long lines [268, 521, 532, 4120, 4353] excess 5 limit 4
+minor 6400 1786 long lines [152, 224, 522, 1058, 1616] excess 6 limit 5
+low turn counts [90, 25, 25, 22]
+high turn counts [90, 25, 27, 25]
+transfer [] local sizes [90, 90, 90, 90]
+transfer [(2, 4)] local sizes [90, 25, 25, 25]
+transfer [(1, 4)] local sizes [22, 25, 25, 27]
+transfer [(1, 3)] local sizes [25, 25, 27, 90]
+four blocks, common 68906250
