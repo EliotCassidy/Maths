@@ -1,0 +1,16 @@
+n 9 bases 72 matroid 1 SBO 1 pairs 2556 bad 0
+n 16 bases 1280 matroid 1 SBO 1 pairs 818560 bad 0
+n 16 bases 256 matroid 1 SBO 1 pairs 32640 bad 0
+lines () bases 72 cuts []
+lines (7,) bases 177 cuts [1536]
+lines (56,) bases 177 cuts [1536]
+lines (7, 7) bases 426 cuts [1536, 6144, 7680]
+lines (7, 56) bases 429 cuts [1536, 6144]
+lines (56, 7) bases 429 cuts [1536, 6144]
+lines (56, 56) bases 426 cuts [1536, 6144, 7680]
+tree 3 T bases 1280 simplex 9 counts [3, 6, 4, 5, 5, 4, 6, 3, 6, 3, 5, 4, 4, 5, 3, 6]
+first bases 67584 common 15151 product face 648
+index 1, degree 736 minimum 240 w [253, 248, 243, 247, 243, 242, 241, 242, 241, 256, 481, 336, 401, 416, 321, 496, 241, 481, 256, 401, 336, 321, 416, 241, 496]
+valid row totals [118, 105, 105, 104, 104, 104, 104, 104, 104] off-face mass at most 8
+15151 common bases, unit determinant, degree 736, bounds [8, 118, 105, 105, 104, 104, 104, 104, 104, 104]
+target [253, 248, 243, 247, 243, 242, 241, 242, 241, 256, 481, 336, 401, 416, 321, 496, 241, 481, 256, 401, 336, 321, 416, 241, 496]

@@ -312,3 +312,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 ## Pair G and adaptive coordinates
 
 **COMPUTER-ASSISTED, [Theorem JA](subagents/adaptive_REPORT.md).** Pair G has a WUC and affine ICP in every degree. At each step choose a coordinate or its complement, represent its whole positive state by at most two common bases, and recurse on the opposite coordinate face. The proof permits nonmatroid conditional families. [Exact verification](code/adaptive/README.md) passed for both label orders. A degree-54 example needs at least three bases for the unique smallest bit, while a different bit works with two. The general SBO conjecture and the seven historical RR timeouts remain open here.
+
+## The limit of adaptive coordinate choices
+
+**PROVED with finite exact checks, [JP+ and JL](subagents/prefix_REPORT.md).** For each d ≥ 3 there are connected non-gammoid SBO pairs of rank 4d−1 with no common product separation and an open set of interior targets where every coordinate and every complement needs at least d distinct bases in any representation. Thus increasing JA's two-base allowance to any fixed number cannot suffice. A matching lift proves WUC for the entire family. Split rigidity is not asserted. The general SBO conjecture remains open.
+
+**EXACT.** [Two programs](code/prefix/README.md) check the 25-element example at degree 736. Every state weighs at least 240 and any base weighs at most 118. A full-dimensional saturated simplex contains the target.
