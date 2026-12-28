@@ -1,0 +1,2 @@
+first-bit orientations 30 pairings 27 tests 26730 both imbalanced 7506
+allowed adjacent totals and branches 564

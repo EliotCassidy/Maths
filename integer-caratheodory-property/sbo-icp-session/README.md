@@ -378,3 +378,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, [JZ-A, JZ-B and JZ-R](subagents/polygon_REPORT.md).** Three exceptions work whenever two hubs share an edge. With separated hubs it suffices that the two omitted pairs away from a smallest hub each have end totals summing to the mass. Two linear feasibility tests or a numerical bound also cover unbalanced cases. A remaining failure of first-group recovery would require an edge with two displaced equations.
 
 **EXACT.** Both earlier JY examples pass the comparison tests at an alternative literal. On a new 65-element SBO pair all five vertices of a specified polygon fail and a boundary equation works. The [checks](code/polygon/README.md) include a direct saturated representation and 56,295 shared-edge splits. Unrestricted q = 3 and the general SBO conjecture remain open.
+
+## Changing the splitting event at three exceptional hubs
+
+**PROVED, [KA and KB](subagents/portsplit_REPORT.md).** KA uses an implication along a path or paired ends in an even graph with a smallest edge at an exceptional hub. KB splits on a two-end state. A cut through other capped hubs computes its attainable maximum and can recover the split mass. In particular three exceptions work if one exceptional hub has a retained cap at most both other omitted caps.
+
+**EXACT.** On a 45-element SBO pair the chosen state has local cap twelve and maximum four, attained at a cut through two other hubs. [Checks](code/portsplit/README.md) include a direct degree-32 certificate, 16,997 cut cases and 26,730 literal comparisons. In a separate abstract test an omitted row lowers the maximum from nine to four. Unrestricted q = 3 and the general SBO conjecture remain open.

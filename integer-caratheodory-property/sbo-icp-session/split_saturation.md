@@ -997,3 +997,9 @@ The example with five crossing blocks and separated copies in both planes has 87
 **PROVED reduction.** At a smallest literal, failure with three omissions requires an edge with equal-speed coordinates t and t−h for h > 0, intersecting both ideal intervals simultaneously. If the imbalance of B plus the positive part of its largest retained deficit minus its free-mass advantage over the anchor is at most the omitted cap at C, JZ-R rules this out. The unrestricted case remains open.
 
 **EXACT.** [Checks](code/polygon/README.md) include a degree-24 example with three fractional caps and a rank increase from 31 to 32 at the boundary, both earlier JY examples at a new literal, and 56,295 nonminimal shared-edge splits.
+
+## KA and KB — Literal implications and state cuts
+
+**PROVED.** [KA](subagents/portsplit_REPORT.md) makes a second omitted loss affine by passing a favourable bit along an ordinary path. Pairing ends in even graphs gives the JZ comparisons when an exceptional hub has a globally smallest varying literal and the adjusted counts are half the degrees. KB splits on a whole hub state and computes its maximum by a cut charging crossing ends and states of divided hubs. At equality the two residual sides can be coupled by the missing crossing selection or the opposite hub state on empty terms, and by an arbitrary prescribed table on singles. With three exceptions it suffices to have a retained cap at one exceptional hub no larger than either other omitted cap.
+
+**EXACT.** [Checks](code/portsplit/README.md) verify a rank-18 SBO example with eleven distinct terms and the cut formula in 16,997 small cases. An unavailable row can itself limit the cut, and a large split without a separating cut can still leave two coupled intervals. The general three-exception and SBO questions remain open.

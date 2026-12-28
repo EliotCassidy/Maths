@@ -1,0 +1,11 @@
+parallel columns 15 cuts 26479 minimal 38
+2 [('cases', 103), ('flexible', 4), ('needs hub', 2), ('strict', 4)]
+3 [('cases', 565), ('flexible', 33), ('needs hub', 21), ('strict', 33)]
+4 [('cases', 2409), ('flexible', 167), ('needs hub', 115), ('strict', 167)]
+5 [('cases', 8509), ('flexible', 639), ('needs hub', 471), ('strict', 639)]
+bypass columns 11 cuts 1734 minimal 19
+2 [('cases', 47), ('flexible', 1), ('needs hub', 1), ('strict', 1)]
+3 [('cases', 177), ('flexible', 6), ('needs hub', 6), ('strict', 6)]
+4 [('cases', 538), ('flexible', 25), ('needs hub', 25), ('strict', 25)]
+5 [('cases', 1401), ('flexible', 78), ('needs hub', 78), ('strict', 78)]
+6 [('cases', 3248), ('flexible', 207), ('needs hub', 207), ('strict', 207)]
