@@ -167,9 +167,9 @@ For the 177 types not known to be in ⟨𝒦⟩ this gives WUC with every member
 
 ## 7. Several weak nodes
 
-We have no proof when two or more nodes are weak. The bases good for one node may all be bad for another.
+We have no proof when two or more nodes are weak. The bases good for one node may all be bad for another. **UPDATE:** [several weak nodes](multiweak_REPORT.md) reduces the rank-three case to a statement about common bases, with exact examples showing how close the bound is.
 
-**SAMPLING.** We searched for a target at which every common base is bad for some node. For X₈ against relabelled copies of X₈, at least 15 of 41 common bases were good at the worst target found. For two and three copies of X₈ on one side against random partition matroids, the fraction of good common bases never fell below about 47 percent. So no obstruction was found, and nothing is proved.
+**SAMPLING.** We searched for a target at which every common base is bad for some node. For X₈ against relabelled copies of X₈, at least 15 of 41 common bases were good at the worst target found. For two and three copies of X₈ on one side against random partition matroids, the fraction of good common bases never fell below about 47 percent. So no obstruction was found, and nothing is proved. (These were random systems. The later report constructs systems in which no common base meets all chosen lines. No target with slacks as small as needed was found for any of them.)
 
 X₈ against X₈ on eight elements in every labelling is covered by KG. The case of sums of several copies in higher rank is open. With t weak nodes each has at most two windows, but the bounds of section 2 add up over the nodes and may exceed s. An exchange argument between common bases, or IDP for the pair, is the natural place for the SBO property to enter.
 

@@ -428,3 +428,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED up to a finite check on at most seven points, Theorem T3.** Every rank-three matroid without M(K₄) minor qualifies, on any number of elements. So every SBO matroid of rank three has WUC and affine ICP with every member of the class above, in particular with every gammoid.
 
 **COMPUTER-ASSISTED.** The rank-four exception qualifies too. So every SBO matroid on at most eight elements is settled against the whole class ([checks](code/coning/README.md#weak-nodes)). Pairs with several exceptional nodes and the general conjecture remain open.
+
+## Several exceptional nodes
+
+**PROVED, [reduction](subagents/multiweak_REPORT.md).** For any number of rank-three SBO nodes, WUC follows if at every interior target some common base on the side of the smallest coordinate meets every critical line. Such a base exists unless the common bases satisfy a certain linear certificate, which forces a large slack at some node, however many nodes there are. This is **conditional**: it needs Conjecture J, that the certificate is the only obstruction, and an extension to nodes with two critical lines.
+
+**PROVED, negative.** A simpler lemma with one forbidden line per node fails for two nodes, although random searches had found no exception. **EXACT:** with one, two and three nodes the critical ratio can be as small as 3, 5/2 and 7/3, against the needed 2 ([checks](code/multiweak/README.md)). **SAMPLING:** Conjecture J had no exception in about 20.9 million correlated test systems. Sums of three or more rank-three SBO matroids against a general gammoid, and the general conjecture, remain open.
