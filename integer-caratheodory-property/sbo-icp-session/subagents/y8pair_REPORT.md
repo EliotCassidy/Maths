@@ -104,7 +104,7 @@ This contradiction proves the theorem. For the last sentence use Lemma 2 of [con
 ## 4. Controls
 
 - **M(K₄) against opposite pairs** fails IDP. M(K₄) is not in 𝒦ˢ or 𝒯, and only three points lie off a line. So Lemma 9, which needs five, and Theorem 6 do not apply. It is not SBO either.
-- **C10P** has IDP but not ICP. By Theorems 10 and 11 its two matroids do not have presentations as described there. We have not looked for the step that fails.
+- **C10P** has IDP but not ICP. It is a polytope with ten vertices in five coordinates and not a pair of matroids: it has a facet with normal (1, 1, −2, −1, −2), which is impossible for the common base polytope of two matroids and for coordinate projections of its faces by the [facet lemma](alln_REPORT.md). So Theorems 10 and 11 do not apply. The proofs use the two matroids from the start, for the exchange paths and for the faces.
 - **Without exchange** (`NOEXCHANGE=1`) the search ends `OPEN` in cases A and C. So the argument uses SBO, not only the facets of Y₈.
 - Proofs with a missing case or a wrong leaf are rejected by `check.py`.
 
@@ -119,5 +119,5 @@ This contradiction proves the theorem. For the last sentence use Lemma 2 of [con
 
 1. **Two copies of Y₈.** Without the bases T_K the argument of case B gives 3s for the node of rank four, and 4s are needed. HEURISTIC searches never found a total below 5s. The method of case C should be tried with both nodes recorded in full.
 2. **Y₈ with two nodes of 𝒯, and four nodes of 𝒯.** The obstacle is the one stated after Theorem 10.
-3. **Other single nodes.** Case A uses only the facets of the node and SBO of the partner, and it needed one certificate per case. The same computation can be tried for SBO matroids of rank four on nine elements that are not known to be in 𝒦ˢ. This is the next step toward the general conjecture.
+3. **Other single nodes.** **UPDATE:** done for every SBO matroid on at most nine elements in [one arbitrary node](onenode_REPORT.md). Case A uses only the facets of the node and SBO of the partner, and it needed one certificate per case. The same computation can be tried for SBO matroids of rank four on nine elements that are not known to be in 𝒦ˢ. This is the next step toward the general conjecture.
 4. The general SBO conjecture.

@@ -180,7 +180,7 @@ The last column but one counts nodes for `lemma.cpp` and systems for `both.py`. 
 ## 6. Controls
 
 - **M(K₄) against opposite pairs** fails IDP. Here ρ = 1. The four common bases each miss one of the four lines. M(K₄) is not a weak node: two of its lines leave only one point outside, so the count of two free points per node fails. It is excluded from Theorems 6 and 7 twice. Only three points lie off a line, so (∗) fails, and it is not SBO, so the exchange paths need not exist when it is one of the other nodes.
-- **C10P** has IDP but not ICP. It is not a pair of matroids built from rank-three nodes in any way known to us, and nothing here applies to it. If a presentation with weak nodes and nodes of 𝒦 existed on both sides, Proposition 1 would show that good bases are missing at some target. By Theorem 7 no presentation with SBO nodes as described there exists for C10P. We have not looked for the step that fails in a given presentation.
+- **C10P** has IDP but not ICP. It is a polytope with ten vertices in five coordinates and not a pair of matroids: it has a facet with normal (1, 1, −2, −1, −2), which is impossible for the common base polytope of two matroids and for coordinate projections of its faces by the [facet lemma](alln_REPORT.md). So nothing here applies to it.
 
 ## 7. What remains
 

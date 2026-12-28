@@ -179,7 +179,7 @@ For the other 177 types the search ended without a cover. For them the pairs in 
 ## 8. Where the controls are excluded
 
 - **M(K₄) against the opposite pairs** fails IDP. The partition matroid is a gammoid, so M(K₄) ∉ ⟨𝒦⟩ by Theorem C. In the proof the failure is at the criterion: take l a triangle and v a base disjoint from it, which is the star of the opposite vertex. Any two points of v are on a line meeting l, and the three meeting points are different. Leaving out one of them by the choice of s still joins all of v. **EXACT:** `rank3.py` rejects M(K₄), and both searches stop at the first such facet.
-- **C10P** has IDP but not ICP. So its two matroids are not both in ⟨𝒦⟩, nor both covered by members of it. We have not determined which of the two fails, nor where.
+- **C10P** has IDP but not ICP. It is a polytope with ten vertices in five coordinates and not a pair of matroids: it has a facet with normal (1, 1, −2, −1, −2), which is impossible for the common base polytope of two matroids and for coordinate projections of its faces by the [facet lemma](alln_REPORT.md). So Theorem C does not apply.
 
 ## 9. Failed attempts
 

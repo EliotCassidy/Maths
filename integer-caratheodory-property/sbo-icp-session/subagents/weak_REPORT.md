@@ -176,7 +176,7 @@ X₈ against X₈ on eight elements in every labelling is covered by KG. The cas
 ## 8. Controls
 
 - **M(K₄) against the opposite pairs** fails IDP. The partition matroid is a gammoid, so M(K₄) cannot be in ⟨𝒦;𝒲⟩ by Theorem W. The failure is located at the centre, see section 3. In Theorem SP it is in the band.
-- **C10P** has IDP but not ICP. So by Theorem W, if one of its matroids is in ⟨𝒦⟩, the other is not in ⟨𝒦;𝒲⟩. We have not determined which statement fails.
+- **C10P** has IDP but not ICP. It is a polytope with ten vertices in five coordinates and not a pair of matroids: it has a facet with normal (1, 1, −2, −1, −2), which is impossible for the common base polytope of two matroids and for coordinate projections of its faces by the [facet lemma](alln_REPORT.md). So Theorem W does not apply. Its proof uses the two matroids from the start, for the lift and for the faces.
 
 ## 9. Failed attempts and a correction
 
