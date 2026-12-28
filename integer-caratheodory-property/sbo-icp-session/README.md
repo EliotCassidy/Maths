@@ -402,3 +402,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, [KE](subagents/triple_REPORT.md).** A positive child cut threshold works if both remaining omitted caps have enough room. A separate cap test handles arbitrary wiring and imbalances. Weighted minimization also gives simultaneous equations for some unbalanced triples with no joint zero.
 
 **EXACT.** [Certificates](code/triple/README.md) cover three q = 4 targets on 60 and 70 elements and sweeps of 85,617 four-omission cases. A separate abstract split has no feasible edge and defeats both JY orders. Seven orientations provide a saturated alternative. Unrestricted q = 4 and the general SBO conjecture remain open.
+
+## Nine elements without product separations
+
+**COMPUTER-ASSISTED, [KF](subagents/nine_REPORT.md).** Of 52,092 3-connected rank-four SBO types on nine elements, 2,714 are split-rigid and have no nontrivial product separation. For pairs from this class WUC and affine ICP hold if both partners have at most 91 bases or if they share at most 55 bases. The dual rank-five statement follows. The [exact sweep](code/nine/README.md) covers 6,827,857 representatives, including every relative labelling for three certified non-gammoid types against one another.
+
+**PROVED with EXACT instance, KF-P.** A pair with 67 common bases has an open set where no vertex can be removed to the boundary with an integral affine recovery equation. At degree 24, two vertices together give determinant −1 and a saturated eight-base representation exists. The general conjecture and the larger nine-element cases remain open.

@@ -1,6 +1,6 @@
 # Integer Carathéodory for rooted trees and common matroid bases
 
-Research report • Updated 27 December 2026
+Research report • Updated 28 December 2026
 
 **Rooted arborescences admit an affirmative proof.** The unrestricted two-matroid assertion fails on six elements. The question actually posed for two strongly base orderable matroids remains unresolved in this investigation. The arguments here are research drafts. They have been checked internally and have not undergone outside peer review. No priority claim is made.
 
@@ -10,6 +10,7 @@ Research report • Updated 27 December 2026
 | Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
 | Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |
 | Strongly base orderable pairs, common bases | Through degree eleven in every rank. All degrees on faces of dimension at most six or ground sets of size at most eight. General case unresolved here | [Degree bound](higher/README.md), [dimension six, all degrees](sbo-icp-session/subagents/alln_REPORT.md), [all degrees through dimension five](higher/dimension_five.md) and [seven-element proof](matroids/seven_elements.md) |
+| Nine elements, rank four or five, both SBO, 3-connected and split-rigid, neither with a nontrivial product separation | WUC and affine ICP if each has at most 91 bases or they share at most 55. Exact sweep of 6,827,857 representatives. A single-base step can fail on an open set even with two non-gammoid partners | [Computer-assisted KF and obstruction KF-P](sbo-icp-session/subagents/nine_REPORT.md) and [verification](sbo-icp-session/code/nine/README.md) |
 | Strongly base orderable pairs on at most eight elements | All degrees, every rank. Computer-assisted draft, checked internally | [Eight-element proof](matroids/eight_elements.md) |
 | Two strongly base orderable matroids of rank at most three, or both of corank at most three | All degrees, with arbitrary parallel classes. Computer-assisted draft, checked internally | [Rank-three proof](matroids/rank_three.md), which uses the [simple case](matroids/simple_rank_three.md) |
 | One gammoid and one strongly base orderable matroid | All degrees for rank or corank at most three, and extensions by 2-sums with gammoids | [Matching proof](matroids/rank_three_network.md) and [reductions](matroids/two_networks.md) |
