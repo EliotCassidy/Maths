@@ -1,0 +1,2 @@
+nodes 3 through 5 orientations 10 [('calls', 108516), ('exceptions', 79398), ('needs rows', 29394), ('targets', 29108)]
+nodes 5 through 3 orientations 24 [('calls', 142994), ('exceptions', 108810), ('targets', 34160)]

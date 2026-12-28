@@ -1,0 +1,12 @@
+normal
+tag sizes 90 9 25 27 25 26 facets 90
+slopes [((0, 0, 0), 33), ((0, 1, 1), 14), ((1, 0, 1), 20), ((1, 1, 0), 17)]
+rows 14 columns 202 facets 90 simplices 1193551 nonunit 24486 max 3 search 25037 depth 4 covered 1
+reverse
+tag sizes 90 9 25 27 25 26 facets 90
+slopes [((0, 0, 0), 33), ((0, 1, 1), 14), ((1, 0, 1), 20), ((1, 1, 0), 17)]
+rows 14 columns 202 facets 90 simplices 1198315 nonunit 19722 max 3 search 20149 depth 1 covered 1
+graphic
+rows 4 columns 4 facets 4 simplices 1 nonunit 1 max 2 search 341 depth 4 covered 0
+ten
+rows 6 columns 10 facets 27 simplices 17 nonunit 5 max 3 search 18369 depth 5 covered 0
