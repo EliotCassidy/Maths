@@ -1,0 +1,5 @@
+cube parity controls 2, odd patterns 2, even switch vectors 81
+P7 ordered line and trace pairs 66
+planar mesh 1269793
+padded ranks and cuts 4096
+R14 all blocked, common bases [51, 49, 43, 45, 46, 47, 51, 51]

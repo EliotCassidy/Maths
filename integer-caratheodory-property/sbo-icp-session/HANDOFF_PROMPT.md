@@ -14,7 +14,7 @@ Work toward the general SBO conjecture. The present priority is **Conjecture N**
 
 ## 2. Where everything lives
 
-Use [EliotCassidy/Maths](https://github.com/EliotCassidy/Maths) on `main`. The last verified research checkpoint for this prompt is [129d17d](https://github.com/EliotCassidy/Maths/commit/129d17d2ca3627cf2508fd3efa197c455bded911). Check the current HEAD and any newer work before starting. Never reset a newer checkout to that commit.
+Use [EliotCassidy/Maths](https://github.com/EliotCassidy/Maths) on `main`. The starting point for the single-node work is [129d17d](https://github.com/EliotCassidy/Maths/commit/129d17d2ca3627cf2508fd3efa197c455bded911). Check the current HEAD and any newer work before starting. Never reset a newer checkout to that commit.
 
 On the original workspace the Git root is the nested `Maths/` directory, **one level below the workspace**. Read any applicable `AGENTS.md` and confirm the Git root with `timeout 5 git rev-parse --show-toplevel` from inside the checkout. All paths below use Git root unless prefixed with P or S.
 
@@ -68,7 +68,9 @@ For two such types write a,b for the individual base counts and c for the number
 
 ## 6. Next work
 
-Start by checking the scope of "one node". A matroid on a whole ground set may itself be a direct sum. Check the encoding with one copy of the first matroid and a dual copy of the second, paired against a rank-one block for each element. Examine what happens on faces before attempting to induct on node size. Keep WUC separate from the stronger demand for a single removable base. Check the KF-P point and the controls in `code/convt/instances/r14.json` before proposing a universal one-base rule.
+Read [Theorems 15 and 16](subagents/nodecube_REPORT.md) and [the replay](code/nodecube/README.md) first. Unrestricted Conjecture N is equivalent to WUC for all SBO pairs, even for one highly connected node against pairs. One SBO sparse paving node of arbitrary size is now covered among gammoid-covered nodes, P7 and P7*. The proof omits the exceptional constraint to obtain a matroid of traces. It then uses a forbidden three-cube and a planar two-vertex step.
+
+Look for a replacement for the sparse paving restriction on adjacent nonbases, or a way to verify or weaken the simultaneous cell condition of Proposition 17. Test the actual paired reduction, including faces that split into multiple difficult nodes. Keep WUC separate from the stronger demand for a single removable base. Check KF-P and the controls in `code/convt/instances/r14.json` before proposing a universal one-base rule.
 
 ## 7. Verification and publishing requirements
 
