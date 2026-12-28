@@ -1,0 +1,2 @@
+nodes 5 hubs 5 degree 3 orientations 24 [('cases', 40500), ('splits', 40872)]
+nodes 4 hubs 4 degree 4 orientations 18 [('cases', 45117), ('simultaneous rows 1', 152), ('simultaneous rows 2', 16), ('splits', 47088)]

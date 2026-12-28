@@ -1,0 +1,5 @@
+augmented support [(26213, 1), (39317, 1), (43685, 26), (210266, 6), (349018, 6), (415034, 6), (480597, 14)]
+H (6, 18, 0, 12) G (27, 15, 27, 15) retained losses (12, 0) G free mass 15
+H (6, 18, 12, 0) G (27, 15, 15, 27) retained losses (0, 12) G free mass 15
+H (18, 6, 0, 12) G (15, 27, 27, 15) retained losses (0, 12) G free mass 15
+H (18, 6, 12, 0) G (15, 27, 15, 27) retained losses (12, 0) G free mass 15

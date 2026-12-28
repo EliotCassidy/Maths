@@ -396,3 +396,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, [KD and KD-I](subagents/threshold_REPORT.md).** Three omitted types at distinct hubs now work without any retained-cap comparison. At a balanced pair one can constrain the overlap of two bits inside a child. If this fails, follow the parent edge until a retained demand meets a cut in that child. The cut is locally constant on approach and the demand decreases at unit speed, giving integral recovery. Under the JT tests this proves affine ICP at all q ≤ 3 targets and reduces the nullity bound to max(0,q−3).
 
 **EXACT.** [Replay files](code/threshold/README.md) include a degree-42 target on a 53-element SBO pair with sixteen distinct common bases, a repair of the fixed JY §7 split and 16,933 local threshold crossings. Unrestricted q ≥ 4, unrestricted two-return networks and the general SBO conjecture remain open.
+
+## Four exceptional hubs and three simultaneous intervals
+
+**PROVED, [KE](subagents/triple_REPORT.md).** A positive child cut threshold works if both remaining omitted caps have enough room. A separate cap test handles arbitrary wiring and imbalances. Weighted minimization also gives simultaneous equations for some unbalanced triples with no joint zero.
+
+**EXACT.** [Certificates](code/triple/README.md) cover three q = 4 targets on 60 and 70 elements and sweeps of 85,617 four-omission cases. A separate abstract split has no feasible edge and defeats both JY orders. Seven orientations provide a saturated alternative. Unrestricted q = 4 and the general SBO conjecture remain open.
