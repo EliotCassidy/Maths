@@ -414,3 +414,11 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, every rank, [gcnine](subagents/gcnine_REPORT.md).** Matroids whose base polytope is a union of gammoid base polytopes on some of their bases are closed under minors, duals, direct sums, truncation, bipartite induction, 2-sums and relaxation of stressed hyperplanes. Series-parallel networks suffice as cells. The seven-point matroid P7 is SBO and not covered in this way, so no matroid with a P7 or P7* minor is.
 
 **COMPUTER-ASSISTED, KG.** With ten further nodes on seven or eight elements, 1,404 of the 2,714 rigid rank-four types on nine elements are covered. All pairs of the resulting 91 cell types were [verified](code/gcnine/README.md) in every relative labelling. So any two of the 1,404 types have WUC and affine ICP in every degree, without the base-count restrictions of KF. The 1,310 other types are open outside the ranges of KF, and so is the general conjecture.
+
+## Coning over cells: non-gammoid nodes in every rank
+
+**PROVED, Theorem C, [coning](subagents/coning_REPORT.md).** If every ray from every base of a matroid N reaches a smaller cell through a wall at lattice height one, N can be used as a node. Any two matroids built from such nodes and gammoids by direct sums, 2-sums, duals, minors, bipartite induction and contraction have WUC and affine ICP in every degree, in every rank and relative labelling. The condition concerns one matroid at a time.
+
+**PROVED, P7.** P7 satisfies it, by a hand argument with two cases. This settles P7 against every gammoid or gammoid-covered matroid, P7 against P7 in every labelling, and arbitrary sums and trees of 2-sums of copies of P7, P7* and gammoids. A line criterion gives further rank-three nodes of any size.
+
+**COMPUTER-ASSISTED.** All connected SBO matroids on at most seven elements and 599 of the 602 connected SBO types of rank three or four on eight elements are in the class, as are 1,227 of the 2,714 rigid nine-element types ([verification](code/coning/README.md)). Three eight-element types and the general conjecture remain open.
