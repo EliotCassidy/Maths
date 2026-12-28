@@ -1,0 +1,2 @@
+example corners [(0, 11), (0, 24), (9, 2), (13, 24), (22, 2), (22, 15)] joint pins (True, False) boundary [(6, 5, 'B')]
+[('boundary', 12246), ('corner', 297453), ('joint', 64042), ('sections', 373741)]

@@ -1,0 +1,17 @@
+flow 000000101000 tags 2 5 1 weight 12
+flow 001010000000 tags 2 1 3 weight 3
+flow 010101101001 tags 1 0 1 weight 12
+flow 011010010101 tags 1 1 0 weight 7
+flow 011010011010 tags 4 1 5 weight 2
+flow 101010101010 tags 0 1 1 weight 5
+flow 111010111111 tags 3 1 2 weight 3
+hub 0 diagonal totals (1, 7, 21, 2, 44, 42, 1, 0, 0) terminal totals (36, 10, 22, 20) caps 8 7 3/2
+hub 1 diagonal totals (13, 11, 11, 14, 44, 30, 1, 0, 0) terminal totals (20, 12, 32, 24) caps 12 11 3/2
+hub 2 diagonal totals (9, 3, 9, 10, 44, 34, 1, 0, 0) terminal totals (32, 10, 34, 12) caps 10 3 15/2
+target 1 7 21 2 44 42 1 0 0 36 34 22 24 10 20 13 11 11 14 44 30 1 0 0 20 32 32 20 12 24 9 3 9 10 44 34 1 0 0 32 34 34 32 10 12
+saturated support with weights [(8298130071581, 1), (8298130071606, 4), (8298515187252, 12), (8298683080240, 1), (8298683899440, 10), (8298684030512, 1), (15447103129140, 2), (15481462867512, 1), (19297541306418, 2), (19301837322322, 1), (20917817717300, 2), (26419670818352, 7)]
+totals (8, 24, 20, 12, 20, 12, 32, 12, 34, 10, 10, 22) first (8, 3, 8, 0, 8, 0, 8, 3, 8, 3, 8, 3)
+first terminals (0, 8, 3, 5) losses [5, 3, 0]
+first terminals (8, 0, 8, 0) losses [0, 0, 0]
+first terminals (8, 0, 5, 3) losses [0, 3, 0]
+split ranks 11 12
