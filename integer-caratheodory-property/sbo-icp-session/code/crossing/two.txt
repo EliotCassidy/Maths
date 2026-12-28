@@ -1,0 +1,5 @@
+crossing endpoints (6, 0, 2, 4, 0, 6) (6, 0, 2, 4, 6, 0) split (6, 0, 2, 4, 2, 4)
+support [((0, 1, 0, 1, 0, 1), 1), ((0, 1, 0, 1, 1, 0), 1), ((0, 1, 1, 0, 0, 1), 1), ((0, 1, 1, 0, 1, 0), 3), ((1, 0, 0, 1, 0, 1), 4), ((1, 0, 1, 0, 1, 0), 2)]
+nodes 4 hubs 2 degree 12 orientations 8 [('crossings', 1), ('splits', 5)]
+nodes 3 hubs 3 degree 4 orientations 10 [('cases', 11880), ('crossings', 12), ('splits', 12214)]
+nodes 5 hubs 5 degree 3 orientations 24 [('cases', 150660), ('splits', 151332)]

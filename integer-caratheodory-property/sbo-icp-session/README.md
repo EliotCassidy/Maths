@@ -354,3 +354,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **COMPUTER-ASSISTED, JU+.** A different gate assignment on the rank-four seeds passes all three unit tests. For every h ≥ 1 two return arcs suffice in a family of rank 44h and dimension 99h−1 where either of two shared blocks can be visited twice while bypassing the other. Both partners are connected split-rigid non-gammoid SBO without individual nontrivial product cuts. [Exact verification](code/junction/README.md) covers the 202 tagged columns in two orders and checks 38 transfer patterns at h = 1. Several nonunit hubs with arbitrary wiring, general two-return networks and the SBO conjecture remain open.
 
 **PROVED, JU-I.** At integral targets allow the original JT test at every hub. Affine ICP follows if at most one hub has a nonintegral cap and another cap below the free mass. In particular doubling an integral target suffices for these tests with the original JT gates. This gives no descent back to the original target in general.
+
+## Two exceptional hubs with arbitrary wiring
+
+**PROVED, [JV and JV-I](subagents/crossing_REPORT.md).** Allow one nonunit type at each of two distinct hubs. Drop both types in the split problem. Either a vertex satisfies both missing bounds or an edge crosses both limits of the second bound. At an interior point every term of the smaller group can be required to select one end in a specified pair. This recovers the split without either missing row. Under the original JT local tests everywhere, affine ICP holds at integer targets with q ≤ 2 in the notation of JU-I. The general bound on the dimension of dependencies improves to max(0,q−2).
+
+**EXACT.** [Tests](code/crossing/README.md) include a degree-twelve example requiring the interior step for the chosen split and 162,540 cases on two small graphs. The method does not yet handle arbitrarily many exceptional hubs. The general SBO question remains open.
