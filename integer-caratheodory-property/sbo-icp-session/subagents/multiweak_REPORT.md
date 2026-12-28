@@ -12,7 +12,8 @@
 - **PROVED, Proposition 4 (negative).** The simpler lemma with one forbidden line per node is false, already for two nodes. Random searches over about 287,000 systems had found no exception.
 - **EXACT.** With one, two and three nodes there are systems with no good base where the largest slack divided by s can be made as small as 3, 5/2 and 7/3. The argument needs this ratio to be at least 2. So the margin shrinks with the number of nodes, and no bound above 7/3 can hold in general.
 - **CONJECTURE J.** If there is no good base, the certificate exists. **SAMPLING:** no exception in about 20.9 million systems without a good base, with one to four nodes.
-- **OPEN.** Three or more weak nodes. Two weak nodes with longer lines on different sides. Conjecture J. The general SBO conjecture.
+- **UPDATE.** [Y₈ and three weak nodes](y8pair_REPORT.md) settles three such nodes, and one of them together with Y₈.
+- **OPEN.** Four or more weak nodes. Two weak nodes with longer lines on different sides. Conjecture J. The general SBO conjecture.
 
 [Reproduction](../code/multiweak/README.md). These are internal checks. No external review is claimed.
 
@@ -183,8 +184,8 @@ The last column but one counts nodes for `lemma.cpp` and systems for `both.py`. 
 
 ## 7. What remains
 
-1. **Three or more weak nodes.** Theorem 6 gives a total of 4s, and k nodes need 2ks. The bound (ii) holds for every j ∈ J at once, but it was only used for one j. Combining these inequalities is the natural next step.
+1. **Four or more weak nodes.** Three are settled in [Theorem 10](y8pair_REPORT.md#2-three-nodes-of-rank-three), by using that all bases of a representation are bad. Theorem 6 gives a total of 4s, and k nodes need 2ks. The bound (ii) holds for every j ∈ J at once, but it was only used for one j. Combining these inequalities is the natural next step.
 2. Conjecture J. In matroid language: common bases of N₁ and N₂ that meet given lines form a problem of matroid parity type, and the certificate plays the role of the odd components.
 3. Nodes with longer lines, where (∗) can fail and two lines can be critical.
-4. Weak nodes of higher rank such as Y₈. Lemma 5 and the exchange paths hold in every rank. Steps 1 to 4 use that a set of three points with a point of l_j is a base unless collinear, and need a replacement.
+4. Weak nodes of higher rank. Y₈ alone and next to one node of 𝒯 is settled in [Theorem 11](y8pair_REPORT.md#3-y₈-and-one-node-of-rank-three). Two copies of Y₈ are open.
 5. The general conjecture. The exchange paths use SBO on both sides, but the argument still needs a presentation by nodes with known facets.

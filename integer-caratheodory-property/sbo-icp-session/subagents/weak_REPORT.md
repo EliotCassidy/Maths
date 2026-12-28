@@ -145,7 +145,7 @@ There are 16 functionals g. The two automorphisms and two isomorphisms to the du
 
 1 − y₀ and 1 − y₆, which are in the orbits of y₁ and y₄, were also proved directly. ∎
 
-This part rests on one program, whose certificates are checked in exact arithmetic inside the same run. **SAMPLING:** a separate numerical maximization, sharing no code, never found bad bases of total weight above 0.905 at a point outside the cells.
+This part rests on one program, whose certificates are checked in exact arithmetic inside the same run. **UPDATE:** for SBO partners a [second proof](y8pair_REPORT.md) uses exchange instead of cells and is checked by a separate program. **SAMPLING:** a separate numerical maximization, sharing no code, never found bad bases of total weight above 0.905 at a point outside the cells.
 
 Facets alone are not enough for Y₈, nor for P7. In both cases there are interior points where all bases of some combination are bad. Cells are needed there.
 
@@ -167,7 +167,7 @@ For the 177 types not known to be in ⟨𝒦⟩ this gives WUC with every member
 
 ## 7. Several weak nodes
 
-Theorem W has no version for two or more weak nodes. The bases good for one node may all be bad for another. **UPDATE:** [several weak nodes](multiweak_REPORT.md) proves it for two weak nodes of rank three whose long lines have three points, on either side. For more it reduces the rank-three case to a statement about common bases, with exact examples showing how close the bound is.
+Theorem W has no version for two or more weak nodes. The bases good for one node may all be bad for another. **UPDATE:** [several weak nodes](multiweak_REPORT.md) proves it for two weak nodes of rank three whose long lines have three points, on either side. [Three such nodes, and one next to Y₈](y8pair_REPORT.md), are settled too. For more it reduces the rank-three case to a statement about common bases, with exact examples showing how close the bound is.
 
 **SAMPLING.** We searched for a target at which every common base is bad for some node. For X₈ against relabelled copies of X₈, at least 15 of 41 common bases were good at the worst target found. For two and three copies of X₈ on one side against random partition matroids, the fraction of good common bases never fell below about 47 percent. So no obstruction was found, and nothing is proved. (These were random systems. The later report constructs systems in which no common base meets all chosen lines. No target with slacks as small as needed was found for any of them.)
 
