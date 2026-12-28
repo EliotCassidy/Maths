@@ -1,8 +1,6 @@
-# Agent prompt — settle the Gijswijt–Regts question after Theorem KF
+# Agent prompt — the Gijswijt–Regts question and Conjecture N
 
-You are taking over a research project in combinatorial optimization. Act as a research mathematician and programmer. **Keep going toward the general SBO conjecture. Try to remove Theorem KF’s base-count restrictions, starting with the remaining nine-element non-gammoid pairs. Keep the same exact-verification and GitHub publishing standards.**
-
-Use nine elements to discover a proof mechanism that could work in arbitrary rank. If a better route to the general result emerges, follow it. The JT / q = 4 branch is frozen at Theorem KE. Leave the hub, network and rank-three case analyses alone. Work directly with common bases, faces, exchanges and their lattices. Start doing research after the initial checks. Do not stop at a plan.
+Work toward the general SBO conjecture. The present priority is **Conjecture N**, extending [Theorem 12](subagents/onenode_REPORT.md) to an SBO node of arbitrary size. Keep the same exact-verification and GitHub publishing standards. Read the latest session index and commits before choosing the next step. The JT / q = 4 branch remains frozen at Theorem KE. Leave the hub, network and rank-three case analyses alone.
 
 ## 1. Final goal and success criteria
 
@@ -16,7 +14,7 @@ Use nine elements to discover a proof mechanism that could work in arbitrary ran
 
 ## 2. Where everything lives
 
-Use [EliotCassidy/Maths](https://github.com/EliotCassidy/Maths) on `main`. The last verified research checkpoint for this prompt is [a017536](https://github.com/EliotCassidy/Maths/commit/a01753603a1859bd54ac4382321f189a9feac8a3). Check the current HEAD and any newer work before starting. Never reset a newer checkout to that commit.
+Use [EliotCassidy/Maths](https://github.com/EliotCassidy/Maths) on `main`. The last verified research checkpoint for this prompt is [129d17d](https://github.com/EliotCassidy/Maths/commit/129d17d2ca3627cf2508fd3efa197c455bded911). Check the current HEAD and any newer work before starting. Never reset a newer checkout to that commit.
 
 On the original workspace the Git root is the nested `Maths/` directory, **one level below the workspace**. Read any applicable `AGENTS.md` and confirm the Git root with `timeout 5 git rev-parse --show-toplevel` from inside the checkout. All paths below use Git root unless prefixed with P or S.
 
@@ -25,6 +23,7 @@ On the original workspace the Git root is the nested `Maths/` directory, **one l
 
 **Read first**, in this order, relative to S.
 
+0. Start with `subagents/onenode_REPORT.md` and `code/onenode/README.md`. Read `subagents/coning_REPORT.md` §§2–3 on presentations, projection and induction, `weak_REPORT.md` §4, `multiweak_REPORT.md` §5 and `y8pair_REPORT.md` §1 in the same folder.
 1. [nine_REPORT.md](https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/sbo-icp-session/subagents/nine_REPORT.md) in `subagents/`, then `code/nine/README.md`, `run.py`, `cover.cpp` and `point.py` in that code directory.
 2. `subagents/onesided_REPORT.md` §§2–4, especially Theorem 7. Then `subagents/ngam_REPORT.md` §§1–3 for product separations.
 3. `subagents/alln_REPORT.md` §§1–3 for the dimension-six theorem, projection lemma, balanced splitting and four-base result.
@@ -60,53 +59,16 @@ For two such types write a,b for the individual base counts and c for the number
 
 **Other failed shortcuts.** The octahedron example rules out universal equality of state weights for two saturated simplices. V, the original Peel and T as stated were refuted. JF's pair G defeats a fixed small set of labels leaving matroid fibres, yet JA covers it. JP+ rules out a uniform bound on the number of representatives needed to exhaust one original coordinate state for arbitrary SBO pairs. Its construction has series pairs. It leaves unrestricted rank-slack recovery and the present 3-connected case open.
 
-## 5. Start with a concrete missing pair
+## 5. Beyond KF
 
-Run from the Git root in a shell with `timeout`. The first two commands below the directory change check the point and the stored totals. Only a fresh replay proves the orbit results.
+- [KG](subagents/gcnine_REPORT.md) covers every relative labelling of any two members of a list of 1,404 rigid types, including all twelve smallest. The old 7 × 12 priority pair is covered. Of 52,092 types, 36,830 have covers by gammoid base polytopes.
+- [Theorem C](subagents/coning_REPORT.md) permits arbitrarily many nodes with a recursive ray condition. Use the SBO version 𝒦ˢ of [Theorem 7](subagents/multiweak_REPORT.md). Its level zero consists of gammoids. Theorems 10 and 11 handle some combinations of weak nodes.
+- **COMPUTER-ASSISTED** [Theorem 12](subagents/onenode_REPORT.md) allows one arbitrary SBO node on at most nine elements, or an SBO sparse paving node of rank or corank four of any size, with all other nodes in 𝒦ˢ. It includes pairs of any nine-element SBO type with a gammoid-covered partner. Two of the 52,092 types have gammoid covers despite defeating the pairwise test. The 10- and 11-element samples have different verification statuses. Check §4 before citing them.
+- Nine-element pairs with both partners outside 𝒦ˢ and outside the previous ranges remain useful test cases. The 1,310 rigid types outside the KG list are not an exact list of open pairs.
 
-```sh
-set -e
-P=integer-caratheodory-property
-S="$P/sbo-icp-session"
-cd "$S/code/nine"
-timeout 20 python3 -B point.py
-timeout 10 python3 -B totals.py < results.txt
-```
+## 6. Next work
 
-Expect height counts 50, 8, 9, support 8 and index 1. Then run the **Census and point** block of `code/nine/README.md` in the same directory. It creates a scratch directory named by the shell variable `w`, including `$w/core` and `$w/sbo`. Keep that shell or record the paths. The 2,714-type file is generated. `small.txt` stores just twelve types. Sort by increasing number of ones, then lexicographically, with zero-based indices. Bit i labels element i. The 126 positions correspond to four-element masks in increasing integer order.
-
-**EXACT starting check.** Type 7 × type 12 in the identity labelling has 90 and 92 bases, 78 common bases and dimension eight. Both have a seven-point minor with five triples after contracting element 6 and restricting to {0,1,2,3,4,5,8}. These data are outside KF. This is a starting test, with no claim of an ICP failure. Verify it from the generated census.
-
-```sh
-PYTHONPATH=../peel2 timeout 30 python3 -B - "$w/core" "$w/sbo" <<'PY'
-from pathlib import Path
-import sys
-import nong
-from audit import bases, test
-from mlib import affdim
-L = sorted(Path(sys.argv[1]).read_text().split(), key=lambda s: (s.count('1'), s))
-assert len(L) == 2714 and L[:12] == Path('small.txt').read_text().split()
-A, B = (bases(L[i]) for i in (7, 12))
-assert test(sys.argv[2], [A, B]) == [0, 0]
-Q = sorted(set(A) & set(B))
-assert (len(A), len(B), len(Q), affdim(Q, 9)) == (90, 92, 78, 8)
-for M in (A, B):
-    witness = nong.test(9, M)
-    assert witness
-    print(witness)
-PY
-```
-
-**Critical implementation trap.** The old `run.py` selects 97 types, filters by a+b and expects 284 two-line records. Inside `cover.cpp`, the test `i1>=12 && countBits(A.bases&y)>55` skips exactly the new range for sorted pairs. For types 7 and 12 even the lower bound is 56, so a successful exit can mean **zero representatives tested**. Preserve KF as a regression fixture. In a new directory change both layers, assert positive expected counts on the new tests and audit symmetry and shard coverage. The input pair indices refer to the order in the file supplied to the executable.
-
-## 6. Research direction, in order of leverage
-
-1. **Get an exact baseline outside KF.** Cover all relative labellings of 7 × 12, then 12 × 12 and distinct certified types. Recheck the Theorem 7 conditions. Record which cases resist the cheap height test, which require target-dependent single removals and which require two or more bases. Save explicit rational hard points with complete input data. Distinguish tool timeouts from mathematical obstructions.
-2. **Look for a general invariant explaining the hard points.** In dimension eight the D6 result leaves the relative interior and seven-dimensional facets. Use the actual tight rank rows and coordinate bounds of both partners. For p in its minimal face seek a decomposition p = Σ λᵢvᵢ + (1−Σ λᵢ)y, with positive coefficients of total less than one and y on a proper subface. Form the integer matrix G of all defining slacks vanishing at y, evaluated on the removed vertices. Full column rank and gcd one of maximal minors give integral recovery by Smith normal form. A unit determinant submatrix suffices, but a failed search for one does not rule out gcd one. See Rule k* and Lemma K in `peel_REPORT.md`.
-3. **Try to prove a useful bound or reduction.** Test whether the KF-P congruences force a complementary second direction with primitive joint image. Allow rank rows from either side and arbitrary residual faces. A universal step using at most two vertices, if proved on all needed faces, would imply WUC. Unrestricted k* is already equivalent to WUC. If two fail, prove the exact scope of that failure, test three, and attempt a direct ICP decomposition. Seek a statement stable under passage to faces or prove how to handle the faces that leave the class.
-4. **Scale by proving why cases can be grouped.** Try reusable certificates for equivalent face and slack data, symmetry orbits, or partner-independent sufficient conditions that eliminate many pairs at once. Prove any pruning or equivalence used. Avoid a blind loop over all type pairs and 9! labellings. Use counterexample-directed searches on the survivors. The long-term goal is an argument that survives increases in rank or a genuine ICP counterexample. An unrestricted KF would be a major intermediate theorem, still short of all nine-element SBO pairs and of the general conjecture.
-
-Useful implementations under S/code include `nine/generate.cpp`, `nine/rigid.cpp`, `nine/audit.py`, `nine/cover.cpp`, `adaptive/cover.cpp` for integer feasibility and adaptive removal, `ngam/sbo.cpp` for exchange and strong orderings, `ngam/mlib.py` for ranks and lattice operations, `onesided/split.cpp` for cuts, and `peel2/peelp.cpp` and `peel2/allf.py` for earlier sufficient cover tests. Read their exact hypotheses. Do not treat an unsuccessful sufficient test as a decision against WUC. Pair files generally use `n k1 B1 ... k2 B1 ...` with integer base masks. The nine-element census uses the separate 126-character encoding above.
+Start by checking the scope of "one node". A matroid on a whole ground set may itself be a direct sum. Check the encoding with one copy of the first matroid and a dual copy of the second, paired against a rank-one block for each element. Examine what happens on faces before attempting to induct on node size. Keep WUC separate from the stronger demand for a single removable base. Check the KF-P point and the controls in `code/convt/instances/r14.json` before proposing a universal one-base rule.
 
 ## 7. Verification and publishing requirements
 
@@ -117,4 +79,4 @@ Useful implementations under S/code include `nine/generate.cpp`, `nine/rigid.cpp
 - At each verified research checkpoint write `S/subagents/<name>_REPORT.md` with a labelled summary first and full proofs after it. Put code, a short replay README and compact outputs in `S/code/<name>/`. Update **all four** of `S/README.md`, `S/split_saturation.md`, `P/README.md` and the Git-root `README.md`. State the exact new theorem and what remains open.
 - The owner authorizes publishing completed research checkpoints straight to `origin/main` on `EliotCassidy/Maths`. Verify the remote and branch first. Stage only relevant files, inspect the staged diff and run `timeout 10 git diff --cached --check`. Commit, run `timeout 60 git push origin main`, then compare `timeout 30 git ls-remote origin refs/heads/main` with `timeout 5 git rev-parse HEAD`. Check status. Never force-push or include unrelated changes. If blocked, report the exact blocker and provide a patch. Report the verified commit link to the owner.
 
-**Begin now.** Check the checkout and the KF-P example, tell the owner briefly which general mechanism you will test, and proceed with the first uncovered family. Keep the original question in view throughout.
+**Begin now.** Check the checkout and newest results, state the mechanism you will test, and start the research. Keep the original question in view throughout.
