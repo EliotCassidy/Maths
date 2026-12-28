@@ -408,3 +408,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **COMPUTER-ASSISTED, [KF](subagents/nine_REPORT.md).** Of 52,092 3-connected rank-four SBO types on nine elements, 2,714 are split-rigid and have no nontrivial product separation. For pairs from this class WUC and affine ICP hold if both partners have at most 91 bases or if they share at most 55 bases. The dual rank-five statement follows. The [exact sweep](code/nine/README.md) covers 6,827,857 representatives, including every relative labelling for three certified non-gammoid types against one another.
 
 **PROVED with EXACT instance, KF-P.** A pair with 67 common bases has an open set where no vertex can be removed to the boundary with an integral affine recovery equation. At degree 24, two vertices together give determinant −1 and a saturated eight-base representation exists. The general conjecture and the larger nine-element cases remain open.
+
+## Covering each partner by cells
+
+**PROVED, every rank, [gcnine](subagents/gcnine_REPORT.md).** Matroids whose base polytope is a union of gammoid base polytopes on some of their bases are closed under minors, duals, direct sums, truncation, bipartite induction, 2-sums and relaxation of stressed hyperplanes. Series-parallel networks suffice as cells. The seven-point matroid P7 is SBO and not covered in this way, so no matroid with a P7 or P7* minor is.
+
+**COMPUTER-ASSISTED, KG.** With ten further nodes on seven or eight elements, 1,404 of the 2,714 rigid rank-four types on nine elements are covered. All pairs of the resulting 91 cell types were [verified](code/gcnine/README.md) in every relative labelling. So any two of the 1,404 types have WUC and affine ICP in every degree, without the base-count restrictions of KF. The 1,310 other types are open outside the ranges of KF, and so is the general conjecture.
