@@ -983,3 +983,9 @@ The example with five crossing blocks and separated copies in both planes has 87
 **PROVED.** [JW](subagents/sequence_REPORT.md) uses the estimate m + S' ≤ z for a group of mass z, where m is the excess loss of a type and S' is the free mass in that group. A later cap at least z is redundant for this split and full in the first child. In the residual group it loses at most z unless it becomes full. Ordering the omitted types with each cap covering the sum of free masses through two places earlier therefore allows repeated JV splits. With r counted hubs satisfying this test after rounding, at most q−r dimensions of dependencies remain.
 
 **COMPUTER-ASSISTED.** The [JW+ example](code/crossing/README.md) has q = h and passes the ordering test for all h ≥ 3. A separate sufficient test permits several simultaneous equations at the first split. Whether it always works remains open even at three omitted types.
+
+## JY — Recovering equations in the residual group
+
+**PROVED.** [Theorem JY](subagents/residual_REPORT.md) can forbid both opposite states of an omitted type in the residual group when its pair sum equals the residual mass and each retained cap covers its excess loss plus both child free masses. Subtract the recovered residual pair sum from the original one. This can be combined with JW's first-group equations at other hubs. JY-P separately removes hubs having two edges to a common ordinary neighbour by choosing zero remainder on their type and maximizing one available type.
+
+**EXACT.** In the [three-hub SBO example](code/residual/README.md), at mass 28 the smallest literal has mass eight. The low-pair totals must each lie in [5/2,11/2], so no first equation applies there. Relaxed vertices can use only end values 0,1,7,8, ruling them out. Residual equations raise the active rank from 47 to 48. A mass-twelve split has full rank already. This leaves adaptive selection for arbitrary q = 3 unresolved.

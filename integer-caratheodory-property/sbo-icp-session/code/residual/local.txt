@@ -1,0 +1,2 @@
+parallel reductions through mass nine 14546
+boundary patterns [(6, 12, 0, 6), (6, 12, 6, 0), (12, 6, 0, 6), (12, 6, 6, 0)]
