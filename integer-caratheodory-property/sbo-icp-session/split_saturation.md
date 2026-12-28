@@ -977,3 +977,9 @@ The example with five crossing blocks and separated copies in both planes has 87
 **PROVED.** [JV](subagents/crossing_REPORT.md) takes a literal of minimum mass at the smaller of two exceptional hubs. In the relaxed split polytope one missing bound is affine and the other is an interval. A varying linear objective and simultaneous zero-cap feasibility give a suitable vertex or an edge spanning the interval. At the interior zero of the second pair imbalance, a cycle perturbation gives enough free mass in the residual group to forbid both opposite states in the first. The resulting equation restores full rank by the same forest recovery. Both descendants have at most one exception. For integer targets this improves the JU-I nullity bound to max(0,q−2).
 
 **EXACT.** The [degree-twelve example and sweeps](code/crossing/README.md) check saturation using only the permitted tight rows. Three exceptional hubs may leave two intervals to enforce simultaneously. General q and arbitrary SBO pairs remain open.
+
+## JW — Paying for earlier splits
+
+**PROVED.** [JW](subagents/sequence_REPORT.md) uses the estimate m + S' ≤ z for a group of mass z, where m is the excess loss of a type and S' is the free mass in that group. A later cap at least z is redundant for this split and full in the first child. In the residual group it loses at most z unless it becomes full. Ordering the omitted types with each cap covering the sum of free masses through two places earlier therefore allows repeated JV splits. With r counted hubs satisfying this test after rounding, at most q−r dimensions of dependencies remain.
+
+**COMPUTER-ASSISTED.** The [JW+ example](code/crossing/README.md) has q = h and passes the ordering test for all h ≥ 3. A separate sufficient test permits several simultaneous equations at the first split. Whether it always works remains open even at three omitted types.

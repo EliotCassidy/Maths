@@ -1,0 +1,12 @@
+tag None arcs 0
+tag 0 arcs 12
+tag 1 arcs 12
+tag 2 arcs 12
+tag 3 arcs 12
+tag 4 arcs 12
+tag 5 arcs 12
+h = q 3 mass 12 last free mass 5 last cap 9/2
+h = q 4 mass 20 last free mass 9 last cap 17/2
+h = q 8 mass 122 last free mass 60 last cap 119/2
+h = q 16 mass 5636 last free mass 2817 last cap 5633/2
+h = q 40 mass 584144228 last free mass 292072113 last cap 584144225/2

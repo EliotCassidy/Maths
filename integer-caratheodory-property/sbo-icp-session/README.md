@@ -360,3 +360,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, [JV and JV-I](subagents/crossing_REPORT.md).** Allow one nonunit type at each of two distinct hubs. Drop both types in the split problem. Either a vertex satisfies both missing bounds or an edge crosses both limits of the second bound. At an interior point every term of the smaller group can be required to select one end in a specified pair. This recovers the split without either missing row. Under the original JT local tests everywhere, affine ICP holds at integer targets with q ≤ 2 in the notation of JU-I. The general bound on the dimension of dependencies improves to max(0,q−2).
 
 **EXACT.** [Tests](code/crossing/README.md) include a degree-twelve example requiring the interior step for the chosen split and 162,540 cases on two small graphs. The method does not yet handle arbitrarily many exceptional hubs. The general SBO question remains open.
+
+## Ordered caps and simultaneous equations
+
+**PROVED, [JW](subagents/sequence_REPORT.md).** Allow arbitrarily many omitted types at different hubs. In some order require the cap at j to be at least the sum of the free masses through j−2. For integer targets use this test after rounding. At q = 3 it suffices that the largest rounded exceptional cap be at least the smallest free mass. A separate simultaneous test can work outside this condition.
+
+**COMPUTER-ASSISTED, JW+.** For every h ≥ 3 the modified JU+ modules give a split-rigid non-gammoid SBO pair without individual product cuts and an integral target with q = h admitting an independent integer representation. [Exact tests](code/crossing/README.md) also include 136,377 three-omission cases and a degree-twenty example needing two added equations for the chosen split. The general simultaneous test and the SBO conjecture remain open.

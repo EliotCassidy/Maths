@@ -35,7 +35,7 @@ def rank(rows):
     return len(pivots)
 
 
-def run(edges, last, special=False):
+def run(edges, last, special=False, exceptions=2):
     n = max(max(e) for e in edges)+1
     width = len(edges)
     ports = [[(j, int(v == b)) for j, (a, b) in enumerate(edges) if v in (a, b)]
@@ -101,9 +101,25 @@ def run(edges, last, special=False):
             if rank(act) == width:
                 ordinary.append((w, r, m, d, act))
                 if all(m[j] <= caps[j] for j in omit):
-                    return z, w, r, m, None
+                    return z, w, r, m, ()
             elif all(m[j] <= caps[j] for j in omit):
                 inside.append((w, r, m, d, act))
+        if len(omit) > 2:
+            for w, r, m, d, act in inside:
+                free = data(w, z)[1]
+                usable = []
+                for j in omit:
+                    i = j//3
+                    if d[j] or not free[i]:
+                        continue
+                    if all(m[l]+free[i] <= caps[l] for l in range(3*i, 3*i+3) if l != j):
+                        usable.append(j)
+                missing = width-rank(act)
+                for subset in combinations(usable, missing):
+                    if rank(act | {pairs[j] for j in subset}) == width:
+                        stats['simultaneous rows '+str(missing)] += 1
+                        return z, w, r, m, subset
+            raise AssertionError((y, k, caps, omit))
         assert len(omit) == 2
         a, = [j for j in omit if j//3 == h]
         b, = [j for j in omit if j != a]
@@ -122,7 +138,7 @@ def run(edges, last, special=False):
                     stats['crossings'] += 1
                     if special:
                         print('crossing endpoints', u[0], v[0], 'split', w)
-                    return z, w, r, m, b
+                    return z, w, r, m, (b,)
         raise AssertionError((y, k, caps, omit))
 
     def rem(y, k, terms):
@@ -138,14 +154,15 @@ def run(edges, last, special=False):
         if all(a in (0, k) for a in y):
             return (tuple(a//k for a in y),)*k
         stats['splits'] += 1
-        z, w, r, m, pin = choose(y, k, caps, omit)
+        z, w, r, m, pins = choose(y, k, caps, omit)
         p, q = data(w, z)[1], data(r, k-z)[1]
         assert all(p[i]+q[i]+sum(m[3*i:3*i+3]) == s[i] for i in range(nh))
         left = sub(caps, m)
         L = [min(p[j//3], a) for j, a in enumerate(left)]
-        if pin is not None:
+        for pin in pins:
             i = pin//3
-            assert p[i] >= caps[pin] and q[i] >= p[i]
+            if len(omit) == 2:
+                assert p[i] >= caps[pin] and q[i] >= p[i]
             assert all(L[j] == p[i] for j in range(3*i, 3*i+3) if j != pin)
             L[pin] = 0
         first = solve(w, z, tuple(L), tuple(j for j in omit if L[j] < p[j//3]))
@@ -161,7 +178,11 @@ def run(edges, last, special=False):
         assert saturated([mask(v) for v in set(out)], width+len(rows)) == (True, 1)
         return out
 
-    if special:
+    if special and exceptions == 3:
+        ans = solve((10,)*width, 20, (8, 6, 6, 10, 1, 9, 10, 1, 9), (0, 4, 7))
+        assert stats['simultaneous rows 2'] == 1
+        print('support', sorted(Counter(ans).items()))
+    elif special:
         # A, B and two ordinary degree-two nodes. Both hubs have S = 6.
         ans = solve((6,)*width, 12, (4, 4, 4, 6, 1, 5), (0, 4))
         assert stats['crossings'] == 1
@@ -177,10 +198,10 @@ def run(edges, last, special=False):
                 for bounds in product(*choices):
                     caps = sum(bounds, ())
                     short = [j for j, a in enumerate(caps) if a < sizes[j//3]]
-                    for a, b in combinations(short, 2):
-                        if a//3 == b//3:
+                    for skipped in combinations(short, exceptions):
+                        if len({j//3 for j in skipped}) < exceptions:
                             continue
-                        solve(y, k, caps, (a, b))
+                        solve(y, k, caps, skipped)
                         stats['cases'] += 1
     print('nodes', n, 'hubs', nh, 'degree', last, 'orientations', len(cols), sorted(stats.items()))
 
