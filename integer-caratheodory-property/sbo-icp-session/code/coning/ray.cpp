@@ -41,8 +41,8 @@ template<class F> bool each(const Big&D,F f){
  for(int i=0;i<W/64;i++) for(uint64_t w=D.a[i];w;w&=w-1) if(!f(64*i+__builtin_ctzll(w))) return false;
  return true;
 }
-// kinds 4 and 5 are not known to be in the class and are never used
-const int proven[8]={1,2,3,6,7,8,9,10};
+// kinds 4, 5 and 7 (X7, X8, Y8 of the report) are not in the proven list and are never used
+const int proven[7]={1,2,3,6,8,9,10};
 mt19937_64 rng;Vec four;
 struct Node{int t,rank;vector<int> bases;};
 Node node(int kind,int extra){
@@ -246,7 +246,7 @@ struct Matroid{
    size_t old=pool.size(),oc=cones.size();bool g;
    Row q=t%4==0||cr.empty()?p:cr[rng()%cr.size()];
    if(kinds==1||t<gl)g=growFree(t%(KMAX+1),t/(KMAX+1)%2,&q);
-   else g=growNode(proven[t%min<int>(kinds-1,8)],t/3%2,t/6%2);
+   else g=growNode(proven[t%min<int>(kinds-1,7)],t/3%2,t/6%2);
    if(g){c=choose(p,old);if(c<0)k=chooseCone(p,oc);}
   }
   if(c<0&&k<0){copy(p.begin(),p.begin()+NN,last);return false;}

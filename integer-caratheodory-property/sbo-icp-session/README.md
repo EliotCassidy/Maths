@@ -421,4 +421,10 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 
 **PROVED, P7.** P7 satisfies it, by a hand argument with two cases. This settles P7 against every gammoid or gammoid-covered matroid, P7 against P7 in every labelling, and arbitrary sums and trees of 2-sums of copies of P7, P7* and gammoids. A line criterion gives further rank-three nodes of any size.
 
-**COMPUTER-ASSISTED.** All connected SBO matroids on at most seven elements and 599 of the 602 connected SBO types of rank three or four on eight elements are in the class, as are 1,227 of the 2,714 rigid nine-element types ([verification](code/coning/README.md)). Three eight-element types and the general conjecture remain open.
+**COMPUTER-ASSISTED.** All connected SBO matroids on at most seven elements and 599 of the 602 connected SBO types of rank three or four on eight elements are in the class, as are 1,227 of the 2,714 rigid nine-element types ([verification](code/coning/README.md)). Three eight-element types were left open here and are treated next.
+
+**PROVED, Theorems W and SP, [weak nodes](subagents/weak_REPORT.md).** If one matroid contains a single exceptional node, its base may be chosen by averaging, so a weaker condition is enough. A sparse paving matroid of rank r satisfies it if its minors of rank r′ on 2r′ − 1, 2r′ or 2r′ + 1 elements do.
+
+**PROVED up to a finite check on at most seven points, Theorem T3.** Every rank-three matroid without M(K₄) minor qualifies, on any number of elements. So every SBO matroid of rank three has WUC and affine ICP with every member of the class above, in particular with every gammoid.
+
+**COMPUTER-ASSISTED.** The rank-four exception qualifies too. So every SBO matroid on at most eight elements is settled against the whole class ([checks](code/coning/README.md#weak-nodes)). Pairs with several exceptional nodes and the general conjecture remain open.

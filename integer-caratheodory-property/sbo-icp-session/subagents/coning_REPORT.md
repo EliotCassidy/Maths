@@ -14,6 +14,7 @@ B(M) is the base polytope of M, and WUC means that every point of B(M₁) ∩ B(
 - **PROVED, Theorem R3.** A simple criterion on the long lines puts a rank-three matroid of any size in 𝒦.
 - **COMPUTER-ASSISTED, Theorem E8.** Every connected SBO matroid on at most seven elements, and 599 of the 602 connected SBO types of rank three or four on eight elements, lie in the class of Theorem C. The three exceptions are listed in section 6. Certificates were checked by a program sharing no code with the search.
 - **COMPUTER-ASSISTED, Corollary N9.** Of the 2,714 rigid rank-four types on nine elements, 1,227 are in 𝒦: the 942 GC types and 285 of the 462 further types of [KG](gcnine_REPORT.md). So are all 36,830 GC types among the 52,092 3-connected ones. All pairs among these, and all pairs of larger matroids built from them, have WUC with no computation on pairs.
+- **UPDATE.** The three exceptions of E8, every SBO matroid of rank three and many sparse paving matroids are now settled against all of ⟨𝒦⟩ by a weaker condition that allows one such node at a time: [weak nodes](weak_REPORT.md).
 - **OPEN.** The general conjecture. Three types on eight elements are not in the class as far as we know, and most of the 1,310 rigid nine-element types left open by [KG](gcnine_REPORT.md) have not been tested. The few we tried were not certified (section 7). We have no proof that every SBO matroid is in 𝒦, and no argument in this report uses SBO itself.
 
 [Reproduction](../code/coning/README.md). These are internal checks. No external review is claimed.
@@ -188,4 +189,4 @@ For the other 177 types the search ended without a cover. For them the pairs in 
 
 ## 10. What remains
 
-The question is now about single matroids: is every SBO matroid in ⟨𝒦⟩, or at least covered by members? The definition is recursive, so a proof would show that near a facet at height two or more an SBO matroid has a smaller cell adjacent to v. The exchange property has not been used yet, and M(K₄) shows that it must enter there. The first test cases are X₇, X₈ and Y₈.
+The question is now about single matroids: is every SBO matroid in ⟨𝒦⟩, or at least covered by members? The definition is recursive, so a proof would show that near a facet at height two or more an SBO matroid has a smaller cell adjacent to v. The exchange property has not been used yet, and M(K₄) shows that it must enter there. The first test cases were X₇, X₈ and Y₈. They are settled as single nodes in [weak nodes](weak_REPORT.md), without deciding whether they are in 𝒦.

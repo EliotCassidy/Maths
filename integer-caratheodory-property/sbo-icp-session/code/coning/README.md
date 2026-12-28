@@ -54,3 +54,48 @@ for i in 0 1 2 3 4 5; do "$w/check" "$w/n462" "$w/p$i" 9 4 0 1 & done; wait
 ```
 
 This gave 285 `NODES` and 177 `STUCK`. All 285 were verified (44, 47, 50, 45, 48 and 51 per shard). The certificates are not stored.
+
+## Weak nodes
+
+[Report and proofs](../../subagents/weak_REPORT.md).
+
+| file | purpose |
+|---|---|
+| `lines.py` | all simple rank-three types without M(K4) up to nine points: finite part and step 1 of Theorem T3 |
+| `windows.py` | exact tests of the inequalities of Theorems T3 and SP, and strings for `weak.cpp` |
+| `weak.cpp` | exact proof that no interior point outside the given cells is a combination of bad bases |
+| `slack.py` | the same for facets only, with other code and other case splits |
+| `y8.cells` | the 38 cells inside Y8, in the format `kind side k sets` |
+
+```sh
+python3 lines.py 9        # 25 s: types 2 4 8 18 48 218, criterion holds for 2 4 8 18 45 189
+python3 windows.py        # 1 s: all steps hold, two windows impossible iff points >= 2 rank + 2
+c++ -O3 -std=c++17 -DWIDE weak.cpp -o "$w/weak"
+k4=$(python3 windows.py lines 6 013 024 125 345)
+p7=$(python3 windows.py lines 7 014 025 135 126 346)
+x7=$(python3 windows.py lines 8 015 026 136 456 127 047 357)
+x8=$(python3 windows.py lines 8 014 025 135 126 346 037 247 567)
+"$w/weak" 6 3 $k4 /dev/null 0 1 100000      # control: ALL BAD, support 7 25 42 52
+"$w/weak" 7 3 $p7 /dev/null 0 1 100000      # control: ALL BAD without cells
+cat > "$w/p7.cells" <<'END'
+0 0 1 173 133 218 128
+  0 0 0 101 33 90
+  0 0 1 167 24 92 167
+  0 0 2 17 403 292 403 328
+  0 1 1 133 215 42 80 133
+  0 1 2 187 24 33 326 187 326
+  0 0 2 167 120 80 167 511
+END
+"$w/weak" 7 3 $p7 "$w/p7.cells" 0 1 100000  # 14 functionals PROVED
+"$w/weak" 8 3 $x8 /dev/null 0 1 1000000     # 16 PROVED, seconds
+"$w/weak" 8 3 $x7 /dev/null 0 1 1000000     # 16 PROVED, 12 s
+y8=$(cat y8.string)
+for g in 0 1 4 6; do "$w/weak" 8 4 $y8 y8.cells $g 100 20000000 & done; wait   # 4 PROVED
+python3 slack.py X8; python3 slack.py X7    # second program: HOLDS, 8 s and 19 s
+```
+
+Arguments of `weak` are the number of elements, rank, base string, cell file, first functional, step and a limit on the number of systems. Functionals are y₀,…, then 1 − y₀,…. `LIMIT` proves nothing. For Y8 the functionals 0, 1, 4, 6 represent the four orbits. Three of them take seconds and functional 4 takes one to two minutes. `python3 windows.py paving N R SEED` gives random sparse paving matroids for tests of Theorem SP.
+
+`weak.cpp` recomputes every cell from its presentation with the routines of `../gcnine/check.cpp`. That file's test for redundant bounds may not terminate on some degenerate cells, which then crash the program. It never accepts a wrong bound, and none of the cells here are affected.
+
+The list of admissible nodes in `star.cpp` and `ray.cpp` contained Y8 itself until this version. It is only used with a last argument of 6 or more, which no command above uses.
