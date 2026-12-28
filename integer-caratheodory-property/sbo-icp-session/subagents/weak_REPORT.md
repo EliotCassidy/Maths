@@ -167,7 +167,7 @@ For the 177 types not known to be in ⟨𝒦⟩ this gives WUC with every member
 
 ## 7. Several weak nodes
 
-We have no proof when two or more nodes are weak. The bases good for one node may all be bad for another. **UPDATE:** [several weak nodes](multiweak_REPORT.md) reduces the rank-three case to a statement about common bases, with exact examples showing how close the bound is.
+Theorem W has no version for two or more weak nodes. The bases good for one node may all be bad for another. **UPDATE:** [several weak nodes](multiweak_REPORT.md) proves it for two weak nodes of rank three whose long lines have three points, on either side. For more it reduces the rank-three case to a statement about common bases, with exact examples showing how close the bound is.
 
 **SAMPLING.** We searched for a target at which every common base is bad for some node. For X₈ against relabelled copies of X₈, at least 15 of 41 common bases were good at the worst target found. For two and three copies of X₈ on one side against random partition matroids, the fraction of good common bases never fell below about 47 percent. So no obstruction was found, and nothing is proved. (These were random systems. The later report constructs systems in which no common base meets all chosen lines. No target with slacks as small as needed was found for any of them.)
 

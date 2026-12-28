@@ -3,6 +3,7 @@
   python3 exact.py swap              the two-node example against the one-line lemma
   python3 exact.py lp examples.txt   exact LP value min max_i delta_i/s of the listed systems, with both certificates
                                      (the last system is the control M(K4) against opposite pairs)
+  python3 exact.py sum sum.txt       the same for min sum_i delta_i/s, with a test of condition (*) of Theorem 6
 """
 import sys, re, itertools
 from fractions import Fraction as Fr
@@ -68,21 +69,27 @@ def simplex(rows, rhs, c):
         if N[j] >= n: x[N[j] - n] = O[j]
     return O[n], y, x
 
-def lp(line):
+def star(nd):
+    """(*) five points off l, and no line through a point of l has three points off l"""
+    return all(n is None or (n - bin(win[0]).count('1') >= 5 and
+               not any(m & win[0] and bin(m & ~win[0]).count('1') > 2 for m in L)) for n, win, L, b in nd)
+
+def lp(line, total=False):
     nd, e, kind = parse(line); W, E = bases(nd); M = len(W); t = len(W[0][1])
     side = [(v >> e & 1) == kind for v, d in W]
     assert not any(g and min(d) >= 1 for (v, d), g in zip(W, side)), 'a good base exists'
     A = [[-(v >> h & 1) for v, d in W] + [0] for h in range(E)] + [[(v >> h & 1) - 1 for v, d in W] + [0] for h in range(E)]
     b = [-1] * (2 * E) + [1] + [0] * t
     A += [[int(g) for g in side] + [0]] + [[2 - d[i] for v, d in W] + [-1] for i in range(t)]
+    if total: A[-t:] = [[sum(2 - k for k in d) for v, d in W] + [-1]]; b = b[:-t] + [0]; assert star(nd)
     val, y, x = simplex([[-A[i][j] for i in range(len(b))] for j in range(M + 1)], [0] * M + [1], [-z for z in b])
     # primal: weights x, value x[M]; dual: y.  Both are checked against the original inequalities.
     assert min(x) >= 0 and x[M] == val and all(sum(p * q for p, q in zip(A[i], x) if q) <= b[i] for i in range(len(b)))
     assert min(y) >= 0 and all(sum(y[i] * A[i][j] for i in range(len(b)) if y[i]) + (j == M) >= 0 for j in range(M + 1))
-    print('nodes', sum(1 for n in nd if n[0]), 'windows', t, 'common bases', M, 'good 0, min max delta/s =', val, flush=True)
+    print('nodes', sum(1 for n in nd if n[0]), 'windows', t, 'common bases', M, 'good 0, min', 'sum' if total else 'max', 'delta/s =', val, flush=True)
 
 if __name__ == '__main__':
     if sys.argv[1] == 'swap': swap()
     else:
         for line in open(sys.argv[2]):
-            if line.startswith('ratio'): lp(line)
+            if line.startswith('ratio'): lp(line, sys.argv[1] == 'sum')
