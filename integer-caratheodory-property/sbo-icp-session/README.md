@@ -372,3 +372,9 @@ The MS-AG timeouts 4, 5 and 10 are covered. This gives 225 of 232 pairs in the o
 **PROVED, [JY and JY-P](subagents/residual_REPORT.md).** Allow simultaneous equations from either group of a split, with a separate cap test for each group. A second reduction replaces two parallel edges between a hub and an ordinary node by a single bit. Any number of hubs with such neighbours may be removed before the JV test.
 
 **PROVED obstruction with EXACT data.** At q = 3 a degree-28 target on an 81-element non-gammoid SBO pair defeats JW's first-group test at the unique smallest literal. Residual equations work at that literal and an alternative literal works without extra equations. The [28 common bases](code/residual/README.md) have coprime maximal minors 2 and 335. Even the two-group test can fail at a fixed literal for abstract caps, where JY-P succeeds. General q = 3 and the SBO conjecture remain open.
+
+## Three exceptional hubs and the geometry of a split
+
+**PROVED, [JZ-A, JZ-B and JZ-R](subagents/polygon_REPORT.md).** Three exceptions work whenever two hubs share an edge. With separated hubs it suffices that the two omitted pairs away from a smallest hub each have end totals summing to the mass. Two linear feasibility tests or a numerical bound also cover unbalanced cases. A remaining failure of first-group recovery would require an edge with two displaced equations.
+
+**EXACT.** Both earlier JY examples pass the comparison tests at an alternative literal. On a new 65-element SBO pair all five vertices of a specified polygon fail and a boundary equation works. The [checks](code/polygon/README.md) include a direct saturated representation and 56,295 shared-edge splits. Unrestricted q = 3 and the general SBO conjecture remain open.

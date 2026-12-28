@@ -989,3 +989,11 @@ The example with five crossing blocks and separated copies in both planes has 87
 **PROVED.** [Theorem JY](subagents/residual_REPORT.md) can forbid both opposite states of an omitted type in the residual group when its pair sum equals the residual mass and each retained cap covers its excess loss plus both child free masses. Subtract the recovered residual pair sum from the original one. This can be combined with JW's first-group equations at other hubs. JY-P separately removes hubs having two edges to a common ordinary neighbour by choosing zero remainder on their type and maximizing one available type.
 
 **EXACT.** In the [three-hub SBO example](code/residual/README.md), at mass 28 the smallest literal has mass eight. The low-pair totals must each lie in [5/2,11/2], so no first equation applies there. Relaxed vertices can use only end values 0,1,7,8, ruling them out. Residual equations raise the active rank from 47 to 48. A mass-twelve split has full rank already. This leaves adaptive selection for arbitrary q = 3 unresolved.
+
+## JZ — Reducing three exceptional hubs to an edge or a polygon
+
+**PROVED.** [The simultaneous comparison lemma](subagents/polygon_REPORT.md) uses a projected fixed point with each omitted loss weighted by the slack of its retained rows. On the resulting face each fixed-end hub is safe and every unsafe coordinate simultaneously attains its ideal interval at one point. JZ-A allows two of three exceptional hubs to share a split edge of arbitrary mass. JZ-B covers two balanced omitted pairs away from a smallest hub, or two linear comparison tests. When the simultaneous first-group equations fail their cap test on a polygon, a boundary equation suffices.
+
+**PROVED reduction.** At a smallest literal, failure with three omissions requires an edge with equal-speed coordinates t and t−h for h > 0, intersecting both ideal intervals simultaneously. If the imbalance of B plus the positive part of its largest retained deficit minus its free-mass advantage over the anchor is at most the omitted cap at C, JZ-R rules this out. The unrestricted case remains open.
+
+**EXACT.** [Checks](code/polygon/README.md) include a degree-24 example with three fractional caps and a rank increase from 31 to 32 at the boundary, both earlier JY examples at a new literal, and 56,295 nonminimal shared-edge splits.
