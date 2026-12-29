@@ -187,5 +187,5 @@ The last column but one counts nodes for `lemma.cpp` and systems for `both.py`. 
 1. **Four or more weak nodes.** Three are settled in [Theorem 10](y8pair_REPORT.md#2-three-nodes-of-rank-three), by using that all bases of a representation are bad. Theorem 6 gives a total of 4s, and k nodes need 2ks. The bound (ii) holds for every j ∈ J at once, but it was only used for one j. Combining these inequalities is the natural next step.
 2. Conjecture J. In matroid language: common bases of N₁ and N₂ that meet given lines form a problem of matroid parity type, and the certificate plays the role of the odd components.
 3. Nodes with longer lines, where (∗) can fail and two lines can be critical.
-4. Weak nodes of higher rank. Y₈ alone and next to one node of 𝒯 is settled in [Theorem 11](y8pair_REPORT.md#3-y₈-and-one-node-of-rank-three). Two copies of Y₈ are open.
+4. Weak nodes of higher rank. Y₈ alone and next to one node of 𝒯 is settled in [Theorem 11](y8pair_REPORT.md#3-y₈-and-one-node-of-rank-three). Two copies of Y₈ are settled in [Theorem 25](twonode_REPORT.md).
 5. The general conjecture. The exchange paths use SBO on both sides, but the argument still needs a presentation by nodes with known facets.

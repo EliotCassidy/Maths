@@ -10,7 +10,7 @@
 - **COMPUTER-ASSISTED, Theorem 11.** The same holds if all nodes are in 𝒦ˢ except **one Y₈ and at most one node in 𝒯**, on the same side or on different sides. The finite part has 8,501 cases with exact certificates, checked by a second program that shares no code with the first.
 - **PROVED, Lemma 9.** In a node of 𝒯 with a critical line l, a base that meets l is never bad because of another line.
 - **COMPUTER-ASSISTED, second proof.** The statement for a single Y₈ no longer needs the 38 cells of [Theorem Y8](weak_REPORT.md#5-y₈), which rested on one program. One linear certificate in each of 575 cases is enough. This uses SBO of the partner, which Theorem Y8 did not.
-- **OPEN.** Two copies of Y₈. Y₈ with two nodes of 𝒯. Four or more nodes of 𝒯. Nodes with longer lines, and larger nodes of rank four. The general SBO conjecture.
+- **OPEN.** Y₈ with two nodes of 𝒯. **UPDATE:** two copies of Y₈ are settled in [Theorem 25](twonode_REPORT.md). Four or more nodes of 𝒯. Nodes with longer lines, and larger nodes of rank four. The general SBO conjecture.
 
 [Reproduction](../code/y8pair/README.md). These are internal checks. No external review is claimed.
 
@@ -117,7 +117,7 @@ This contradiction proves the theorem. For the last sentence use Lemma 2 of [con
 
 ## 6. What remains
 
-1. **Two copies of Y₈.** Without the bases T_K the argument of case B gives 3s for the node of rank four, and 4s are needed. HEURISTIC searches never found a total below 5s. The method of case C should be tried with both nodes recorded in full.
+1. **Two copies of Y₈.** Without the bases T_K the argument of case B gives 3s for the node of rank four, and 4s are needed. HEURISTIC searches never found a total below 5s. The method of case C should be tried with both nodes recorded in full. **UPDATE:** this works, see [two copies of Y₈](twonode_REPORT.md).
 2. **Y₈ with two nodes of 𝒯, and four nodes of 𝒯.** The obstacle is the one stated after Theorem 10.
 3. **Other single nodes.** **UPDATE:** done for every SBO matroid on at most nine elements in [one arbitrary node](onenode_REPORT.md). Case A uses only the facets of the node and SBO of the partner, and it needed one certificate per case. The same computation can be tried for SBO matroids of rank four on nine elements that are not known to be in 𝒦ˢ. This is the next step toward the general conjecture.
 4. The general SBO conjecture.
