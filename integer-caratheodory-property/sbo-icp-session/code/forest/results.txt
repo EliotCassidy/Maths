@@ -1,0 +1,6 @@
+CHECKED types 192 nodes 435234 largest 34249
+cancellation tests 8832 repeated labels 256
+forced row patterns 16 height-three intersection checks 104
+noncommon budgets (r,q,b) [(5, 5, 3), (6, 5, 3), (6, 5, 4)]
+two-star bases 219 pairs 23871
+six special facets, P7 minor, no product cut, 12 split levels, no SBO split

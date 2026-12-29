@@ -481,4 +481,10 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 
 **PROVED with computer-assisted base cases, [Theorem 30](subagents/star_REPORT.md).** One exceptional rank-r SBO node may have a single size r−1 circuit in arbitrarily many size r+1 hyperplanes with disjoint extra pairs, plus compatible circuit-hyperplanes. This also works dually. Among Proposition 17 partners WUC and affine ICP hold in every degree. The leaves have gap −1 with one another. At minimum circuit slack their residual slacks still separate competing blockers.
 
-**EXACT.** [Replay](code/star/README.md) includes 1,610 nine-element types and a ten-point split-rigid example with a P7 minor and three mutually incompatible indispensable facets. Multiple such families together and unrestricted SBO pairs remain open.
+**EXACT.** [Replay](code/star/README.md) includes 1,610 nine-element types and a ten-point split-rigid example with a P7 minor and three mutually incompatible indispensable facets. Theorems 31–32 below handle two such families and reduce further families to small minors.
+
+## Two stars at one exceptional node
+
+**PROVED with computer-assisted base cases, [Theorems 31–32](subagents/forest_REPORT.md).** Allow two stars of Theorem 30, independently in either orientation, with compatible circuit-hyperplanes and nonnegative gaps across groups. WUC and affine ICP hold in all degrees among Proposition 17 partners. For any number of stars it suffices to exclude a coordinate minor with at least three special groups and some star with at least two leaves, of rank and corank (4,6), (5,5) or (5,6) up to duality. The report gives a direct sufficient test using five rows.
+
+**EXACT.** [Replay](code/forest/README.md) includes 192 additional nine-point types and a ten-point split-rigid example with a P7 minor and six indispensable special facets. The three remaining sizes for more stars, incompatibilities across groups and general SBO pairs remain open.
