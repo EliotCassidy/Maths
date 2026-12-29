@@ -142,7 +142,7 @@ A first version had variables only for the traces of relaxed bases. It found cov
 
 ## 6. What remains for two paving nodes
 
-A paving matroid that is not wide has n ≥ 2r − 1 and two large hyperplanes that nearly cover it, up to their common points. For one node, [Theorem 19](pavingnode_REPORT.md) shows that then the step with two bases works, except on at most nine points. For two sparse paving nodes [Theorem 45](bothband_REPORT.md) needs this only for minors of bounded size. To combine them, two things are missing:
+A paving matroid that is not wide has n ≥ 2r − 1 and two large hyperplanes that nearly cover it, up to their common points. For one node, [Theorem 19](pavingnode_REPORT.md) shows that then the step with two bases works, except on at most nine points. For two sparse paving nodes [Theorem 45](bothband_REPORT.md) needs this only for minors of bounded size. **UPDATE:** [Theorem 51](mixedpaving_REPORT.md) combines them if one node is sparse paving and the other is wide. For two nodes that are neither, two things are missing:
 
 1. In Lemmas 43 and 44 forbidden traces are never adjacent. For paving nodes (A) and (C) take this place. They bound the forbidden pairs at a given base, but not yet on cubes.
 2. Without a bound on hyperplane sizes a critical row can have low threshold and s can be small at the same time as a second row is critical.

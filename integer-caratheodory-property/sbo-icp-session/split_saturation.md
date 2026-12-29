@@ -1131,3 +1131,9 @@ The hypothesis concerns only minors with |n′ − 2r′| ≤ 1 on at most 163 e
 **PROVED, conditional on minors, [Theorem 48](subagents/widepaving_REPORT.md).** Let A and B be paving nodes, K and L rows of them. If every base with g = 1 has f_K ≥ a or f_L ≥ b, and both are needed, then f_K + f_L ≥ a + b − 2 on all of them (Lemma 46). The proof takes a closest pair of bases that contradicts this. For an allowed trace w and a point c at most one set w + c − a is a nonbasis. So few joint exchanges are forbidden at either end, and counting excludes every number of halves.
 
 If n ≤ 2r − 2, or any two hyperplanes with at least r points have together at most n − 2 points, a paving node has at most one critical row and no other row blocks a base (Lemma 47). For two such nodes the averages of Theorem 36 apply. Minors without this property must be in 𝒦ˢ. **Open** are nodes with several critical rows that are paving but not sparse paving, and the unrestricted statement.
+
+## A sparse paving node with several critical rows next to a paving node
+
+**PROVED, conditional on minors, [Theorem 51](subagents/mixedpaving_REPORT.md).** Let A be sparse paving with |n − 2r| ≤ 1 and large rank, and B paving with one critical row L of threshold b. Lemma 50: if there is no induction step, any base v with g = 1 that is not blocked on B is within 24 exchanges on A of every base with f_L ≤ b + 3, and within 12 of every base if f_L(v) ≤ b − 3. Take v with the least f_L. Then the bases with f_L ≥ b + 4 have weight at most 1/6, and the row of A that blocks v has too much height on the others.
+
+This joins Theorems 45 and 48 into one statement. **Open** are nodes that are paving, not sparse paving and not wide, next to a second exceptional node, and the unrestricted statement.
