@@ -5,7 +5,7 @@
 - **PROVED with computer-assisted base cases, Theorem 31.** Allow two stars of [Theorem 30](star_REPORT.md), independently in either orientation, at one exceptional SBO node. The stars can overlap subject to compatibility across groups. Among Proposition 17 partners the presentations have WUC and affine ICP in every degree.
 - **PROVED with the same base cases, Theorem 32.** For arbitrarily many such stars only three sizes of coordinate minors up to duality can require another step. They have (rank, corank) equal to (4,6), (5,5) or (5,6), with at least three special groups and one star with at least two leaves.
 - **EXACT.** [Verification](../code/forest/README.md) includes the 192 additional nine-point types for the general reduction and a split-rigid example with a P7 minor and six indispensable special facets.
-- **OPEN.** The listed induction steps for more groups, incompatibilities across stars, unrestricted Conjecture N and the general SBO question. These results are internal research proofs.
+- **UPDATE.** [Theorem 52](multistar_REPORT.md) closes the listed induction steps for more groups. Incompatibilities across stars, unrestricted Conjecture N and the general SBO question remain open. These results are internal research proofs.
 
 ## 1. Statements
 

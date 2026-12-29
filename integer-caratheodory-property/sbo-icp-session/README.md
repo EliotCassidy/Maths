@@ -487,7 +487,7 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 
 **PROVED with computer-assisted base cases, [Theorems 31–32](subagents/forest_REPORT.md).** Allow two stars of Theorem 30, independently in either orientation, with compatible circuit-hyperplanes and nonnegative gaps across groups. WUC and affine ICP hold in all degrees among Proposition 17 partners. For any number of stars it suffices to exclude a coordinate minor with at least three special groups and some star with at least two leaves, of rank and corank (4,6), (5,5) or (5,6) up to duality. The report gives a direct sufficient test using five rows.
 
-**EXACT.** [Replay](code/forest/README.md) includes 192 additional nine-point types and a ten-point split-rigid example with a P7 minor and six indispensable special facets. The three remaining sizes for more stars, incompatibilities across groups and general SBO pairs remain open.
+**EXACT.** [Replay](code/forest/README.md) includes 192 additional nine-point types and a ten-point split-rigid example with a P7 minor and six indispensable special facets. Theorem 52 below closes the remaining sizes.
 
 ## Two sparse paving nodes of any size
 
@@ -518,3 +518,9 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 **PROVED, conditional on minors, [Theorem 51](subagents/mixedpaving_REPORT.md).** Each of two exceptional nodes among Proposition 17 partners may be a sparse paving SBO matroid of any size whose minors with |n′ − 2r′| ≤ 1 on at most 163 elements are such partners, or a paving SBO matroid whose minors that are not wide are such partners, or a dual. The new case has one node of each kind, and the sparse paving one may have several critical rows. WUC and affine ICP hold in every degree.
 
 **Checks.** [Replay](code/mixedpaving/README.md): the facts on forbidden traces and the constants exactly, and the exchange lines by sampling on random matroids. The theorem itself is not sampled, since new cases have at least 164 elements at one node. **OPEN:** paving nodes that are neither sparse paving nor wide, more than two exceptional nodes, other SBO nodes, and general SBO pairs.
+
+## Arbitrarily many stars at one exceptional node
+
+**COMPUTER-ASSISTED, [Theorem 52](subagents/multistar_REPORT.md).** Allow arbitrarily many stars of Theorem 30, independently oriented, with compatible circuit-hyperplanes and nonnegative gaps across groups. WUC and affine ICP hold in all degrees among Proposition 17 partners. This closes the rank-four step on ten points and both rank-five steps on ten and eleven points, including the duals.
+
+**EXACT.** The [replay](code/multistar/README.md) checks 23,443 witness systems with 46,907 integer certificates. In 14 graph cases the proof transfers a forced relaxed trace across a coloop and loop to the opposite literal value. This lemma works without the star hypotheses. Incompatibilities across groups, unrestricted Conjecture N and the general SBO question remain open.

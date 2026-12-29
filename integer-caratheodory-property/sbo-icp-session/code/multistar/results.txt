@@ -1,0 +1,10 @@
+CHECKED 10 4 certificates=94 lists=62 systems=94
+CHECKED 10 6 certificates=33 lists=33 systems=33
+CHECKED 10 5 certificates=942 components=373 lists=309 refined=30 systems=465 transfer=14
+CHECKED 11 5 certificates=28691 components=23921 lists=9850 refined=449 systems=13514
+CHECKED 11 6 certificates=17147 components=15250 lists=6127 refined=275 systems=9337
+AUDIT 10 4 tight parts 1560 completions 13980
+AUDIT 10 6 tight parts 1560 completions 13980
+AUDIT 10 5 tight parts 1725 completions 11625
+AUDIT 11 5 tight parts 2865 completions 33390
+AUDIT 11 6 tight parts 2865 completions 33390
