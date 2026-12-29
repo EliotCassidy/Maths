@@ -68,9 +68,9 @@ For two such types write a,b for the individual base counts and c for the number
 
 ## 6. Next work
 
-Read [Theorems 15 and 16](subagents/nodecube_REPORT.md) and [the replay](code/nodecube/README.md) first. Unrestricted Conjecture N is equivalent to WUC for all SBO pairs, even for one highly connected node against pairs. One SBO sparse paving node of arbitrary size is now covered among gammoid-covered nodes, P7 and P7*. The proof omits the exceptional constraint to obtain a matroid of traces. It then uses a forbidden three-cube and a planar two-vertex step.
+Read [Theorems 15–17](subagents/nodecube_REPORT.md), then [Theorems 18–20](subagents/pavingnode_REPORT.md) and [their replay](code/pavingnode/README.md). Unrestricted Conjecture N is equivalent to WUC for all SBO pairs, even for one highly connected node against pairs. One SBO paving node or its dual is now covered among Proposition 17 partners, in arbitrary rank. The proof omits the exceptional constraint to get a matroid of eligible traces. A unique blocker and two unequal height drops reduce the hard case to two forbidden exchanges.
 
-Look for a replacement for the sparse paving restriction on adjacent nonbases, or a way to verify or weaken the simultaneous cell condition of Proposition 17. Test the actual paired reduction, including faces that split into multiple difficult nodes. Keep WUC separate from the stronger demand for a single removable base. Check KF-P and the controls in `code/convt/instances/r14.json` before proposing a universal one-base rule.
+Try to remove the gap conditions in Theorem 19. For unlike rows of gap zero both forbidden mixed corners can persist on a translated square. Use the split-rigid example of Theorem 20 as a test. For arbitrary paired nodes the deeper obstruction is that one trace can have several blockers. Keep WUC separate from the stronger demand for a single removable base. Check KF-P and the eight cases in `code/convt/instances/r14.json` before proposing a universal one-base rule.
 
 ## 7. Verification and publishing requirements
 

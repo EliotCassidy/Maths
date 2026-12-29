@@ -1,0 +1,5 @@
+six-point families 65536 SBO top patterns 15
+cube top patterns 6 surviving budgets [(1, 0, 1), (1, 1, 0), (1, 1, 1)]
+asymmetric integer checks 16170
+mixed 228 bases, 25878 base pairs, 0 product cuts, 11 split levels, 0 SBO splits
+paired example common bases 28
