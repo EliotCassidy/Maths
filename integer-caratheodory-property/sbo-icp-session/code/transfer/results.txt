@@ -1,0 +1,39 @@
+K4 control: non-SBO, all halves, no complementary pair
+KF-P non-gammoid minor lines 14 148 162 304 392
+KF-P bases 67 SBO pairs 8010 moves 19408 radius 3 cover 10 minimum literal covers 7 6 6 6
+  max single mass 28/3 vs minimum 10 in numerator units
+  edge 75 113 literal 0 1 minimum 1 tight 420 masses 8 2 of 24
+paired-0 bases 51 SBO pairs 1135379 moves 16616 radius 5 cover 8 minimum literal covers 4 4
+  max single mass 799362671/2 vs minimum 395682610 in numerator units
+  edge 4318 5207 literal 2 1 minimum 1 tight 674 masses 34344616 361337994 of 1000000000
+paired-1 bases 49 SBO pairs 961018 moves 15448 radius 5 cover 9 minimum literal covers 4 4
+  max single mass 410126917 vs minimum 404761795 in numerator units
+  edge 4318 5207 literal 2 1 minimum 1 tight 674 masses 16828669 387933126 of 1000000001
+paired-2 bases 43 SBO pairs 856381 moves 11928 radius 5 cover 8 minimum literal covers 4 4
+  max single mass 816952721/2 vs minimum 404779400 in numerator units
+  edge 4318 5207 literal 2 1 minimum 1 tight 674 masses 13499309 391280091 of 999999999
+paired-3 bases 45 SBO pairs 1018459 moves 13032 radius 5 cover 8 minimum literal covers 5 5
+  max single mass 800002025/2 vs minimum 414404325 in numerator units
+  edge 3683 5207 literal 0 1 minimum 1 tight 9612 masses 206041425 208362900 of 1000000000
+paired-4 bases 46 SBO pairs 1047089 moves 13624 radius 5 cover 8 minimum literal covers 5 5
+  max single mass 804140635/2 vs minimum 414655213 in numerator units
+  edge 3683 4699 literal 0 1 minimum 1 tight 396 masses 332679895 81975318 of 999999999
+paired-5 bases 47 SBO pairs 1105549 moves 14208 radius 5 cover 8 minimum literal covers 4 4
+  max single mass 386073741 vs minimum 409280154 in numerator units
+  edge 4318 5207 literal 2 1 minimum 1 tight 674 masses 67617859 341662295 of 1000000000
+paired-6 bases 51 SBO pairs 1197781 moves 16616 radius 5 cover 8 minimum literal covers 4 4
+  max single mass 1590779441/4 vs minimum 409280155 in numerator units
+  edge 4318 5207 literal 2 1 minimum 1 tight 674 masses 67617859 341662296 of 1000000002
+paired-7 bases 51 SBO pairs 1197781 moves 16616 radius 5 cover 8 minimum literal covers 5 5
+  max single mass 786671407/2 vs minimum 404435625 in numerator units
+  edge 3683 4699 literal 0 1 minimum 1 tight 396 masses 382187348 22248277 of 1000000000
+height, multiplicity [((2, 1), 50), ((2, 2), 8), ((3, 1), 9)]
+510 10 1 1
+420 28 3 2
+degree 24 support 8 index 1
+C10P facet [1, 1, -2, -1, -2]
+rectangular count formula, cuts and recovering faces for ranks 1 and 3
+padding count formula and all cuts 36 matroids
+compatible ordered size and capacity tuples through n=16 18564
+two-cut integral recovery tests 140630
+intersecting blocker families 81 constants through D=10000
