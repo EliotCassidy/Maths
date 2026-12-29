@@ -68,9 +68,9 @@ For two such types write a,b for the individual base counts and c for the number
 
 ## 6. Next work
 
-Read [Theorems 15–17](subagents/nodecube_REPORT.md), then [Theorems 18–20](subagents/pavingnode_REPORT.md) and [their replay](code/pavingnode/README.md). Unrestricted Conjecture N is equivalent to WUC for all SBO pairs, even for one highly connected node against pairs. One SBO paving node or its dual is now covered among Proposition 17 partners, in arbitrary rank. The proof omits the exceptional constraint to get a matroid of eligible traces. A unique blocker and two unequal height drops reduce the hard case to two forbidden exchanges.
+Read [Theorems 15–17](subagents/nodecube_REPORT.md), [Theorems 18–20](subagents/pavingnode_REPORT.md), then [Theorem 21](subagents/mixedgap_REPORT.md) and [its replay](code/mixedgap/README.md). All extra gap conditions of Theorem 19 have been removed. One SBO node described by compatible bounds works among Proposition 17 partners. The proof starts at minimum blocking height and uses the matching of improving exchanges. Unrestricted Conjecture N is equivalent to WUC for all SBO pairs, even for one highly connected node against pairs.
 
-Try to remove the gap conditions in Theorem 19. For unlike rows of gap zero both forbidden mixed corners can persist on a translated square. Use the split-rigid example of Theorem 20 as a test. For arbitrary paired nodes the deeper obstruction is that one trace can have several blockers. Keep WUC separate from the stronger demand for a single removable base. Check KF-P and the eight cases in `code/convt/instances/r14.json` before proposing a universal one-base rule.
+Try to go beyond compatibility. Start with two overlapping blocking rows and test whether the minimum-height exchange count survives uncrossing or a change of eligible trace. In the paired reduction of Theorem 15, examine interactions between the two summands. Keep WUC separate from the stronger demand for a single removable base. Check KF-P and the eight cases in `code/convt/instances/r14.json` before proposing a universal one-base rule.
 
 ## 7. Verification and publishing requirements
 

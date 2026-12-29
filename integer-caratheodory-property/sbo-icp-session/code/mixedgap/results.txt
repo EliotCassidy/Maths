@@ -1,0 +1,32 @@
+CHECKED types 14 nodes 20 largest 7
+CHECKED types 46 nodes 196 largest 55
+CHECKED types 153 nodes 1967 largest 263
+CHECKED types 449 nodes 94767 largest 2569
+translated cube cases reached 3
+one-switch cover tests 71484
+neutral budgets including parity 8
+height increase and reversals [(0, 2), (1, 2)]
+IDP exclusion b 4 balanced 6 transversal bases 14
+IDP exclusion b 6 balanced 20 transversal bases 50
+IDP exclusion b 8 balanced 70 transversal bases 182
+pattern b 4 compatible incidences 7
+pattern b 6 compatible incidences 7
+pattern b 8 compatible incidences 7
+pattern b 10 compatible incidences 7
+fundamental graphs b 4 49
+separate prime violations b 4 8
+six-point families 65536 SBO top patterns 15
+cube top patterns 6 surviving budgets [(1, 0, 1), (1, 1, 0), (1, 1, 1)]
+asymmetric integer checks 16170
+mixed 228 bases, 25878 base pairs, 0 product cuts, 11 split levels, 0 SBO splits
+paired example common bases 28
+cube parity controls 2, odd patterns 2, even switch vectors 81
+P7 ordered line and trace pairs 66
+planar mesh 1269793
+padded ranks and cuts 4096
+R14 all blocked, common bases [51, 49, 43, 45, 46, 47, 51, 51]
+height, multiplicity [((2, 1), 50), ((2, 2), 8), ((3, 1), 9)]
+510 10 1 1
+420 28 3 2
+degree 24 support 8 index 1
+C10P facet [1, 1, -2, -1, -2]
