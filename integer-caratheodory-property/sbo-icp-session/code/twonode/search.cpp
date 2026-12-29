@@ -243,4 +243,3 @@ int main(int c,char**a){assert(c==9);n0=atoi(a[1]);int n1=atoi(a[4]);E=n0+n1;W=E
       else assert(false);}}
   try{solve(S,0);printf("%s nodes %ld kills %ld hard %ld\n",PR?"DONE":"PROVED",leaves,kills,hard);}catch(Fail&f){printf("%s nodes %ld %s\n",f.k==1?"OPEN":"STOP",leaves,f.s.c_str());}
   fprintf(stderr,"time %.1f clash calls %ld lps %ld probes %ld closed %ld derived %ld pool %zu cuts %ld shut %ld quick %ld\n",chrono::duration<double>(chrono::steady_clock::now()-T0).count(),clashes,lps,probes,pruned,derived,pool.size(),cutUse,cutShut,quick);}
-
