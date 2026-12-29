@@ -488,3 +488,9 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 **PROVED with computer-assisted base cases, [Theorems 31–32](subagents/forest_REPORT.md).** Allow two stars of Theorem 30, independently in either orientation, with compatible circuit-hyperplanes and nonnegative gaps across groups. WUC and affine ICP hold in all degrees among Proposition 17 partners. For any number of stars it suffices to exclude a coordinate minor with at least three special groups and some star with at least two leaves, of rank and corank (4,6), (5,5) or (5,6) up to duality. The report gives a direct sufficient test using five rows.
 
 **EXACT.** [Replay](code/forest/README.md) includes 192 additional nine-point types and a ten-point split-rigid example with a P7 minor and six indispensable special facets. The three remaining sizes for more stars, incompatibilities across groups and general SBO pairs remain open.
+
+## Two sparse paving nodes of any size
+
+**PROVED, conditional on small minors, [Theorem 36](subagents/twopaving_REPORT.md).** At most **two** exceptional nodes, on the same side or on different sides, may be sparse paving SBO matroids of any rank and size, if their minors of rank r′ on n′ elements with |n′ − 2r′| ≤ 1 are in 𝒦ˢ. All other nodes are in 𝒦ˢ. WUC and affine ICP hold in every degree. The proof has no case lists. It cuts all exchange paths at both nodes (Lemma 33) and shows that the two critical heights add up to at least a + b − 2 on every base with g = 1 (Lemma 34).
+
+**Checks.** The two lemmas are tested exhaustively in the abstract exchange model by two programs, and by sampling on real systems ([replay](code/twopaving/README.md)). **OPEN:** two sparse paving nodes without the hypothesis. The missing case is a node with |n − 2r| ≤ 1, mainly one with two critical rows. General SBO pairs remain open.
