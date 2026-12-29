@@ -476,3 +476,9 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 ## Arbitrarily many nested pairs at one SBO node
 
 **PROVED with computer-assisted base cases, [Theorem 29](subagents/groups_REPORT.md).** The rank-five steps on ten and eleven elements in Theorem 24 both close by hand. Allow any number of groups at one exceptional SBO node among Proposition 17 partners. Each group is a circuit-hyperplane, a size r−1 circuit nested in a size r+1 hyperplane, or either special row alone. Require nonnegative gaps across groups. WUC and affine ICP follow in every degree. The [exact checks](code/groups/README.md) include a forced pair of bases on which every candidate strong ordering fails. Other incompatible groups, unrestricted Conjecture N and arbitrary SBO pairs remain open.
+
+## Several hyperplanes through a common circuit
+
+**PROVED with computer-assisted base cases, [Theorem 30](subagents/star_REPORT.md).** One exceptional rank-r SBO node may have a single size r−1 circuit in arbitrarily many size r+1 hyperplanes with disjoint extra pairs, plus compatible circuit-hyperplanes. This also works dually. Among Proposition 17 partners WUC and affine ICP hold in every degree. The leaves have gap −1 with one another. At minimum circuit slack their residual slacks still separate competing blockers.
+
+**EXACT.** [Replay](code/star/README.md) includes 1,610 nine-element types and a ten-point split-rigid example with a P7 minor and three mutually incompatible indispensable facets. Multiple such families together and unrestricted SBO pairs remain open.

@@ -72,6 +72,8 @@ Read [Theorems 15–17](subagents/nodecube_REPORT.md), [Theorems 18–20](subage
 
 Read [Theorems 23–24](subagents/clusters_REPORT.md), [Theorem 29](subagents/groups_REPORT.md) and [its replay](code/groups/README.md). Both rank-five cases are closed. Arbitrarily many nested pairs of sizes r−1 and r+1 or singleton special rows work with circuit-hyperplanes and compatibility between groups. The last pattern forces a pair of bases that cannot have a strong ordering in any compatible completion.
 
+[Theorem 30](subagents/star_REPORT.md) and [its replay](code/star/README.md) handle one size r−1 circuit shared by many size r+1 hyperplanes, plus compatible circuit-hyperplanes, also dually. At minimum center slack, the identity (5) separates leaf blockers despite negative gaps. Try extending this to more than one such family or to general cyclic flats by using rank submodularity to find a safe intersection or union. Theorem 29 allows many separate pairs, while Theorem 30 allows one shared center.
+
 For the general paired reduction of Theorem 15, look for a replacement for the color argument without the cross-group gap condition. Test whether the two bases and six nonbases of the rank-four obstruction in Theorem 29 §6 can be forced without the row-size assumptions. Also read [Theorem 25 through Lemma 28](subagents/twonode_REPORT.md) on two exceptional nodes, especially the exchange rules for two arbitrary nodes. Keep WUC separate from the stronger demand for a single removable base. Check KF-P and the eight cases in `code/convt/instances/r14.json` before proposing a universal one-base rule.
 
 ## 7. Verification and publishing requirements

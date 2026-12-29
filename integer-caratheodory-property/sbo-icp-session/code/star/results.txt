@@ -1,0 +1,4 @@
+CHECKED types 1610 nodes 2609238 largest 57431
+leaf witness budgets (r,q,b,d) [(5, 5, 3, 3), (6, 5, 4, 3)]
+star bases 226 pairs 25425
+three special facets, P7 minor, no product cut, 14 split levels, no SBO split
