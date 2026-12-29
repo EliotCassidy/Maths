@@ -82,6 +82,8 @@ What remains has D units with h = −D and l = D in total. So it is low. It is a
 
 *Case 3: S is neither.* A joint unit e with h(e) ≤ 0 gives S + e, which is low, A-ok and B-ok. So all remaining joint units have h = 1. Some remaining units touch A and their h add up to at most 0, so a pure A unit p with h(p) ≤ 0 remains, with h(p) = −1 if there is a joint unit. If a pure B unit q remains, S + p + q is low, A-ok and B-ok. So none does, and there is a joint unit e because u is B-ok. Now S + e is A-ok and B-ok, and S + e + p is low and B-ok, so not A-ok. The end of case 2 applies word for word. ∎
 
+**UPDATE:** [Lemma 46](widepaving_REPORT.md) proves this for all paving nodes, with a shorter proof.
+
 **Remark.** The lemma uses SBO for all other nodes. For A and B only sparse paving is used. The constant 2 cannot be replaced by 1 in the abstract model of section 6.
 
 **Lemma 35 (PROVED).** Assume (1) and (2) of Lemma 34 with a ≥ 3 and b ≥ 2. Then no base with g = 0 has f_K = f_L = 0.

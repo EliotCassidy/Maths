@@ -506,3 +506,9 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 **PROVED, conditional on minors of bounded size, [Theorem 45](subagents/bothband_REPORT.md).** Two exceptional nodes, on the same side or on different sides, may be sparse paving SBO matroids of any rank and size, among Proposition 17 partners. The only hypothesis is that their minors of rank r′ on n′ ≤ 163 elements with |n′ − 2r′| ≤ 1 are Proposition 17 partners. WUC and affine ICP hold in every degree. Both nodes may have |n − 2r| ≤ 1 and several critical rows.
 
 **Checks.** [Replay](code/bothband/README.md): the finite claims by two programs without shared code. The theorem itself is not sampled, since new cases have at least 164 elements at each node. **OPEN:** the band sizes up to 163 as exceptional nodes, more than two such nodes, other SBO nodes, and general SBO pairs.
+
+## Two paving nodes with one critical row each
+
+**PROVED, conditional on minors, [Theorem 48](subagents/widepaving_REPORT.md).** Call a paving matroid *wide* if n ≤ 2r − 2, or if any two hyperplanes with at least r points have together at most n − 2 points. Two exceptional nodes, on the same side or on different sides, may be paving SBO matroids of any rank and size, or duals, among nodes of 𝒦ˢ, if all their minors that are not wide are in 𝒦ˢ. WUC and affine ICP hold in every degree. The sum inequality for two nodes (Lemma 46) holds for all paving nodes. In corank four, for any rank, the hypothesis only concerns Y₈ and minors of rank five on nine elements (Corollary 49, computer-assisted).
+
+**Checks.** [Replay](code/widepaving/README.md): the sum inequality exactly in the exchange model and by sampling, and the theorem by sampling. **OPEN:** paving nodes that are not wide, more than two such nodes, other SBO nodes, and general SBO pairs.
