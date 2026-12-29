@@ -141,7 +141,7 @@ as s ≤ 1/2. Contradiction. So some base is good, and the induction step applie
 
 **How much this covers.** In rank and corank three the hypothesis always holds. In rank four and higher it is a condition on finitely many small minors for each rank, and we do not show an explicit member of 𝒮 of rank at least four that is outside 𝒦ˢ.
 
-**What is missing.** Inside the band a node can have two critical rows, already for Y₈. Then bases may be blocked by either, and Lemma 34 does not apply, since moving away from K can end at a base blocked by the second row. For one node with n = 2r + 1 this is why [Theorem 16](nodecube_REPORT.md) removes two bases at once. For two nodes the matching step is not known here. As members of larger ranks have minors in the band, this case is needed for all pairs of sparse paving nodes.
+**What is missing.** Inside the band a node can have two critical rows, already for Y₈. Then bases may be blocked by either, and Lemma 34 does not apply, since moving away from K can end at a base blocked by the second row. For one node with n = 2r + 1 this is why [Theorem 16](nodecube_REPORT.md) removes two bases at once. For two nodes the matching step is not known here. As members of larger ranks have minors in the band, this case is needed for all pairs of sparse paving nodes. **UPDATE:** [Theorem 41](band_REPORT.md) settles it for one node in the band next to one outside, except for band sizes of at most 16 elements.
 
 ## 6. Checks
 

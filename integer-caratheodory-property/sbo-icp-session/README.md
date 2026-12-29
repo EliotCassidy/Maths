@@ -493,4 +493,10 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 
 **PROVED, conditional on small minors, [Theorem 36](subagents/twopaving_REPORT.md).** At most **two** exceptional nodes, on the same side or on different sides, may be sparse paving SBO matroids of any rank and size, if their minors of rank r′ on n′ elements with |n′ − 2r′| ≤ 1 are in 𝒦ˢ. All other nodes are in 𝒦ˢ. WUC and affine ICP hold in every degree. The proof has no case lists. It cuts all exchange paths at both nodes (Lemma 33) and shows that the two critical heights add up to at least a + b − 2 on every base with g = 1 (Lemma 34).
 
-**Checks.** The two lemmas are tested exhaustively in the abstract exchange model by two programs, and by sampling on real systems ([replay](code/twopaving/README.md)). **OPEN:** two sparse paving nodes without the hypothesis. The missing case is a node with |n − 2r| ≤ 1, mainly one with two critical rows. General SBO pairs remain open.
+**Checks.** The two lemmas are tested exhaustively in the abstract exchange model by two programs, and by sampling on real systems ([replay](code/twopaving/README.md)). **OPEN:** two sparse paving nodes without the hypothesis. The missing case is a node with |n − 2r| ≤ 1, mainly one with two critical rows. It is partly settled below. General SBO pairs remain open.
+
+## A sparse paving node inside the band next to one outside
+
+**PROVED, conditional on minors of bounded size at one node, [Theorem 41](subagents/band_REPORT.md).** Two exceptional nodes, on the same side or on different sides, may be sparse paving SBO matroids A and B of any rank and size, among Proposition 17 partners. For B all minors with |n′ − 2r′| ≤ 1 must be Proposition 17 partners, for A only those **on at most 16 elements**. A itself may have |n − 2r| ≤ 1 and several critical rows. WUC and affine ICP hold in every degree.
+
+**Checks.** [Replay](code/band/README.md): the exchange lemmas in the abstract model, one of them on real systems, and the final inequalities. **OPEN:** both nodes with |n − 2r| ≤ 1 at once, the small sizes at A, and general SBO pairs.
