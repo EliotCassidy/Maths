@@ -464,3 +464,9 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 ## One nested pair beyond compatibility
 
 **PROVED with computer-assisted base cases, [Theorem 22](subagents/nested_REPORT.md).** Allow one size r−1 circuit inside one size r+1 hyperplane in the exceptional SBO node, with all other rows compatible circuit-hyperplanes. WUC and affine ICP hold among Proposition 17 partners. Two simultaneous blockers are handled in the removal polygon. The matching argument then leaves a rank-four case settled by hand. The [exact example](code/nested/README.md) is split-rigid with a P7 minor and two facets of gap −2. General incompatible lists and arbitrary SBO pairs remain open.
+
+## Two nested pairs and a reduction for more groups
+
+**PROVED with computer-assisted base cases, [Theorems 23–24](subagents/clusters_REPORT.md).** Allow up to two special groups at one exceptional SBO node among Proposition 17 partners. Each group consists of a circuit of size r−1 inside a hyperplane of size r+1, or either row alone. Other rows are circuit-hyperplanes, and all cross-group gaps must be nonnegative. WUC and affine ICP hold in every degree. For more groups it suffices to exclude a coordinate minor of rank five on ten or eleven elements up to duality, with at least three special groups and one surviving nested pair.
+
+**EXACT.** [Replay](code/clusters/README.md) includes 623 connected rank-three types and 450 selected rank-four types on nine elements. A ten-element split-rigid example with a P7 minor has four indispensable special facets. The remaining small configurations for several groups, more general incompatible rows and the general SBO question remain open.

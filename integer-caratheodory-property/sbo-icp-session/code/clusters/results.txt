@@ -1,0 +1,7 @@
+CHECKED types 623 nodes 14607 largest 233
+CHECKED types 450 nodes 555486 largest 13689
+support patterns 9588 opposite choices 78
+large matching sizes (n,r) before the gain bound [(10, 4), (10, 5), (11, 5), (12, 6)]
+two-sided deficit checks 3333
+nested bases 224 pairs 24976
+four nested facets, P7 minor, no product cut, 14 split levels, no SBO split
