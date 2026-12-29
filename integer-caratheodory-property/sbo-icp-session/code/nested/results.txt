@@ -1,0 +1,5 @@
+small budgets [(4, 9, 'H')] [(4, 9)]
+common row choices 2025
+two simultaneous deficits 3185
+nested bases 229 pairs 26106
+two nested facets, P7 minor, no product cut, 12 split levels, no SBO split

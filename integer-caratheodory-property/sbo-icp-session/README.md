@@ -460,3 +460,7 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 ## Compatible rank bounds without extra gap conditions
 
 **PROVED with computer-assisted base cases, [Theorem 21](subagents/mixedgap_REPORT.md).** One rank-r SBO node described by the box, rank equation and integral rows y(S) ≤ a_S with a_S + a_T ≥ r + |S ∩ T| for distinct rows gives WUC and affine ICP among Proposition 17 partners. This removes every additional gap and labelling requirement of Theorem 19. It covers the mixed zero-gap example of Theorem 20 directly. A matching of improving exchanges at minimum blocking height leads to two groups of equal size. The proof excludes the resulting balanced choices by SBO pair IDP or an additional forced exchange. The [exact replay](code/mixedgap/README.md) checks 662 connected types through eight elements. Arbitrary SBO nodes, in particular the general paired reduction of Theorem 15, remain open.
+
+## One nested pair beyond compatibility
+
+**PROVED with computer-assisted base cases, [Theorem 22](subagents/nested_REPORT.md).** Allow one size r−1 circuit inside one size r+1 hyperplane in the exceptional SBO node, with all other rows compatible circuit-hyperplanes. WUC and affine ICP hold among Proposition 17 partners. Two simultaneous blockers are handled in the removal polygon. The matching argument then leaves a rank-four case settled by hand. The [exact example](code/nested/README.md) is split-rigid with a P7 minor and two facets of gap −2. General incompatible lists and arbitrary SBO pairs remain open.
