@@ -192,4 +192,4 @@ A good base or the step with two bases makes the induction work: partner nodes a
 ## 8. What remains
 
 1. The small sizes at A listed in the summary. Lemmas 39 and 40 hold there, only the averages do not suffice. For r = 4 and n = 8 the node is Y₈, and with a rank-three node of three-point lines this is [Theorem 11](y8pair_REPORT.md).
-2. **Both nodes in the band.** Then s can be close to 1/2, a critical pair can have large j, and a base with room at B is no longer described by one row L. Lemma 39 does not need |n − 2r| ≥ 2 and can be used for a single row there.
+2. **Both nodes in the band.** **UPDATE:** [Theorem 45](bothband_REPORT.md) settles this when both nodes have more than 163 elements, and needs a hypothesis only for band minors up to that size, also at B. Then s can be close to 1/2, a critical pair can have large j, and a base with room at B is no longer described by one row L. Lemma 39 does not need |n − 2r| ≥ 2 and can be used for a single row there.

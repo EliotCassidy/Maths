@@ -1118,4 +1118,10 @@ This gives WUC and affine ICP for two sparse paving SBO nodes of any size whose 
 
 **PROVED, conditional on minors of bounded size at one node, [Theorem 41](subagents/band_REPORT.md).** A has |n − 2r| ≤ 1 and at least two critical rows, B has one critical row L with threshold b, and s < 1/3. Let W be the set of bases with g = 1 and f_L ≤ b − 1, all blocked on A. Lemma 39: a base with g = 0 and f_L ≤ b − 2 is within two exchanges on A of a base in W, so it is almost blocked too. Lemma 40: if a base in W has f_L ≤ b − 2, all bases are within three or four exchanges of it on A, which contradicts x(K) > (r − 1)(1 − s) for r ≥ 7. Otherwise f_L is at least about b − 1 on all bases with g = 1. That uses up the slack of L, and averaging over the bases with g = 0 gives a contradiction for n = 2r + 1, r ≥ 7 and n = 2r, r ≥ 9.
 
-So for A only minors inside the band on at most 16 elements need a hypothesis. **Open** are these sizes, both nodes inside the band at once, and the unrestricted statement.
+So for A only minors inside the band on at most 16 elements need a hypothesis. **Open** are these sizes and the unrestricted statement. The next section treats both nodes inside the band at once.
+
+## Both sparse paving nodes with several critical rows
+
+**PROVED, conditional on minors of bounded size, [Theorem 45](subagents/bothband_REPORT.md).** Let both nodes have |n − 2r| ≤ 1 and large rank. Lemma 42 extends the step with two bases to bases blocked on both nodes, if they have no blocking row in common and their deficits add up to at most s. Lemmas 43 and 44: if neither a good base nor such a pair exists, every base is within 16 exchanges of any given base v with g = 1, on A or on B, and on A if v is not blocked on B. So all bases with g = 1 are blocked on both nodes and close to each other. The heights of the two blocking rows then add up to more than their slacks allow. If one node has a single critical row of low threshold, then s < 1/3 and the argument for Theorem 41 applies.
+
+The hypothesis concerns only minors with |n′ − 2r′| ≤ 1 on at most 163 elements, a bound that is not optimized. **Open** are these sizes as exceptional nodes, more than two such nodes, other SBO nodes, and the unrestricted statement.

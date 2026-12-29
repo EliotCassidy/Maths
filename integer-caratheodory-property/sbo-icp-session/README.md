@@ -499,4 +499,10 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 
 **PROVED, conditional on minors of bounded size at one node, [Theorem 41](subagents/band_REPORT.md).** Two exceptional nodes, on the same side or on different sides, may be sparse paving SBO matroids A and B of any rank and size, among Proposition 17 partners. For B all minors with |n′ − 2r′| ≤ 1 must be Proposition 17 partners, for A only those **on at most 16 elements**. A itself may have |n − 2r| ≤ 1 and several critical rows. WUC and affine ICP hold in every degree.
 
-**Checks.** [Replay](code/band/README.md): the exchange lemmas in the abstract model, one of them on real systems, and the final inequalities. **OPEN:** both nodes with |n − 2r| ≤ 1 at once, the small sizes at A, and general SBO pairs.
+**Checks.** [Replay](code/band/README.md): the exchange lemmas in the abstract model, one of them on real systems, and the final inequalities. **OPEN:** the small sizes at A, and general SBO pairs. Both nodes with |n − 2r| ≤ 1 at once are treated next.
+
+## Two sparse paving nodes, only minors of bounded size matter
+
+**PROVED, conditional on minors of bounded size, [Theorem 45](subagents/bothband_REPORT.md).** Two exceptional nodes, on the same side or on different sides, may be sparse paving SBO matroids of any rank and size, among Proposition 17 partners. The only hypothesis is that their minors of rank r′ on n′ ≤ 163 elements with |n′ − 2r′| ≤ 1 are Proposition 17 partners. WUC and affine ICP hold in every degree. Both nodes may have |n − 2r| ≤ 1 and several critical rows.
+
+**Checks.** [Replay](code/bothband/README.md): the finite claims by two programs without shared code. The theorem itself is not sampled, since new cases have at least 164 elements at each node. **OPEN:** the band sizes up to 163 as exceptional nodes, more than two such nodes, other SBO nodes, and general SBO pairs.
