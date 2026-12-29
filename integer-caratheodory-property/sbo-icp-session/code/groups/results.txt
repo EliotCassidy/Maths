@@ -1,0 +1,7 @@
+rank-four minor: 2 bases, 6 nonbases, 0 surviving permutations
+10 eligible supports [('common3', 4), ('opposite', 6), ('tight', 144)]
+J size 4 first failure [(1, 22), (2, 2)] n 10 bases 221 matroid 1 SBO 0 pairs 24310 bad 8
+11 eligible supports [('common3', 64), ('opposite', 18)]
+J size 6 first failure [(1, 22), (2, 2)] n 11 bases 423 matroid 1 SBO 0 pairs 89253 bad 8
+J size 4 first failure [(1, 22), (2, 2)] n 11 bases 423 matroid 1 SBO 0 pairs 89253 bad 8
+opposite final A groups 1 F groups 15 compatible pairs 0
