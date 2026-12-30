@@ -1,6 +1,6 @@
 # Integer Carathéodory for rooted trees and common matroid bases
 
-Research report • Updated 29 December 2026
+Research report • Updated 30 December 2026
 
 **Rooted arborescences admit an affirmative proof.** The unrestricted two-matroid assertion fails on six elements. The question actually posed for two strongly base orderable matroids remains unresolved in this investigation. The arguments here are research drafts. They have been checked internally and have not undergone outside peer review. No priority claim is made.
 
@@ -10,6 +10,7 @@ Research report • Updated 29 December 2026
 | Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
 | Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |
 | Strongly base orderable pairs, common bases | Through degree eleven in every rank. All degrees on faces of dimension at most six or ground sets of size at most eight. General case unresolved here | [Degree bound](higher/README.md), [dimension six, all degrees](sbo-icp-session/subagents/alln_REPORT.md), [all degrees through dimension five](higher/dimension_five.md) and [seven-element proof](matroids/seven_elements.md) |
+| Both padded families of Theorem 54, with arbitrary numbers of KF-P copies and all allowed padding sizes | WUC and affine ICP at every target by simultaneous recovery. The general criterion requires local covers and gammoid conditions on proper cuts. The SBO question remains open | [Theorems 57–58 and Proposition 59](sbo-icp-session/subagents/sync_REPORT.md) and [exact replay](sbo-icp-session/code/sync/README.md) |
 | Paired reduction and two highly connected non-gammoid SBO matroids with indecomposable common polytope | At interior targets no uniform dimension bound guarantees a face carrying the minimum literal mass, even above 5/12. General WUC and ICP remain open | [Theorem 54](sbo-icp-session/subagents/transfer_REPORT.md) and [exact replay](sbo-icp-session/code/transfer/README.md) |
 | Two compatible SBO nodes among gammoid-covered partners with row rank deficits and size excesses bounded by D | WUC and affine ICP if narrow coordinate minors with max(rank, corank) below 515D−218 satisfy Proposition 17. The unconditional case remains open | [Theorem 56](sbo-icp-session/subagents/transfer_REPORT.md) and [checks](sbo-icp-session/code/transfer/README.md) |
 | One SBO node with arbitrarily many stars of Theorem 30 in either orientation, compatible across groups, plus compatible circuit-hyperplanes, among Proposition 17 partners | WUC and affine ICP in every degree. All three cases of Theorem 32 close. General SBO pairs remain open | [Theorem 52](sbo-icp-session/subagents/multistar_REPORT.md) and [exact replay](sbo-icp-session/code/multistar/README.md) |
