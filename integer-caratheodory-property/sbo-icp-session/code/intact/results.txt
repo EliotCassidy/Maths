@@ -1,0 +1,17 @@
+groups 2 budget 8 prefix counts [(0, 1), (1, 1), (2, 7), (3, 50), (4, 22)] closed lists 0
+groups 3 budget 9 prefix counts [(0, 1), (1, 3), (2, 52), (3, 56)] closed lists 0
+groups 3 budget 10 prefix counts [(0, 1), (1, 3), (2, 91), (3, 1965), (4, 524)] closed lists 12
+[3, 7, 5, 7, 6] no outside parity, half-point witnesses 7
+[3, 7, 6, 7, 5] no outside parity, half-point witnesses 7
+[7, 6, 7, 3, 5] no outside parity, half-point witnesses 7
+[7, 5, 7, 3, 6] no outside parity, half-point witnesses 7
+[7, 3, 6, 7, 5] no outside parity, half-point witnesses 7
+[7, 3, 5, 7, 6] no outside parity, half-point witnesses 7
+[7, 6, 7, 5] ray systems infeasible
+[7, 6, 7, 3] ray systems infeasible
+[7, 5, 7, 6] ray systems infeasible
+[7, 3, 7, 6] ray systems infeasible
+[7, 5, 7, 3] ray systems infeasible
+[7, 3, 7, 5] ray systems infeasible
+survivors 0
+five steps with eleven selections, words 37 eliminated by stage [(0, 16), (1, 11), (2, 5), (3, 2), (4, 3)]
