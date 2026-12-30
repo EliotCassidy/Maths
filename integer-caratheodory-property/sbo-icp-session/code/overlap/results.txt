@@ -1,0 +1,21 @@
+matroids 68 prescribed layers 493 ordered systems 243049
+multi False pass 46632 fail 29544
+multi True pass 99683 fail 67190
+infeasible totals with separating ranks 177128
+symbols 4 independent supports of index one 54 dependent 10
+shared 2 private rows [('constant after degrees', 21), ('one unit edge', 4)]
+shared 1 private rows [('constant after degrees', 9), ('one unit edge', 1)]
+symbols 5 independent supports of index one 533 dependent 491
+shared 3 private rows [('constant after degrees', 136), ('one unit edge', 56)]
+shared 2 private rows [('constant after degrees', 48), ('one unit edge', 12)]
+six symbols: index 2, two half triangles and integral matching, degree 3
+singleton private sets: instances 9248 empty 3290 distinct nonempty configurations 396
+distinct configurations: subsets 5942 unit lower 900
+private pairs 2 1 k 3 columns 17 subsets 19448 unit lower 39
+private pairs 2 1 k 4 columns 14 subsets 3432 unit lower 14
+private pairs 1 2 k 3 columns 14 subsets 3432 unit lower 14
+private pairs 1 2 k 4 columns 17 subsets 19448 unit lower 39
+blocks 2 shared 4 joint sizes 2 columns 18 subsets 43758 unit lower 42
+blocks 4 shared 6 joint sizes 6 columns 13 subsets 1716 unit lower 18
+Vamos strong orderings verified for all 2080 distinct unordered basis pairs
+ordered forest labels and capacities 921600 feasible 414856

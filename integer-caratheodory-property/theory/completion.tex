@@ -29,9 +29,9 @@ arcs. The same holds for the Cayley polytope of any list of prescribed
 indegree profiles. We give necessary and sufficient rank and cut inequalities
 for packing these profiles with multiplicities and arc capacities, including
 an integral minimum-cost theorem. The proof separates
-reachability from local independence. Any fractional packing of first
-arrivals within the available capacities can be completed while preserving
-its entire distribution. A second application gives regular unimodular
+reachability from local independence. For fixed aggregate use satisfying the local
+base constraints, any distribution of first arrivals dominated by
+that aggregate can be completed with its entire distribution preserved. A second application gives regular unimodular
 triangulations for common bases of a direct sum of arbitrary matroids
 and an elongation of a matroid of rank at most one on each summand.
 \end{abstract}
@@ -44,7 +44,7 @@ $X$, and $\de(X)$ for arcs entering $X$ from outside. Attach to each $E_v$
 an integer bound $b_v\ge1$ and
 a matroid $M_v$ of rank at most $b_v$, with rank function $r_v$. Use
 $x(S)=\sum_{e\in S}x_e$. A \emph{matroid-restricted $b$-branching}
-\cite{KKT} is a set $F\subseteq E$ such that
+(allowing also ranks below the bounds in \cite{KKT}) is a set $F\subseteq E$ such that
 \begin{equation}\label{def}
  F\cap E_v\text{ is independent in }M_v,\qquad
  |F\cap E[X]|\le b(X)-1\quad(\varnothing\ne X\subseteq V).
@@ -146,7 +146,8 @@ small $\epsilon>0$ preserves strict preference to every other vertex
 of the respective fibers. This suffices everywhere. A direction to
 a different, at least as good solution for this weighted objective
 is in the kernel and nonnegative off the support. A small positive
-multiple is feasible at the representative with the same support.
+multiple would be feasible at the representative with the same support
+and contradict its strict preference.
 
 Use the negative of the weighted objective as heights. On a lower
 face any nonnegative combination of its columns is optimal at its
@@ -279,7 +280,9 @@ First optimize the given list on witness masses. With these fixed,
 the remaining fiber is exactly the representation fiber of the
 labelled bases of $N_{iT}$ at $(m,w-f)$. Append the objectives of
 Lemma~\ref{layers} on those columns, pulled back by removing $T$.
-All rows are independent of the right-hand side. The optimum is
+All rows are independent of the right-hand side. Here $T$ records
+only the designated elements. The completed set may contain other
+witnesses. The optimum is
 unique and integral for integral data. Apply Lemma~\ref{lex} and
 the decoration observation.
 \end{proof}
@@ -349,7 +352,8 @@ using \eqref{step} and ignoring zero masses. A previous yes arc is
 no longer eligible. If a no child received positive mass, the
 tested arc then had zero remaining capacity or entered a tight set
 meeting the reached set. Either condition precludes positive use
-of that arc in all later tests along that path. Hence the positive
+of that arc in all later tests along that path, since reached sets
+only grow. This exclusion concerns the forest alone. Hence the positive
 test found in the progress argument must be untested. No positive
 mass gets stuck. The yes arcs of each terminal path give an actual
 forest respecting the no decisions, with aggregate use at most $w$.
@@ -391,7 +395,8 @@ allows a vertex with no incoming arcs as a common root.
 
 \section{Packing under capacities}\label{capsection}
 
-The total incidence need not be supplied in advance. Let $u\ge0$
+The total incidence need not be supplied in advance. Keep $q\ge0$
+as in Theorem~\ref{pack}. Let $u\ge0$
 be arc capacities and write $t_v=\sum_i q_i d_i(v)$,
 $p(X)=\sum_{i:R_i\cap X=\varnothing}q_i$. For $S\subseteq E_v$
 define
@@ -412,7 +417,7 @@ if and only if
 For integral $q,u$, the feasible aggregate vectors form an integral
 polytope. In particular any linear cost on total use has an integral
 optimal packing with independent labelled support whenever feasible.
-Unit capacities give disjoint packing.
+Unit capacities give disjoint packing for integral masses.
 \end{theorem}
 
 \begin{proof}
@@ -521,8 +526,8 @@ $k b(X)-w(E[X])$, independent of the allocation. For a subset
 $S\cup J$ of the new block, with $S\subseteq E_v,\ J\subseteq D_v$,
 the rank bound is $k\min(b_v,r_v(S)+|J|)$. The first bound follows
 from the block total and the second from $w(S)\le k r_v(S)$ and
-the dummy boxes. Thus all the upstairs conditions hold for every
-such allocation.
+the dummy boxes. Cuts containing $s$ have zero demand. Thus all the upstairs
+conditions hold for every such allocation.
 
 On decorated columns first maximize the dummy totals in a fixed
 coordinate order. This fills the boxes successively, uniquely and
@@ -602,7 +607,10 @@ must go to the second layer, which has only one slot. The same
 $w$ is feasible with witnesses $\{1,3\},\{2,4\}$ and bases
 $\{1,2,3\},\{1,2,4\}$. Thus one would need control of the
 distribution itself to go further by this method. This example
-concerns the intermediate lemma only.
+concerns the intermediate lemma only. The companion
+\href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/theory/overlap.tex}{paper on prescribed sets and shared elements}
+characterizes universal preservation by a pairwise hyperplane test
+and gives a separate result allowing adaptive choices.
 
 \paragraph{Reproducibility.}
 The \href{https://github.com/EliotCassidy/Maths/tree/main/integer-caratheodory-property/sbo-icp-session/code/growth}{accompanying exact checks} enumerate lower facets on four

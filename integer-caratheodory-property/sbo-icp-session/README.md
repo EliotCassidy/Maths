@@ -2,6 +2,12 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Multiple prescriptions and overlapping tests
+
+**PROVED, [companion draft](../theory/overlap.tex).** [Theorem 4](subagents/overlap_REPORT.md) characterizes when any distribution of independent prescriptions extends at every dominated feasible total. A failed hyperplane test gives a two-layer integral obstruction. Theorems 1 and 7 give regular unimodular triangulations for size-$k$ sets whose selected and omitted elements pass independence tests on two sets covering the ground set and sharing at most three elements, or at most two per block with arbitrarily many blocks. The inputs can be arbitrary matroids. The final partners can both be non-gammoid SBO of arbitrarily high connectivity.
+
+**OPEN.** Four shared elements in one block defeat the intermediate vertex proof even though the example has an integral solution. General SBO pairs remain open. [Replays](code/overlap/README.md) • [Internal referee audit of the earlier draft](subagents/completion_referee.md).
+
 ## Arbitrary-rank completion and triangulations
 
 **PROVED, research draft.** [Theorem 9 of the manuscript](../theory/completion.tex) gives a regular unimodular triangulation for the common bases of $M=\bigoplus_v M_v$ and the elongation to rank $r(M)$ of any matroid $H$ of rank at most $r(M)$ with rank at most one per block. Both partners can have Vámos minors. This covers a structured class of SBO pairs in every degree. Arbitrary SBO pairs remain open.

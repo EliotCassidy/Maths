@@ -2,6 +2,12 @@
 
 Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS) is **not proved**. It held at every sampled point for SBO pairs, and it fails where it must, on non-IDP pairs.
 
+## Multiple forced elements
+
+**PROVED.** [The companion proof](subagents/overlap_REPORT.md) characterizes universal completion. For a common matroid every cocircuit missed by one prescription must meet each prescription at most once. Different matroids admit the corresponding ordered hyperplane test. Failure has a mass-two obstruction.
+
+**PROVED.** With $E=A\sqcup B\sqcup C$, impose fixed size, selected independence on $B\cup C$ and omitted independence on $A\cup C$. The [companion manuscript](../theory/overlap.tex) proves regular unimodular triangulability when $|C|\le3$, and also under one global size constraint on any number of blocks with $|C_h|\le2$ each. The proof rounds private counts, encodes the remaining choices by at most five symbols and recovers integral layer masses. At six symbols a pair of half triangles can be extreme. [Exact replay](code/overlap/README.md) • [Original manuscript audit](subagents/completion_referee.md). General SBO pairs and Lemma SS remain open.
+
 ## A separate sufficient condition from prescribed distributions
 
 **PROVED.** [The completion argument](subagents/growth_REPORT.md) produces a regular unimodular triangulation, hence saturation, for common bases of a direct sum $M$ and the elongation to $r(M)$ of a matroid $H$ of rank at most $r(M)$ and at most one on each summand. The same argument gives regular unimodular triangulations for matroid-restricted $b$-branchings, including Cayley polytopes of prescribed profiles, and a capacitated packing criterion. See the [manuscript](../theory/completion.tex) and [exact checks](code/growth/README.md).
