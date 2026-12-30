@@ -1,0 +1,15 @@
+n 6 bases 16 matroid 1 SBO 0 pairs 120 bad 6
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+K4 all-ones in degree 2, no IDP split
+C10P no positive integral slack <= 3 at the degree-10 obstruction
+C10P primitive facet [1, 1, -2, -1, -2] excludes the matroid chart
+midpoint triangle depths [(0, 32056), (1, 8136), (2, 1040), (3, 56)]
+outside columns 2 bases checked 2 [('double', 1), ('triple', 1)]
+outside columns 3 bases checked 13 [('double', 9), ('triple', 4)]
+outside columns 4 bases checked 98 [('double', 88), ('triple', 10)]
+small closed shapes [((1, 1), (1, 1), (1, 1)), ((1, 1), (1, 1), (1, 2)), ((1, 1), (1, 1), (2, 1))]
+join degree 13, h=3, Z empty, outside nullity 1, all support ranks mod 2 [9, 10]
+n 13 bases 1366 matroid 1 SBO 1 pairs 932295 bad 0
+n 13 bases 1376 matroid 1 SBO 1 pairs 946000 bad 0
+G degree 22, common bases 1086, h=3, Z empty, binary rank 10
+Rank masks of slack three [8, 32, 128, 1024, 4096, 6143, 7679, 7935, 8127, 8187] rows left after triples [2, 12]

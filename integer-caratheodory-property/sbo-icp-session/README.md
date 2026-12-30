@@ -556,3 +556,9 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 **PROVED, [Theorem 68 and Corollary 69](subagents/descent_REPORT.md).** For affine ICP the common zero vertex condition in Theorem 66 is removed. In any binary IDP polytope, slacks of value at most three suffice when they leave kernel dimension at most two on the homogeneous span of the target's minimal face. This covers any SBO pair with at most two coordinates having minority counts above three.
 
 **Proposition 70.** A minimum-area pair in a failure of the stronger modulo-two test must merge, and its combined difference before merging must be divisible by four. [Exact checks](code/descent/README.md) cover a degree-22 target on G and a nine-vertex merger example. The full modulo-two extension and the general affine ICP conjecture remain open.
+
+## Two interacting components in kernel dimension three
+
+**PROVED, [Theorem 71 and Corollary 72](subagents/line_REPORT.md).** With no common zero vertex, a failure cannot persist through parity replacements involving only one or two closed components. In kernel dimension three a failure must reach an optimal decomposition with three closed components. The span of the unchanged outside columns intersects the kernel in a line.
+
+**PROVED, Theorem 73.** For arbitrary SBO pairs allow three coordinates with minority counts above three and require no simultaneous zero of the other smaller literals on the minimal face. Then affine ICP holds through degree 15. A failure in this class needs at least 16 copies outside tripled vertices after unit removals. [Exact checks](code/line/README.md) include a dimension-three kernel at degree 22 on G. The full kernel-three case and the general SBO question remain open.
