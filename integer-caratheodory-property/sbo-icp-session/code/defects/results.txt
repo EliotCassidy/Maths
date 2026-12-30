@@ -1,0 +1,14 @@
+3-connected, 11628 base pairs, no product, six interior levels, no SBO split
+3-connected, 11628 base pairs, no product, six interior levels, no SBO split
+P7 flat 127 unique maximum 1/100, complementary count 96/100
+P7 flat 508 unique maximum 1/100, complementary count 96/100
+113 common bases, degree 100 support 7 determinant 1 direct deficits 1 4, paired cost 5
+defect recursion 16 labelled three-point matroids, quarter-grid truncations 5000
+cells 536 compressed 231660 direct 46422 rays 3 nodes 13 failures 0
+cells 238 compressed 228906 direct 46314 rays 3 nodes 13 failures 0
+K4 control: non-SBO, all halves, no complementary pair
+height, multiplicity [((2, 1), 50), ((2, 2), 8), ((3, 1), 9)]
+510 10 1 1
+420 28 3 2
+degree 24 support 8 index 1
+C10P facet [1, 1, -2, -1, -2]
