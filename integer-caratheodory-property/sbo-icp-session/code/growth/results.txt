@@ -1,0 +1,9 @@
+local matroids 68 ordered quotient pairs 558 forced distributions 12954
+two forced elements: same total, both outcomes verified
+profiles columns 14 rank 6 subsets 3003 singular 1512 off 1472 unit lower 19
+variable columns 22 rank 6 subsets 74613 singular 33419 off 41138 unit lower 56
+graphic columns 16 rank 6 subsets 8008 singular 3456 off 4510 unit lower 42
+spanning columns 12 rank 6 subsets 924 singular 548 off 365 unit lower 11
+profiles 27 columns 236 unordered profile pairs 378
+specified totals 7440174 feasible 16225
+binary upper capacities 193536 feasible 21561

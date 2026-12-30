@@ -13,6 +13,17 @@ Search dates 20 and 21 December 2026. I searched for the exact questions and com
 * [Partitioning into common independent sets via relaxing strongly base orderability](https://arxiv.org/abs/2302.01445) and [Garami, October 2026](https://arxiv.org/abs/2610.07318) study related covering and list-coloring results. Common coloring alone does not impose independence of the incidence vectors in a decomposition. I found no general solution to Q1 in the sources checked.
 * [Coherent Colorings of Matroids](https://arxiv.org/abs/2612.26857), December 2026, partitions a ground set so that each part is independent after deleting either of two given sets. I read a search summary of it, not the full text. According to that summary it uses the Davies–McDiarmid theorem for SBO matroids, which concerns decomposition and not affine independence. The searches repeated on 21 December found no resolution of Q1.
 
+## Packing and triangulations with matroid restrictions
+
+The [completion manuscript](theory/completion.tex) extends the project's [rooted forest argument](theory/triangulation.md). The following distinctions matter for assessing the contribution.
+
+* [Kakimura, Kamiyama and Takazawa, MFCS 2018](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.MFCS.2018.12) and the [full text](https://arxiv.org/pdf/1802.02381) treat prescribed-degree packing and integer decomposition for ordinary $b$-branchings. Section 5 introduces matroid restrictions on the incoming arcs and studies optimization. In the present draft the restrictions act separately in each selected branching. Other notions of matroid restrictions can constrain the union of a packing.
+* [Takazawa, DMTCS 2022](https://arxiv.org/pdf/2003.10774) obtains equitable partitions and related integer decomposition results. The draft concerns unrestricted indegrees or a specified list of complete profiles. It does not assert triangulations of every fixed-cardinality slice.
+* [Backman and Liu](https://arxiv.org/pdf/2309.10229) prove regular unimodular triangulability of a matroid base polytope. The draft uses their deletion and contraction idea and includes the layer argument for upper capacities. The new step in this project is completion for every prescribed distribution of single arrivals, allowing an independent choice of a forest under capacities.
+* [Bonin and Savitsky, p. 2](https://arxiv.org/pdf/1507.05521#page=2) record closure properties of SBO and the Vámos example used in the common-base application. [Gijswijt and Regts](https://arxiv.org/pdf/1004.4552) ask about arbitrary SBO pairs. The application here needs a direct sum and a particular spanning requirement on its blocks.
+
+Targeted searches for matroid-restricted $b$-branching packing, regular unimodular triangulations of arborescence and branching polytopes, and common-base ICP did not identify a proof of these full triangulation statements in the sources checked. This is not a priority determination.
+
 ## Recent AI-assisted work and transferable ideas
 
 These papers informed the choice of proof tests. None is needed as a premise.

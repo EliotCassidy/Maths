@@ -2,10 +2,14 @@
 
 Research report • Updated 30 December 2026
 
+**[Regular unimodular triangulations of matroid-restricted $b$-branching polytopes](theory/completion.tex).** This draft proves a triangulation theorem, criteria for packing prescribed indegrees with multiplicities and a common-base application in arbitrary rank. [Read the proofs online](sbo-icp-session/subagents/growth_REPORT.md) or [replay the exact checks](sbo-icp-session/code/growth/README.md).
+
 **Rooted arborescences admit an affirmative proof.** The unrestricted two-matroid assertion fails on six elements. The question actually posed for two strongly base orderable matroids remains unresolved in this investigation. The arguments here are research drafts. They have been checked internally and have not undergone outside peer review. No priority claim is made.
 
 | Formulation | Outcome | Evidence |
 |---|---|---|
+| Matroid-restricted $b$-branchings, free indegrees or Cayley polytope of prescribed profiles | Regular unimodular triangulations, hence affine ICP. Integral packing under capacities with costs on aggregate use | [Theorems 1, 2 and 8](sbo-icp-session/subagents/growth_REPORT.md) |
+| Direct sum against the elongation to the same rank of a matroid of rank at most one per block | Regular unimodular triangulation in all ranks, even without SBO. Includes two non-gammoid SBO partners | [Theorem 9 and Vámos construction](sbo-icp-session/subagents/growth_REPORT.md) |
 | Rooted spanning arborescences, all finite digraphs and all dilations | Yes | [Direct constructive proof](theory/branchings.md) and [short argument combining published results](theory/short_proof.md) |
 | Regular unimodular triangulation for rooted arborescences | Further affirmative argument | [Fixed decision order and lifting](theory/triangulation.md) |
 | Arbitrary matroids, either base or independent-set polytopes | No, already at degree two | [Classical four-vertex obstruction and exact enumeration](matroids/README.md) |

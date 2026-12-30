@@ -2,6 +2,12 @@
 
 Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS) is **not proved**. It held at every sampled point for SBO pairs, and it fails where it must, on non-IDP pairs.
 
+## A separate sufficient condition from prescribed distributions
+
+**PROVED.** [The completion argument](subagents/growth_REPORT.md) produces a regular unimodular triangulation, hence saturation, for common bases of a direct sum $M$ and the elongation to $r(M)$ of a matroid $H$ of rank at most $r(M)$ and at most one on each summand. The same argument gives regular unimodular triangulations for matroid-restricted $b$-branchings, including Cayley polytopes of prescribed profiles, and a capacitated packing criterion. See the [manuscript](../theory/completion.tex) and [exact checks](code/growth/README.md).
+
+The key identity is $r_{M_v/a}(S)=r_{M_v}(S)-\mathbf1[a\in\operatorname{cl}_{M_v}(S)]$ for a nonloop restored as a loop after contraction. Taking closure before using the summed rank inequalities pays for the loss in every layer. Two forced elements in a block can invalidate the distribution argument even in $U_{3,5}$. Lemma SS and general SBO pairs remain open.
+
 ## Setting
 
 M1, M2 are SBO matroids on E, and P = B(M1) ∩ B(M2) is the common-base polytope. Let 𝒞 be the class of all faces of all such polytopes. Every face of P is B(N1) ∩ B(N2), where each N_i is a direct sum of minors of M_i. SBO is closed under minors and direct sums, so 𝒞 is closed under taking faces. For Q ∈ 𝒞, write Λ(S) = Z^E ∩ span(S − s0) for the lattice of a lattice simplex S with vertex s0.

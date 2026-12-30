@@ -2,6 +2,12 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Arbitrary-rank completion and triangulations
+
+**PROVED, research draft.** [Theorem 9 of the manuscript](../theory/completion.tex) gives a regular unimodular triangulation for the common bases of $M=\bigoplus_v M_v$ and the elongation to rank $r(M)$ of any matroid $H$ of rank at most $r(M)$ with rank at most one per block. Both partners can have Vámos minors. This covers a structured class of SBO pairs in every degree. Arbitrary SBO pairs remain open.
+
+[The full proof](subagents/growth_REPORT.md) also gives regular unimodular triangulations and integral capacitated packing for matroid-restricted $b$-branchings with arbitrary local matroids, including simultaneous prescribed profiles. [Exact checks](code/growth/README.md) include all maximal lower cells of four examples and a failure of arbitrary distribution preservation with two forced elements in a block.
+
 ## Computational evidence (floating-point screen, not exact proofs)
 
 `code/tri4.cpp` is a certifier of ICP in all degrees for one SBO pair. It is sound up to floating-point rounding and relies on IDP, which is known for SBO pairs. It builds on `cover/climb.cpp` from the EliotCassidy/Maths repo.
