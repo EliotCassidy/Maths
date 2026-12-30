@@ -86,6 +86,8 @@ Read [Theorems 60–64](subagents/defects_REPORT.md) and [the replay](code/defec
 
 For the general paired reduction of Theorem 15, look for a replacement for the color argument without the cross-group gap condition. Test whether the two bases and six nonbases of the rank-four obstruction in Theorem 29 §6 can be forced without the row-size assumptions. Also read [Theorem 25 through Lemma 28](subagents/twonode_REPORT.md) on two exceptional nodes, especially the exchange rules for two arbitrary nodes. Keep WUC separate from the stronger demand for a single removable base. Check KF-P and the eight cases in `code/convt/instances/r14.json` before proposing a universal one-base rule.
 
+Read [Theorems 65–66 and Corollary 67](subagents/seven_REPORT.md) and the [exact checks](code/seven/README.md) for a direct approach to the unrestricted zero-cost face. Support independent modulo two implies affine ICP and is weaker than saturation. A minimum-degree failure of this stronger independence test avoids slacks one and two. For slacks of value three, try the case h = 2 with no common zero vertex. Two closed components may enter one parity relation. Replacement controls the sum of their differences, but the new components may split differently. The earlier degree-eleven result concerns rational independence, so apply its lower bound only to actual ICP failures.
+
 ## 7. Verification and publishing requirements
 
 - Label results **PROVED**, **COMPUTER-ASSISTED**, **EXACT** for a pair or point, **SAMPLING**, **CONJECTURE** or **HEURISTIC**. Supply full proofs, exact arithmetic and reproducible commands. Numerical tools may propose candidates. Verify every asserted certificate exactly. State gaps and failed attempts plainly.
