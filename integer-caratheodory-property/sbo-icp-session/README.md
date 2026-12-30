@@ -550,3 +550,9 @@ The proof turns "every base is bad" and the exchange paths into a finite questio
 **PROVED, [Theorems 65–66 and Corollary 67](subagents/seven_REPORT.md).** For any binary IDP polytope, integral slacks one and two transfer independence modulo two from a common zero face. Use rows of value at most three on the homogeneous span of the minimal face. If their common kernel has dimension at most one, or two with a simultaneous zero vertex, the target has a decomposition independent modulo two and therefore affinely independent. This applies on Theorem 60's zero-cost face without any restriction on the SBO block. It includes all degrees with each minority coordinate count at most three.
 
 **EXACT.** [Verification](code/seven/README.md) covers a two-parameter family on the nine-element KF-P pair and the endpoint switch in the proof. Saturation at denominator seven and general SBO affine ICP remain open. The next case in the proof has two kernel directions and no simultaneous zero vertex.
+
+## Two free directions without a common zero vertex
+
+**PROVED, [Theorem 68 and Corollary 69](subagents/descent_REPORT.md).** For affine ICP the common zero vertex condition in Theorem 66 is removed. In any binary IDP polytope, slacks of value at most three suffice when they leave kernel dimension at most two on the homogeneous span of the target's minimal face. This covers any SBO pair with at most two coordinates having minority counts above three.
+
+**Proposition 70.** A minimum-area pair in a failure of the stronger modulo-two test must merge, and its combined difference before merging must be divisible by four. [Exact checks](code/descent/README.md) cover a degree-22 target on G and a nine-vertex merger example. The full modulo-two extension and the general affine ICP conjecture remain open.

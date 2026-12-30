@@ -1,0 +1,12 @@
+n 6 bases 16 matroid 1 SBO 0 pairs 120 bad 6
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+K4 all-ones in degree 2, no IDP split
+C10P no positive integral slack <= 3 at the degree-10 obstruction
+C10P primitive facet [1, 1, -2, -1, -2] excludes the matroid chart
+Binary IDP circuit, deletion minors [1, -1, 1, -1, 1, -1, -2, 2, -2]
+Degree 9, two components -> one, binary ranks 5 -> 6
+Plane arithmetic 78463 [('matched nonpositive', 3681), ('matched positive', 901), ('old double', 56045), ('old singleton', 13254), ('other old double', 4582)]
+n 13 bases 1366 matroid 1 SBO 1 pairs 932295 bad 0
+n 13 bases 1376 matroid 1 SBO 1 pairs 946000 bad 0
+G degree 22, common bases 1086, h=2, no zero vertex, binary rank 10
+Rank masks of slack three [8, 32, 128, 1024, 4096, 6143, 7679, 7935, 8127, 8175, 8187]
