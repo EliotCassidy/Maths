@@ -2,6 +2,8 @@
 
 Research report • Updated 30 December 2026
 
+**[Four shared elements](theory/shared6.tex) · COMPUTER-ASSISTED.** The [proof report](sbo-icp-session/subagents/shared6_REPORT.md) gives a weak unimodular cover (WUC), hence affine ICP, by choosing state weights that avoid the two half triangles and repairing the remaining determinants in at most two steps. The [exact replay](sbo-icp-session/code/shared6/README.md) checks 171,983 starting bases of equations. Regular unimodular triangulability at four and unrestricted SBO pairs remain open.
+
 **[Companion paper on multiple prescriptions and common bases](theory/overlap.tex).** The [proof report](sbo-icp-session/subagents/overlap_REPORT.md) gives a necessary and sufficient test for preserving a prescribed distribution and a separate adaptive theorem for overlapping independence tests. [Exact verification](sbo-icp-session/code/overlap/README.md) includes an independent forest enumeration for the [internal referee audit](sbo-icp-session/subagents/completion_referee.md) of the branching manuscript.
 
 **[Regular unimodular triangulations of matroid-restricted $b$-branching polytopes](theory/completion.tex).** This draft proves a triangulation theorem, criteria for packing prescribed indegrees with multiplicities and a common-base application in arbitrary rank. [Read the proofs online](sbo-icp-session/subagents/growth_REPORT.md) or [replay the exact checks](sbo-icp-session/code/growth/README.md).
@@ -10,6 +12,7 @@ Research report • Updated 30 December 2026
 
 | Formulation | Outcome | Evidence |
 |---|---|---|
+| Size-$k$ sets with selected and omitted independence tests covering the ground set | WUC for overlap at most four if both tests exclude $M(K_4)$ minors or both final partners are SBO. WUC for arbitrary tests on any number of blocks with overlap at most three per block under one global size constraint | [Theorem 1 and Corollary 6](sbo-icp-session/subagents/shared6_REPORT.md) |
 | Arbitrary prescribed independent sets in matroid layers | Universal completion iff the pairwise hyperplane test holds. Failure has a mass-two certificate | [Companion Theorem 4](sbo-icp-session/subagents/overlap_REPORT.md) |
 | Fixed-size sets with selected and omitted independence tests covering the ground set | Regular unimodular triangulation for overlap at most three, or any number of blocks with overlap at most two per block. Unrestricted overlap remains open | [Companion Theorems 1 and 7](sbo-icp-session/subagents/overlap_REPORT.md) |
 | Matroid-restricted $b$-branchings, free indegrees or Cayley polytope of prescribed profiles | Regular unimodular triangulations, hence affine ICP. Integral packing under capacities with costs on aggregate use | [Theorems 1, 2 and 8](sbo-icp-session/subagents/growth_REPORT.md) |

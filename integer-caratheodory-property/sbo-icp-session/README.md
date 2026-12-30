@@ -2,11 +2,15 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Four shared elements
+
+**COMPUTER-ASSISTED.** [Theorem 1](subagents/shared6_REPORT.md) gives WUC and affine ICP for size-$k$ sets with selected and omitted independence tests covering the ground set and sharing at most four elements when both inputs exclude $M(K_4)$ as a minor, or both final partners are SBO. [Corollary 6](../theory/shared6.tex) allows three shared elements per block for arbitrary tests across any number of blocks under one global size constraint. The [exact replay](code/shared6/README.md) verifies all 171,983 starting bases of equations. Regular unimodular triangulability at four and the general SBO question remain open.
+
 ## Multiple prescriptions and overlapping tests
 
 **PROVED, [companion draft](../theory/overlap.tex).** [Theorem 4](subagents/overlap_REPORT.md) characterizes when any distribution of independent prescriptions extends at every dominated feasible total. A failed hyperplane test gives a two-layer integral obstruction. Theorems 1 and 7 give regular unimodular triangulations for size-$k$ sets whose selected and omitted elements pass independence tests on two sets covering the ground set and sharing at most three elements, or at most two per block with arbitrarily many blocks. The inputs can be arbitrary matroids. The final partners can both be non-gammoid SBO of arbitrarily high connectivity.
 
-**OPEN.** Four shared elements in one block defeat the intermediate vertex proof even though the example has an integral solution. General SBO pairs remain open. [Replays](code/overlap/README.md) • [Internal referee audit of the earlier draft](subagents/completion_referee.md).
+**Boundary of the earlier argument.** Four shared elements allow an intermediate fractional vertex. The new proof above chooses other weights. [Replays](code/overlap/README.md) • [Internal referee audit of the earlier draft](subagents/completion_referee.md).
 
 ## Arbitrary-rank completion and triangulations
 

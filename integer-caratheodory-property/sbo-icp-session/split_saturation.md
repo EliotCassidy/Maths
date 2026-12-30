@@ -2,6 +2,10 @@
 
 Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS) is **not proved**. It held at every sampled point for SBO pairs, and it fails where it must, on non-IDP pairs.
 
+## Repairing the six-symbol state system
+
+**COMPUTER-ASSISTED.** For the two tests below [Theorem 1](subagents/shared6_REPORT.md) gives WUC and affine ICP through $|C|=4$ if both inputs exclude $M(K_4)$ as a minor or both final partners are SBO. With one global size and arbitrary inputs [Corollary 6](../theory/shared6.tex) permits $|C_h|\le3$ on each of any number of blocks. An ordered objective avoids disjoint positive odd cycles on the complete edge system with only fixed degrees. Private rows can prevent the switch. Uncross their tight sets into chains and use the excluded minor to retain at most one essential pairing per side. Of [171,983 positive bases](code/shared6/README.md), 3,159 have nonunit determinant. Every compatible assignment of their rows to sides admits a repair in at most two releases. Regularity at four, Lemma SS and general SBO pairs remain open.
+
 ## Multiple forced elements
 
 **PROVED.** [The companion proof](subagents/overlap_REPORT.md) characterizes universal completion. For a common matroid every cocircuit missed by one prescription must meet each prescription at most once. Different matroids admit the corresponding ordered hyperplane test. Failure has a mass-two obstruction.

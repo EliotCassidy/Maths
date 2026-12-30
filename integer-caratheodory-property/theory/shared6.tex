@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\U}{\mathsf U}
+\newcommand{\free}{\mathsf F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\color{ink}\bfseries Weak unimodular covers for matroid tests\\
+with four shared elements}
+\author{Computer-assisted research draft}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider fixed-size sets subject to two matroid independence
+tests, one on the selected elements and one on the omitted elements.
+When their domains cover the ground set and overlap in four elements,
+we prove the integer Carath\'eodory property if both matroids exclude
+the cycle matroid of $K_4$ as a minor. The main obstacle is that
+even free inputs admit fractional vertices of an intermediate
+polytope. We select a starting basis by a linear objective and
+then change at most two tight equations to obtain integral recovery.
+A finite exact check covers all ranks. With a single size constraint
+across arbitrarily many blocks, we obtain the same conclusion for
+three shared elements per block and arbitrary input matroids.
+\end{abstract}
+
+\section{The result}
+Partition a finite set $E=A\sqcup B\sqcup C$. Let $L$ be a matroid
+on $B\cup C$ and $K$ a matroid on $A\cup C$. Write $n=|E|$.
+For an integer $0\le k\le n$ consider the incidence vectors of
+\begin{equation}\label{family}
+ |F|=k,\qquad F\cap(B\cup C)\text{ independent in }L,\qquad
+ (A\cup C)\setminus F\text{ independent in }K.
+\end{equation}
+A simplex is saturated if every real linear combination
+of its homogenized columns $(1,\chi^F)$ that gives an integral
+vector has integral coefficients.
+Here integrality refers to the resulting vector, including its
+first entry. This condition also implies independence by rescaling
+a dependence. A weak unimodular cover (WUC) means every point of
+the convex hull belongs to such a simplex. For integral $x$ in a
+positive integer dilate $q$ of the hull, apply this to $x/q$ and
+multiply by $q$. This gives the integer Carath\'eodory property
+(ICP), with affinely independent support.
+
+\begin{theorem}[Computer-assisted]\label{four}
+Suppose $|C|\le4$ and neither $L$ nor $K$ has an $M(K_4)$ minor.
+Then \eqref{family} has a weak unimodular cover.
+The conclusion also holds if instead both final common-base
+partners defined below are strongly base orderable (SBO).
+\end{theorem}
+
+Assume nonemptiness. Writing $\free$ for a free matroid and
+$\tr$ for truncation, the final partners are
+\[
+ M=\tr_k(L\oplus\free_A),\qquad
+ P=\big(\tr_{n-k}(K\oplus\free_B)\big)^*.
+\]
+Their common bases are exactly \eqref{family}. If they are SBO,
+replace $L,K$ by the restrictions of $M,P^*$ to the respective
+tested sets. These caps preserve \eqref{family}. SBO is closed
+under minors and duals \cite{BS}. Indeed a strong ordering fixes
+common elements, so one may complete bases of a minor by a common
+set, and complementation reverses the exchange. In $K_4$, for the
+trees $01,12,23$ and $02,03,13$, both $01$ and $23$ have only
+$03$ as symmetric exchange partner. This proves the SBO assertion
+from the excluded-minor assertion.
+
+The earlier argument \cite{comp} proves regular unimodular
+triangulability for arbitrary inputs with at most three shared
+elements. We recall its state reduction and explain where the
+fourth element changes the problem. The general SBO question
+of Gijswijt and Regts \cite{GR} remains open.
+
+\section{From private counts to six symbols}
+Pad $C$ to size four if needed by loops of $L$ that are coloops
+of $K$. They are always omitted. Fix a real mass $q>0$ and a
+target $x$ with $x/q$ in the convex hull. Put
+\[
+ i=|F\cap B|,\quad j=|A\setminus F|,\quad Z=F\cap C,\quad
+ t=\lfloor x(B)/q\rfloor,\quad s=\lfloor |A|-x(A)/q\rfloor .
+\]
+There is a representation using $i=t,t+1$ and $j=s,s+1$ only.
+Indeed before the outer truncations cap $\free_A,L$ at
+$|A|-s,k-|A|+s+1$ and $\free_B,K$ at $|B|-t,n-k-|B|+t+1$,
+respectively, ignoring ineffective caps. The normalized target
+and its complement satisfy these caps and the old rank bounds,
+hence the truncated rank bounds. The common-base intersection
+is integral by matroid intersection. For a direct proof take
+maximal chains of tight rank sets for each matroid at a vertex.
+Every tight set is a union of chain differences by closure under
+union and intersection (a partial block would refine the chain).
+Difference consecutive rows, reverse signs on one side and
+include tight zero coordinates. Every square minor is $0,\pm1$
+by expansion along unit rows or columns, or zero column sums
+when no such expansion applies. Thus the vertex is integral.
+
+On $D=C\cup\{\alpha,\beta\}$ write
+\[
+ J=Z\cup\{\alpha:j=s\}\cup\{\beta:i=t+1\},\qquad
+ d=|J|=k-|A|+s-t+1 .
+\]
+Use all $d$-subsets as states. Their weights $m_J\ge0$ have mass
+$q$ and prescribed degrees $b_e=\sum_{J\ni e}m_J$, where
+\[
+ b|_C=x|_C,\qquad b_\alpha=(s+1-|A|)q+x(A),\qquad b_\beta=x(B)-tq.
+\]
+For $S\subseteq B$ write $r=r_L(S)$, $Q_S=(L/S)|C$,
+$h=t+d-r$, $a=\ind_{\alpha\in J}$, $z=|Z|$. Impose
+\begin{align}
+ 0&\le\sum_Jm_J A_S(J)-x(S),\notag\\
+ A_S(J)&=\min(i,r_L(S\cup Z)-z)
+ =r-z-a+\min(h,r_{Q_S}(Z)+a).\label{rankrow}
+\end{align}
+Impose the same system on the other side, replacing $B,L,x,J$
+by $A,K,q\ind-x,D\setminus J$, interchanging the symbols and
+the floors, and using $6-d$ in place of $d$. In particular the
+shared degrees there are $q-b_e$.
+
+These conditions are exact. At the empty set each coefficient
+is nonpositive, forcing $Z$ independent in every positive state.
+At $B$ it is at most $i$, with weighted sum at least
+$x(B)=\sum_Jm_Ji$. Thus positive states allow the private rank
+$i$, and likewise $j$ on the other side. Their private choices
+are bases of
+\[
+ N_J=\tr_i((L/Z)|B)\oplus\tr_j((K/(C\setminus Z))|A)
+\]
+recording selected $B$ and omitted $A$. The inequalities exactly
+describe membership of $(x|_B,q\ind_A-x|_A)$ in the sum of
+$m_J B(N_J)$ over positive states, where $B(N)$ denotes a base
+polytope. Indeed the summed rank bounds with total equality and
+nonnegativity suffice by the greedy algorithm in a common order
+for each linear objective. Even on impossible states $A_S(J)$
+is submodular as a function of $S$, by capping a nondecreasing
+submodular function.
+
+\begin{lemma}\label{recover}
+Suppose the weights at some feasible solution are determined by
+a square system of tight equations with determinant $\pm1$,
+including mass and degrees as needed. Then the target lies in
+a saturated simplex after normalization.
+\end{lemma}
+\begin{proof}
+Each used equality persists for every signed combination of
+columns on the chosen support, with the right sides evaluated
+linearly on the new aggregate and mass, keeping the floors fixed.
+Indeed each rank inequality is valid term by term, so equality
+holds on every positive column. Degrees and zero weights also
+persist. Integral aggregate and mass therefore recover integral
+state masses.
+
+Choose a vertex of the fibre splitting the private target into
+the scaled base polytopes. Each layer has tight chains as above.
+The chain differences within layers and the coordinate totals
+across layers are two disjoint-support families, with unit rows
+for zero entries. Thus the same minor argument recovers the
+contributions integrally from integral totals and masses. These
+tight equations again hold on every column of a decomposition.
+
+Finally, within each layer choose a saturated simplex of its base
+polytope. To see existence, induct on ground size by splitting on
+one element. Its two possible membership weights are known from
+the total and its coordinate. Apply the preceding fibre argument
+to the deletion and contraction layers on the remaining elements,
+using only possible branches, and recurse. The empty ground set
+is immediate. This gives integral recovery of each coefficient,
+as required.
+\end{proof}
+
+States of size zero or one are recovered directly by mass or
+degrees. Complementing the problem if necessary, it remains to
+treat $d=2,3$. For $d=2$, singleton $A,B$, free inputs, $k=2$,
+$q=3$ and $x$ all ones, the states are edges on six symbols of
+degree one. Two disjoint triangles at weight one half per edge
+give a vertex, since each odd cycle has independent incidence
+columns. A perfect matching works at the same target. We seek
+a choice which also survives the private rank rows.
+
+\section{Which parallel pairs matter?}
+Call $Q_S$ a pairing if it consists of two nonloop parallel
+pairs of total rank two. Write $\delta_S=q r_L(S)-x(S)$.
+The following extends the pairing argument of \cite{J5}.
+
+\begin{lemma}\label{pair}
+On each side at most one distinct pairing occurs with
+$\delta_S<b(C)/2$, using that side's degrees. For every other
+pairing row its slack, on the fixed mass and degree space, is
+a nonnegative constant plus a nonnegative combination of
+coordinates $m_J$.
+\end{lemma}
+\begin{proof}
+Suppose $S,T$ yield different pairings $ab|cd$ and $ac|bd$
+below the threshold, using letters for the four shared elements.
+Put $H=S\cap T$, $U=S\cup T$ and
+$\Delta=r_L(S)+r_L(T)-r_L(H)-r_L(U)\ge0$. Then
+\[
+ b(C)>\delta_S+\delta_T=q\Delta+\delta_H+\delta_U,\qquad
+ \delta_U\ge b(C)-q\,r_{Q_U}(C).
+\]
+The latter inequality uses the rank bound on $U\cup C$. The
+four elements after contracting $U$ are either all loops or
+one parallel class, since both pairings persist up to loops.
+Thus they have rank one and $\Delta=0$.
+
+Contract $H$ and retain bases $I,J'$ of the remaining parts
+of $S,T$ together with $C$. The union $I\cup J'$ is independent
+by $\Delta=0$, so adjoining $a$ gives a basis. The fundamental
+circuit of $b$ uses only $I,a,b$ and contains some $u\in I$
+since $a,b$ are independent modulo $J'$. Likewise that of $c$
+uses only $J',a,c$ and contains some $v\in J'$. Contract all of
+$I\cup J'$ except $u,v$. The fundamental circuits now give
+triangles $uab,vac$ (both contain $a$ since the labels survive
+modulo $U$). Modulo $u$, the two pairs $ab,cd$ persist and
+remain distinct since $a,c$ are independent there by the basis
+$u,v,a$ and triangle $vac$. Similarly modulo $v$ we have
+$ac,bd$. Every triple of labels contains a pair of the first
+matching, independent modulo $v$ and hence spanning $u$, and the third label lies outside its line.
+The pair $u,v$ is independent and each triple $u,v,e$ for
+$e\in C$ is a basis because $C$ has no loop after contracting
+both private sets. Thus the nonbasis triples are exactly the
+two pairs of the first matching with $u$ and the two pairs of
+the second with $v$. These are the four triangles of $K_4$,
+with $u,v$ opposite edges. This proves the claimed exclusion.
+
+For the slack assertion put $z=|Z|$, $a=\ind_{\alpha\in J}$.
+In \eqref{rankrow} the loss from $r_L(S)$ is
+\[
+ \ell(J)=z+a-\min(h,r_{Q_S}(Z)+a).
+\]
+For $h\ge3$ this counts complete pairs in $Z$, at most $z/2$.
+For $h\le1$ it is affine on the slice, since $d\ge2$ and at
+least one of $Z,\{\alpha\}\cap J$ is nonempty. For $h=2$ and
+$d=2$ the complete-pair bound still applies. For $h=2,d=4$
+the minimum is always two. Finally, for $h=2,d=3$ direct
+inspection gives
+\[
+ \ell(J)=1-\ind_{\beta\in J}+
+ \ind_{\{\beta\in J,\ \alpha\notin J,\ Z\text{ is a complete pair}\}} .
+\]
+The last indicator is bounded by both $\ind_{\beta\in J}$ and
+$1-a$. Thus the total loss is bounded by both $q$ and
+$2q-b_\beta-b_\alpha=b(C)-q$. Averaging these two bounds gives
+$b(C)/2$ by a pointwise affine majorant on the slice. In each
+nonconstant case $\delta_S\ge b(C)/2$ now gives the asserted
+nonnegative representation of the slack. The other side uses
+the same argument with complementary states of size $6-d$.
+\end{proof}
+
+\section{Choosing a basis of tight equations}
+
+Let $p=\binom6d$ and $n_0=p-6$. Use as fixed forms on state
+weights the mass and the degrees of symbols $1,\ldots,5$, numbering
+$C$ by $0,\ldots,3$ and $\alpha,\beta$ by $4,5$. These six forms
+are independent. Work modulo their span for objectives, but always
+include all six in determinant computations. A ray below means
+a coefficient vector of a slack, modulo these forms. We keep its
+actual scale. The coordinate rays are the $p$ unit vectors modulo
+the fixed forms. Rank rays are given by the minimum in
+\eqref{rankrow}, with the appropriate side recorded.
+
+\paragraph{Finite lists of chains.}
+For each side retain one pairing from Lemma~\ref{pair}, arbitrary
+if none is needed. By relabelling there are two cases, according
+as the two choices agree or differ. For $d=2$ choose $02|13$
+first, and $01|23$ second if different. For $d=3$ choose $12|03$
+first, and $02|13$ second if different. The order matters for
+the objective below. On a chain of private sets
+the nonzero rank rays lie in a member of the following finite list.
+\begin{enumerate}
+\item Begin with any of the 68 labelled matroids on four elements.
+Use levels $h=9,8,\ldots,1$. At each level record the rank ray
+from the current matroid, omitting zero rays and pairings other
+than the retained one.
+\item Between successive levels allow the same rank function or
+a quotient whose total rank is one smaller. That is, the old rank
+minus the new one is nondecreasing under inclusion, with values
+in $\{0,1\}$.
+\item Keep inclusion-maximal sets of recorded rays. A subset of
+any of these is called compatible on this side.
+\end{enumerate}
+To verify coverage, refine a chain by adding one private element
+at a time. If its rank does not increase nothing changes. Otherwise
+$h$ drops by one and the rank difference on shared subsets is
+zero or one, nondecreasing by closure. At $h\ge5$ the cap has no
+effect. There can be at most four strict rank drops throughout
+these high levels, so five high levels suffice. We may pad with
+repetitions or extend a partial chain at either end. Nonpositive
+levels give only affine rows. This proves coverage, including for
+chains with arbitrarily many private elements.
+
+\paragraph{Starting cones.}
+Minimize the objective with coefficients
+$(1,\epsilon,\ldots,\epsilon^{p-1})$ in increasing binary mask
+order of $J$, for sufficiently small $\epsilon>0$. By linear
+programming duality it is a nonnegative combination of tight rays
+modulo the fixed forms. On each side its positive rank multipliers
+can be taken on a chain. Indeed fix the total of rank multipliers
+on each side and maximize the sum of those multipliers times
+the squared sizes of the private sets. The multipliers so
+restricted are compact after eliminating the coordinate rays
+and free equality coefficients by polyhedral projection.
+For incomparable tight sets, intersection and union are tight
+and the sum of their old rays minus the two new rays is a
+nonnegative coordinate combination, by submodularity in each
+state. It is supported only at zero coordinates by tightness.
+Moving the smaller multiplier therefore strictly improves the
+secondary objective. This proves the chain assertion. Now
+replace discarded pairing rows by tight coordinate rays using
+Lemma~\ref{pair}.
+
+Reduce to independent generators by eliminating dependences.
+The objective avoids all proper subspaces spanned by fewer than
+$n_0$ rays in the quotient, since a nonzero polynomial has fixed
+nonzero sign near zero and there are only finitely many such
+spans. Thus exactly $n_0$ independent tight rays suffice.
+Call such a basis \emph{positive} when the objective has strictly
+positive coefficients in it, modulo the fixed forms.
+
+\paragraph{Why the two triangles disappear.}
+In fact, for the complete edge system on \emph{any} number of
+ordered symbols with just degrees and nonnegativity, the same
+objective forbids two vertex-disjoint odd cycles of positive
+edges. Take the earliest edge among both cycles in binary mask
+order and let $j$ be its larger endpoint. In the other cycle
+no two vertices below $j$ are adjacent. By oddness two vertices
+above $j$ must be adjacent. Reduce these two edges (the earliest
+and the high one) by a small equal amount and add it on crossed
+edges between them. Both new edges occur later than the earliest,
+so this improves the objective. Private rank constraints can
+block this move, which is why we examine the full tight system.
+
+\section{Repairing a nonunit determinant}
+
+Let $B$ be the square matrix with columns the six fixed forms
+and the chosen tight rays in full coordinates. For a chosen ray
+$l$ other than the fixed forms, take the direction
+\[
+ v=|\det B|\,(B^{-1})_{l,*}
+\]
+as a vector in state-weight space. It keeps all other chosen
+equations fixed and increases the released slack. Follow $v$ as
+far as feasibility permits, allowing distance zero. Mass is fixed
+and the feasible set is bounded. At the endpoint some tight slack
+has strictly negative derivative. Replacing column $l$ by its
+form $a$ gives absolute determinant $|v\cdot a|$ by Cramer's rule.
+
+\begin{lemma}\label{blocker}
+A blocking form $a$ with $v\cdot a<0$ may be taken to be a
+coordinate or a retained rank ray extending the remaining chain
+on its own side.
+\end{lemma}
+\begin{proof}
+If a zero coordinate has negative derivative, take it. Otherwise
+all zero coordinates have nonnegative derivative. Suppose a
+tight rank set has negative derivative. Uncross it successively
+with the remaining selected tight sets on its side. More precisely,
+if incomparable with one of them, intersect and unite. Both new
+sets are tight. The submodular difference is a nonnegative
+coordinate combination vanishing here, so has nonnegative
+derivative. The selected set has derivative zero. Thus at least
+one new set has strictly negative derivative. Choose it. Each
+previous comparability with a member of the retained chain is
+preserved, so this procedure terminates at a comparable set.
+A discarded pairing cannot have negative derivative at tightness
+by Lemma~\ref{pair} and the zero-coordinate assumption. An affine
+row has zero derivative. This proves the claim, even when no
+positive movement is possible.
+\end{proof}
+
+We use the following finite check. A basis is compatible if its
+rank rays can be assigned to the two sides with each part
+compatible there. For each such assignment the following recursion
+is a sufficient test for reaching a unit basis in at most $b$ moves.
+\begin{enumerate}
+\item Accept a unit determinant. Otherwise reject at $b=0$.
+\item Try releasing one nonfixed column. For each coordinate
+and each rank ray on either side extending the remaining
+assignment on that side, consider it if its derivative is negative.
+Recurse on the replacement with budget $b-1$, keeping the side
+of the incoming rank ray. This release succeeds if all these
+possibilities succeed. Accept if at least one release succeeds.
+\end{enumerate}
+This allows more alternatives than an actual point may have.
+Lemma~\ref{blocker} ensures that some tested alternative is
+available for a feasible point. Every replacement uses actual
+tight rows, so after each step one can apply the lemma again.
+
+\begin{lemma}[Computer-assisted]\label{finite}
+For $d=2,3$ all compatible positive bases pass the preceding
+test with $b=2$ for every compatible side assignment.
+\end{lemma}
+
+\begin{proof}
+The table gives the exact enumeration. The last two columns
+count side assignments on nonunit bases by minimum sufficient
+budget. The other counts are of bases before assigning sides.
+There are 171,983 positive bases across these runs, with no
+nonunit basis using coordinate rays alone.
+\[
+\begin{array}{clrrrr}
+d&\text{pairings}&\text{positive}&\text{nonunit}&1&2\\\hline
+2&\text{same}&3982&13&22&0\\
+2&\text{different}&4185&10&11&0\\
+3&\text{same}&80717&1493&2178&4\\
+3&\text{different}&83099&1643&1649&25
+\end{array}
+\]
+
+Here are the completeness and verification details for the
+\href{https://github.com/EliotCassidy/Maths/tree/main/integer-caratheodory-property/sbo-icp-session/code/shared6}{reproducible programs}.
+Fix one chain template on each side. In the quotient, consider the
+nonnegative representations of the objective using the two
+templates and all coordinate rays. This polyhedron has a vertex
+using coordinate rays alone, since they span the quotient and
+sum to zero. The same starting vertex works for every template
+pair. All vertices are nondegenerate by the generic objective.
+Their bases are connected by one-column pivots. To see this,
+minimize the sum of coefficients outside any desired basis.
+From a different vertex some nonbasic variable has negative
+reduced cost, by comparison with the desired representation.
+The improving step is bounded since the sum is nonnegative,
+and a unique leaving column is determined by the ratio test.
+The strict decrease and finiteness of bases give the claim.
+
+The producer traverses these pivots over the union of template
+pairs. The separate verifier rebuilds the templates by simplifying
+four-element matroids and enumerating quotient chains backwards.
+It checks that the proposed list contains a coordinate-only basis,
+that every entry is compatible and positive, and that every
+possible bounded pivot stays in the list. The argument above
+therefore certifies completeness for each template pair. For each
+entry it recomputes the full determinant and scaled inverse by
+exact elimination, checking the inverse by multiplication.
+Positivity and ratio comparisons use the first nonzero coefficient
+of a polynomial. For each nonunit determinant it tries all valid
+side assignments and checks the recursion, recomputing nonunit
+children in full coordinates. The two programs agree through
+the verified lists. No floating point decisions are used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+For the fixed target choose the pairing representatives, relabel,
+and take an optimum and a positive basis of tight equations as
+above. Keep the actual side and tight set for each selected rank
+ray. Apply Lemmas~\ref{finite} and \ref{blocker} to obtain a
+feasible distribution with a unit tight basis. Lemma~\ref{recover}
+gives the cover. The choices may depend on the target.
+\end{proof}
+
+\section{Arbitrarily many blocks}
+
+\begin{corollary}[Computer-assisted]\label{blocks}
+Let $E$ be partitioned into blocks $E_h=A_h\sqcup B_h\sqcup C_h$
+with $|C_h|\le3$. Impose the two independence tests of
+\eqref{family} within each block with arbitrary matroids $L_h,K_h$,
+and a single size constraint $|F|=k$ over all blocks.
+The incidence polytope has a weak unimodular cover.
+\end{corollary}
+\begin{proof}
+Normalize to mass one. Write $u_h=\lfloor x(E_h)\rfloor$.
+Within block $h$ add one new shared element $\eta_h$, free in a
+direct summand of each test. Prescribe size $u_h+1$ and give it
+coordinate $u_h+1-x(E_h)$. This augmented target is feasible.
+Indeed it and its complement still satisfy the independence
+inequalities by freeness, and the total equations give membership
+in the two truncated base polytopes. Matroid intersection gives
+a representation. In each contraction by private elements the
+extra element is still a coloop on the shared set, including
+after padding with any necessary dummy elements. There are no
+pairings on either side. Since Lemma~\ref{pair} is the only use
+of minor exclusion, the proof of Theorem~\ref{four} now gives a
+local saturated simplex. Deleting the extra element gives sizes
+$u_h$ and $u_h+1$, with the high size having probability
+$x(E_h)-u_h$.
+
+These high-size probabilities sum to $k-\sum_h u_h$. They are
+in the uniform base polytope of this rank on the blocks, so take
+a saturated simplex of size patterns by the single-matroid
+argument in Lemma~\ref{recover}. Successively couple this
+distribution to each local distribution conditional on its size
+bit. In each bit class match remaining rows and columns by
+allocating the smaller remaining mass until exhausted. The
+positive entries form a bipartite forest since each step exhausts
+at least one endpoint.
+
+For an arbitrary signed combination of the resulting columns
+with integral mass and aggregate, the size-bit marginals and
+extra coordinates are integral by the same formulas homogenized
+with the mass. Saturation recovers all pattern weights and
+all local weights. At each successive coupling the table entries
+are then recovered integrally by leaf subtraction on the chosen
+forests. This proves saturation of the assembled simplex.
+\end{proof}
+
+\paragraph{Scope.}
+The calculation gives no common height function for the repaired
+choices. Regular unimodular triangulability at four shared
+elements remains open here, as does WUC for unrestricted overlap
+of SBO inputs. Taking $C=E$ includes every common-base problem.
+For arbitrary overlap the state reduction, recovery lemma and
+uncrossing of blocking rows still apply. The small enumeration
+of repairs is specific to the six-symbol slice.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BS} J. E. Bonin and T. J. Savitsky,
+\href{https://arxiv.org/abs/1507.05521}{An infinite family of excluded
+minors for strong base-orderability}, arXiv:1507.05521.
+\bibitem{GR} D. Gijswijt and G. Regts,
+\href{https://arxiv.org/abs/1004.4552}{Polyhedra with the integer
+Carath\'eodory property}, J. Combin. Theory Ser. B 102 (2012), 62--70.
+\bibitem{J5} \href{https://github.com/EliotCassidy/Maths/blob/54d259e/integer-caratheodory-property/sbo-icp-session/subagents/fivelabel_REPORT.md}{Choosing state weights with five labels}, project report, Theorem J5.
+\bibitem{comp} \href{https://github.com/EliotCassidy/Maths/blob/54d259e/integer-caratheodory-property/theory/overlap.tex}{Completing prescribed sets in matroid bases and triangulating
+common bases with at most three shared elements}, project manuscript,
+revision 54d259e.
+\end{thebibliography}
+\end{document}

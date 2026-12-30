@@ -1,0 +1,8 @@
+2same
+flags 44 x 65, bases 3982, directed pivots 42702, nonunit 13, coordinate-only nonunit 0, repairs by depth 22 0, max determinant tested 2
+2diff
+flags 44 x 65, bases 4185, directed pivots 44774, nonunit 10, coordinate-only nonunit 0, repairs by depth 11 0, max determinant tested 2
+3same
+flags 158 x 158, bases 80717, directed pivots 1024060, nonunit 1493, coordinate-only nonunit 0, repairs by depth 2178 4, max determinant tested 3
+3diff
+flags 158 x 158, bases 83099, directed pivots 1054476, nonunit 1643, coordinate-only nonunit 0, repairs by depth 1649 25, max determinant tested 4
