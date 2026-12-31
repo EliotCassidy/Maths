@@ -20,7 +20,7 @@ build_paper() {
     if timeout 5 grep -Ei 'undefined (references|citations)|multiply defined|overfull|^! ' "$dir/build/main.log"; then
         exit 1
     fi
-    if [ "$name" = branchings ] && timeout 5 grep -Ei 'warning:|underfull|missing character' "$dir/build/main.log"; then
+    if timeout 5 grep -Ei 'warning:|underfull|missing character' "$dir/build/main.log"; then
         exit 1
     fi
     timeout 5 cp "$dir/build/main.pdf" "papers/$name.pdf"

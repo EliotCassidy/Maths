@@ -9,7 +9,7 @@ Eliot Cassidy · Université Paris Dauphine–PSL
 | Preprint | Read | Source | arXiv files |
 |---|---|---|---|
 | Regular unimodular triangulations of matroid-restricted $b$-branching polytopes | [PDF · 13 pages](papers/branchings.pdf) | [LaTeX](theory/completion.tex) | [ZIP](papers/branchings-arxiv.zip) |
-| Prescribed sets and weak unimodular covers for common matroid bases | [PDF · 17 pages](papers/common-bases.pdf) | [LaTeX](theory/overlap.tex) | [ZIP](papers/common-bases-arxiv.zip) |
+| Prescribed sets and weak unimodular covers for common matroid bases | [PDF · 18 pages](papers/common-bases.pdf) | [LaTeX](theory/overlap.tex) | [ZIP](papers/common-bases-arxiv.zip) |
 
 ## What the main paper adds
 
@@ -25,10 +25,10 @@ Earlier [packing bounds](https://doi.org/10.1007/s10107-015-0948-4) already give
 
 Can an integral demand for common bases of two strongly base orderable matroids always be realized using affinely independent common bases? **The general case remains open.** The main paper’s Theorem 7.1 gives a triangulation when one partner is a direct sum and the other requires spanning a matroid of rank at most one on each block. The companion asks what happens when several elements must be chosen together.
 
-- **Theorem 4** characterises exactly when every prescribed distribution can be completed. Any failure already occurs with two unit masses.
-- **Theorems 1 and 7** give regular unimodular triangulations when the selected and omitted independence tests cover the ground set and share at most three elements, or two per block with a single global size constraint. The examples include two highly connected non-gammoid partners.
-- **Theorem 9** repairs two disjoint odd cycles for two-element states on arbitrarily many symbols, assuming strongly base orderable inputs and individual edge bounds on both sides.
-- **Theorem 10 and Corollary 14** give weak unimodular covers through four shared elements when both inputs exclude the cycle matroid of $K_4$ as a minor or both final partners are strongly base orderable. Arbitrary local tests may share three elements per block. These two results use the finite proof in Lemma 13.
+- **Theorem 3.1** characterises exactly when every prescribed distribution can be completed. Any failure already occurs with two unit masses.
+- **Theorems A and 6.1** give regular unimodular triangulations when the selected and omitted independence tests cover the ground set and share at most three elements, or two per block with a single global size constraint. The examples include two highly connected non-gammoid partners.
+- **Theorem 8.2** repairs two disjoint odd cycles for two-element states on arbitrarily many symbols, assuming strongly base orderable inputs and individual edge bounds on both sides.
+- **Theorem B** gives a weak unimodular cover through four shared elements when both inputs exclude the cycle matroid of $K_4$ as a minor or both final partners are strongly base orderable. **Corollary 12.1** allows arbitrary local tests sharing up to three elements per block. These two results use the finite proof in Lemma 11.2.
 
 ## Open questions
 
@@ -36,6 +36,6 @@ Can the main triangulation be extended to prescribed cardinalities with unspecif
 
 ## Verification and sources
 
-[Main proof audit](sbo-icp-session/subagents/publication_REPORT.md) · [Exact replays and build instructions](VERIFICATION.md) · [Literature and scope](LITERATURE.md) · [Research archive](RESEARCH_INDEX.md)
+[Main proof audit](sbo-icp-session/subagents/publication_REPORT.md) · [Companion proof audit](sbo-icp-session/subagents/companion_REPORT.md) · [Exact replays and build instructions](VERIFICATION.md) · [Literature and scope](LITERATURE.md) · [Research archive](RESEARCH_INDEX.md)
 
-The main paper and the companion through Theorem 9 have proofs independent of computation. The companion’s finite proof checks 171,983 starting bases of equations. Both papers describe the use of AI assistance. The source archives each contain a standalone build with `main.tex`.
+The main paper and Theorems A, 3.1, 6.1 and 8.2 of the companion have proofs independent of computation. The companion’s finite proof checks 171,983 starting bases of equations. A [standalone Python calculation](sbo-icp-session/code/companion/README.md) independently reproduces all four cases, including 29 assignments requiring two moves under the stated test. Both papers describe the use of AI assistance. The source archives each contain a standalone build with `main.tex`.

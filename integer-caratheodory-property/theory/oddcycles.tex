@@ -5,18 +5,15 @@ the rank inequalities below is substantive. It lets us move
 weights on the edges joining two odd cycles independently until
 an edge of a cycle reaches a bound.
 
-A simplex is \emph{saturated} if every real linear combination of
-its homogenized vertices giving an integral vector has integral
-coefficients. This condition includes independence, by rescaling
-a dependence. A weak unimodular cover (WUC) means every point
-lies in such a simplex. Scaling a representation by its degree
-shows that WUC implies ICP.
+We will need integral recovery even from signed combinations of
+the chosen columns. Recall the definition of saturation in
+Section~\ref{intro}.
 
 \begin{lemma}[Recovery]\label{recover}
-For the state system of Section~4, suppose that a feasible
+For the state system of Section~\ref{states}, suppose that a feasible
 distribution is uniquely determined by some of its tight
 equations and that their solution is integral for every consistent
-integral right-hand side. Then the normalized target belongs to
+integral right-hand side. Then the normalised target belongs to
 a saturated simplex.
 \end{lemma}
 \begin{proof}
@@ -28,7 +25,10 @@ of the assembled columns the chosen equalities persist, keeping
 the original floors in the formulas. Indeed every rank inequality
 holds term by term, so equality at the target forces equality
 on every used column. Degree equations and zero weights persist
-as well. An integral homogenized image thus gives integral state
+as well. The indicators of $\alpha,\beta$ on these columns
+are affine functions of the private counts, with the original
+floors as constants. In particular, we do not recompute the
+floors at a signed combination. An integral homogenised image thus gives integral state
 masses, and its private totals are integral too. Labelled saturation
 recovers all coefficients.
 \end{proof}
@@ -46,12 +46,18 @@ An unavailable edge has upper bound zero. This condition holds,
 for example, when the parallel classes in the calculation of
 Lemma~\ref{edge} include at most one nonsingleton class on each
 row and this class or its complement has size at most two.
-The condition can be checked separately at a target.
+This condition is imposed on the entire feasible region of
+\emph{each side separately} at the given target. In particular
+one must allow edges that only the opposite side forbids when
+testing a single side. For the parallel-class example, if
+$W$ is the class and $D\setminus W$ has size two, then
+$m[W]=m[D\setminus W]+b(W)-q$. Thus a bound on $m[W]$
+still gives an upper bound with coefficient one.
 
 \begin{theorem}[Two-element states]\label{unbounded}
 For arbitrary $|C|$, suppose $L,K$ are SBO and both sides have
 individual edge bounds at a target with $d=2$. Then the target
-after normalization belongs to a saturated simplex. The same
+after normalisation belongs to a saturated simplex. The same
 holds for $|D|-d=2$ by complementation.
 \end{theorem}
 
@@ -69,9 +75,9 @@ make a basis, since $i+|Z|+\ind_{\alpha\in J}=t+d$. Conversely
 any such basis with this state gives the right private size.
 On the other side the analogous truncation has rank
 $s+|D|-d$ and uses complementary labels other than $\alpha$.
-Dualize this matroid to use the original edges, complementing
+Dualise this matroid to use the original edges, complementing
 private choices too. Both matroids are SBO by closure \cite{BS}.
-Take two bases in a realization on this side and a strong
+Take two bases in a realisation on this side and a strong
 ordering between them. Leave the ignored symbol, if present,
 on its original edge. Each edge contains at least one active
 label, and the active label sets are disjoint. If two active
@@ -79,7 +85,8 @@ labels are matched together, exchange that pair. Otherwise
 choose one active label on each edge. Each has a private mate.
 Exchange both matched pairs simultaneously. This trades the
 two labels and the two private mates, preserving the private
-sizes and their aggregate. In either case the edges are crossed. Splitting masses allows the argument to be repeated
+sizes and their aggregate, even when the two original sizes differ. In either
+case the edges are crossed. Splitting masses allows the argument to be repeated
 on any disjoint portions of the original distribution.
 
 Take a vertex of the common edge system with upper bounds
@@ -117,12 +124,10 @@ leaf elimination and expansion on the cycle. Its integer image
 therefore consists of exactly the vectors with even degree sum.
 For $c\ge1$ such components the mass row enforces their combined
 parity, leaving index $2^{c-1}$ in the relative lattice.
-Indeed each even-parity pattern of odd component sums is realized
+Indeed each even-parity pattern of odd component sums is realised
 in the real span by prescribing a unit degree at one vertex of
 each designated component, zero elsewhere, and the corresponding
 integral mass. The step removes at least one parity obstruction.
-
-Here and below reaching at most one cycle ends the algorithm.
 
 It remains to show that some walk stops. Otherwise all intervals
 are finite and every corner is feasible with the cycle edges
@@ -143,12 +148,14 @@ in $N_{yz}$ at their upper bounds gives
 Also the two cycle weights incident with $x\in X$ sum to more
 than $U_x$, by moving just row $x$ to its upper bounds.
 
-Color each joining edge by a side supplying its bound, breaking
+Colour each joining edge by a side supplying its bound, breaking
 ties arbitrarily. In each row $x$, oddness gives consecutive
-$y,z$ in $Y$ with $xy,xz$ the same color. On that side alone
+$y,z$ in $Y$ with $xy,xz$ the same colour. On that side alone
 match portions of $yz$ against the two cycle edges at $x$ up
 to the smaller of their combined mass and $w_{yz}$. Each switch
-creates one of $xy,xz$. Since their combined capacity is at
+creates one of $xy,xz$. The resulting one-sided distribution
+still satisfies the two bounds of this colour, since the total
+incidence on that side and all degrees are unchanged. Since their combined capacity is at
 most $U_x$, the smaller mass must be $w_{yz}$. Hence
 \[
  u_{xy}+u_{xz}\ \ge\ w_{yz}>\tfrac12(U_y+U_z).
@@ -162,7 +169,7 @@ inequality gives $\sum_{yz\in E(Y)}w_{yz}>T$. This contradiction
 proves the step. Iteration terminates and gives the result.
 \end{proof}
 
-For example, consider the two half triangles of Section~7.
+For example, consider the two half triangles of Section~\ref{scope}.
 Increasing one joining weight from zero to one decreases the
 two incident weights on each triangle to zero and increases
 each opposite weight to one. The result is a perfect matching.

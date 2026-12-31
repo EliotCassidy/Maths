@@ -1,11 +1,38 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1.02in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
-\definecolor{ink}{HTML}{174862}
-\usepackage[colorlinks,allcolors=ink]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[hmargin=26mm,vmargin=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,fancyhdr,cite,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Prescribed sets and weak unimodular covers for common matroid bases},
+  pdfauthor={Eliot Cassidy},
+  pdfsubject={Combinatorial optimisation and lattice polytopes},
+  pdfkeywords={matroid intersection, unimodular covers, integer decomposition, strong base orderability}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Unimodular covers for common matroid bases}
+\fancyhead[R]{\small Eliot Cassidy\quad\textbar\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\setcounter{secnumdepth}{2}
+
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\cl}{\operatorname{cl}}
 \newcommand{\tr}{\operatorname{Tr}}
 \newcommand{\ind}{\mathbf{1}}
@@ -13,116 +40,183 @@
 \newcommand{\free}{\mathsf F}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
-\setlength{\emergencystretch}{2em}
-\raggedbottom
-\hypersetup{pdfauthor={Eliot Cassidy},pdftitle={Prescribed sets and weak unimodular covers for common matroid bases}}
-\title{\color{ink}\bfseries Prescribed sets and weak unimodular covers\\
-for common matroid bases}
-\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL}
-\date{\small Preprint for discussion}
+
+\title{\bfseries\LARGE Prescribed sets and weak unimodular covers\\[.12em]
+       for common matroid bases}
+\author{Eliot Cassidy\\[.25em]
+\normalsize Universit\'e Paris Dauphine--PSL\\[.12em]
+\small Place du Mar\'echal de Lattre de Tassigny, 75775 Paris Cedex 16, France\\[.12em]
+\small\href{mailto:eliot.cassidy@dauphine.eu}{\texttt{eliot.cassidy@dauphine.eu}}}
+\date{}
+
 \begin{document}
 \maketitle
+
 \begin{abstract}
-When can one complete prescribed independent sets to matroid
-bases without changing either their distribution or the required
-total incidence? We give a necessary and sufficient hyperplane
-test. Every failure has an integral certificate involving two
-layers of mass one. When the distribution may vary, we study
-fixed-size sets with independence tests on selected and omitted
-elements. If the test domains cover the ground set and share at
-most three elements, the polytope admits a regular unimodular
-triangulation. At four shared elements we obtain a weak unimodular
-cover by a computer-assisted argument when both matroids exclude
-$M(K_4)$ as a minor. This includes strongly base orderable
-partners. We also give a size-independent proof for two-element
-states with individual edge bounds, using exchanges to eliminate
-pairs of odd cycles.
+Gijswijt and Regts asked whether the common bases of two strongly
+base orderable matroids have the integer Carath\'eodory property.
+We prove it for a class in which one matroid tests the selected
+elements and a second tests the omitted elements, subject to a
+fixed total size. The two test domains cover the ground set.
+When they share at most three elements, arbitrary input matroids
+give a regular unimodular triangulation. With four shared elements
+we obtain a weak unimodular cover if both inputs exclude the cycle
+matroid of the complete graph on four vertices as a minor. The latter
+proof uses an exact finite calculation. Neither result bounds
+the ranks or the sizes of the private sets. The proof reduces the
+choice of a decomposition to the weights of local configurations.
+For configurations of size two, strong base orderability lets us
+eliminate pairs of odd cycles when each bound controls a single edge.
+We also characterise when prescribed independent sets can always
+be completed to bases at a given aggregate incidence. Every failure
+of this property has a certificate with just two unit masses.
 \end{abstract}
 
-\section{Two forms of completion}
+\begin{quotation}
+\small\noindent\textbf{Keywords.} Matroid intersection, strong base orderability,
+unimodular covers, integer decomposition, fractional matchings.\\[.25em]
+\textbf{Mathematics Subject Classification (2020).} 05B35, 52B20, 90C27, 05C70.
+\end{quotation}
 
-Gijswijt and Regts \cite[Theorem~11 and Question~1]{GR} prove the
-integer Carath\'eodory property for the common bases of two
-gammoids and ask whether it extends to strongly base orderable
-matroids. In a strong base ordering a bijection between two bases
-permits the simultaneous exchange of any subset and its image
-in both directions. The integer decomposition theorem for this
-class, recalled in \cite{GR}, gives an integral packing. The
-additional requirement is affine independence of its distinct
-members. We study how to retain that independence when two
-local descriptions must agree on part of the ground set.
+\section{Introduction}\label{intro}
 
-Our starting point is a completion argument for packing
-branchings \cite{comp}. Each incoming matroid there must
-accommodate at most one designated arc at a vertex. With several
-designated elements this can fail even in a uniform matroid.
-There are two natural responses. One can characterize the
-prescriptions for which \emph{every} distribution works. Or
-one can select a distribution jointly with the completion.
-The second approach leads to a system of rank inequalities
-on a smaller set of variables, and to a lattice problem in
-those variables.
+Suppose that a multiset of elements can be partitioned into $q$
+common bases of two matroids. Can we choose the partition so that
+the distinct bases used have affinely independent incidence vectors?
+For strongly base orderable matroids this is the extra condition
+in Question~1 of Gijswijt and Regts \cite{GR}.
 
-Write $B(M)$ for the base polytope of a matroid $M$, $\free_X$ for
-the free matroid on $X$ and $\tr_s$ for truncation to rank $s$.
-All ground sets are finite. The first question concerns specified
-independent sets $T_j$ of matroids $M_j$ on the same set $E$.
-With layer masses $m_j\ge0$, let $f=\sum_jm_j\chi^{T_j}$. Given
-\begin{equation}\label{ordinary}
-  w\in\sum_j m_j B(M_j),\qquad f\le w,
-\end{equation}
-can we represent $w$ with each layer using only bases containing
-its own $T_j$? Theorem~\ref{criterion} characterizes the systems
-for which the answer is always yes. In particular it allows many
-prescribed elements in a connected matroid.
+Write $\chi^F$ for the incidence vector of $F$, $x(S)=\sum_{e\in S}x_e$
+and $B(M)$ for the convex hull of the incidence vectors of the
+bases of $M$. A lattice polytope $P$ has the \emph{integer
+Carath\'eodory property} (ICP) if for every integer $q\ge1$ and
+$x\in qP\cap\Z^E$ we can write
+\[
+ x=\sum_{\nu=1}^s m_\nu v_\nu,\qquad
+ \sum_{\nu=1}^s m_\nu=q,
+\]
+where the $m_\nu$ are positive integers and the $v_\nu$ are
+affinely independent lattice points of $P$. For common bases the
+polytope is $B(M)\cap B(P')$ for two matroids $M,P'$ on $E$,
+by matroid intersection \cite{E}. Its lattice points are precisely the
+common bases, identified with their incidence vectors.
 
-The second question allows the prescriptions themselves to vary.
-Partition $E=A\sqcup B\sqcup C$ and let $n=|E|$.
-Let $L$ be a matroid on $B\cup C$ and $K$ a matroid on $A\cup C$.
-For $0\le k\le n$ integer consider
+A matroid is \emph{strongly base orderable} (SBO) if between
+any two bases there is a bijection such that exchanging any
+subset with its image preserves both bases. For two SBO matroids,
+the theorem of Davies and McDiarmid \cite{DM} gives integer
+decomposition. Indeed, replace each element by as many parallel
+copies as its multiplicity in $x$. In either matroid separately
+these copies split into $q$ bases by Lemma~\ref{tools}. Parallel
+copies preserve SBO by matching representatives of common elements
+first. The common partition theorem now gives $q$ common bases.
+Gijswijt and Regts \cite[Theorem~11]{GR} obtain ICP for two
+gammoids. Their question for general SBO pairs remains open here.
+
+\subsection{Common bases with two independence tests}
+
+We study the following presentation of a pair of matroids.
+All ground sets are finite. Partition $E=A\sqcup B\sqcup C$
+and put $n=|E|$. Let $L$ be a matroid on $B\cup C$ and $K$ a
+matroid on $A\cup C$. For an integer $0\le k\le n$ consider
 \begin{equation}\label{family}
  |F|=k,\quad F\cap(B\cup C)\text{ independent in }L,\quad
  (A\cup C)\setminus F\text{ independent in }K .
 \end{equation}
+Only $C$ occurs in both tests. We call $A,B$ the private sets
+and $C$ the shared set. We always assume the family is nonempty
+when discussing its polytope. Write $\free_X$ for the free matroid
+on $X$ and $\tr_s$ for truncation to rank $s$.
 
-\begin{theorem}\label{main}
-If $|C|\le3$ and \eqref{family} is nonempty, its incidence polytope
-has a regular unimodular triangulation in the full relative lattice.
-\end{theorem}
-
-Equivalently, put
+The two \emph{partners} on the whole ground set are
 \[
  M=\tr_k(L\oplus\free_A),\qquad
  P=\big(\tr_{n-k}(K\oplus\free_B)\big)^* .
 \]
-Then the polytope is $B(M)\cap B(P)$. Nonemptiness ensures the
-truncations exist. The second test on independence in \eqref{family}
-means $F$ contains a basis of $H=K^*\oplus\{\text{loops on }B\}$.
-Thus $P$ is the elongation of $H$ to rank $k$. The size of that
-witness is unrestricted. The overlap bound is on the two
-\emph{independence tests} before truncation and duality. Both final
-matroids are on all of $E$.
+Nonemptiness ensures the indicated ranks are attained. Their
+common bases are precisely the sets in \eqref{family}. The second
+test requires $F$ to contain a basis of $K^*$ on $A\cup C$.
+The number of elements in that basis is unrestricted.
 
-A regular unimodular triangulation implies the integer
-Carath\'eodory property (ICP) by taking the simplex containing the
-normalized target. Its homogenized vertices are independent and
-the barycentric coefficients multiplied by the degree are integral.
-Theorem~\ref{main} applies in particular to strongly base orderable
-(SBO) inputs, since the class is closed under direct sums, duals and
-truncations \cite{BS}. Theorem~\ref{blocks} allows unbounded total overlap across blocks.
-Section~\ref{scope} gives highly connected
-examples with two non-gammoid partners. Theorem~\ref{unbounded} repairs disjoint odd cycles for
-two-element states with individual bounds, irrespective of
-overlap size. Theorem~\ref{four} and Corollary~\ref{threeblocks} use
-a finite calculation for a weak unimodular cover. Only the
-four-element result and its three-per-block consequence depend
-on the calculation. The general question remains open.
+A simplex on incidence vectors is \emph{saturated} if every real
+linear combination of its homogenised vertices $(1,v)$ giving
+an integral vector has integral coefficients. This implies
+independence of these columns by rescaling any dependence.
+A \emph{weak unimodular cover} (WUC) means that every point
+of the polytope belongs to such a simplex on vertices of the polytope.
+We impose no compatibility on intersections of simplices.
+In fact the full-dimensional ones already cover, since there are
+only finitely many simplices and the union of the lower-dimensional
+ones has empty interior in the affine hull of the polytope and
+the union of the full-dimensional ones is closed.
+A regular unimodular triangulation
+gives such a cover by projecting the lower faces of a single
+lifting, with unimodularity in the ambient integer lattice
+restricted to the affine hull. Either conclusion implies ICP by
+taking a simplex containing $x/q$ and multiplying its barycentric
+coordinates by $q$.
+
+\begin{mainresult}\label{main}
+If $|C|\le3$, the incidence polytope of \eqref{family} admits
+a regular unimodular triangulation for arbitrary $L,K$.
+\end{mainresult}
+
+\begin{mainresult}[Computer-assisted]\label{four}
+If $|C|\le4$ and neither $L$ nor $K$ has the cycle matroid
+$M(K_4)$ as a minor, the incidence polytope of \eqref{family}
+has a weak unimodular cover. The same conclusion holds if both
+partners $M,P$ are strongly base orderable.
+\end{mainresult}
+
+The overlap bound concerns the two tests before truncation and
+duality. In particular the partners need not split into small
+pieces. Section~\ref{scope} gives examples with two non-gammoid
+SBO partners of arbitrarily high connectivity. At the other
+extreme $C=E$ encodes every common-base problem. When both tests
+split across the same blocks, one global size constraint still
+couples the blocks. Theorem~\ref{blocks} gives a triangulation
+for two shared elements per block and Corollary~\ref{threeblocks}
+gives a cover for three, with no restriction on the number of blocks.
+
+\Needspace{11\baselineskip}
+\subsection{Prescribing a distribution or choosing one}
+
+In the branching construction of \cite{comp} each incoming
+matroid accommodates at most one prescribed arc at a vertex.
+With several prescribed elements, the choice of which elements
+occur together can prevent completion. We first determine when
+this is impossible. Let $T_j$ be an independent set of $M_j$
+on $E$, and assign mass $m_j\ge0$ to layer $j$. For
+$f=\sum_jm_j\chi^{T_j}$ suppose
+\begin{equation}\label{ordinary}
+  w\in\sum_j m_j B(M_j),\qquad f\le w.
+\end{equation}
+Can we realise $w$ using only bases containing $T_j$ in layer
+$j$? Theorem~\ref{criterion} gives a pairwise hyperplane test
+for an affirmative answer at all feasible totals and all masses.
+If it fails, two layers of mass one suffice to witness failure.
+
+For \eqref{family} we can instead choose the distribution.
+We record the shared elements selected and two private counts
+as a \emph{state}. Once its weight and those of the other states
+are fixed, the private choices reduce to labelled matroid bases.
+The difficulty is to select weights that allow integral recovery
+from the original coordinates. With at most five symbols the
+state system reduces to a fractional matching problem. A sixth
+symbol permits two disjoint odd cycles, each with half-integral
+weights. Theorem~\ref{unbounded} treats two-element states on
+arbitrarily many symbols for SBO inputs under individual edge bounds. For
+Theorem~\ref{four} we allow more general rank inequalities and
+repair determinants of systems of tight equations. Only
+Theorem~\ref{four} and Corollary~\ref{threeblocks} depend on the
+finite verification in Lemma~\ref{finite}.
 
 \section{Tools for linear selection}
 
 We include the arguments to specify exactly what is needed from
-matroid polytope triangulations \cite{BL} and from the completion
-method for branchings \cite{comp}. For a matroid rank $r$, the
+the deletion and contraction method of Backman and Liu \cite{BL}
+for a single base polytope and the labelled construction of
+\cite{comp}. For a matroid rank $r$, the
 constraints $x\ge0$, $x(S)\le r(S)$ and $x(E)=r(E)$ describe
 the base polytope. Indeed a greedy base in decreasing order of
 any objective attains all prefix bounds, and the total is fixed.
@@ -153,7 +247,7 @@ unit rows, each column has at most one entry of each sign and
 all nonzeros are units. Expand a square minor along a unit row
 or a column with at most one entry, or use zero column sums.
 
-For the labelled problem first lexicographically maximize all
+For the labelled problem first lexicographically maximise all
 coordinates of the separate layer totals. These lie in the scaled
 base polytopes and have prescribed or bounded sum. The vertex
 selected is integral for integral data by the same argument,
@@ -169,18 +263,19 @@ fixed linear objectives on the original weights.
 \end{proof}
 
 \begin{lemma}\label{lex}
-For a finite family of distinct binary vectors, a fixed list
+For a finite family of distinct binary vectors, a fixed list of
+linear objectives
 selecting unique representations of every feasible real mass
 and incidence, integral for integral data, gives a regular
 unimodular triangulation.
 \end{lemma}
 \begin{proof}
 Prepend a one to every vector. The nonnegative representation
-fibers are compact. For each realized optimal support choose one
+fibres are compact. For each realised optimal support choose one
 representative optimum, which is a vertex by successive face
-restriction. Weight the maximizing objectives by successive powers
+restriction. Weight the maximising objectives by successive powers
 of a sufficiently small positive $\epsilon$ to beat every other
-vertex in all those finitely many fibers. A competing direction
+vertex in all those finitely many fibres. A competing direction
 doing at least as well elsewhere has zero total and is nonnegative
 off the optimal support. A small positive multiple would work at
 its representative, a contradiction.
@@ -191,7 +286,9 @@ columns are independent by uniqueness. Any lattice vector in
 their span lies in their cone after adding a sufficiently large
 integral multiple of their sum. Its coefficients after the shift
 are integers and hence so are its original coefficients. Slicing
-at mass one proves the assertion. If a column has several possible
+at mass one proves the assertion.
+
+If a column has several possible
 decorations with the same visible coordinates, retain its best
 decoration. Replacement of an inferior decoration improves the
 objective list, so this preserves the uniquely selected solutions.
@@ -199,7 +296,9 @@ objective list, so this preserves the uniquely selected solutions.
 
 \section{A pairwise test for prescribed distributions}
 
-A hyperplane is a maximal proper flat. In a contraction we restore
+A hyperplane is a maximal proper flat. A cocircuit is its complement.
+Write $r_i,\cl_i$ for the rank and closure of $M_i$.
+In a contraction we restore
 contracted elements as loops if needed for a common ground set.
 
 \begin{theorem}\label{criterion}
@@ -245,16 +344,19 @@ which implies the second.
 
 Conversely, suppose \eqref{pair} fails. Necessarily $i\ne j$.
 Choose $e\in T_i\setminus D$ dependent on the other elements
-of $T_i$ modulo $D$. Extend $T_i$ to a basis $I$ maximizing
+of $T_i$ modulo $D$. Extend $T_i$ to a basis $I$ maximising
 $|I\cap D|$ by first extending inside $D\cup T_i$. Then
 $I\cap(D\cup T_i)$ spans that union. Since $e$ is redundant
 in $D\cup T_i$, some $a\in D$ replaces $e$ in $I$.
+Indeed, otherwise $D$ would lie in $\cl_i(I-e)$, forcing $e$
+into that closure.
 In layer $j$ choose a basis of $D$ containing $T_j$ and add $e$
 to get a basis $J$. Put
 \[
  w=\chi^{I-e+a}+\chi^J.
 \]
-It dominates $\chi^{T_i}+\chi^{T_j}$ since $J$ supplies $e$.
+It dominates $\chi^{T_i}+\chi^{T_j}$ since $J$ supplies $e$
+and $e\notin T_j$.
 Yet $w(D)=|I\cap D|+|J\cap D|+1$ exceeds the sum of the two
 prescribed maxima. Even real completion fails. The cocircuit
 form follows since a hyperplane has corank one.
@@ -294,7 +396,7 @@ at masses one fail at $w=(2,2,1,1,0)$, while $13,24$ work.
 We next select compatible states without requiring universal
 preservation.
 
-\section{Choosing the distribution}
+\section{Choosing the distribution}\label{states}
 
 Let $x$ be a feasible aggregate at mass $q>0$ for \eqref{family}.
 Mass zero gives the empty representation. For an individual set put
@@ -310,8 +412,9 @@ Then $|Z|=\gamma+j-i$. Write
 We will use only $i\in\{t,t+1\}$ and $j\in\{s,s+1\}$.
 All objective lists below are fixed independently of $q,x$.
 
+\Needspace{8\baselineskip}
 \begin{lemma}\label{round}
-The first objective, minimizing the weighted sum of $i^2+j^2$,
+The first objective, minimising the weighted sum of $i^2+j^2$,
 selects exactly representations using these two adjacent count
 ranges, with no upper value used at an integral mean.
 \end{lemma}
@@ -413,7 +516,7 @@ elements. For three-element states on five symbols use
 $r_R(J)=r_R(D)-2+r_{R^*}(D\setminus J)$. The dual also has at
 most one nonsingleton parallel class. If the cap is ineffective,
 $\alpha$ is a dual loop and $\beta$ a dual coloop. If it lowers
-rank by $u>0$, dualizing the truncation on $C\cup\{\alpha\}$
+rank by $u>0$, dualising the truncation on $C\cup\{\alpha\}$
 gives rank $\min(|X|,r_{Q^*\oplus\{\text{loop }\alpha\}}(X)+u)$
 on $X$. For $u=1$ the only parallel pairs come from two old loops,
 and for $u\ge2$ there are none. Again $\beta$ is a dual coloop.
@@ -445,7 +548,7 @@ matching vertex description.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-After the square objective, maximize the masses of all triples
+After the square objective, maximise the masses of all triples
 $(i,j,Z)$ in a fixed order, including all possible counts in
 the original problem. Those outside the rounded ranges have
 zero mass. The resulting vertex is integral for integral data by
@@ -458,6 +561,7 @@ shared subset is bijective. The optimum is unique and integral
 for integral data, so Lemma~\ref{lex} applies.
 \end{proof}
 
+\Needspace{14\baselineskip}
 \section{Many blocks under a common size constraint}
 
 There is an extension with no bound on the total number of shared
@@ -476,10 +580,10 @@ regular unimodular triangulation.
 
 \begin{proof}
 In each block write $i,j,Z$ as before, suppressing the block
-index, and $l=|F\cap E_h|$. First minimize the sum of $i^2+j^2+l^2$
+index, and $l=|F\cap E_h|$. First minimise the sum of $i^2+j^2+l^2$
 over the blocks. We show that all counts can simultaneously be
 rounded to the floor or ceiling of their own means at the given
-aggregate. Work first with a normalized point, of mass one.
+aggregate. Work first with a normalised point, of mass one.
 
 \paragraph{Rounding within a block.}
 Consider the local fractional system on $E_h$ with box constraints,
@@ -538,26 +642,29 @@ the entire distribution of each local set, integrally for integral
 data. Any such choices can still be coupled by size.
 
 \paragraph{Selecting a joint distribution.}
-Fix the global distribution of block sizes by Lemma~\ref{tools}
-on the uniform matroid above, scaled to mass $q$. The floor vector depends on the target, so we spell out
-one order that works for all size patterns.
+It remains to select the joint distribution of block sizes.
+The uniform matroid above depends on the floors, so we must
+exhibit one objective list that works for every target.
 
-Process blocks in a fixed order. With the masses of prefixes of
-actual sizes fixed, maximize lexicographically the sums of each
-remaining size separately within each prefix class. For each
-prefix the remaining high bits form bases of a uniform matroid
-of prescribed rank, since the total is fixed. Subtracting the
-remaining floors times the prefix mass changes each objective
-by a fixed constant. Hence the layer-total step of
-Lemma~\ref{tools} gives integral totals for integral data.
-The next size takes two adjacent values, so its total and the
-prefix mass determine both child masses. Continue to full
-patterns. There is no conflict with the already selected local
+Process the blocks in a fixed order. At a prefix of actual sizes,
+suppose its mass and the total of each remaining size in this
+class have been fixed. This is true at the empty prefix. The next
+size takes at most two adjacent values, so its total and the
+prefix mass determine both child masses. Within this prefix
+lexicographically maximise the totals of the remaining sizes
+in each child, subject to their prescribed sums across the two
+children. After subtracting the floors times the child masses,
+the remaining high bits in each child form bases of a uniform
+matroid of prescribed rank. The shift of each objective is
+constant, so the layer-total step of Lemma~\ref{tools} applies
+and gives integral totals for integral data. Continue to full
+patterns. Index the objectives by all possible prefixes of
+actual sizes, including zero-mass classes. There is no conflict with the already selected local
 distributions, which depend only on the one-block marginals.
 
 Finally append the actual local sets one block at a time to the
 full size patterns. Within each prescribed size, couple the
-current rows and the local sets by maximizing the table entries
+current rows and the local sets by maximising the table entries
 in row order. Each next entry can take the smaller remaining
 row and column mass, since every pairing within the size class
 is allowed. This determines integral weights for integral
@@ -572,9 +679,9 @@ For $u\ge1$ set $|A|=|B|=u+5$, $|C|=3$, $k=u+6$.
 On each of the two sets of $u+8$ elements take the free
 coextension of the rank-four V\'amos matroid by $u$ elements.
 These matroids have rank $u+4$, are SBO and have V\'amos minors
-\cite{BS}. Explicitly, dualize, freely extend by $u$ elements
+\cite{BS}. Explicitly, dualise, freely extend by $u$ elements
 by direct sum with free elements followed by truncation to the
-old rank, and dualize back. If $X$ contains old part $Y$,
+old rank, and dualise back. If $X$ contains old part $Y$,
 its rank after coextension is
 $\min(|X|,u+r_{\mathrm{old}}(Y))$ by duality.
 The restrictions of $M$ and $P^*$ to their respective tested
@@ -590,12 +697,13 @@ The calculation for $P^*$ gives $u+2$ in the nonspanning case
 and the same spanning bound. Thus in either partner the
 connectivity function is at least $\min(u,|X|,|E\setminus X|)$.
 For $u\ge5$ choose any $F$ with $i=j=2$ and $|Z|=1$.
-It and all its single exchanges pass both independence tests by
-the size bounds. The common polytope therefore has dimension
+It and all its single exchanges pass both independence tests since
+both tested sizes are at most five after an exchange and every
+set of size at most $u$ is independent. The common polytope therefore has dimension
 $n-1$, since these differences span the zero-sum space.
 There can be no affine product decomposition into positive
 dimensional factors. Each binary coordinate varies on at most
-one factor, as otherwise its four values on a rectangle would
+one factor, as otherwise its four values on a rectangle of vertices would
 include at least three distinct values. The total equation
 would then give separate constant sums on the factors.
 
@@ -612,16 +720,14 @@ Moreover a rank row can now involve two nonsingleton parallel
 classes.
 These observations concern the proof method only. They neither
 establish failure of triangulability nor give an ICP counterexample.
-For unrestricted overlap the model includes every common-base
-problem by taking $C=E$. The example motivates the change from an arbitrary vertex
-to a deliberately selected distribution.
+We next choose the distribution to avoid this obstruction.
 
 \input{oddcycles.tex}
 \input{shared6.tex}
 
 \section{What remains open}
 
-The rank system in Section~4 is exact for every overlap size.
+The rank system in Section~\ref{states} is exact for every overlap size.
 With $C=E$ one can take $L=M_1$ and $K=M_2^*$ to encode every
 common-base instance. Three issues separate the results here
 from the general question.
@@ -643,31 +749,74 @@ A weak unimodular cover gives ICP without proving regular
 unimodular triangulability.
 \end{enumerate}
 
-\paragraph{Verification and research methods.}
-The \href{https://github.com/EliotCassidy/Maths/tree/6046fc1/integer-caratheodory-property/sbo-icp-session/code/shared6}{finite proof and independent checker}
-use integer arithmetic. The \href{https://github.com/EliotCassidy/Maths/tree/6046fc1/integer-caratheodory-property/sbo-icp-session/code/overlap}{small-instance checks}
-for the earlier sections are supplementary. OpenAI's ChatGPT
-and Codex assisted with the arguments, programming, drafting,
-typesetting and internal review. This preprint awaits external review.
+\Needspace{12\baselineskip}
+\section*{Data and code availability}
+\pdfbookmark[1]{Data and code availability}{availability}
+The computer-assisted part is Lemma~\ref{finite}. Its
+\href{https://github.com/EliotCassidy/Maths/tree/c492e35/integer-caratheodory-property/sbo-icp-session/code/shared6}{producer and verifier}
+generate the finite inputs and certificates from scratch.
+The \href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/VERIFICATION.md}{verification guide}
+includes exact outputs, replay commands and an independent
+\href{https://github.com/EliotCassidy/Maths/tree/main/integer-caratheodory-property/sbo-icp-session/code/companion}{Python implementation}.
+The remaining computational checks are supplementary.
+No external data are required.
 
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+\pdfbookmark[1]{Declaration of generative AI use}{ai-use}
+OpenAI's ChatGPT and Codex assisted in developing the mathematical
+arguments, writing and revising the manuscript, preparing the
+\LaTeX{} source, implementing the verification programs and
+checking the proofs internally.
+
+\Needspace{27\baselineskip}
+\pdfbookmark[1]{References}{references}
+\begingroup
 \small
-\begin{thebibliography}{9}
 \raggedright
-\bibitem{B} R. E. Behrend,
-\href{https://orca.cardiff.ac.uk/id/eprint/43147/}{Fractional perfect
-$b$-matching polytopes I. General theory}, Linear Algebra Appl. 439 (2013), 3822--3858.
-\bibitem{BL} S. Backman and G. Liu,
-\href{https://arxiv.org/abs/2309.10229}{A regular unimodular triangulation
-of the matroid base polytope}, arXiv:2309.10229.
-\bibitem{BS} J. E. Bonin and T. J. Savitsky,
-\href{https://arxiv.org/abs/1507.05521}{An infinite family of excluded
-minors for strong base-orderability}, arXiv:1507.05521.
-\bibitem{GR} D. Gijswijt and G. Regts,
-\href{https://arxiv.org/abs/1004.4552}{Polyhedra with the integer
-Carath\'eodory property}, J. Combin. Theory Ser. B 102 (2012), 62--70.
-\bibitem{J5} E. Cassidy, \href{https://github.com/EliotCassidy/Maths/blob/54d259e/integer-caratheodory-property/sbo-icp-session/subagents/fivelabel_REPORT.md}{Choosing a recoverable vertex with five labels}, research notes, Theorem J5.
-\bibitem{comp} E. Cassidy,
-\href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/papers/branchings.pdf}{Regular unimodular triangulations of matroid-restricted
-$b$-branching polytopes}, companion preprint.
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+S. Backman and G. Liu.
+\href{https://doi.org/10.1215/00127094-2025-0015}{A regular unimodular triangulation of the matroid base polytope}.
+\emph{Duke Mathematical Journal} \textbf{174} (2025), 3047--3061.
+
+\bibitem{B}
+R. E. Behrend.
+\href{https://doi.org/10.1016/j.laa.2013.10.001}{Fractional perfect $b$-matching polytopes I. General theory}.
+\emph{Linear Algebra and its Applications} \textbf{439} (2013), 3822--3858.
+
+\bibitem{BS}
+J. E. Bonin and T. J. Savitsky.
+\href{https://doi.org/10.1016/j.laa.2015.09.055}{An infinite family of excluded minors for strong base-orderability}.
+\emph{Linear Algebra and its Applications} \textbf{488} (2016), 396--429.
+
+\bibitem{J5}
+E. Cassidy.
+\href{https://github.com/EliotCassidy/Maths/blob/54d259e/integer-caratheodory-property/sbo-icp-session/subagents/fivelabel_REPORT.md}{Choosing a recoverable vertex with five labels}.
+Research notes, Theorem J5.
+
+\bibitem{comp}
+E. Cassidy.
+\href{https://github.com/EliotCassidy/Maths/blob/c492e35/integer-caratheodory-property/papers/branchings.pdf}{Regular unimodular triangulations of matroid-restricted $b$-branching polytopes}.
+Companion preprint.
+
+\bibitem{DM}
+J. Davies and C. McDiarmid.
+\href{https://doi.org/10.1112/jlms/s2-14.1.55}{Disjoint common transversals and exchange structures}.
+\emph{Journal of the London Mathematical Society} (2) \textbf{14} (1976), 55--62.
+
+\bibitem{E}
+J. Edmonds.
+\href{https://doi.org/10.1007/3-540-36478-1_2}{Submodular functions, matroids, and certain polyhedra}.
+In \emph{Combinatorial Structures and Their Applications}, Gordon and Breach, 1970, 69--87.
+Reprinted in \emph{Combinatorial Optimisation---Eureka, You Shrink!},
+Lecture Notes in Computer Science \textbf{2570}, Springer, 2003, 11--26.
+
+\bibitem{GR}
+D. Gijswijt and G. Regts.
+\href{https://doi.org/10.1016/j.jctb.2011.04.004}{Polyhedra with the integer Carath\'eodory property}.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{102} (2012), 62--70.
+
 \end{thebibliography}
+\endgroup
 \end{document}

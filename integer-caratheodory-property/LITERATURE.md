@@ -34,7 +34,9 @@ Targeted searches for matroid-restricted $b$-branching packing, regular unimodul
 
 ## Completion with several prescriptions
 
-The [companion manuscript](theory/overlap.tex) uses the elementary vertex description of fractional perfect matching polytopes. [Behrend, Linear Algebra and its Applications 439 (2013), 3822–3858](https://orca.cardiff.ac.uk/id/eprint/43147/) treats the general graph result. The application here reduces all private rank inequalities to edge bounds modulo degrees on at most five symbols. A fixed total excludes a single strictly half-integral odd cycle. [At six symbols](sbo-icp-session/subagents/overlap_REPORT.md) this argument fails.
+The [companion manuscript](theory/overlap.tex) uses the elementary vertex description of fractional perfect matching polytopes. [Behrend, Linear Algebra and its Applications 439 (2013), 3822–3858](https://doi.org/10.1016/j.laa.2013.10.001) treats the general graph result. The application here reduces all private rank inequalities to edge bounds modulo degrees on at most five symbols. A fixed total excludes a single strictly half-integral odd cycle. [At six symbols](sbo-icp-session/subagents/overlap_REPORT.md) this argument fails.
+
+The [Davies–McDiarmid common partition theorem](https://doi.org/10.1112/jlms/s2-14.1.55), also stated as [Theorem 5.8 here](https://mzlatin.github.io/dijoins.pdf#page=45), gives integer decomposition for two strongly base orderable matroids by using parallel copies. [Gijswijt and Regts, Question 1](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=8) additionally require affine independence. The companion’s Theorems A and B give this for the stated overlap classes. See the [companion audit](sbo-icp-session/subagents/companion_REPORT.md) for proof dependencies and limitations.
 
 The [internal audit](sbo-icp-session/subagents/completion_referee.md) records the scope of the earlier branching claims. The papers are unreviewed research drafts. The hyperplane criterion concerns universal preservation of a specified distribution. Choosing a distribution remains a different problem.
 

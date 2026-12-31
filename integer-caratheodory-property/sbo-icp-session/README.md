@@ -4,9 +4,9 @@
 
 ## Current preprints and size-independent repair
 
-[The two papers](../README.md) · [Verification guide](../VERIFICATION.md). [Main proof audit and numbering](subagents/publication_REPORT.md). Earlier reports retain their original numbering. The four-element results now appear as Theorem 10 and Corollary 14 of the companion.
+[The two papers](../README.md) · [Verification guide](../VERIFICATION.md). [Main proof audit and numbering](subagents/publication_REPORT.md). Earlier reports retain their original numbering. The four-element results now appear as Theorem B and Corollary 12.1 of the companion. See the [companion audit and numbering](subagents/companion_REPORT.md).
 
-**PROVED.** [Theorem 9 of the companion](subagents/oddcycles_REPORT.md) gives saturation for two-element states or their complements on arbitrarily many symbols, assuming SBO inputs and individual edge bounds on both sides. A one-sided exchange argument forces a walk that eliminates at least one of two odd cycles. [Exact checks](code/oddcycles/README.md). Bounds coupling several edges and general SBO pairs remain open.
+**PROVED.** [Theorem 8.2 of the companion](subagents/oddcycles_REPORT.md) gives saturation for two-element states or their complements on arbitrarily many symbols, assuming SBO inputs and individual edge bounds on both sides. A one-sided exchange argument forces a walk that eliminates at least one of two odd cycles. [Exact checks](code/oddcycles/README.md). Bounds coupling several edges and general SBO pairs remain open.
 
 ## Four shared elements
 
@@ -14,13 +14,13 @@
 
 ## Multiple prescriptions and overlapping tests
 
-**PROVED, [companion draft](../theory/overlap.tex).** [Theorem 4](subagents/overlap_REPORT.md) characterizes when any distribution of independent prescriptions extends at every dominated feasible total. A failed hyperplane test gives a two-layer integral obstruction. Theorems 1 and 7 give regular unimodular triangulations for size-$k$ sets whose selected and omitted elements pass independence tests on two sets covering the ground set and sharing at most three elements, or at most two per block with arbitrarily many blocks. The inputs can be arbitrary matroids. The final partners can both be non-gammoid SBO of arbitrarily high connectivity.
+**PROVED, [companion draft](../theory/overlap.tex).** [Theorem 3.1](../theory/overlap.tex) characterizes when any distribution of independent prescriptions extends at every dominated feasible total. A failed hyperplane test gives a two-layer integral obstruction. Theorems A and 6.1 give regular unimodular triangulations for size-$k$ sets whose selected and omitted elements pass independence tests on two sets covering the ground set and sharing at most three elements, or at most two per block with arbitrarily many blocks. The inputs can be arbitrary matroids. The final partners can both be non-gammoid SBO of arbitrarily high connectivity.
 
 **Boundary of the earlier argument.** Four shared elements allow an intermediate fractional vertex. The new proof above chooses other weights. [Replays](code/overlap/README.md) • [Internal referee audit of the earlier draft](subagents/completion_referee.md).
 
 ## Arbitrary-rank completion and triangulations
 
-**PROVED, research draft.** [Theorem 9 of the manuscript](../theory/completion.tex) gives a regular unimodular triangulation for the common bases of $M=\bigoplus_v M_v$ and the elongation to rank $r(M)$ of any matroid $H$ of rank at most $r(M)$ with rank at most one per block. Both partners can have Vámos minors. This covers a structured class of SBO pairs in every degree. Arbitrary SBO pairs remain open.
+**PROVED, research draft.** [Theorem 7.1 of the manuscript](../theory/completion.tex) gives a regular unimodular triangulation for the common bases of $M=\bigoplus_v M_v$ and the elongation to rank $r(M)$ of any matroid $H$ of rank at most $r(M)$ with rank at most one per block. Both partners can have Vámos minors. This covers a structured class of SBO pairs in every degree. Arbitrary SBO pairs remain open.
 
 [The full proof](subagents/growth_REPORT.md) also gives regular unimodular triangulations and integral capacitated packing for matroid-restricted $b$-branchings with arbitrary local matroids, including simultaneous prescribed profiles. [Exact checks](code/growth/README.md) include all maximal lower cells of four examples and a failure of arbitrary distribution preservation with two forced elements in a block.
 

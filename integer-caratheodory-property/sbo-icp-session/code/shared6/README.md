@@ -1,6 +1,6 @@
 # Exact replay for four shared elements
 
-**COMPUTER-ASSISTED.** This is the finite part of [Lemma 13 of the companion](../../../theory/overlap.tex). Read the [proof report](../../subagents/shared6_REPORT.md) for why all private ranks are covered. The output counts bases of tight equations in a quotient. They are unrelated to counts of common bases of a particular instance.
+**COMPUTER-ASSISTED.** This is the finite part of [Lemma 11.2 of the companion](../../../theory/shared6.tex). Read the [proof report](../../subagents/shared6_REPORT.md) for why all private ranks are covered. The output counts bases of tight equations in a quotient. They are unrelated to counts of common bases of a particular instance.
 
 Run from this directory with Python 3.10+, C++17 with unsigned 128-bit masks and the GCC/Clang trailing-zero primitive, and GNU timeout. Leave assertions enabled.
 
@@ -11,6 +11,8 @@ timeout 5 diff -u results.txt /tmp/shared6-replay.txt
 ```
 
 [run.sh](run.sh) prints the temporary directory to standard error. It keeps generated inputs, lists and binaries there for inspection. The [expected output](results.txt) has 171,983 positive bases across four runs with 2,166,012 directed bounded pivots. There are 3,159 nonunit bases and 3,889 compatible side assignments on these bases. The sufficient test succeeds at depth one for 3,860 assignments and at depth two for the other 29.
+
+A [standalone Python calculation](../companion/README.md) checks the same four cases without importing these programs or reading their output.
 
 ## Independent checks
 

@@ -1,0 +1,6 @@
+minor patterns 16 matroids 1 isomorphisms to M(K4) 24
+pairing loss checks 900
+2 same chains 44 65 positive 3982 pivots 42702 nonunit 13 depths 22 0
+2 different chains 44 65 positive 4185 pivots 44774 nonunit 10 depths 11 0
+3 same chains 158 158 positive 80717 pivots 1024060 nonunit 1493 depths 2178 4
+3 different chains 158 158 positive 83099 pivots 1054476 nonunit 1643 depths 1649 25

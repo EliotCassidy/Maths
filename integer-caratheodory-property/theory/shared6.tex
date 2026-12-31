@@ -1,13 +1,12 @@
 % Part of overlap.tex
 \section{Four shared elements}\label{foursection}
-\begin{theorem}[Computer-assisted]\label{four}
-Suppose $|C|\le4$ and neither $L$ nor $K$ has an $M(K_4)$ minor.
-Then \eqref{family} has a weak unimodular cover.
-The conclusion also holds if instead both final common-base
-partners of Section~1 are strongly base orderable (SBO).
-\end{theorem}
+We prove Theorem~\ref{four} in this and the next two sections.
+The proof first limits the types of parallel pairs that can
+supply essential inequalities. We then choose a vertex by a
+fixed objective after relabelling and use a finite calculation
+to obtain a saturated simplex.
 
-The common bases of $M,P$ are exactly \eqref{family}. If they are SBO,
+The common bases of $M,P$ are exactly \eqref{family}. If both partners are SBO,
 replace $L,K$ by the restrictions of $M,P^*$ to the respective
 tested sets. These caps preserve \eqref{family}. SBO is closed
 under minors and duals \cite{BS}. Indeed a strong ordering fixes
@@ -18,8 +17,10 @@ $03$ as symmetric exchange partner. This proves the SBO assertion
 from the excluded-minor assertion.
 
 Pad $C$ to size four if needed by loops of $L$ that are coloops
-of $K$. They are always omitted. Fix a target $x$ of mass $q>0$.
-Use Lemma~\ref{round} and the states of Section~4. For this
+of $K$. They are always omitted, so padding appends only fixed zero
+coordinates and preserves the relative lattice. Fix a target
+$x$ of mass $q>0$.
+Use Lemma~\ref{round} and the states of Section~\ref{states}. For this
 calculation we need the rank coefficients even at impossible
 states, so we include every $d$-subset of $D$.
 The weights $m_J\ge0$ have mass
@@ -68,6 +69,8 @@ not move.
 Call $Q_S$ a pairing if it consists of two nonloop parallel
 pairs of total rank two. Write $\delta_S=q r_L(S)-x(S)$.
 The proof adapts the pairing argument in \cite{J5}.
+Here $b(C)$ denotes the sum of the four degrees on the side
+under consideration.
 
 \begin{lemma}\label{pairing}
 On each side at most one distinct pairing occurs with
@@ -88,7 +91,9 @@ $\Delta=r_L(S)+r_L(T)-r_L(H)-r_L(U)\ge0$. Then
 The latter inequality uses the rank bound on $U\cup C$. The
 four elements after contracting $U$ are either all loops or
 one parallel class, since both pairings persist up to loops.
-Thus they have rank one and $\Delta=0$.
+Since $\delta_H,\delta_U\ge0$, rank zero contradicts
+the strict inequality. Rank one gives $q\Delta<q$, so
+$\Delta=0$.
 
 Contract $H$ and retain bases $I,J'$ of the remaining parts
 of $S,T$ together with $C$. The union $I\cup J'$ is independent
@@ -143,7 +148,13 @@ $C$ by $0,\ldots,3$ and $\alpha,\beta$ by $4,5$. These six forms
 are independent. Work modulo their span for objectives, but always
 include all six in determinant computations. A ray below means
 a coefficient vector of a slack, modulo these forms. We keep its
-actual scale. The coordinate rays are the $p$ unit vectors modulo
+actual scale. If an integral row is affine on the slice,
+it is an \emph{integral} combination of the six fixed forms.
+Indeed, compare two states differing by the exchange of symbol
+$0$ for symbol $i$ to recover its price relative to $0$.
+The remaining constant is integral as well. Hence changing a
+representative modulo the fixed forms preserves integral
+recovery. The coordinate rays are the $p$ unit vectors modulo
 the fixed forms. Rank rays are given by the minimum in
 \eqref{rankrow}, with the appropriate side recorded.
 
@@ -178,13 +189,13 @@ levels give only affine rows. This proves coverage, including for
 chains with arbitrarily many private elements.
 
 \paragraph{Starting cones.}
-Minimize the objective with coefficients
+Minimise the objective with coefficients
 $(1,\epsilon,\ldots,\epsilon^{p-1})$ in increasing binary mask
 order of $J$, for sufficiently small $\epsilon>0$. By linear
 programming duality it is a nonnegative combination of tight rays
 modulo the fixed forms. On each side its positive rank multipliers
 can be taken on a chain. Indeed fix the total of rank multipliers
-on each side and maximize the sum of those multipliers times
+on each side and maximise the sum of those multipliers times
 the squared sizes of the private sets. The multipliers so
 restricted are compact after eliminating the coordinate rays
 and free equality coefficients by polyhedral projection.
@@ -269,11 +280,15 @@ Recurse on the replacement with budget $b-1$, keeping the side
 of the incoming rank ray. This release succeeds if all these
 possibilities succeed. Accept if at least one release succeeds.
 \end{enumerate}
-This allows more alternatives than an actual point may have.
+When calculating a replacement we may use the stored
+representative of a ray. Adding a combination of fixed forms
+changes neither the determinant nor the derivative.
+The recursion allows more alternatives than an actual point may have.
 Lemma~\ref{blocker} ensures that some tested alternative is
-available for a feasible point. Every replacement uses actual
+available for a feasible point. In the geometric application each replacement uses actual
 tight rows, so after each step one can apply the lemma again.
 
+\Needspace{16\baselineskip}
 \begin{lemma}[Computer-assisted]\label{finite}
 For $d=2,3$ all compatible positive bases pass the preceding
 test with $b=2$ for every compatible side assignment.
@@ -287,7 +302,7 @@ There are 171,983 positive bases across these runs, with no
 nonunit basis using coordinate rays alone.
 \[
 \begin{array}{clrrrr}
-d&\text{pairings}&\text{positive}&\text{nonunit}&1&2\\\hline
+d&\text{pairings}&\text{positive}&\text{nonunit}&\text{depth 1}&\text{depth 2}\\\hline
 2&\text{same}&3982&13&22&0\\
 2&\text{different}&4185&10&11&0\\
 3&\text{same}&80717&1493&2178&4\\
@@ -296,7 +311,7 @@ d&\text{pairings}&\text{positive}&\text{nonunit}&1&2\\\hline
 \]
 
 Here are the completeness and verification details for the
-\href{https://github.com/EliotCassidy/Maths/tree/main/integer-caratheodory-property/sbo-icp-session/code/shared6}{reproducible programs}.
+\href{https://github.com/EliotCassidy/Maths/tree/c492e35/integer-caratheodory-property/sbo-icp-session/code/shared6}{reproducible programs}.
 Fix one chain template on each side. In the quotient, consider the
 nonnegative representations of the objective using the two
 templates and all coordinate rays. This polyhedron has a vertex
@@ -304,7 +319,7 @@ using coordinate rays alone, since they span the quotient and
 sum to zero. The same starting vertex works for every template
 pair. All vertices are nondegenerate by the generic objective.
 Their bases are connected by one-column pivots. To see this,
-minimize the sum of coefficients outside any desired basis.
+minimise the sum of coefficients outside any desired basis.
 From a different vertex some nonbasic variable has negative
 reduced cost, by comparison with the desired representation.
 The improving step is bounded since the sum is nonnegative,
@@ -324,7 +339,18 @@ Positivity and ratio comparisons use the first nonzero coefficient
 of a polynomial. For each nonunit determinant it tries all valid
 side assignments and checks the recursion, recomputing nonunit
 children in full coordinates. The two programs agree through
-the verified lists. No floating point decisions are used.
+the verified lists. There are $2{,}166{,}012$ directed bounded
+pivots and $3{,}889$ assignments on $3{,}159$ nonunit bases.
+Of these assignments $29$ require a second move under the test.
+No floating point decisions are used.
+
+As a separate check, an implementation in arbitrary-precision
+integer arithmetic enumerates four-element ranks by unit increments
+and submodularity on every square of the subset lattice. It starts
+from a coordinate basis, updates the scaled inverse along pivots
+and compares polynomial coefficients in increasing order of degree.
+It reproduces every entry of the table without reading the first
+two programs' inputs or outputs.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{four}]
@@ -336,6 +362,7 @@ feasible distribution with a unit tight basis. Lemma~\ref{recover}
 gives the cover. The choices may depend on the target.
 \end{proof}
 
+\Needspace{12\baselineskip}
 \section{Three shared elements per block}
 
 \begin{corollary}[Computer-assisted]\label{threeblocks}
@@ -364,8 +391,7 @@ $x(E_h)-u_h$.
 
 These high-size probabilities sum to $k-\sum_h u_h$. They are
 in the uniform base polytope of this rank on the blocks, so take
-a saturated simplex of size patterns by the single-matroid
-argument in Lemma~\ref{recover}. Successively couple this
+a saturated simplex of size patterns by Lemmas~\ref{tools} and~\ref{lex}. Successively couple this
 distribution to each local distribution conditional on its size
 bit. In each bit class match remaining rows and columns by
 allocating the smaller remaining mass until exhausted. The
@@ -374,7 +400,7 @@ at least one endpoint.
 
 For an arbitrary signed combination of the resulting columns
 with integral mass and aggregate, the size-bit marginals and
-extra coordinates are integral by the same formulas homogenized
+extra coordinates are integral by the same formulas homogenised
 with the mass. Saturation recovers all pattern weights and
 all local weights. At each successive coupling the table entries
 are then recovered integrally by leaf subtraction on the chosen

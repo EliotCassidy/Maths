@@ -1,6 +1,6 @@
 # Checks for the size-independent repair
 
-**EXACT, supplementary.** [Theorem 9 of the companion](../../../theory/oddcycles.tex) is a hand proof. The [report](../../subagents/oddcycles_REPORT.md) explains the argument. Run from here with Python 3.10+ and assertions enabled.
+**EXACT, supplementary.** [Theorem 8.2 of the companion](../../../theory/oddcycles.tex) is a hand proof. The [report](../../subagents/oddcycles_REPORT.md) explains the argument. Run from here with Python 3.10+ and assertions enabled.
 
 ```sh
 timeout 30 python3 -B check.py > /tmp/oddcycles.txt
