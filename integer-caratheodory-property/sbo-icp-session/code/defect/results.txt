@@ -1,0 +1,34 @@
+n 6 bases 16 matroid 1 SBO 0 pairs 120 bad 6
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+K4 all-ones in degree 2, no IDP split
+C10P no positive integral slack <= 3 at the degree-10 obstruction
+C10P primitive facet [1, 1, -2, -1, -2] excludes the matroid chart
+common bases 5
+n 6 bases 17 matroid 1 SBO 1 pairs 136 bad 0
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+degree 2 targets 15 decompositions 15 single failures 0 no single witness 0
+degree 3 targets 34 decompositions 35 single failures 1 no single witness 0
+degree 4 targets 65 decompositions 70 single failures 3 no single witness 0
+degree 5 targets 111 decompositions 126 single failures 6 no single witness 0
+degree 6 targets 175 decompositions 210 single failures 10 no single witness 0
+degree 7 targets 260 decompositions 330 single failures 15 no single witness 0
+degree 8 targets 369 decompositions 495 single failures 21 no single witness 0
+three pairs, degree 2 unique decomposition, face dimension 3
+three pairs, degree 3 unique decomposition, face dimension 3
+three pairs, degree 5 unique decomposition, face dimension 3
+three pairs, degree 12 unique decomposition, face dimension 3
+three pairs, degree 31 unique decomposition, face dimension 3
+n 6 bases 17 matroid 1 SBO 1 pairs 136 bad 0
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+degree 2 two decompositions, neither recovers the first lattice alone
+degree 3 two decompositions, neither recovers the first lattice alone
+degree 6 two decompositions, neither recovers the first lattice alone
+degree 12 two decompositions, neither recovers the first lattice alone
+degree 31 two decompositions, neither recovers the first lattice alone
+common bases 67
+n 9 bases 90 matroid 1 SBO 1 pairs 4005 bad 0
+n 9 bases 90 matroid 1 SBO 1 pairs 4005 bad 0
+first fibre with no single witness [(75, 116), (89, 102)] [frozenset({64, 256, 128, 63}), frozenset({64, 256, 128, 18, 5, 40})]
+degree 2 targets 1314 decompositions 2278 single failures 389 no single witness 51
+first fibre with no single witness [(75, 75, 116), (75, 89, 102)] [frozenset({64, 256, 128, 63}), frozenset({64, 256, 128, 18, 5, 40})]
+degree 3 targets 12027 decompositions 52394 single failures 16834 no single witness 379

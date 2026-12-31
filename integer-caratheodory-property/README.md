@@ -32,6 +32,8 @@ Can an integral demand for common bases of two strongly base orderable matroids 
 
 **How the proof handles division by two.** [Lemma 9.2](papers/common-bases.pdf#page=13) tests simultaneous removal of states at arbitrary overlap. For three-element states on six symbols, [Lemma 11.2](papers/common-bases.pdf#page=16) shows that one kind of doubled coefficient forces two complementary maxima in the same distribution. A two-column exchange handles the other kind. The [proof report](sbo-icp-session/subagents/joint_REPORT.md) gives the full argument and its limits. The [earlier removal theorem](sbo-icp-session/subagents/whole_REPORT.md) also handles two-element states under a condition on parallel classes with no bound on overlap.
 
+**Further research on Question 1.** A [separate hand proof](sbo-icp-session/subagents/defect_REPORT.md) recovers each partner’s full lattice of face directions from strong exchanges between common bases occurring together at a fixed integral demand, for all SBO pairs. In a least-degree failure of ICP, even removing a maximum number of copies of one base must preserve both exchange component partitions. [Exact checks](sbo-icp-session/code/defect/README.md) include six-element examples showing why the separate exchange lattices do not directly give a single independent support.
+
 ## Open questions
 
 Can the main triangulation be extended to prescribed cardinalities with unspecified indegrees? Can the removal argument handle connected graphs of competing parallel pairs on five or more labels? Can complementary maxima be used to recover weights on larger sets of symbols? See §8 of the main paper and §13 of the companion.

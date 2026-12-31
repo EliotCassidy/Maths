@@ -4,6 +4,10 @@ Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS)
 
 The [main paper audit](subagents/publication_REPORT.md) covers the separate branching construction, its algorithm and the special common-base case in Theorem 7.1. Lemma SS remains open.
 
+## Exchanges at a fixed integer demand
+
+**PROVED, [Theorem 1](subagents/defect_REPORT.md).** At every integral demand for an arbitrary SBO pair, strong orderings of common bases that occur together in decompositions of that demand generate each partner’s entire minimal-face direction lattice separately. In a least-degree ICP failure, removing any feasible number of copies of one base must preserve both exchange component partitions. [Two six-element examples](subagents/defect_REPORT.md#4-two-limits-of-the-method) show why one decomposition need not suffice and why attainable common columns may miss directions. [Exact replay](code/defect/README.md). Obtaining one independent support for the general case remains open.
+
 ## Complementary maxima and the hand proof of Theorem B
 
 **PROVED.** The [companion, §§9–11](../papers/common-bases.pdf#page=12) now proves Theorem B by hand, including the three-element states on six symbols. The two independence tests may share up to four elements if both inputs exclude $M(K_4)$ minors or both final partners are SBO. Corollary 12.1 for three shared elements per block is also independent of computation. [Proof and audit](subagents/joint_REPORT.md) · [Supplementary checks](code/joint/README.md). Lemma 9.2 gives an exact simultaneous removal test for arbitrary overlap. Recovering the weights beyond four shared elements and the general SBO question remain open.
