@@ -20,9 +20,11 @@ Two standalone preprints by Eliot Cassidy are available for discussion and await
 
 [Sources and arXiv archives](./box-perfect-graphs/README.md) · [Verification bundle](./box-perfect-graphs/replication/box-perfect-replication.zip) · [Revision notes](./box-perfect-graphs/audit/positive-feasibility.md)
 
-### [`integer-caratheodory-property/`](./integer-caratheodory-property/) — `[STILL OPEN]`
+### [`integer-caratheodory-property/`](./integer-caratheodory-property/) — Question 2 `[IN REVIEW]` · Question 1 `[STILL OPEN]`
 
-Two preprints by Eliot Cassidy address [Gijswijt and Regts’ questions](https://arxiv.org/abs/1004.4552) on integer decompositions. The main paper answers the rooted arborescence question. The general question for two strongly base orderable matroids remains open.
+**[Gijswijt–Regts Question 2](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=9) has an affirmative answer in [Corollary 1.1 of the main preprint](./integer-caratheodory-property/papers/branchings.pdf#page=2).** The rooted arborescence polytope has the integer Carathéodory property. In every positive integer dilation, each lattice point decomposes into arborescence incidence vectors with affinely independent support.
+
+Question 1 remains open for general pairs of strongly base orderable matroids. Both preprints by Eliot Cassidy await independent review.
 
 - [**Regular unimodular triangulations of matroid-restricted $b$-branching polytopes**](./integer-caratheodory-property/papers/branchings.pdf) gives a single triangulation that selects integer packings with affinely independent support for every feasible demand. It allows arbitrary matroids on incoming arcs, prescribed indegrees and repeated profiles. Given the aggregate, the selected packing can be computed in strongly polynomial time with rank oracles. With arc capacities, minimum-cost packing takes polynomial time for costs on total use.
 - [**Prescribed sets and weak unimodular covers for common matroid bases**](./integer-caratheodory-property/papers/common-bases.pdf) characterises when prescribed independent sets can always be completed to bases. For two independence tests on selected and omitted elements, the paper gives regular unimodular triangulations through three shared elements and a computer-assisted cover through four for strongly base orderable partners. A separate exchange argument repairs pairs of odd cycles without a size bound under individual edge constraints.

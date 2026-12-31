@@ -30,6 +30,7 @@
 \newtheorem{mainresult}{Theorem}
 \renewcommand{\themainresult}{\Alph{mainresult}}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\ind}{\mathbf 1}
@@ -52,14 +53,15 @@
 \maketitle
 
 \begin{abstract}
-A $b$-branching generalises a directed forest by allowing several
-arcs to enter a vertex. We impose a matroid independence constraint
-on the arcs entering each vertex, separately in each member of a
-packing. We prove that the resulting incidence polytope admits a
-regular unimodular triangulation. The same holds for the Cayley
-polytope associated with any list of prescribed indegree profiles.
-In particular, the rooted arborescence polytope has the integer
-Carath\'eodory property asked for by Gijswijt and Regts.
+We answer Question~2 of Gijswijt and Regts (2012) affirmatively.
+The rooted arborescence polytope has the integer Carath\'eodory
+property. Every lattice point in its $k$th dilate is a sum of $k$
+arborescence incidence vectors whose distinct members are affinely
+independent. More generally, we construct regular unimodular
+triangulations of matroid-restricted $b$-branching polytopes and
+of the Cayley polytopes for prescribed indegree profiles.
+The incoming arcs at each vertex must be independent in a given
+matroid separately in each member of a packing.
 We characterise feasible packings under arc capacities by rank
 and cut inequalities and prove integrality for linear costs on total
 arc use. Given the aggregate and rank oracles, one can compute the packing
@@ -85,9 +87,8 @@ root, where $k$ is a positive integer. Can the packing be chosen
 integrally, with the distinct arborescences affinely independent
 as incidence vectors? Gijswijt and Regts \cite[Question~2]{GR}
 ask this question in terms of the integer Carath\'eodory property.
-We give an affirmative answer by constructing a regular unimodular
-triangulation. One choice of heights works for all multiplicities
-and all $k$.
+Corollary~\ref{rooted} answers it affirmatively. One choice of
+triangulation works for all multiplicities and all $k$.
 
 The construction permits several arcs to enter each vertex and
 allows a matroid to specify which of them may be used together.
@@ -123,15 +124,36 @@ for a finite list of profiles, repetitions allowed. Unimodularity is
 relative to the full ambient integer lattice in the affine hull.
 \end{mainresult}
 
-The second assertion includes spanning out-arborescences rooted at
-a fixed vertex, by taking indegree zero there and one elsewhere with
-unit bounds and uniform local matroids. A lattice point in a positive
-integer dilate of either polytope is a sum of the corresponding number
-of vertices with affinely independent support. To see this, homogenise
-and use any simplex containing the normalised point. The coefficients are
-integral by unimodularity. The support size is at most one plus the
-dimension of the minimal face containing that point. In particular
-this gives the integer Carath\'eodory property (ICP).
+\begin{corollary}[Answer to Gijswijt--Regts Question~2]\label{rooted}
+Let $P_r$ be the convex hull of the incidence vectors of spanning
+out-arborescences rooted at $r$. Then $P_r$ has the integer
+Carath\'eodory property (ICP). For every integer $k\ge1$ and
+$w\in kP_r\cap\mathbb Z^E$ there are such arborescences
+$T_1,\ldots,T_s$ with affinely independent incidence vectors and
+positive integers $m_j$ satisfying
+\[
+ w=\sum_{j=1}^s m_j\chi^{T_j},\qquad \sum_{j=1}^s m_j=k.
+\]
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{main} take $b_v=1$, $r_v(S)=\min\{1,|S|\}$ and
+one profile with indegree zero at $r$ and one elsewhere.
+By \eqref{def} every nonempty set missing $r$ must have an entering
+arc, which is equivalent to reachability from $r$. Thus deleting
+the constant label coordinate identifies the labelled polytope
+with $P_r$ and preserves the lattice.
+
+Choose a maximal simplex containing $w/k$. Its edge differences
+from one vertex $x$ form a lattice basis, so $w-kx$ has integral
+coordinates in that basis. Hence $k$ times every barycentric
+coordinate of $w/k$ is integral, including the one at $x$ since
+they sum to $k$ after scaling. Retain the positive coefficients.
+The corresponding vertices are affinely independent.
+\end{proof}
+
+The same argument gives ICP for both polytopes in Theorem~\ref{main}.
+The support lies in the minimal face containing the normalised
+point, so its size is at most one plus the dimension of that face.
 
 \paragraph{What a triangulation adds.}
 A regular triangulation is induced by projecting the lower faces

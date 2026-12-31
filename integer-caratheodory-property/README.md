@@ -2,7 +2,9 @@
 
 Eliot Cassidy · Université Paris Dauphine–PSL
 
-Two preprints for discussion, awaiting independent review. The [main paper](papers/branchings.pdf) answers the rooted arborescence question of [Gijswijt and Regts (2012)](https://arxiv.org/abs/1004.4552). The [companion](papers/common-bases.pdf) develops tools for their question on strongly base orderable matroids.
+**[Corollary 1.1](papers/branchings.pdf#page=2) answers [Gijswijt–Regts Question 2 (2012)](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=9) affirmatively.** The rooted arborescence polytope $P_r$ has the integer Carathéodory property. For every integer $k\ge 1$, each lattice point in $kP_r$ is a sum of $k$ incidence vectors of spanning arborescences rooted at $r$. Repetitions are allowed, and the distinct vectors can be chosen affinely independent.
+
+**Question 1 remains open** for general pairs of strongly base orderable matroids. The [companion](papers/common-bases.pdf) develops tools for that question. Both preprints await independent review.
 
 | Preprint | Read | Source | arXiv files |
 |---|---|---|---|
@@ -13,7 +15,7 @@ Two preprints for discussion, awaiting independent review. The [main paper](pape
 
 A planner needs several directed networks. Each has to reach every vertex from its roots. Incoming arcs at a vertex may be incompatible, and a shared arc has a capacity across all networks. **Theorem 5.1** tests feasibility by local matroid ranks and directed cuts. For integral capacities and profile multiplicities, a minimum-cost aggregate has an integral optimal realization for any linear costs on total arc use. **Theorem B** treats a specified aggregate instead.
 
-**Theorem A** provides the geometric structure behind these packings. A single choice of heights works for every feasible aggregate. Within each simplex the multiplicities are linear in the homogenized demand and integral on lattice points. This holds both for unrestricted indegrees and for a list of complete indegree profiles with labels. Rooted spanning arborescences are a special case, giving an affirmative answer to Question 2.
+**Theorem A** provides the geometric structure behind these packings. A single choice of heights works for every feasible aggregate. Within each simplex the multiplicities are linear in the homogenized demand and integral on lattice points. This holds both for unrestricted indegrees and for a list of complete indegree profiles with labels. Corollary 1.1 follows by taking unit bounds and a single profile with indegree zero at the root and one elsewhere.
 
 **Proposition 6.1** computes the selected packing for a given aggregate in strongly polynomial time with rank oracles, even when multiplicities are written in binary. Under capacities the minimum-cost version takes polynomial time. Neither algorithm needs to list the triangulation.
 
