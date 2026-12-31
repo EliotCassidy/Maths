@@ -1,0 +1,5 @@
+orderings with up to one ignored label 29560
+cycle systems with and without mass 120
+odd-cycle directions through length 19 99
+ternary 3 by 3 boxes 19683 survivors 0
+branching example ordered packings (ordinary, restricted) [[12, 0], [8, 8]]

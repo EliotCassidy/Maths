@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
 \definecolor{ink}{HTML}{174862}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Eliot Cassidy},pdftitle={Regular unimodular triangulations of matroid-restricted b-branching polytopes}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -18,15 +19,17 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \title{\color{ink}\bfseries Regular unimodular triangulations of\\ matroid-restricted $b$-branching polytopes}
-\author{Research draft}
-\date{}
+\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL}
+\date{\small Preprint for discussion}
 \begin{document}
 \maketitle
 \begin{abstract}
 We prove that the polytope of matroid-restricted $b$-branchings admits
 a regular unimodular triangulation for arbitrary matroids on the entering
 arcs. The same holds for the Cayley polytope of any list of prescribed
-indegree profiles. We give necessary and sufficient rank and cut inequalities
+indegree profiles. In particular the rooted arborescence polytope
+has such a triangulation, implying the integer Carath\'eodory
+property asked for by Gijswijt and Regts. We give necessary and sufficient rank and cut inequalities
 for packing these profiles with multiplicities and arc capacities, including
 an integral minimum-cost theorem. The proof separates
 reachability from local independence. For fixed aggregate use satisfying the local
@@ -36,7 +39,33 @@ triangulations for common bases of a direct sum of arbitrary matroids
 and an elongation of a matroid of rank at most one on each summand.
 \end{abstract}
 
-\section{Results}
+\section{Introduction}
+
+How many different spanning trees are needed to realize prescribed
+arc multiplicities in a rooted digraph? A stronger requirement is
+to choose trees whose incidence vectors are affinely independent.
+Gijswijt and Regts \cite[Question~2]{GR} ask whether this is always
+possible for an integral point of a dilated rooted arborescence
+polytope. We give an affirmative answer by constructing a single
+regular unimodular triangulation. The same construction allows
+several incoming arcs at each vertex and a matroid deciding which
+of them may be used together. It also allows the required
+indegrees to differ from one member of a packing to another.
+
+\paragraph{What a triangulation adds.}
+A regular triangulation is obtained by assigning a height to
+each vertex and projecting the lower faces. Unimodularity means
+that the edge differences from one vertex of each maximal simplex
+form a basis of the relative integer lattice of directions.
+Thus one height vector selects a packing at \emph{every} feasible
+aggregate. On each simplex the multiplicities depend linearly
+on the homogenized data, with integral values on lattice points.
+The selections agree on common faces. In particular two demands
+in the same cone over a simplex may be added by simply adding their
+selected packings. We make no claim that listing the simplices
+or the height vector takes polynomial time.
+
+\paragraph{The model.}
 
 Let $D=(V,E)$ be a finite loopless directed multigraph with $V\ne\varnothing$.
 Write $E_v=\de(v)$ for the arcs entering $v$, $E[X]$ for arcs internal to
@@ -93,21 +122,73 @@ specified arc set. Theorem~\ref{cap} gives a cut criterion for
 packing under capacities when $w$ is free to vary. It also gives
 integrality for minimum-cost packing with linear costs on total use.
 
-\paragraph{Context.}
-Gijswijt and Regts \cite{GR} ask about ICP for two strongly base
-orderable (SBO) matroids and for rooted arborescences. Small-support
-packing results for arborescences include \cite{LL,RL}. Kakimura,
-Kamiyama and Takazawa \cite{KKT} proved prescribed-degree packing
-and integer decomposition results for ordinary $b$-branchings and
-studied optimization with local matroids. See also Takazawa
-\cite{T} on equitable partitions. Backman and Liu \cite{BL} proved
-regular unimodular triangulability of matroid base polytopes.
-We use their deletion and contraction idea in a labelled form.
-The proof of Theorems~\ref{main} and \ref{pack} builds on the
-fixed-order argument for rooted forests in \cite{notes}.
-Section~\ref{pairs} gives an application to the first question of
-\cite{GR}, including pairs with two non-gammoid partners.
-The unrestricted SBO question remains unresolved here.
+\subsection{Comparison with earlier work}
+
+\paragraph{Rooted trees and support bounds.}
+The support question of Seb\H{o}, discussed in \cite{GR}, is
+closely related to work of Lee and Leston-Rey \cite{LL,RL}.
+For a spanning arborescence packing with $m$ arcs and $n$ vertices,
+the bound of \cite{RL} is $m-n+2$ distinct trees. Our bound on
+the dimension of the minimal face recovers this number by
+the $n-1$ indegree equations. It can be smaller when the target
+lies on additional tight cuts.
+
+In assessing the contribution it is useful to see why a uniform
+support bound already goes a long way toward Question~2. On the
+complete simple digraph without arcs entering the root, the
+homogenized tree columns have rank precisely $m-n+2$. Start with
+the out-star and change one incoming arc to any nonroot arc.
+The differences have distinct pivots. For an integral cone point
+$(k,w)$, packing $k$ trees under capacities $w$ uses every capacity,
+by the indegree equations. Thus a uniform integral packing bound
+of $m-n+2$ is a bound by the exact column rank.
+
+Here is the relevant rank argument, cf.~\cite[Corollary~4.2.3]{BGT}.
+Let integral columns of rank $d$ represent every integral cone
+point with at most $d$ distinct columns and nonnegative integer
+coefficients. Choose an integral cone point $u$ outside all proper
+subspaces spanned by subsets of the columns, for example by using
+successive powers of a sufficiently large integer as weights.
+Let $D$ be a common multiple of the nonzero absolute $d$-minors.
+For an integral cone point $b$, the vectors
+$(1+jD)b+Du$ avoid all these subspaces for large integers $j$.
+Some independent $d$-column set represents infinitely many of
+them. Its cone contains $b$ by taking a limit, and Cramer's rule
+applied to the difference from $b$ gives integral coefficients
+for $b$. Missing arcs give faces. Parallel arcs can be reintroduced
+one at a time by splitting their multiplicities greedily among
+the tree types. At most one type splits, so independence follows
+by projecting a dependence back and then inspecting the split
+coordinate. This explains the distinction between the rooted
+ICP consequence and the simultaneous triangulation assertion.
+Our proof below is independent of the packing bound.
+
+\paragraph{Local independence and packing.}
+Kakimura, Kamiyama and Takazawa \cite[Sections~4--5]{KKT}
+give prescribed-degree packing and integer decomposition for
+ordinary $b$-branchings, and optimize a single branching with
+matroid restrictions. Takazawa \cite{T} treats equitable partitions
+and integer decomposition with cardinality constraints.
+Here the local tests apply separately to \emph{each} member of
+a packing. For example, an incoming parallel class of the matroid
+can supply one arc to each of several branchings even when its
+aggregate use exceeds one. Theorem~\ref{pack} tests a specified
+aggregate. Theorem~\ref{cap} instead chooses an aggregate under
+capacities, permitting arbitrary linear costs on total use.
+Neither result assigns different arc costs to different labels.
+Prescribing just the cardinality of each member while leaving
+its indegrees unspecified is a different problem.
+
+\paragraph{Matroid polytopes.}
+Backman and Liu \cite[Theorem~3.1]{BL} prove regular unimodular
+triangulability for a single matroid base polytope. We use their
+deletion and contraction idea for labelled layers. Reachability
+adds constraints across the layers. We handle them by a fixed
+order of forest growth and a completion lemma. The same lemma
+gives the common-base theorem in Section~\ref{pairs}. It covers
+pairs with two non-gammoid partners, a special case of the setting
+of \cite[Question~1]{GR}. The general strongly base orderable
+(SBO) case remains open here.
 
 \paragraph{Idea of the proof.}
 In a branching with prescribed indegrees, reachability needs only
@@ -495,6 +576,23 @@ for integral data and the independent packing at any integral
 optimum prove the theorem.
 \end{proof}
 
+\paragraph{Why raw cut capacities can overstate supply.}
+Take vertices $r,a,b$ with bounds $(1,2,1)$, in that order.
+Request two members with profile $(0,2,1)$ and give every arc
+unit capacity. There are three arcs $r\to a$, one arc $b\to a$
+and two arcs $a\to b$. At $a$ permit at most one incoming
+arc from each tail, and use uniform matroids elsewhere. Without
+the local restriction there is a disjoint packing. Use two
+root arcs in the first member and the remaining root arc and
+$b\to a$ in the second, with one $a\to b$ in each.
+With the restriction, $c_a(E_a)=3<4$. Indeed the three root
+arcs together can supply only two units across the packing.
+Replacing one root arc by a second $b\to a$ restores feasibility.
+Each member then uses one arc of each of the three types.
+This example also illustrates the role of the forest in the
+proof. The arcs $r\to a$ and $a\to b$ suffice for reachability
+even though each completed member contains a directed cycle.
+
 \paragraph{A further use of capacities.}
 The labelled families $\B_{d_i}$ now themselves satisfy the
 optimization hypothesis of Theorem~\ref{transfer}. First maximize
@@ -612,10 +710,34 @@ concerns the intermediate lemma only. The companion
 characterizes universal preservation by a pairwise hyperplane test
 and gives a separate result allowing adaptive choices.
 
-\paragraph{Reproducibility.}
-The \href{https://github.com/EliotCassidy/Maths/tree/main/integer-caratheodory-property/sbo-icp-session/code/growth}{accompanying exact checks} enumerate lower facets on four
-small configurations and compare both packing criteria with direct
-enumeration. The proofs above are independent of these computations.
+\section{Further questions}
+
+The proof separates the selection of a reachable forest from
+the allocation of remaining arcs. This separation suggests three
+questions.
+\begin{enumerate}
+\item Does regular unimodular triangulability persist if each
+profile is replaced by a specified total cardinality, already
+for ordinary $b$-branchings? The dummy-arc argument in Section~6
+fixes only the aggregate deficiency at each head.
+\item Can the selected packing be computed in time polynomial
+in the input and output lengths with rank oracles, without
+constructing the full list of decorated columns?
+\item Which spanning requirements in Theorem~\ref{pairthm} allow
+a coherent choice when two or more elements in one block must
+be designated? The example above shows why the choice then
+depends on the aggregate.
+\end{enumerate}
+
+\paragraph{Research methods.}
+OpenAI's ChatGPT and Codex assisted with the mathematical arguments,
+drafting, typesetting and internal checks. The
+\href{https://github.com/EliotCassidy/Maths/tree/6046fc1/integer-caratheodory-property/sbo-icp-session/code/growth}{exact checks}
+enumerate lower facets on four small configurations and compare
+both packing criteria with direct enumeration.
+A separate \href{https://github.com/EliotCassidy/Maths/blob/6046fc1/integer-caratheodory-property/sbo-icp-session/code/overlap/audit.py}{forest enumeration}
+checks the fixed-order rule. The proofs are independent of these
+computations. This is a preprint awaiting external review.
 
 \small
 \begin{thebibliography}{9}
@@ -638,7 +760,7 @@ Mathematical Programming 159 (2016), 31--80.
 \bibitem{T} K. Takazawa,
 \href{https://arxiv.org/abs/2003.10774}{Notes on equitable partitions into matching forests in mixed graphs and into $b$-branchings},
 Discrete Mathematics \& Theoretical Computer Science 24:1 (2022), no.~13.
-\bibitem{notes} \href{https://github.com/EliotCassidy/Maths/tree/95840b6/integer-caratheodory-property/theory}{Project notes on rooted branching packings and their triangulations},
-revision 95840b6, files \texttt{branchings.md} and \texttt{triangulation.md}.
+\bibitem{BGT} W. Bruns, J. Gubeladze and N. V. Trung,
+\href{https://arxiv.org/abs/math/0101116}{Problems and algorithms for affine semigroups}, Corollary~4.2.3.
 \end{thebibliography}
 \end{document}

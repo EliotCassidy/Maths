@@ -2,6 +2,12 @@
 
 Search dates 20 and 21 December 2026. I searched for the exact questions and combinations of *arborescence packing*, *branchings*, *Carathéodory rank*, *free Hilbert cover*, *strongly base orderable*, *common bases*, *integer decomposition* and *unimodular triangulation*. I checked arXiv, journal records, full texts where available and subsequent papers citing the relevant results. This is a targeted review. The absence of a particular theorem in these searches cannot establish priority or open status.
 
+## Position of the two preprints
+
+[Main paper](papers/branchings.pdf), §1.1. The published [Gijswijt–Regts paper, p. 70](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=9) asks about rooted arborescences in Question 2. The support-bound route below already explains how to obtain affine independence. The main contribution is a regular unimodular triangulation for matroid-restricted branchings and for the Cayley configuration of prescribed profiles, together with a capacitated packing criterion. The proof does not depend on the earlier support bounds. The article by Leston-Rey and Lee was checked at abstract level for the numerical bound.
+
+[Companion](papers/common-bases.pdf), §§3–13. The benchmark for Question 1 is [Gijswijt–Regts, Theorem 11](https://arxiv.org/pdf/1004.4552) on two gammoids. The families treated here can have two non-gammoid partners. A weak unimodular cover suffices for the affine property. The size-independent argument in §8 requires individual bounds, and the finite proof in §§9–12 treats four shared elements. Neither covers all strongly base orderable pairs. These comparisons describe the results relative to the sources consulted and do not establish priority.
+
 ## Formulations and previous results
 
 * [Sebő, IPCO, pp. 431–455](https://www.math.uwaterloo.ca/~bico/bellairs/seboipco.pdf) discusses arborescences in §4, in particular Theorem 4.4. The proceedings citation in Gijswijt–Regts is **1990**. I did not verify a separate 1991 source for the question. Sebő's reduction using up to two trees to decrease face dimension is relevant to the failed one-tree heuristic in the [exact search](trees/README.md).

@@ -4,7 +4,7 @@
 - **COMPUTER-ASSISTED, Corollary 6.** Under one global size constraint, arbitrarily many disjoint blocks with these two tests can have up to three shared elements each, with arbitrary local matroids.
 - **PROVED by hand.** A fixed edge objective rules out two disjoint positive odd cycles for degree constraints alone on any number of symbols. The tight-row uncrossing and replacement argument applies in all sizes before restricting the list of possible rank rows.
 - **EXACT.** Across four runs the [independently checked enumeration](../code/shared6/README.md) covers 171,983 starting bases of equations. On 3,159 nonunit bases all 3,889 compatible side assignments admit the sufficient repair test, 3,860 in one step and 29 in two.
-- **OPEN.** Regular unimodular triangulability at four shared elements, arbitrary inputs at four, and the general [Gijswijt–Regts SBO question](https://arxiv.org/abs/1004.4552) remain unresolved here. The argument can adapt to each target. See the [standalone manuscript](../../theory/shared6.tex) and [earlier triangulation proof](overlap_REPORT.md).
+- **OPEN.** Regular unimodular triangulability at four shared elements, arbitrary inputs at four, and the general [Gijswijt–Regts SBO question](https://arxiv.org/abs/1004.4552) remain unresolved here. The argument can adapt to each target. See the [original standalone manuscript](https://github.com/EliotCassidy/Maths/blob/6046fc1/integer-caratheodory-property/theory/shared6.tex), now [Sections 9–12 of the companion](../../theory/overlap.tex) and [earlier triangulation proof](overlap_REPORT.md).
 
 ## 1. Reduction and recovery
 

@@ -2,9 +2,15 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Current preprints and size-independent repair
+
+[The two papers](../README.md) · [Verification guide](../VERIFICATION.md). Earlier reports retain their original numbering. The four-element results now appear as Theorem 10 and Corollary 14 of the companion.
+
+**PROVED.** [Theorem 9 of the companion](subagents/oddcycles_REPORT.md) gives saturation for two-element states or their complements on arbitrarily many symbols, assuming SBO inputs and individual edge bounds on both sides. A one-sided exchange argument forces a walk that eliminates at least one of two odd cycles. [Exact checks](code/oddcycles/README.md). Bounds coupling several edges and general SBO pairs remain open.
+
 ## Four shared elements
 
-**COMPUTER-ASSISTED.** [Theorem 1](subagents/shared6_REPORT.md) gives WUC and affine ICP for size-$k$ sets with selected and omitted independence tests covering the ground set and sharing at most four elements when both inputs exclude $M(K_4)$ as a minor, or both final partners are SBO. [Corollary 6](../theory/shared6.tex) allows three shared elements per block for arbitrary tests across any number of blocks under one global size constraint. The [exact replay](code/shared6/README.md) verifies all 171,983 starting bases of equations. Regular unimodular triangulability at four and the general SBO question remain open.
+**COMPUTER-ASSISTED.** [Theorem 1](subagents/shared6_REPORT.md) gives WUC and affine ICP for size-$k$ sets with selected and omitted independence tests covering the ground set and sharing at most four elements when both inputs exclude $M(K_4)$ as a minor, or both final partners are SBO. [Corollary 6 of the original report](subagents/shared6_REPORT.md) allows three shared elements per block for arbitrary tests across any number of blocks under one global size constraint. The [exact replay](code/shared6/README.md) verifies all 171,983 starting bases of equations. Regular unimodular triangulability at four and the general SBO question remain open.
 
 ## Multiple prescriptions and overlapping tests
 

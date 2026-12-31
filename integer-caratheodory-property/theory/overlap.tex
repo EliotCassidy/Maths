@@ -15,27 +15,53 @@
 \newcommand{\Z}{\mathbb Z}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
-\title{\color{ink}\bfseries Completing prescribed sets in matroid bases\\
-and triangulating common bases with\\ at most three shared elements}
-\author{Research draft}
-\date{}
+\hypersetup{pdfauthor={Eliot Cassidy},pdftitle={Prescribed sets and weak unimodular covers for common matroid bases}}
+\title{\color{ink}\bfseries Prescribed sets and weak unimodular covers\\
+for common matroid bases}
+\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL}
+\date{\small Preprint for discussion}
 \begin{document}
 \maketitle
 \begin{abstract}
-We characterize exactly when every distribution of prescribed
-independent sets can be extended to bases at every compatible total.
-A failed test on two layers gives an integral obstruction of mass two.
-We then allow the distribution to change. Consider sets of a given
-size that are independent on one part of the ground set and whose
-complements are independent on another. We prove that their polytope
-has a regular unimodular triangulation if the two parts cover the
-ground set and share at most three elements. Both matroids are
-arbitrary. After rounding two counts we obtain a degree problem on at most
-five vertices. A third count allows arbitrarily many blocks with
-up to two shared elements each, under a single global size constraint.
+When can one complete prescribed independent sets to matroid
+bases without changing either their distribution or the required
+total incidence? We give a necessary and sufficient hyperplane
+test. Every failure has an integral certificate involving two
+layers of mass one. When the distribution may vary, we study
+fixed-size sets with independence tests on selected and omitted
+elements. If the test domains cover the ground set and share at
+most three elements, the polytope admits a regular unimodular
+triangulation. At four shared elements we obtain a weak unimodular
+cover by a computer-assisted argument when both matroids exclude
+$M(K_4)$ as a minor. This includes strongly base orderable
+partners. We also give a size-independent proof for two-element
+states with individual edge bounds, using exchanges to eliminate
+pairs of odd cycles.
 \end{abstract}
 
 \section{Two forms of completion}
+
+Gijswijt and Regts \cite[Theorem~11 and Question~1]{GR} prove the
+integer Carath\'eodory property for the common bases of two
+gammoids and ask whether it extends to strongly base orderable
+matroids. In a strong base ordering a bijection between two bases
+permits the simultaneous exchange of any subset and its image
+in both directions. The integer decomposition theorem for this
+class, recalled in \cite{GR}, gives an integral packing. The
+additional requirement is affine independence of its distinct
+members. We study how to retain that independence when two
+local descriptions must agree on part of the ground set.
+
+Our starting point is a completion argument for packing
+branchings \cite{comp}. Each incoming matroid there must
+accommodate at most one designated arc at a vertex. With several
+designated elements this can fail even in a uniform matroid.
+There are two natural responses. One can characterize the
+prescriptions for which \emph{every} distribution works. Or
+one can select a distribution jointly with the completion.
+The second approach leads to a system of rank inequalities
+on a smaller set of variables, and to a lattice problem in
+those variables.
 
 Write $B(M)$ for the base polytope of a matroid $M$, $\free_X$ for
 the free matroid on $X$ and $\tr_s$ for truncation to rank $s$.
@@ -85,8 +111,12 @@ Theorem~\ref{main} applies in particular to strongly base orderable
 (SBO) inputs, since the class is closed under direct sums, duals and
 truncations \cite{BS}. Theorem~\ref{blocks} allows unbounded total overlap across blocks.
 Section~\ref{scope} gives highly connected
-examples with two non-gammoid partners. The general question of
-Gijswijt and Regts \cite{GR} remains open here.
+examples with two non-gammoid partners. Theorem~\ref{unbounded} repairs disjoint odd cycles for
+two-element states with individual bounds, irrespective of
+overlap size. Theorem~\ref{four} and Corollary~\ref{threeblocks} use
+a finite calculation for a weak unimodular cover. Only the
+four-element result and its three-per-block consequence depend
+on the calculation. The general question remains open.
 
 \section{Tools for linear selection}
 
@@ -535,7 +565,7 @@ margins. All prefix, size and table objectives are fixed rows on
 the original columns. Lemma~\ref{lex} concludes the proof.
 \end{proof}
 
-\section{Scope and boundary}\label{scope}
+\section{Large examples and a fractional vertex}\label{scope}
 
 \paragraph{Large connected partners.}
 For $u\ge1$ set $|A|=|B|=u+5$, $|C|=3$, $k=u+6$.
@@ -583,9 +613,42 @@ classes.
 These observations concern the proof method only. They neither
 establish failure of triangulability nor give an ICP counterexample.
 For unrestricted overlap the model includes every common-base
-problem by taking $C=E$. The open task is to select suitable
-state weights with integral recovery even when the vertex
-argument fails.
+problem by taking $C=E$. The example motivates the change from an arbitrary vertex
+to a deliberately selected distribution.
+
+\input{oddcycles.tex}
+\input{shared6.tex}
+
+\section{What remains open}
+
+The rank system in Section~4 is exact for every overlap size.
+With $C=E$ one can take $L=M_1$ and $K=M_2^*$ to encode every
+common-base instance. Three issues separate the results here
+from the general question.
+\begin{enumerate}
+\item Can the odd-cycle argument of Theorem~\ref{unbounded}
+handle a bound on the sum of several internal edge weights?
+A change on one joining edge can then exhaust the slack needed
+for another. Even for states of size two this prevents the
+independent corner choices in the proof.
+\item In Lemma~\ref{blocker}, uncrossing a tight blocking set
+works without a size bound if one keeps all rank rows. Is there
+a decreasing quantity that guarantees arrival at a unit basis
+for SBO inputs, allowing changes of basis at a fixed point?
+For larger overlaps the finite verification in Lemma~\ref{finite}
+does not answer this question.
+\item At four shared elements, can the choices be made by
+a single height function? Our repairs may depend on the target.
+A weak unimodular cover gives ICP without proving regular
+unimodular triangulability.
+\end{enumerate}
+
+\paragraph{Verification and research methods.}
+The \href{https://github.com/EliotCassidy/Maths/tree/6046fc1/integer-caratheodory-property/sbo-icp-session/code/shared6}{finite proof and independent checker}
+use integer arithmetic. The \href{https://github.com/EliotCassidy/Maths/tree/6046fc1/integer-caratheodory-property/sbo-icp-session/code/overlap}{small-instance checks}
+for the earlier sections are supplementary. OpenAI's ChatGPT
+and Codex assisted with the arguments, programming, drafting,
+typesetting and internal review. This preprint awaits external review.
 
 \small
 \begin{thebibliography}{9}
@@ -602,7 +665,9 @@ minors for strong base-orderability}, arXiv:1507.05521.
 \bibitem{GR} D. Gijswijt and G. Regts,
 \href{https://arxiv.org/abs/1004.4552}{Polyhedra with the integer
 Carath\'eodory property}, J. Combin. Theory Ser. B 102 (2012), 62--70.
-\bibitem{comp} \href{https://github.com/EliotCassidy/Maths/blob/a81eb82/integer-caratheodory-property/theory/completion.tex}{Regular unimodular triangulations of matroid-restricted
-$b$-branching polytopes}, project manuscript, revision a81eb82.
+\bibitem{J5} E. Cassidy, \href{https://github.com/EliotCassidy/Maths/blob/54d259e/integer-caratheodory-property/sbo-icp-session/subagents/fivelabel_REPORT.md}{Choosing a recoverable vertex with five labels}, research notes, Theorem J5.
+\bibitem{comp} E. Cassidy,
+\href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/papers/branchings.pdf}{Regular unimodular triangulations of matroid-restricted
+$b$-branching polytopes}, companion preprint.
 \end{thebibliography}
 \end{document}

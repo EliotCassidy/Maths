@@ -1,6 +1,6 @@
 # Exact replay for four shared elements
 
-**COMPUTER-ASSISTED.** This is the finite part of [Lemma 5](../../../theory/shared6.tex). Read the [proof report](../../subagents/shared6_REPORT.md) for why all private ranks are covered. The output counts bases of tight equations in a quotient. They are unrelated to counts of common bases of a particular instance.
+**COMPUTER-ASSISTED.** This is the finite part of [Lemma 13 of the companion](../../../theory/overlap.tex). Read the [proof report](../../subagents/shared6_REPORT.md) for why all private ranks are covered. The output counts bases of tight equations in a quotient. They are unrelated to counts of common bases of a particular instance.
 
 Run from this directory with Python 3.10+, C++17 with unsigned 128-bit masks and the GCC/Clang trailing-zero primitive, and GNU timeout. Leave assertions enabled.
 
@@ -25,5 +25,5 @@ For the half-triangle witness and the separate negative controls, see the [overl
 
 ```sh
 timeout 5 mkdir -p /tmp/six-proof
-timeout 90 tectonic --outdir /tmp/six-proof ../../../theory/shared6.tex
+timeout 90 tectonic --outdir /tmp/six-proof ../../../theory/overlap.tex
 ```
