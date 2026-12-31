@@ -20,8 +20,19 @@ build_paper() {
     if timeout 5 grep -Ei 'undefined (references|citations)|multiply defined|overfull|^! ' "$dir/build/main.log"; then
         exit 1
     fi
+    if [ "$name" = branchings ] && timeout 5 grep -Ei 'warning:|underfull|missing character' "$dir/build/main.log"; then
+        exit 1
+    fi
     timeout 5 cp "$dir/build/main.pdf" "papers/$name.pdf"
     timeout 5 cp "$dir/source.zip" "papers/$name-arxiv.zip"
 }
-build_paper branchings completion
-build_paper common-bases overlap oddcycles.tex shared6.tex
+case ${1:-all} in
+    all|branchings|common-bases) ;;
+    *) echo "Usage: sh build-papers.sh [all|branchings|common-bases]" >&2; exit 2 ;;
+esac
+if [ "${1:-all}" != common-bases ]; then
+    build_paper branchings completion
+fi
+if [ "${1:-all}" != branchings ]; then
+    build_paper common-bases overlap oddcycles.tex shared6.tex
+fi

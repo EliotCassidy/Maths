@@ -1,14 +1,37 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1.02in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
-\definecolor{ink}{HTML}{174862}
-\usepackage[colorlinks,allcolors=ink]{hyperref}
-\hypersetup{pdfauthor={Eliot Cassidy},pdftitle={Regular unimodular triangulations of matroid-restricted b-branching polytopes}}
-\newtheorem{theorem}{Theorem}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[hmargin=26mm,vmargin=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,fancyhdr,cite,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Regular unimodular triangulations of matroid-restricted b-branching polytopes},
+  pdfauthor={Eliot Cassidy},
+  pdfsubject={Combinatorial optimisation and lattice polytopes},
+  pdfkeywords={arborescences, b-branchings, matroids, unimodular triangulations, integer decomposition}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Matroid-restricted $b$-branchings}
+\fancyhead[R]{\small Eliot Cassidy\quad\textbar\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\setcounter{secnumdepth}{2}
+
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Z}{\mathbb Z}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\cl}{\operatorname{cl}}
 \newcommand{\tr}{\operatorname{Tr}}
@@ -16,56 +39,63 @@
 \newcommand{\de}{\delta^-}
 \newcommand{\B}{\mathcal B}
 \newcommand{\W}{\mathcal W}
-\setlength{\emergencystretch}{2em}
-\raggedbottom
-\title{\color{ink}\bfseries Regular unimodular triangulations of\\ matroid-restricted $b$-branching polytopes}
-\author{Eliot Cassidy\\[.25em]\normalsize Universit\'e Paris Dauphine--PSL}
-\date{\small Preprint for discussion}
+
+\title{\bfseries\LARGE Regular unimodular triangulations of\\[.12em]
+       matroid-restricted $b$-branching polytopes}
+\author{Eliot Cassidy\\[.25em]
+\normalsize Universit\'e Paris Dauphine--PSL\\[.12em]
+\small Place du Mar\'echal de Lattre de Tassigny, 75775 Paris Cedex 16, France\\[.12em]
+\small\href{mailto:eliot.cassidy@dauphine.eu}{\texttt{eliot.cassidy@dauphine.eu}}}
+\date{}
+
 \begin{document}
 \maketitle
+
 \begin{abstract}
-We prove that the polytope of matroid-restricted $b$-branchings admits
-a regular unimodular triangulation for arbitrary matroids on the entering
-arcs. The same holds for the Cayley polytope of any list of prescribed
-indegree profiles. In particular the rooted arborescence polytope
-has such a triangulation, implying the integer Carath\'eodory
-property asked for by Gijswijt and Regts. We give necessary and sufficient rank and cut inequalities
-for packing these profiles with multiplicities and arc capacities, including
-an integral minimum-cost theorem. The proof separates
-reachability from local independence. For fixed aggregate use satisfying the local
-base constraints, any distribution of first arrivals dominated by
-that aggregate can be completed with its entire distribution preserved. A second application gives regular unimodular
-triangulations for common bases of a direct sum of arbitrary matroids
-and an elongation of a matroid of rank at most one on each summand.
+A $b$-branching generalises a directed forest by allowing several
+arcs to enter a vertex. We impose a matroid independence constraint
+on the arcs entering each vertex, separately in each member of a
+packing. We prove that the resulting incidence polytope admits a
+regular unimodular triangulation. The same holds for the Cayley
+polytope associated with any list of prescribed indegree profiles.
+In particular, the rooted arborescence polytope has the integer
+Carath\'eodory property asked for by Gijswijt and Regts.
+We characterise feasible packings under arc capacities by rank
+and cut inequalities and prove integrality for linear costs on total
+arc use. Given the aggregate and rank oracles, one can compute the packing
+selected by the triangulation in strongly polynomial time.
+The proof first chooses rooted forests to ensure reachability.
+A completion lemma then preserves their distribution while filling
+the remaining indegrees. It also gives regular unimodular triangulations
+for common bases of a direct sum and an elongation of a matroid whose
+restriction to each block has rank at most one.
 \end{abstract}
+
+\begin{quotation}
+\small\noindent\textbf{Keywords.} Arborescences, $b$-branchings, matroid intersection,
+unimodular triangulations, integer decomposition.\\[.25em]
+\textbf{Mathematics Subject Classification (2020).} 05C20, 05B35, 52B20, 90C27.
+\end{quotation}
 
 \section{Introduction}
 
-How many different spanning trees are needed to realize prescribed
-arc multiplicities in a rooted digraph? A stronger requirement is
-to choose trees whose incidence vectors are affinely independent.
-Gijswijt and Regts \cite[Question~2]{GR} ask whether this is always
-possible for an integral point of a dilated rooted arborescence
-polytope. We give an affirmative answer by constructing a single
-regular unimodular triangulation. The same construction allows
-several incoming arcs at each vertex and a matroid deciding which
-of them may be used together. It also allows the required
-indegrees to differ from one member of a packing to another.
+Suppose that an integer vector of arc multiplicities can be realised
+by a fractional packing of $k$ spanning arborescences with a common
+root, where $k$ is a positive integer. Can the packing be chosen
+integrally, with the distinct arborescences affinely independent
+as incidence vectors? Gijswijt and Regts \cite[Question~2]{GR}
+ask this question in terms of the integer Carath\'eodory property.
+We give an affirmative answer by constructing a regular unimodular
+triangulation. One choice of heights works for all multiplicities
+and all $k$.
 
-\paragraph{What a triangulation adds.}
-A regular triangulation is obtained by assigning a height to
-each vertex and projecting the lower faces. Unimodularity means
-that the edge differences from one vertex of each maximal simplex
-form a basis of the relative integer lattice of directions.
-Thus one height vector selects a packing at \emph{every} feasible
-aggregate. On each simplex the multiplicities depend linearly
-on the homogenized data, with integral values on lattice points.
-The selections agree on common faces. In particular two demands
-in the same cone over a simplex may be added by simply adding their
-selected packings. We make no claim that listing the simplices
-or the height vector takes polynomial time.
+The construction permits several arcs to enter each vertex and
+allows a matroid to specify which of them may be used together.
+It also allows the required indegrees to differ from one member
+of a packing to another. The key is to choose a forest certifying
+reachability before allocating the other incoming arcs.
 
-\paragraph{The model.}
+\subsection{The model and main results}
 
 Let $D=(V,E)$ be a finite loopless directed multigraph with $V\ne\varnothing$.
 Write $E_v=\de(v)$ for the arcs entering $v$, $E[X]$ for arcs internal to
@@ -82,7 +112,7 @@ Taking $r_v(S)=\min\{|S|,b_v\}$ gives ordinary $b$-branchings. For an indegree
 profile $0\le d\le b$ with integer entries let $\B_d$ consist of these
 sets with $|F\cap E_v|=d(v)$ at every vertex.
 
-\begin{theorem}\label{main}
+\begin{mainresult}\label{main}
 The convex hull of all incidence vectors satisfying \eqref{def}
 admits a regular unimodular triangulation. So does every nonempty
 labelled polytope
@@ -91,19 +121,38 @@ labelled polytope
 \]
 for a finite list of profiles, repetitions allowed. Unimodularity is
 relative to the full ambient integer lattice in the affine hull.
-\end{theorem}
+\end{mainresult}
 
 The second assertion includes spanning out-arborescences rooted at
 a fixed vertex, by taking indegree zero there and one elsewhere with
 unit bounds and uniform local matroids. A lattice point in a positive
 integer dilate of either polytope is a sum of the corresponding number
-of vertices with affinely independent support. Indeed, homogenize and
-use the simplex containing the normalized point. The coefficients are
+of vertices with affinely independent support. To see this, homogenise
+and use any simplex containing the normalised point. The coefficients are
 integral by unimodularity. The support size is at most one plus the
 dimension of the minimal face containing that point. In particular
 this gives the integer Carath\'eodory property (ICP).
 
-\begin{theorem}\label{pack}
+\paragraph{What a triangulation adds.}
+A regular triangulation is induced by projecting the lower faces
+of a lifting of the vertices. Unimodularity means that the edge
+differences from a vertex of each maximal simplex form a basis
+of the lattice of integral directions in the affine hull. Thus the
+selected multiplicities are linear on each cone over a simplex
+and agree on common faces. In particular two demands in the
+same cone may be added by adding their selected packings.
+
+For the labelled polytope, let $q_i$ denote the mass assigned
+to profile $d_i$ and let $w$ record total arc use. A packing means
+nonnegative weights $\lambda_{iF}$ with
+\[
+  \sum_{F\in\B_{d_i}}\lambda_{iF}=q_i\quad(i\in I),\qquad
+  \sum_{i\in I}\sum_{F\in\B_{d_i}}\lambda_{iF}\chi^F=w.
+\]
+We write $\chi^F$ for the incidence vector of $F$ and $\ee_i$
+for the $i$th unit vector in label space.
+
+\begin{mainresult}\label{pack}
 Let $R_i=\{v:d_i(v)<b_v\}$. For nonnegative real $q_i,w_e$, a
 weighted collection with mass $q_i$ in each $\B_{d_i}$ and total
 incidence $w$ exists precisely when
@@ -115,36 +164,42 @@ incidence $w$ exists precisely when
 \end{align}
 For integral data one can take integral weights with linearly
 independent positive labelled columns.
-\end{theorem}
+\end{mainresult}
 
-Taking $w$ to be an incidence vector tests partitionability of a
-specified arc set. Theorem~\ref{cap} gives a cut criterion for
+For integral multiplicities, taking $w$ to be the incidence vector
+of an arc set tests whether that set can be partitioned as prescribed.
+Theorem~\ref{cap} gives a cut criterion for
 packing under capacities when $w$ is free to vary. It also gives
 integrality for minimum-cost packing with linear costs on total use.
+Proposition~\ref{poly} shows how to compute the selected packing
+for a given demand without constructing the full triangulation.
 
 \subsection{Comparison with earlier work}
 
 \paragraph{Rooted trees and support bounds.}
-The support question of Seb\H{o}, discussed in \cite{GR}, is
+The support question of Seb\H{o}~\cite{Seb}, discussed in \cite{GR}, is
 closely related to work of Lee and Leston-Rey \cite{LL,RL}.
 For a spanning arborescence packing with $m$ arcs and $n$ vertices,
-the bound of \cite{RL} is $m-n+2$ distinct trees. Our bound on
-the dimension of the minimal face recovers this number by
-the $n-1$ indegree equations. It can be smaller when the target
-lies on additional tight cuts.
+the bound of \cite{RL} is $m-n+2$ distinct trees. The support bound above recovers
+this number from the $n-1$ independent indegree equations at
+nonroots whenever a tree exists. Additional tight cuts may lower
+the dimension of the minimal face.
 
 In assessing the contribution it is useful to see why a uniform
 support bound already goes a long way toward Question~2. On the
 complete simple digraph without arcs entering the root, the
-homogenized tree columns have rank precisely $m-n+2$. Start with
-the out-star and change one incoming arc to any nonroot arc.
+homogenised tree columns have rank precisely $m-n+2$. Start with
+the out-star and change one incoming arc to any arc with nonroot tail entering the same head.
 The differences have distinct pivots. For an integral cone point
 $(k,w)$, packing $k$ trees under capacities $w$ uses every capacity,
-by the indegree equations. Thus a uniform integral packing bound
+by the indegree equations. Such a packing exists by Edmonds'
+branching theorem \cite[Theorem~53.1]{CO}, applied to the parallel
+copies given by $w$, since every nonempty set missing the root
+has entering capacity at least $k$. Thus a uniform integral packing bound
 of $m-n+2$ is a bound by the exact column rank.
 
 Here is the relevant rank argument, cf.~\cite[Corollary~4.2.3]{BGT}.
-Let integral columns of rank $d$ represent every integral cone
+Let a finite set of integral columns of rank $d$ represent every integral cone
 point with at most $d$ distinct columns and nonnegative integer
 coefficients. Choose an integral cone point $u$ outside all proper
 subspaces spanned by subsets of the columns, for example by using
@@ -163,10 +218,10 @@ coordinate. This explains the distinction between the rooted
 ICP consequence and the simultaneous triangulation assertion.
 Our proof below is independent of the packing bound.
 
-\paragraph{Local independence and packing.}
-Kakimura, Kamiyama and Takazawa \cite[Sections~4--5]{KKT}
+\paragraph{Local independence.}
+Kakimura, Kamiyama and Takazawa \cite{KKT}
 give prescribed-degree packing and integer decomposition for
-ordinary $b$-branchings, and optimize a single branching with
+ordinary $b$-branchings, and optimise a single branching with
 matroid restrictions. Takazawa \cite{T} treats equitable partitions
 and integer decomposition with cardinality constraints.
 Here the local tests apply separately to \emph{each} member of
@@ -180,15 +235,14 @@ Prescribing just the cardinality of each member while leaving
 its indegrees unspecified is a different problem.
 
 \paragraph{Matroid polytopes.}
-Backman and Liu \cite[Theorem~3.1]{BL} prove regular unimodular
+Backman and Liu \cite{BL} prove regular unimodular
 triangulability for a single matroid base polytope. We use their
 deletion and contraction idea for labelled layers. Reachability
 adds constraints across the layers. We handle them by a fixed
 order of forest growth and a completion lemma. The same lemma
 gives the common-base theorem in Section~\ref{pairs}. It covers
-pairs with two non-gammoid partners, a special case of the setting
-of \cite[Question~1]{GR}. The general strongly base orderable
-(SBO) case remains open here.
+some strongly base orderable (SBO) pairs with two non-gammoid
+partners. Question~1 of \cite{GR} for general SBO pairs remains open here.
 
 \paragraph{Idea of the proof.}
 In a branching with prescribed indegrees, reachability needs only
@@ -213,18 +267,18 @@ required form.
 
 \begin{lemma}\label{lex}
 Suppose a fixed finite list of linear objectives on
-$\{\lambda\ge0:A\lambda=b\}$ has a unique lexicographic maximizer
-for every feasible real $b$, and this maximizer is integral whenever
+$\{\lambda\ge0:A\lambda=b\}$ has a unique lexicographic maximiser
+for every feasible real $b$, and this maximiser is integral whenever
 $b$ is integral. Then the configuration admits a regular unimodular
 triangulation.
 \end{lemma}
 \begin{proof}
-All fibers are compact. For each support attained choose one
-representative optimum. It is a vertex, since successive maximizations
+All fibres are compact. For each support attained by a lexicographic optimum choose one
+representative optimum. It is a vertex, since successive maximisations
 expose faces. At these finitely many representatives, weighting the
 objectives by $1,\epsilon,\epsilon^2,\ldots$ for one sufficiently
 small $\epsilon>0$ preserves strict preference to every other vertex
-of the respective fibers. This suffices everywhere. A direction to
+of the respective fibres. This suffices everywhere. A direction to
 a different, at least as good solution for this weighted objective
 is in the kernel and nonnegative off the support. A small positive
 multiple would be feasible at the representative with the same support
@@ -245,22 +299,23 @@ We will sometimes decorate a column with a choice from a finite
 set, leaving its total unchanged. If a list of objectives on decorated
 representations satisfies the lemma, it gives the same conclusion
 downstairs. For each column retain a lexicographically best decoration.
-Replacing an inferior decoration improves the list, and ties can be
-resolved once and for all. Thus the restricted objectives retain the
+Replacing an inferior decoration improves the list. Two tied best
+decorations of a used column would violate uniqueness by transferring
+mass between them. Resolve any remaining ties once and for all. Thus the restricted objectives retain the
 unique optimum and its integrality. This observation concerns
 duplicate columns with identical totals. More general projections
-require an argument about their fibers.
+require an argument about their fibres.
 
 \begin{lemma}\label{layers}
 For arbitrary matroids $N_j$ on the same set $E$, the columns
 $(\ee_j,\chi^B)$ for bases $B$ of $N_j$ have a list as in
-Lemma~\ref{lex}. The conclusion on unique integral optimization also
+Lemma~\ref{lex}. The conclusion on unique integral optimisation also
 holds when the label totals $m_j$ are fixed and aggregate incidence
 is only required to be at most a given $u$ (integrality for integral
 $m,u$).
 \end{lemma}
 \begin{proof}
-First lexicographically maximize all entries of the individual
+First lexicographically maximise all entries of the individual
 layer totals $x_j\in m_j B(N_j)$, where $B(N)$ denotes the base
 polytope. Their sum is prescribed or bounded above. This selects
 a unique vertex of the system of totals, integral for integral data.
@@ -280,7 +335,7 @@ one nonzero entry, or use the zero column sums when all remaining
 columns have two entries. The tight rows have full column rank at
 a vertex and the transformed right sides are integral.
 
-It remains to optimize separately for one matroid at fixed incidence.
+It remains to optimise separately for one matroid at fixed incidence.
 Induct on $|E|$, the empty case being immediate. Split its bases by
 membership of an element $a$. The two masses are determined by
 the $a$-coordinate and total mass. After forgetting $a$ the nonempty
@@ -299,8 +354,8 @@ meaning $\cl_{M_v}(S)\subseteq\cl_{L_{iv}}(S)$ for all $S$.
 Truncations, including $M_v$ itself, are examples. For each label
 specify a finite family $\W_i$ of sets called witnesses. A witness
 $T\in\W_i$ uses at most one element of each block, and can use
-block $v$ only when $L_{iv}=M_v$. We may discard witnesses using
-loops of those matroids. A column $(\ee_i,\chi^F)$ is allowed when
+block $v$ only when $L_{iv}=M_v$. Discard all witnesses containing loops of those matroids, since
+no allowed base can contain them. A column $(\ee_i,\chi^F)$ is allowed when
 $F$ is a base of $\bigoplus_v L_{iv}$ containing some $T\in\W_i$.
 
 \begin{lemma}\label{completionlemma}
@@ -357,8 +412,8 @@ nonnegativity, \eqref{local}, and feasibility of the witness distribution.
 Decorate each column with a designated witness. The cone assertion
 and the feasibility of \emph{every} choice of witness distribution
 at fixed feasible totals follow from Lemma~\ref{completionlemma}.
-First optimize the given list on witness masses. With these fixed,
-the remaining fiber is exactly the representation fiber of the
+First optimise the given list on witness masses. With these fixed,
+the remaining fibre is exactly the representation fibre of the
 labelled bases of $N_{iT}$ at $(m,w-f)$. Append the objectives of
 Lemma~\ref{layers} on those columns, pulled back by removing $T$.
 All rows are independent of the right-hand side. Here $T$ records
@@ -368,7 +423,14 @@ unique and integral for integral data. Apply Lemma~\ref{lex} and
 the decoration observation.
 \end{proof}
 
-\section{Reachability under upper capacities}
+\section{Reachability under upper capacities}\label{reach}
+
+The existence criterion below is the capacitated form of Edmonds'
+disjoint branchings theorem. We adapt the growth argument of
+Lov\'asz, as presented in \cite[Theorem~53.1]{CO}. We need an
+additional property for regularity. At every right-hand side the
+forest distribution must be selected by the \emph{same} list of
+linear objectives.
 
 Fix nonempty initial root sets $R_i$. A witness for $i$ is a
 spanning directed forest rooted at $R_i$, with indegree zero at
@@ -415,9 +477,12 @@ is tight. Put $Z=X\setminus U$. Then
 \[
  y(\de(Z))\ge D(Z)\ge D(X)+m=y(\de(X))+m .
 \]
-Some positive arc goes from $U\cap X$ to $Z$. No tight set $Y$
-entered by this arc can meet $U$, since $X\cap Y$ would contradict
-minimality. Thus this arc has $p>0$.
+The arcs entering $Z$ from outside $X$ contribute at most
+$y(\de(X))$, so some positive-capacity arc goes from $U\cap X$
+to $Z$. If this arc entered a tight set $Y$ meeting $U$, then
+$X\cap Y$ would be tight and meet $U$ by strictness above.
+It contains the head outside $U$ and misses the tail in $X$,
+contradicting the minimality of $X$. Thus this arc has $p>0$.
 
 \paragraph{A fixed order.}
 Build a binary tree for each original label using a fixed arc order.
@@ -434,20 +499,24 @@ no longer eligible. If a no child received positive mass, the
 tested arc then had zero remaining capacity or entered a tight set
 meeting the reached set. Either condition precludes positive use
 of that arc in all later tests along that path, since reached sets
-only grow. This exclusion concerns the forest alone. Hence the positive
+only grow. More explicitly, on a descendant where the head is still
+unreached, that same tight set still meets the reached set, and
+its slack in \eqref{step} is zero. Once the head is reached the
+arc is ineligible. This exclusion concerns the forest alone. Hence the positive
 test found in the progress argument must be untested. No positive
 mass gets stuck. The yes arcs of each terminal path give an actual
 forest respecting the no decisions, with aggregate use at most $w$.
 
 \paragraph{Optimality.}
-For each node in order maximize the total weight of witnesses
+For each node in order maximise the total weight of witnesses
 passing through its yes child. A competitor tying the preceding
 rows has the same current masses and unused capacities, after
 subtracting the same total use by earlier yes arcs. Its remaining
-forests enter every set missing their current roots. Each yes vote
-at this test uses a unit of arc capacity and contributes at least
-one unit beyond demand to each cut listed in \eqref{step}, per
-unit of weight. Thus \eqref{step} is an upper bound and the execution
+forests enter every set missing their current roots. The forests of the class being tested are not counted in the demand
+of a cut listed in \eqref{step}, because its reached set meets the
+cut set. Every unit of mass taking the yes branch therefore uses
+one unit of arc capacity and at least one unit of slack on each
+listed cut. Thus \eqref{step} is an upper bound and the execution
 attains it. The rows fix all terminal masses, giving uniqueness.
 All operations preserve integrality.
 \end{proof}
@@ -458,11 +527,16 @@ For profile $d_i$ the sparsity inequality on $X$ is automatic
 if $X$ contains a deficient vertex. Otherwise it says exactly
 that $F$ enters $X$. Thus sparsity is equivalent to reachability
 from $R_i$, or equivalently to containing a witness (take first
-arrivals). An empty $R_i$ forces $q_i=0$ by \eqref{cut} at $V$.
+arrivals). Indeed, if some vertices were unreachable, their set would
+miss the roots and have no entering arc. Conversely, paths from the
+roots must enter every nonempty set disjoint from the roots.
+An empty $R_i$ forces $q_i=0$ by \eqref{cut} at $V$.
 If $d_i(v)>r_v(E_v)$ for any $v$, \eqref{eq} and \eqref{rank}
 likewise force $q_i=0$. Discard these impossible labels.
 Use $L_{iv}=\tr_{d_i(v)}M_v$, the truncation to rank $d_i(v)$.
-Every witness enters only blocks with full local rank. Local loops
+For each remaining label $i$ and each $v\notin R_i$ we have
+$d_i(v)=b_v=r_v(E_v)$. Thus each head used by a witness
+retains its original matroid. Local loops
 have zero capacity by \eqref{rank}, so may be deleted. Apply
 Lemma~\ref{growth} and Theorem~\ref{transfer}. The assertion on
 independent support follows from Lemma~\ref{lex}.
@@ -488,6 +562,7 @@ define
 Thus $c_v$ is the local rank function after imposing the capacities.
 Put $c(A)=\sum_v c_v(A\cap E_v)$.
 
+\Needspace{10\baselineskip}
 \begin{theorem}\label{cap}
 A packing with masses $q$ and aggregate use at most $u$ exists
 if and only if
@@ -502,13 +577,13 @@ Unit capacities give disjoint packing for integral masses.
 \end{theorem}
 
 \begin{proof}
-A polymatroid rank is a normalized, nondecreasing submodular function
+A polymatroid rank is a normalised, nondecreasing submodular function
 $f$ on subsets of a ground set. Write $P(f)$ for the nonnegative
 vectors bounded above on every subset by $f$. Each $a_v$ is such a
 rank, as a nonnegative sum of matroid ranks. So is $c_v$. Monotonicity
-follows by restricting a minimizing $J$ to a smaller set, and
+follows by restricting a minimising $J$ to a smaller set, and
 submodularity follows by using the union and intersection of two
-minimizers and modularity of $u$. Its inequalities are equivalent to
+minimisers and modularity of $u$. Its inequalities are equivalent to
 the $a_v$ bounds together with the capacity bounds, by splitting each
 $S$ at $J$. Necessity now follows from Theorem~\ref{pack}.
 
@@ -517,36 +592,37 @@ $X$. This is nonnegative since $p(X)\le p(\{v\})\le t_v$ for
 $v\in X$, and intersecting submodular by the indicator calculation
 of Lemma~\ref{growth}. Define
 \[
- l(A)=\min\Big\{\sum_{X\in\mathcal X}g(X):
+ \ell(A)=\min\Big\{\sum_{X\in\mathcal X}g(X):
        A\subseteq\bigcup_{X\in\mathcal X}E[X]\Big\}
 \]
 over families of nonempty vertex sets, including the empty family
 when possible. This is a polymatroid rank. To see submodularity,
-combine minimizing covers of $A$ and $B$ as a multiset. Replace
+combine minimising covers of $A$ and $B$ as a multiset. Replace
 intersecting incomparable members by their union and intersection.
 Cost does not increase, and the number of times any arc is covered
 does not decrease. The sum of squared set sizes strictly increases,
 so the process ends with a laminar multiset. One copy of each maximal
 set covers $A\cup B$. These maximal sets are disjoint, so the remaining
 copies cover $A\cap B$. This proves submodularity. The same argument
-for one cover shows that a disjoint minimizing cover exists, since
-the costs are nonnegative. The inequalities of $P(l)$ are precisely
+for one cover shows that a disjoint minimising cover exists, since
+the costs are nonnegative. The inequalities of $P(\ell)$ are precisely
 nonnegativity and $w(E[X])\le g(X)$.
 
-We recall the polymatroid intersection calculation for clarity.
-For two ranks $c,l$ on $E$,
+We give the polymatroid intersection argument of Edmonds~\cite{E}
+in the form needed here.
+For two ranks $c,\ell$ on $E$,
 \begin{equation}\label{minmax}
- \max_{w\in P(c)\cap P(l)} w(E)
- =\min_{A\subseteq E}\{c(E\setminus A)+l(A)\}.
+ \max_{w\in P(c)\cap P(\ell)} w(E)
+ =\min_{A\subseteq E}\{c(E\setminus A)+\ell(A)\}.
 \end{equation}
 Indeed, use separate copies of the variables and impose equality
 between them. Linear programming duality on those equalities
 expresses the maximum as the minimum over price vectors $z$ of
-the sum of the support functions of $P(c),P(l)$ at $\ind-z,z$,
+the sum of the support functions of $P(c),P(\ell)$ at $\ind-z,z$,
 respectively. We can clip $z$ to $[0,1]$ coordinatewise since
 negative prices contribute nothing by downward closure. For
-$0\le z\le1$ the support function of $P(l)$ is
-$\int_0^1 l(\{e:z_e\ge s\})\,ds$, by greedily assigning successive
+$0\le z\le1$ the support function of $P(\ell)$ is
+$\int_0^1 \ell(\{e:z_e\ge s\})\,ds$, by greedily assigning successive
 rank increments in decreasing price order. Submodularity makes
 these increments feasible by diminishing returns. Using $1-s$
 as the threshold for $\ind-z$ gives the complementary sets except
@@ -558,31 +634,31 @@ Lemma~\ref{layers}, ending at the union of all its tight sets.
 Difference the rows in each chain and negate the second family.
 The same unit-row and column-sum argument applies.
 
-For any $A$, choose a disjoint minimizing cover $\mathcal X$
-for $l(A)$. Outside its blocks of heads all local rank $t_v$
+For any $A$, choose a disjoint minimising cover $\mathcal X$
+for $\ell(A)$. Outside its blocks of heads all local rank $t_v$
 remains in $E\setminus A$. At the heads of each $X\in\mathcal X$,
 all arcs of $\de(X)$ remain. Thus
 \[
- c(E\setminus A)+l(A)
+ c(E\setminus A)+\ell(A)
  \ \ge\ t\Big(V\setminus\bigcup\mathcal X\Big)
        +\sum_{X\in\mathcal X}\big(c(\de(X))+g(X)\big)
  \ \ge\ t(V).
 \]
 Since $c(E)=t(V)$, the maximum equals $t(V)$. On this maximum
-face every head total is $t_v$, so the internal bounds for $l$
+face every head total is $t_v$, so the internal bounds for $\ell$
 are exactly the cut inequalities \eqref{cut}. By Theorem~\ref{pack}
 the face consists precisely of feasible aggregates. Its integrality
 for integral data and the independent packing at any integral
 optimum prove the theorem.
 \end{proof}
 
-\paragraph{Why raw cut capacities can overstate supply.}
+\paragraph{Why local ranks matter.}
 Take vertices $r,a,b$ with bounds $(1,2,1)$, in that order.
 Request two members with profile $(0,2,1)$ and give every arc
 unit capacity. There are three arcs $r\to a$, one arc $b\to a$
 and two arcs $a\to b$. At $a$ permit at most one incoming
 arc from each tail, and use uniform matroids elsewhere. Without
-the local restriction there is a disjoint packing. Use two
+the local restriction at $a$ there is a disjoint packing. Use two
 root arcs in the first member and the remaining root arc and
 $b\to a$ in the second, with one $a\to b$ in each.
 With the restriction, $c_a(E_a)=3<4$. Indeed the three root
@@ -595,7 +671,7 @@ even though each completed member contains a directed cycle.
 
 \paragraph{A further use of capacities.}
 The labelled families $\B_{d_i}$ now themselves satisfy the
-optimization hypothesis of Theorem~\ref{transfer}. First maximize
+optimisation hypothesis of Theorem~\ref{transfer}. First maximise
 the aggregate coordinates in a fixed order under the capacities.
 Theorem~\ref{cap} makes the unique resulting aggregate integral for
 integral data. Then use the fixed list from the labelled proof at
@@ -604,7 +680,8 @@ as witnesses for another partition of the ground set whenever
 each witness meets each new block at most once and the local
 hypotheses of Section~\ref{completion} hold.
 
-\section{Forgetting the indegrees}
+\section{Variable indegrees and computation}
+\subsection{Forgetting the indegrees}
 \begin{proof}[Proof of the unlabelled assertion of Theorem~\ref{main}]
 Add a new root $s$ and disjoint sets $D_v$ of $b_v$ dummy arcs
 from $s$ to $v$. At $v$ take the direct sum of $M_v$ with a free
@@ -612,10 +689,12 @@ matroid on $D_v$, truncated to $b_v$. Require full local bases and
 reachability from $s$. In a lift of $F$ exactly $b_v-|F\cap E_v|$
 dummies enter $v$. The vertices receiving one or more dummies
 are precisely the deficient vertices, so the projection is exactly
-\eqref{def}. The preceding proof applies upstairs.
+\eqref{def}. Give $s$ bound one, indegree zero and the rank-zero matroid on
+its empty incoming set. The labelled assertion applies to this
+single enlarged profile.
 
 For mass $k$ and fixed original total $w$, the possible dummy
-totals $z$ in a nonempty fiber are exactly
+totals $z$ in a nonempty fibre are exactly
 \[
  0\le z_a\le k,\qquad z(D_v)=k b_v-w(E_v).
 \]
@@ -624,12 +703,11 @@ $k b(X)-w(E[X])$, independent of the allocation. For a subset
 $S\cup J$ of the new block, with $S\subseteq E_v,\ J\subseteq D_v$,
 the rank bound is $k\min(b_v,r_v(S)+|J|)$. The first bound follows
 from the block total and the second from $w(S)\le k r_v(S)$ and
-the dummy boxes. Cuts containing $s$ have zero demand. Thus all the upstairs
-conditions hold for every such allocation.
+the dummy boxes. Cuts containing $s$ have zero demand. Thus all conditions of Theorem~\ref{pack} hold for every such allocation.
 
-On decorated columns first maximize the dummy totals in a fixed
+On decorated columns first maximise the dummy totals in a fixed
 coordinate order. This fills the boxes successively, uniquely and
-integrally for integral $k,w$. Then apply the fixed upstairs list.
+integrally for integral $k,w$. Then apply the fixed list for the enlarged profile.
 Lemma~\ref{lex} and the decoration observation give the result.
 \end{proof}
 
@@ -637,6 +715,134 @@ In particular the unlabelled polytope has the description
 $x\ge0$, $x(S)\le r_v(S)$ for $S\subseteq E_v$, and
 $x(E[X])\le b(X)-1$ for nonempty $X$. Indeed those inequalities
 suffice for the lift just constructed with $k=1$.
+
+\Needspace{16\baselineskip}
+\subsection{Computing the selected packing}\label{algorithm}
+
+A triangulation may have many more simplices than are needed to
+answer one query. We explain how to follow the selection rules at
+a given point without constructing the list of heights.
+
+\begin{proposition}\label{poly}
+Given the digraph, bounds, rank oracles for the incoming matroids,
+and an explicit list of profiles in the labelled case, there is a
+choice of the triangulations in Theorem~\ref{main} with the following
+property. For rational input mass and aggregate incidence one can
+test feasibility and, if feasible, compute the selected positive
+columns and their weights in strongly polynomial time. In the labelled case
+the masses are specified separately for each label. Under upper
+capacities, for rational data and rational costs one can likewise
+compute a minimum-cost packing as in Theorem~\ref{cap}, integral
+when masses and capacities are integral. We count rank
+queries and use binary encoding for the multiplicities.
+\end{proposition}
+\begin{proof}
+Fix element orders once and for all, and use depth-first order in
+the forest tests, processing labels consecutively. In the unlabelled
+case first replace $b_v$ by $\min(b_v,|E_v|+1)$. This changes
+neither local independence nor whether a vertex is deficient in
+any set satisfying local independence. By the reachability
+characterisation in Section~\ref{reach} the family is unchanged.
+The number of dummy arcs is now polynomial. We can clear the
+denominators of the input masses and incidences, or masses and
+capacities, by a single scaling of polynomial bit length. All the
+selection rules are homogeneous in these data. Costs need no such
+scaling.
+
+\paragraph{Feasibility and choice of totals.}
+For fixed masses the conditions of Theorem~\ref{pack}, with
+$w\le u$ when capacities are given, admit polynomial-time separation.
+Nonnegativity, the boxes and the equations are immediate.
+For each head minimise the difference between the right and left
+sides of \eqref{rank} by submodular function minimisation \cite{Sch}.
+For a nonnegative candidate the slack of \eqref{cut} is submodular,
+extending its formula to the empty set. To exclude the
+empty set, minimise separately with each possible vertex required
+to belong to the set. Thus under capacities we can optimise over
+the bounded aggregate polytope by separation \cite{GLS}. Break
+ties lexicographically on the coordinates to get an optimal
+vertex, integral for the scaled data by Theorem~\ref{cap}.
+For an unlabelled target first check the inequalities following
+the preceding proof, scaled by the mass. The internal-arc
+count with nonnegative weights is supermodular, so the same
+nonempty-set minimisation works. Then fill the dummy totals as
+above. Zero mass requires zero aggregate.
+
+\paragraph{Forest tests.}
+To evaluate \eqref{step}, minimise $s(Y)$ with $v\in Y$,
+$u\notin Y$ and one specified member of $U\setminus\{u\}$ in
+$Y$, trying all such members. An empty list adds no bound.
+These are submodular minimisations with fixed coordinates.
+The number of classes needed to evaluate their objectives is
+polynomial for the following reason. The final forest distribution
+is a vertex of the system of label equalities and arc upper bounds,
+by unique lexicographic selection. Its positive support therefore
+has size at most $|I|+|E|$ on the graph being used. Otherwise a
+dependence preserving label and arc totals would allow perturbations
+of both signs. Every positive node is on a path to a positive leaf,
+and each path has length at most $|E|$. We skip zero branches.
+Thus even with binary multiplicities only polynomially many tests
+and active classes occur.
+
+\paragraph{Layer totals.}
+Here is a direct implementation of the equality case of
+Lemma~\ref{layers}, used at every completion and recursive split.
+Let $G$ consist of one copy of the ground set per positive layer,
+$C_e$ the set of copies of $e$, and $f$ the sum of the mass-scaled
+ranks on the disjoint layers. Let $y$ be the prescribed aggregate,
+so $y(E)=f(G)$. Starting with $\ell=0$, maintain feasible lower
+bounds $\ell$ on the entries of the layers. Write $z_e=y_e-\ell(C_e)$.
+Feasibility is equivalent to $z\ge0$ and
+\begin{equation}\label{lower}
+ h(T):=f(T)-\ell(T)-\sum_{e:C_e\subseteq T}z_e\ge0
+ \qquad(T\subseteq G).
+\end{equation}
+Necessity follows by counting the residual mass forced into $T$.
+For sufficiency, $f-\ell$ is nonnegative and submodular, so
+$g(A)=\min_{T\supseteq A}(f(T)-\ell(T))$ is a polymatroid rank
+(use the intersection and union of minimisers). A nonnegative
+residual vector $x$ satisfies $x+\ell\in P(f)$ precisely when
+$x\in P(g)$. Projecting $P(g)$ by summing copies gives the
+polymatroid of rank $S\mapsto g(\bigcup_{e\in S}C_e)$.
+Indeed for every nonnegative price vector, order the copy classes
+by decreasing price and apply the greedy algorithm within that
+order. It attains all the required prefix bounds. Both polytopes
+are downward closed, so these prices suffice. By \eqref{lower},
+$z$ satisfies these projected bounds. Lifting $z$ and adding
+$\ell$ gives the required vector, with every layer full by total
+equality.
+
+To maximise entry $a\in C_e$, raise $\ell_a$ by the minimum of
+$z_e$ and the slacks $h(T)$ with $a\in T$ and $C_e\nsubseteq T$.
+Only these slacks decrease, at unit rate. The function $h$ is
+submodular since $z\ge0$ and each containment indicator is
+supermodular. Minimise once for each other copy of $e$ required
+to be absent, always requiring $a$ present. Earlier maxima remain
+forced as the feasible set shrinks. Repeating in the prescribed
+order computes the selected totals.
+
+\paragraph{Complexity.}
+Order the forest layers by their paths in the fixed trees, so that
+omitting zero layers preserves the order. Minor ranks are obtained
+by differences of ranks, with the direct sums and truncations
+specified above. Only positive branches of the deletion and
+contraction recursion need to be visited. Each lies on a path to
+a positive final column. In one layer the selected base weights
+are a vertex at fixed mass and incidence, hence have support at
+most one plus the ground set size by the same dependence argument
+as for forests. The recursion depth is at most the ground set size.
+
+Thus for prescribed totals the number of arithmetic operations
+and rank queries is polynomial in the graph and list sizes,
+using strongly polynomial submodular minimisation \cite{Sch}.
+After scaling, masses and layer entries remain integral and
+bounded by the total mass. All slacks are sums of polynomially many
+terms of polynomial bit length. For the additional optimisation
+under capacities, the separated system has polynomial dimension
+and inequalities of polynomial encoding length. The optimal cost
+also has polynomial bit length since an integral optimal vertex
+exists for scaled data. Rescale the output to finish.
+\end{proof}
 
 \section{Common bases with a spanning requirement}\label{pairs}
 
@@ -671,7 +877,7 @@ inclusion follows from the bases themselves.
 \end{proof}
 
 \paragraph{Two non-gammoid partners.}
-Strong base orderability means that between every two bases there
+Strong base orderability (SBO) means that between every two bases there
 is a bijection for which exchanging any subset with its image
 preserves both bases. If all $M_v$ and $H$ are SBO, then so are
 $M$ and $P$ by closure under direct sums, duals and truncations
@@ -692,7 +898,7 @@ of $H$ on the complement. Deleting surplus copies and loops gives
 the V\'amos minor. The other partner contains it as a summand,
 so neither partner is a gammoid. A choice of unmarked bases in
 all blocks fails the spanning condition. Any prescribed set of
-active blocks (those meeting the marks) can be realized by local
+active blocks (those meeting the marks) can be realised by local
 bases, since any mark extends to a basis. Consequently the spanning
 condition really tests the matroid on block indices.
 
@@ -705,62 +911,126 @@ must go to the second layer, which has only one slot. The same
 $w$ is feasible with witnesses $\{1,3\},\{2,4\}$ and bases
 $\{1,2,3\},\{1,2,4\}$. Thus one would need control of the
 distribution itself to go further by this method. This example
-concerns the intermediate lemma only. The companion
-\href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/theory/overlap.tex}{paper on prescribed sets and shared elements}
-characterizes universal preservation by a pairwise hyperplane test
+concerns the intermediate lemma only. The companion paper~\cite{comp}
+characterises universal preservation by a pairwise hyperplane test
 and gives a separate result allowing adaptive choices.
 
+\Needspace{10\baselineskip}
 \section{Further questions}
 
 The proof separates the selection of a reachable forest from
-the allocation of remaining arcs. This separation suggests three
+the allocation of remaining arcs. This separation suggests two
 questions.
 \begin{enumerate}
 \item Does regular unimodular triangulability persist if each
 profile is replaced by a specified total cardinality, already
 for ordinary $b$-branchings? The dummy-arc argument in Section~6
 fixes only the aggregate deficiency at each head.
-\item Can the selected packing be computed in time polynomial
-in the input and output lengths with rank oracles, without
-constructing the full list of decorated columns?
 \item Which spanning requirements in Theorem~\ref{pairthm} allow
 a coherent choice when two or more elements in one block must
 be designated? The example above shows why the choice then
 depends on the aggregate.
 \end{enumerate}
 
-\paragraph{Research methods.}
-OpenAI's ChatGPT and Codex assisted with the mathematical arguments,
-drafting, typesetting and internal checks. The
-\href{https://github.com/EliotCassidy/Maths/tree/6046fc1/integer-caratheodory-property/sbo-icp-session/code/growth}{exact checks}
-enumerate lower facets on four small configurations and compare
-both packing criteria with direct enumeration.
-A separate \href{https://github.com/EliotCassidy/Maths/blob/6046fc1/integer-caratheodory-property/sbo-icp-session/code/overlap/audit.py}{forest enumeration}
-checks the fixed-order rule. The proofs are independent of these
-computations. This is a preprint awaiting external review.
+\section*{Data and code availability}
+\pdfbookmark[1]{Data and code availability}{availability}
+The proofs are independent of computation. The
+\href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/VERIFICATION.md}{verification guide}
+links the programs, exact outputs and replay instructions.
+The \href{https://github.com/EliotCassidy/Maths/tree/6046fc1/integer-caratheodory-property/sbo-icp-session/code/growth}{original checks}
+include tests of the rank and cut criteria. A separate
+\href{https://github.com/EliotCassidy/Maths/tree/main/integer-caratheodory-property/sbo-icp-session/code/publication}{integer-arithmetic check}
+enumerates the lower facets in two examples under two arc orders
+and compares the capacity criterion and the layer allocation rule
+with direct enumeration.
+All inputs are generated by the programs.
 
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+\pdfbookmark[1]{Declaration of generative AI use}{ai-use}
+OpenAI's ChatGPT and Codex assisted in developing the mathematical
+arguments, writing and revising the manuscript, preparing the
+\LaTeX{} source, implementing the verification programs and
+checking the proofs internally.
+
+\pdfbookmark[1]{References}{references}
+\begingroup
 \small
-\begin{thebibliography}{9}
 \raggedright
-\bibitem{BL} S. Backman and G. Liu,
-\href{https://arxiv.org/abs/2309.10229}{A regular unimodular triangulation of the matroid base polytope}, arXiv:2309.10229.
-\bibitem{BS} J. E. Bonin and T. J. Savitsky,
-\href{https://arxiv.org/abs/1507.05521}{An infinite family of excluded minors for strong base-orderability}, arXiv:1507.05521, especially pp.~1--2.
-\bibitem{GR} D. Gijswijt and G. Regts,
-\href{https://arxiv.org/abs/1004.4552}{Polyhedra with the integer Carath\'eodory property},
-J. Combin. Theory Ser. B 102 (2012), 62--70.
-\bibitem{KKT} N. Kakimura, N. Kamiyama and K. Takazawa,
-\href{https://arxiv.org/abs/1802.02381}{The $b$-branching problem in digraphs},
-MFCS 2018, article 12, and full version, especially Sections 4--5.
-\bibitem{LL} O. Lee and M. Leston-Rey,
-\href{https://doi.org/10.1016/j.dam.2015.05.016}{A faster algorithm for packing branchings in digraphs}, Discrete Applied Mathematics 194 (2015), 121--131.
-\bibitem{RL} M. Leston-Rey and O. Lee,
-\href{https://doi.org/10.1007/s10107-015-0948-4}{Stronger bounds and faster algorithms for packing in generalized kernel systems},
-Mathematical Programming 159 (2016), 31--80.
-\bibitem{T} K. Takazawa,
-\href{https://arxiv.org/abs/2003.10774}{Notes on equitable partitions into matching forests in mixed graphs and into $b$-branchings},
-Discrete Mathematics \& Theoretical Computer Science 24:1 (2022), no.~13.
-\bibitem{BGT} W. Bruns, J. Gubeladze and N. V. Trung,
-\href{https://arxiv.org/abs/math/0101116}{Problems and algorithms for affine semigroups}, Corollary~4.2.3.
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+S. Backman and G. Liu.
+\href{https://doi.org/10.1215/00127094-2025-0015}{A regular unimodular triangulation of the matroid base polytope}.
+\emph{Duke Mathematical Journal} \textbf{174} (2025), 3047--3061.
+
+\bibitem{BS}
+J. E. Bonin and T. J. Savitsky.
+\href{https://doi.org/10.1016/j.laa.2015.09.055}{An infinite family of excluded minors for strong base-orderability}.
+\emph{Linear Algebra and its Applications} \textbf{488} (2016), 396--429.
+
+\bibitem{BGT}
+W. Bruns, J. Gubeladze and N. V. Trung.
+\href{https://doi.org/10.1007/s002330010099}{Problems and algorithms for affine semigroups}.
+\emph{Semigroup Forum} \textbf{64} (2002), 180--212.
+
+\bibitem{comp}
+E. Cassidy.
+\href{https://github.com/EliotCassidy/Maths/blob/617a77b/integer-caratheodory-property/papers/common-bases.pdf}{Prescribed sets and weak unimodular covers for common matroid bases}.
+Companion preprint.
+
+\bibitem{E}
+J. Edmonds.
+\href{https://doi.org/10.1007/3-540-36478-1_2}{Submodular functions, matroids, and certain polyhedra}.
+In \emph{Combinatorial Structures and Their Applications}, Gordon and Breach, 1970, 69--87.
+Reprinted in \emph{Combinatorial Optimization---Eureka, You Shrink!},
+Lecture Notes in Computer Science \textbf{2570}, Springer, 2003, 11--26.
+
+\bibitem{GR}
+D. Gijswijt and G. Regts.
+\href{https://doi.org/10.1016/j.jctb.2011.04.004}{Polyhedra with the integer Carath\'eodory property}.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{102} (2012), 62--70.
+
+\bibitem{GLS}
+M. Gr\"otschel, L. Lov\'asz and A. Schrijver.
+\href{https://doi.org/10.1007/978-3-642-78240-4}{\emph{Geometric Algorithms and Combinatorial Optimization}}.
+Second edition, Springer, Berlin, 1993.
+
+\bibitem{KKT}
+N. Kakimura, N. Kamiyama and K. Takazawa.
+\href{https://doi.org/10.1016/j.dam.2020.02.005}{The $b$-branching problem in digraphs}.
+\emph{Discrete Applied Mathematics} \textbf{283} (2020), 565--576.
+
+\bibitem{LL}
+O. Lee and M. Leston-Rey.
+\href{https://doi.org/10.1016/j.dam.2015.05.016}{A faster algorithm for packing branchings in digraphs}.
+\emph{Discrete Applied Mathematics} \textbf{194} (2015), 121--131.
+
+\bibitem{RL}
+M. Leston-Rey and O. Lee.
+\href{https://doi.org/10.1007/s10107-015-0948-4}{Stronger bounds and faster algorithms for packing in generalized kernel systems}.
+\emph{Mathematical Programming} \textbf{159} (2016), 31--80.
+
+\bibitem{Sch}
+A. Schrijver.
+\href{https://doi.org/10.1006/jctb.2000.1989}{A combinatorial algorithm minimizing submodular functions in strongly polynomial time}.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{80} (2000), 346--355.
+
+\bibitem{CO}
+A. Schrijver.
+\emph{Combinatorial Optimization. Polyhedra and Efficiency}.
+Algorithms and Combinatorics \textbf{24}, Springer, Berlin, 2003.
+
+\bibitem{Seb}
+A. Seb\H{o}.
+\href{https://www.math.uwaterloo.ca/~bico/bellairs/seboipco.pdf}{Hilbert bases, Carath\'eodory's theorem and combinatorial optimization}.
+In \emph{Integer Programming and Combinatorial Optimization},
+Proceedings of the First IPCO Conference, Waterloo, 1990, 431--455.
+
+\bibitem{T}
+K. Takazawa.
+\href{https://doi.org/10.46298/dmtcs.8719}{Notes on equitable partitions into matching forests in mixed graphs and into $b$-branchings in digraphs}.
+\emph{Discrete Mathematics \& Theoretical Computer Science} \textbf{24} (2022), no.~1, article~13.
+
 \end{thebibliography}
+\endgroup
 \end{document}

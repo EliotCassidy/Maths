@@ -1,0 +1,6 @@
+profiles forward decorations 26 columns 19 rank 8 subsets 75582 singular 56358 unit lower 51
+profiles reverse decorations 26 columns 19 rank 8 subsets 75582 singular 56358 unit lower 51
+free forward decorations 47 columns 17 rank 6 subsets 12376 singular 5960 unit lower 29
+free reverse decorations 47 columns 17 rank 6 subsets 12376 singular 5960 unit lower 29
+ordered profiles 144 capacity tests 314928 feasible 144103
+layer allocations 228 totals 67 ambiguous 47 lexicographic comparisons 201

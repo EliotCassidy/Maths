@@ -6,20 +6,22 @@ Two preprints for discussion, awaiting independent review. The [main paper](pape
 
 | Preprint | Read | Source | arXiv files |
 |---|---|---|---|
-| Regular unimodular triangulations of matroid-restricted $b$-branching polytopes | [PDF · 11 pages](papers/branchings.pdf) | [LaTeX](theory/completion.tex) | [ZIP](papers/branchings-arxiv.zip) |
+| Regular unimodular triangulations of matroid-restricted $b$-branching polytopes | [PDF · 13 pages](papers/branchings.pdf) | [LaTeX](theory/completion.tex) | [ZIP](papers/branchings-arxiv.zip) |
 | Prescribed sets and weak unimodular covers for common matroid bases | [PDF · 17 pages](papers/common-bases.pdf) | [LaTeX](theory/overlap.tex) | [ZIP](papers/common-bases-arxiv.zip) |
 
 ## What the main paper adds
 
-A planner needs several directed networks. Each has to reach every vertex from its roots. Incoming arcs at a vertex may be incompatible, and a shared arc has a capacity across all networks. **Theorem 8** tests feasibility by local matroid ranks and directed cuts. For integral capacities and profile multiplicities, a minimum-cost aggregate has an integral optimal realization for any linear costs on total arc use. **Theorem 2** treats a specified aggregate instead.
+A planner needs several directed networks. Each has to reach every vertex from its roots. Incoming arcs at a vertex may be incompatible, and a shared arc has a capacity across all networks. **Theorem 5.1** tests feasibility by local matroid ranks and directed cuts. For integral capacities and profile multiplicities, a minimum-cost aggregate has an integral optimal realization for any linear costs on total arc use. **Theorem B** treats a specified aggregate instead.
 
-**Theorem 1** provides the geometric structure behind these packings. A single choice of heights works for every feasible aggregate. Within each simplex the multiplicities are linear in the homogenized demand and integral on lattice points. This holds both for unrestricted indegrees and for a list of complete indegree profiles with labels. Rooted spanning arborescences are a special case, giving an affirmative answer to Question 2.
+**Theorem A** provides the geometric structure behind these packings. A single choice of heights works for every feasible aggregate. Within each simplex the multiplicities are linear in the homogenized demand and integral on lattice points. This holds both for unrestricted indegrees and for a list of complete indegree profiles with labels. Rooted spanning arborescences are a special case, giving an affirmative answer to Question 2.
 
-Earlier [packing bounds](https://doi.org/10.1007/s10107-015-0948-4) already give a route to the rooted affine-independence conclusion, explained in §1.1. The main advance claimed here is the **regular unimodular triangulation** and its scope. [Kakimura, Kamiyama and Takazawa](https://arxiv.org/abs/1802.02381) prove packing and integer decomposition for ordinary $b$-branchings and study optimization with local matroids. The paper imposes local independence separately in each member of a packing. [Backman and Liu](https://arxiv.org/abs/2309.10229) prove regular unimodular triangulability for a single matroid base polytope. The additional step here is to choose a reachable forest before completing the incoming sets to bases.
+**Proposition 6.1** computes the selected packing for a given aggregate in strongly polynomial time with rank oracles, even when multiplicities are written in binary. Under capacities the minimum-cost version takes polynomial time. Neither algorithm needs to list the triangulation.
+
+Earlier [packing bounds](https://doi.org/10.1007/s10107-015-0948-4) already give a route to the rooted affine-independence conclusion, explained in §1.2. The main advance claimed here is the **regular unimodular triangulation** and its scope. [Kakimura, Kamiyama and Takazawa](https://arxiv.org/abs/1802.02381) prove packing and integer decomposition for ordinary $b$-branchings and study optimization with local matroids. The paper imposes local independence separately in each member of a packing. [Backman and Liu](https://arxiv.org/abs/2309.10229) prove regular unimodular triangulability for a single matroid base polytope. The additional step here is to choose a reachable forest before completing the incoming sets to bases.
 
 ## How the companion advances Question 1
 
-Can an integral demand for common bases of two strongly base orderable matroids always be realized using affinely independent common bases? **The general case remains open.** The main paper’s Theorem 9 gives a triangulation when one partner is a direct sum and the other requires spanning a matroid of rank at most one on each block. The companion asks what happens when several elements must be chosen together.
+Can an integral demand for common bases of two strongly base orderable matroids always be realized using affinely independent common bases? **The general case remains open.** The main paper’s Theorem 7.1 gives a triangulation when one partner is a direct sum and the other requires spanning a matroid of rank at most one on each block. The companion asks what happens when several elements must be chosen together.
 
 - **Theorem 4** characterises exactly when every prescribed distribution can be completed. Any failure already occurs with two unit masses.
 - **Theorems 1 and 7** give regular unimodular triangulations when the selected and omitted independence tests cover the ground set and share at most three elements, or two per block with a single global size constraint. The examples include two highly connected non-gammoid partners.
@@ -32,6 +34,6 @@ Can the main triangulation be extended to prescribed cardinalities with unspecif
 
 ## Verification and sources
 
-[Exact replays and build instructions](VERIFICATION.md) · [Literature and scope](LITERATURE.md) · [Research archive](RESEARCH_INDEX.md)
+[Main proof audit](sbo-icp-session/subagents/publication_REPORT.md) · [Exact replays and build instructions](VERIFICATION.md) · [Literature and scope](LITERATURE.md) · [Research archive](RESEARCH_INDEX.md)
 
 The main paper and the companion through Theorem 9 have proofs independent of computation. The companion’s finite proof checks 171,983 starting bases of equations. Both papers describe the use of AI assistance. The source archives each contain a standalone build with `main.tex`.

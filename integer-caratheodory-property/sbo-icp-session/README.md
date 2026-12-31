@@ -4,7 +4,7 @@
 
 ## Current preprints and size-independent repair
 
-[The two papers](../README.md) · [Verification guide](../VERIFICATION.md). Earlier reports retain their original numbering. The four-element results now appear as Theorem 10 and Corollary 14 of the companion.
+[The two papers](../README.md) · [Verification guide](../VERIFICATION.md). [Main proof audit and numbering](subagents/publication_REPORT.md). Earlier reports retain their original numbering. The four-element results now appear as Theorem 10 and Corollary 14 of the companion.
 
 **PROVED.** [Theorem 9 of the companion](subagents/oddcycles_REPORT.md) gives saturation for two-element states or their complements on arbitrarily many symbols, assuming SBO inputs and individual edge bounds on both sides. A one-sided exchange argument forces a walk that eliminates at least one of two odd cycles. [Exact checks](code/oddcycles/README.md). Bounds coupling several edges and general SBO pairs remain open.
 

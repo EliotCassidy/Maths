@@ -10,6 +10,8 @@ From this directory, with Tectonic, zip, unzip and GNU timeout installed, run
 timeout 250 sh build-papers.sh
 ```
 
+To rebuild only the main preprint, run `timeout 150 sh build-papers.sh branchings`. The main build rejects TeX warnings and box errors in the final log.
+
 [The build script](build-papers.sh) creates each source archive from a clean directory, unpacks it and compiles the unpacked copy. The main source is [completion.tex](theory/completion.tex). The companion is [overlap.tex](theory/overlap.tex) with [oddcycles.tex](theory/oddcycles.tex) and [shared6.tex](theory/shared6.tex). The latter two files are sections of the companion. Each archive uses the entry point `main.tex`. A populated Tectonic cache or network access for TeX dependencies is needed. The PDF metadata and typesetting can vary with the installed TeX bundle.
 
 ## Reproduce the checks
@@ -20,7 +22,10 @@ Use Python 3.10+ without optimization and a C++17 compiler with 128-bit integer 
 set -eu
 cd sbo-icp-session/code
 out=$(timeout 5 mktemp -d)
-cd growth
+cd publication
+timeout 120 python3 -B audit.py > "$out/publication"
+timeout 5 diff -u results.txt "$out/publication"
+cd ../growth
 timeout 90 python3 -B replay.py > "$out/growth"
 timeout 30 python3 -B packing.py >> "$out/growth"
 timeout 5 diff -u results.txt "$out/growth"
@@ -47,6 +52,7 @@ timeout 5 diff -u results.txt "$out/controls"
 
 | Source | Scope |
 |---|---|
+| [Independent enumeration](sbo-icp-session/code/publication/README.md) | Supplementary. Reconstructs decorated columns from scratch, tests lower faces in two orders, compares the capacity theorem against all two-member packings on one multigraph and checks the layer allocation rule in three orders. See the [proof audit](sbo-icp-session/subagents/publication_REPORT.md). |
 | [Branching checks](sbo-icp-session/code/growth/README.md) | Supplementary. Compare the rank and cut tests with direct enumeration and check all lower facets for four examples. |
 | [Completion checks](sbo-icp-session/code/overlap/README.md) | Supplementary. Includes the original forest audit, the two-layer criterion, examples of the small-overlap triangulations and the two half triangles. |
 | [Odd-cycle checks](sbo-icp-session/code/oddcycles/README.md) | Supplementary. Includes the two possible local exchange patterns in Theorem 9 and the main paper’s example with capacities. |
