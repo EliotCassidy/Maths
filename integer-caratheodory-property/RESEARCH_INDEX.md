@@ -4,7 +4,9 @@
 
 This is the historical project index. Section and theorem numbers below refer to the earlier drafts. The four-element argument is now part of the common-bases companion.
 
-**PROVED, companion Theorem 9.** [Size-independent repair](sbo-icp-session/subagents/oddcycles_REPORT.md) for two-element states or complements with SBO inputs and individual edge bounds. [Supplementary checks](sbo-icp-session/code/oddcycles/README.md). Coupled rank rows and general SBO pairs remain open.
+**PROVED, follow-up to companion Theorem B.** [Whole-state removal](sbo-icp-session/subagents/whole_REPORT.md) gives a maximum-mass formula in arbitrary rank and overlap, a hand proof for two-element states and their complements under the four-element theorem’s hypotheses, and a sufficient condition for arbitrary overlap allowing coupled bounds. Section 6 treats part of the six-symbol middle case. [Exact checks](sbo-icp-session/code/whole/README.md). A full hand proof of Theorem B and the general SBO question remain open.
+
+**PROVED, companion Theorem 8.2.** [Size-independent repair](sbo-icp-session/subagents/oddcycles_REPORT.md) for two-element states or complements with SBO inputs and individual edge bounds. [Supplementary checks](sbo-icp-session/code/oddcycles/README.md). Unrestricted coupled rank rows and general SBO pairs remain open.
 
 Research archive through 30 December 2026
 

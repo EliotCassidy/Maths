@@ -1,0 +1,5 @@
+rank 3 on 6, four fixed labels {'K4': 30, 'failed switches': 6, 'feasible': 2347, 'matroids': 2053, 'ratios': 11748, 'strict doubles': 84}
+ordered cap pairs, T=0..8 964357
+ordered partitions on 2..7 labels 813296 disconnected without isolates 2556
+two lines, feasible matchings 102 of 105 all 28 edges attained
+four-label ranks 68 local tests {'A': 114, 'B': 57, 'cap': 171, 'pairing': 903, 'profiles': 604656, 'terminal rows': 408}

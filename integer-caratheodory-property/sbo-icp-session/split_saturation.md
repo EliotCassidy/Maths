@@ -4,9 +4,13 @@ Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS)
 
 The [main paper audit](subagents/publication_REPORT.md) covers the separate branching construction, its algorithm and the special common-base case in Theorem 7.1. Lemma SS remains open.
 
+## Removing all columns of one state
+
+**PROVED.** [Whole-state removal](subagents/whole_REPORT.md) uses a private polymatroid sum to find the largest removable mass. A unit tight equation recovers it, and two tight chains recover both private splits. For two-element states the only possible nonunit obstruction involves distinct nonsingleton parallel classes in one private contraction. Components of the graph of those pairs may have size three, or four when both inputs exclude $M(K_4)$. This permits coupled bounds for unbounded overlap. [Exact replay](code/whole/README.md). The middle slice has a separate sufficient condition in Theorem 4. A full hand proof of Theorem B and Lemma SS remain open.
+
 ## Two-element states without a size bound
 
-**PROVED.** [Theorem 8.2 of the companion](subagents/oddcycles_REPORT.md) gives WUC at targets with two-element states or complements when the inputs are SBO and each side admits individual edge upper bounds. The index with $c>0$ free odd cycles and a mass equation is $2^{c-1}$. Adjust joining weights between two cycles until a cycle bound is reached. If this never happens, every corner of the joining box works. Color its bounds by side. The two one-sided exchanges then force an impossible sum of capacities. [Exact checks](code/oddcycles/README.md). Bounds coupling several weights and the general SBO question remain open.
+**PROVED.** [Theorem 8.2 of the companion](subagents/oddcycles_REPORT.md) gives WUC at targets with two-element states or complements when the inputs are SBO and each side admits individual edge upper bounds. The index with $c>0$ free odd cycles and a mass equation is $2^{c-1}$. Adjust joining weights between two cycles until a cycle bound is reached. If this never happens, every corner of the joining box works. Color its bounds by side. The two one-sided exchanges then force an impossible sum of capacities. [Exact checks](code/oddcycles/README.md). Unrestricted coupled bounds and the general SBO question remain open.
 
 ## Repairing the six-symbol state system
 

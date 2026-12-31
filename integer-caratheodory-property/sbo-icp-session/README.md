@@ -2,11 +2,15 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Removing a whole state
+
+**PROVED.** [Theorem 1](subagents/whole_REPORT.md) computes the largest removable mass of any possible state by rank slacks and proves signed recovery at a tight unit bound. For two-element states or complements, Theorem 2 permits arbitrary overlap when the graph joining pairs in competing parallel classes has components of size at most three, or four with both inputs excluding $M(K_4)$. This gives a hand proof of those cases of the companion’s Theorem B. Theorem 4 treats some three-element states by two lists of pairs from private contractions. [Exact replay](code/whole/README.md). The unrestricted middle slice still relies on the computer-assisted proof. The general SBO question remains open.
+
 ## Current preprints and size-independent repair
 
 [The two papers](../README.md) · [Verification guide](../VERIFICATION.md). [Main proof audit and numbering](subagents/publication_REPORT.md). Earlier reports retain their original numbering. The four-element results now appear as Theorem B and Corollary 12.1 of the companion. See the [companion audit and numbering](subagents/companion_REPORT.md).
 
-**PROVED.** [Theorem 8.2 of the companion](subagents/oddcycles_REPORT.md) gives saturation for two-element states or their complements on arbitrarily many symbols, assuming SBO inputs and individual edge bounds on both sides. A one-sided exchange argument forces a walk that eliminates at least one of two odd cycles. [Exact checks](code/oddcycles/README.md). Bounds coupling several edges and general SBO pairs remain open.
+**PROVED.** [Theorem 8.2 of the companion](subagents/oddcycles_REPORT.md) gives saturation for two-element states or their complements on arbitrarily many symbols, assuming SBO inputs and individual edge bounds on both sides. A one-sided exchange argument forces a walk that eliminates at least one of two odd cycles. [Exact checks](code/oddcycles/README.md). General coupled bounds and general SBO pairs remain open.
 
 ## Four shared elements
 

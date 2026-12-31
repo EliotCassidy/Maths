@@ -30,9 +30,11 @@ Can an integral demand for common bases of two strongly base orderable matroids 
 - **Theorem 8.2** repairs two disjoint odd cycles for two-element states on arbitrarily many symbols, assuming strongly base orderable inputs and individual edge bounds on both sides.
 - **Theorem B** gives a weak unimodular cover through four shared elements when both inputs exclude the cycle matroid of $K_4$ as a minor or both final partners are strongly base orderable. **Corollary 12.1** allows arbitrary local tests sharing up to three elements per block. These two results use the finite proof in Lemma 11.2.
 
+**Follow-up research.** [Removing a whole state](sbo-icp-session/subagents/whole_REPORT.md) gives an exact formula for the largest removable mass at any overlap. Its hand proof covers the two-element states of Theorem B, their complements and some three-element states. For arbitrary overlap it handles two-element states with coupled bounds when the graph of competing parallel pairs has components of size at most three, or four under the minor exclusion. [Exact checks](sbo-icp-session/code/whole/README.md). The full middle case still uses the finite calculation.
+
 ## Open questions
 
-Can the main triangulation be extended to prescribed cardinalities with unspecified indegrees? Can the companion’s cycle repair handle a single inequality controlling several edges? Can the uncrossing argument lead to a determinant descent for arbitrary overlap? See §8 of the main paper and §13 of the companion.
+Can the main triangulation be extended to prescribed cardinalities with unspecified indegrees? Can the removal argument handle connected graphs of competing parallel pairs on five or more labels? Can the uncrossing argument lead to a determinant descent for arbitrary overlap? See §8 of the main paper and §13 of the companion.
 
 ## Verification and sources
 
