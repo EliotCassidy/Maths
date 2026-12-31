@@ -9,7 +9,7 @@ Eliot Cassidy · Université Paris Dauphine–PSL
 | Preprint | Read | Source | arXiv files |
 |---|---|---|---|
 | Regular unimodular triangulations of matroid-restricted $b$-branching polytopes | [PDF · 13 pages](papers/branchings.pdf) | [LaTeX](theory/completion.tex) | [ZIP](papers/branchings-arxiv.zip) |
-| Prescribed sets and weak unimodular covers for common matroid bases | [PDF · 18 pages](papers/common-bases.pdf) | [LaTeX](theory/overlap.tex) | [ZIP](papers/common-bases-arxiv.zip) |
+| Prescribed sets and weak unimodular covers for common matroid bases | [PDF · 21 pages](papers/common-bases.pdf) | [LaTeX](theory/overlap.tex) | [ZIP](papers/common-bases-arxiv.zip) |
 
 ## What the main paper adds
 
@@ -28,16 +28,16 @@ Can an integral demand for common bases of two strongly base orderable matroids 
 - **Theorem 3.1** characterises exactly when every prescribed distribution can be completed. Any failure already occurs with two unit masses.
 - **Theorems A and 6.1** give regular unimodular triangulations when the selected and omitted independence tests cover the ground set and share at most three elements, or two per block with a single global size constraint. The examples include two highly connected non-gammoid partners.
 - **Theorem 8.2** repairs two disjoint odd cycles for two-element states on arbitrarily many symbols, assuming strongly base orderable inputs and individual edge bounds on both sides.
-- **Theorem B** gives a weak unimodular cover through four shared elements when both inputs exclude the cycle matroid of $K_4$ as a minor or both final partners are strongly base orderable. **Corollary 12.1** allows arbitrary local tests sharing up to three elements per block. These two results use the finite proof in Lemma 11.2.
+- **Theorem B** gives a weak unimodular cover through four shared elements when both inputs exclude the cycle matroid of $K_4$ as a minor or both final partners are strongly base orderable. **Corollary 12.1** allows arbitrary local tests sharing up to three elements per block. Both now have proofs independent of computation.
 
-**Follow-up research.** [Removing a whole state](sbo-icp-session/subagents/whole_REPORT.md) gives an exact formula for the largest removable mass at any overlap. Its hand proof covers the two-element states of Theorem B, their complements and some three-element states. For arbitrary overlap it handles two-element states with coupled bounds when the graph of competing parallel pairs has components of size at most three, or four under the minor exclusion. [Exact checks](sbo-icp-session/code/whole/README.md). The full middle case still uses the finite calculation.
+**How the proof handles division by two.** [Lemma 9.2](papers/common-bases.pdf#page=13) tests simultaneous removal of states at arbitrary overlap. For three-element states on six symbols, [Lemma 11.2](papers/common-bases.pdf#page=16) shows that one kind of doubled coefficient forces two complementary maxima in the same distribution. A two-column exchange handles the other kind. The [proof report](sbo-icp-session/subagents/joint_REPORT.md) gives the full argument and its limits. The [earlier removal theorem](sbo-icp-session/subagents/whole_REPORT.md) also handles two-element states under a condition on parallel classes with no bound on overlap.
 
 ## Open questions
 
-Can the main triangulation be extended to prescribed cardinalities with unspecified indegrees? Can the removal argument handle connected graphs of competing parallel pairs on five or more labels? Can the uncrossing argument lead to a determinant descent for arbitrary overlap? See §8 of the main paper and §13 of the companion.
+Can the main triangulation be extended to prescribed cardinalities with unspecified indegrees? Can the removal argument handle connected graphs of competing parallel pairs on five or more labels? Can complementary maxima be used to recover weights on larger sets of symbols? See §8 of the main paper and §13 of the companion.
 
 ## Verification and sources
 
 [Main proof audit](sbo-icp-session/subagents/publication_REPORT.md) · [Companion proof audit](sbo-icp-session/subagents/companion_REPORT.md) · [Exact replays and build instructions](VERIFICATION.md) · [Literature and scope](LITERATURE.md) · [Research archive](RESEARCH_INDEX.md)
 
-The main paper and Theorems A, 3.1, 6.1 and 8.2 of the companion have proofs independent of computation. The companion’s finite proof checks 171,983 starting bases of equations. A [standalone Python calculation](sbo-icp-session/code/companion/README.md) independently reproduces all four cases, including 29 assignments requiring two moves under the stated test. Both papers describe the use of AI assistance. The source archives each contain a standalone build with `main.tex`.
+Neither paper now depends on computation. The [new exact checks](sbo-icp-session/code/joint/README.md) test the rank inequalities and projected matroids. The [previous finite argument](https://github.com/EliotCassidy/Maths/blob/f652a71/integer-caratheodory-property/theory/shared6.tex) checked 171,983 starting bases of equations. A [standalone Python calculation](sbo-icp-session/code/companion/README.md) independently reproduces all four cases, including 29 assignments requiring two moves under the stated test. Both papers describe the use of AI assistance. The source archives each contain a standalone build with `main.tex`.

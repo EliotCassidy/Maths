@@ -1,0 +1,2 @@
+rank inequalities 261120 {'ordinary': 20214, 'paired': 48, 'rank dominated': 68082, 'unit or zero': 172776}
+candidate projections per side 812 ordered pairs {'interior': 642848, 'local': 13182, 'pairs': 659344} survivors 0

@@ -2,9 +2,13 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Complementary maxima and the hand proof of Theorem B
+
+**PROVED.** The [companion, §§9–11](../papers/common-bases.pdf#page=12) now proves Theorem B by hand, including the three-element states on six symbols. The two independence tests may share up to four elements if both inputs exclude $M(K_4)$ minors or both final partners are SBO. Corollary 12.1 for three shared elements per block is also independent of computation. [Proof and audit](subagents/joint_REPORT.md) · [Supplementary checks](code/joint/README.md). Lemma 9.2 gives an exact simultaneous removal test for arbitrary overlap. Recovering the weights beyond four shared elements and the general SBO question remain open.
+
 ## Removing a whole state
 
-**PROVED.** [Theorem 1](subagents/whole_REPORT.md) computes the largest removable mass of any possible state by rank slacks and proves signed recovery at a tight unit bound. For two-element states or complements, Theorem 2 permits arbitrary overlap when the graph joining pairs in competing parallel classes has components of size at most three, or four with both inputs excluding $M(K_4)$. This gives a hand proof of those cases of the companion’s Theorem B. Theorem 4 treats some three-element states by two lists of pairs from private contractions. [Exact replay](code/whole/README.md). The unrestricted middle slice still relies on the computer-assisted proof. The general SBO question remains open.
+**PROVED.** [Theorem 1](subagents/whole_REPORT.md) computes the largest removable mass of any possible state by rank slacks and proves signed recovery at a tight unit bound. For two-element states or complements, Theorem 2 permits arbitrary overlap when the graph joining pairs in competing parallel classes has components of size at most three, or four with both inputs excluding $M(K_4)$. This gives a hand proof of those cases of the companion’s Theorem B. Theorem 4 treats some three-element states by two lists of pairs from private contractions. [Exact replay](code/whole/README.md). The new hand proof above treats the full middle case. The general SBO question remains open.
 
 ## Current preprints and size-independent repair
 
@@ -12,7 +16,7 @@
 
 **PROVED.** [Theorem 8.2 of the companion](subagents/oddcycles_REPORT.md) gives saturation for two-element states or their complements on arbitrarily many symbols, assuming SBO inputs and individual edge bounds on both sides. A one-sided exchange argument forces a walk that eliminates at least one of two odd cycles. [Exact checks](code/oddcycles/README.md). General coupled bounds and general SBO pairs remain open.
 
-## Four shared elements
+## Earlier computer-assisted proof for four shared elements
 
 **COMPUTER-ASSISTED.** [Theorem 1](subagents/shared6_REPORT.md) gives WUC and affine ICP for size-$k$ sets with selected and omitted independence tests covering the ground set and sharing at most four elements when both inputs exclude $M(K_4)$ as a minor, or both final partners are SBO. [Corollary 6 of the original report](subagents/shared6_REPORT.md) allows three shared elements per block for arbitrary tests across any number of blocks under one global size constraint. The [exact replay](code/shared6/README.md) verifies all 171,983 starting bases of equations. Regular unimodular triangulability at four and the general SBO question remain open.
 

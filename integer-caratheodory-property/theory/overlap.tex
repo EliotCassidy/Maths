@@ -61,8 +61,9 @@ fixed total size. The two test domains cover the ground set.
 When they share at most three elements, arbitrary input matroids
 give a regular unimodular triangulation. With four shared elements
 we obtain a weak unimodular cover if both inputs exclude the cycle
-matroid of the complete graph on four vertices as a minor. The latter
-proof uses an exact finite calculation. Neither result bounds
+matroid of the complete graph on four vertices as a minor. We prove this by
+removing all columns of a chosen state and exchanging pairs of
+columns when a rank bound would require division by two. Neither result bounds
 the ranks or the sizes of the private sets. The proof reduces the
 choice of a decomposition to the weights of local configurations.
 For configurations of size two, strong base orderability lets us
@@ -161,7 +162,7 @@ If $|C|\le3$, the incidence polytope of \eqref{family} admits
 a regular unimodular triangulation for arbitrary $L,K$.
 \end{mainresult}
 
-\begin{mainresult}[Computer-assisted]\label{four}
+\begin{mainresult}\label{four}
 If $|C|\le4$ and neither $L$ nor $K$ has the cycle matroid
 $M(K_4)$ as a minor, the incidence polytope of \eqref{family}
 has a weak unimodular cover. The same conclusion holds if both
@@ -206,10 +207,17 @@ state system reduces to a fractional matching problem. A sixth
 symbol permits two disjoint odd cycles, each with half-integral
 weights. Theorem~\ref{unbounded} treats two-element states on
 arbitrarily many symbols for SBO inputs under individual edge bounds. For
-Theorem~\ref{four} we allow more general rank inequalities and
-repair determinants of systems of tight equations. Only
-Theorem~\ref{four} and Corollary~\ref{threeblocks} depend on the
-finite verification in Lemma~\ref{finite}.
+Theorem~\ref{four} we allow general rank inequalities.
+Section~\ref{foursection} gives an exact test for removing
+several states simultaneously at arbitrary overlap.
+In Section~\ref{edgesfour} we use it to eliminate the two
+extra symbols for edge states. The three-element states of
+Section~\ref{middle} require a different argument. A
+nonunit bound either controls two complementary maxima
+together or comes from a pairing of the shared elements.
+Two rank-three matroids on the six symbols describe which
+states can occur. Their lines and a two-column exchange
+rule out simultaneous failure of all removal choices.
 
 \section{Tools for linear selection}
 
@@ -732,19 +740,17 @@ With $C=E$ one can take $L=M_1$ and $K=M_2^*$ to encode every
 common-base instance. Three issues separate the results here
 from the general question.
 \begin{enumerate}
-\item Can the odd-cycle argument of Theorem~\ref{unbounded}
-handle a bound on the sum of several internal edge weights?
-A change on one joining edge can then exhaust the slack needed
-for another. Even for states of size two this prevents the
-independent corner choices in the proof.
-\item In Lemma~\ref{blocker}, uncrossing a tight blocking set
-works without a size bound if one keeps all rank rows. Is there
-a decreasing quantity that guarantees arrival at a unit basis
-for SBO inputs, allowing changes of basis at a fixed point?
-For larger overlaps the finite verification in Lemma~\ref{finite}
-does not answer this question.
+\item Can one allow arbitrary simultaneous parallel classes
+in Section~\ref{edgesfour}? A single large class can already
+couple many edge weights. Two competing classes can require
+a bound with coefficient two.
+\item Can the complementary maximum argument of
+Lemma~\ref{comax} be extended to larger states?
+In particular, when can several tight tests in
+Lemma~\ref{simultaneous} recover a group of amounts
+integrally even if none can be recovered separately?
 \item At four shared elements, can the choices be made by
-a single height function? Our repairs may depend on the target.
+a single height function? Our choices may depend on the target.
 A weak unimodular cover gives ICP without proving regular
 unimodular triangulability.
 \end{enumerate}
@@ -752,13 +758,10 @@ unimodular triangulability.
 \Needspace{12\baselineskip}
 \section*{Data and code availability}
 \pdfbookmark[1]{Data and code availability}{availability}
-The computer-assisted part is Lemma~\ref{finite}. Its
-\href{https://github.com/EliotCassidy/Maths/tree/c492e35/integer-caratheodory-property/sbo-icp-session/code/shared6}{producer and verifier}
-generate the finite inputs and certificates from scratch.
-The \href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/VERIFICATION.md}{verification guide}
-includes exact outputs, replay commands and an independent
-\href{https://github.com/EliotCassidy/Maths/tree/main/integer-caratheodory-property/sbo-icp-session/code/companion}{Python implementation}.
-The remaining computational checks are supplementary.
+All proofs are independent of computation. The
+\href{https://github.com/EliotCassidy/Maths/blob/main/integer-caratheodory-property/VERIFICATION.md}{verification guide}
+links supplementary exact checks and the separate finite
+argument for Theorem~\ref{four} from an earlier version.
 No external data are required.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
@@ -768,7 +771,7 @@ arguments, writing and revising the manuscript, preparing the
 \LaTeX{} source, implementing the verification programs and
 checking the proofs internally.
 
-\Needspace{27\baselineskip}
+\Needspace{20\baselineskip}
 \pdfbookmark[1]{References}{references}
 \begingroup
 \small

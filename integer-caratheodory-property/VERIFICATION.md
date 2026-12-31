@@ -46,13 +46,23 @@ cd ../companion
 timeout 15 python3 -B local.py > "$out/companion"
 timeout 300 python3 -B audit.py >> "$out/companion"
 timeout 5 diff -u results.txt "$out/companion"
+cd ../whole
+timeout 90 python3 -B check.py > "$out/whole"
+timeout 90 python3 -B middle.py >> "$out/whole"
+timeout 5 diff -u results.txt "$out/whole"
+cd ../joint
+timeout 30 python3 -B rows.py > "$out/joint"
+timeout 90 python3 -B faces.py >> "$out/joint"
+timeout 5 diff -u results.txt "$out/joint"
 cd ../line
 timeout 30 c++ -O3 -std=c++17 ../ngam/sbo.cpp -o "$out/sbo"
 timeout 90 python3 -B replay.py "$out/sbo" > "$out/controls"
 timeout 5 diff -u results.txt "$out/controls"
 ```
 
-## Which claims depend on computation?
+## Proofs and supplementary calculations
+
+Both current papers have proofs independent of computation. Sections 9–11 of the companion replace the finite determinant calculation. See the [proof and audit](sbo-icp-session/subagents/joint_REPORT.md).
 
 | Source | Scope |
 |---|---|
@@ -60,8 +70,10 @@ timeout 5 diff -u results.txt "$out/controls"
 | [Branching checks](sbo-icp-session/code/growth/README.md) | Supplementary. Compare the rank and cut tests with direct enumeration and check all lower facets for four examples. |
 | [Completion checks](sbo-icp-session/code/overlap/README.md) | Supplementary. Includes the original forest audit, the two-layer criterion, examples of the small-overlap triangulations and the two half triangles. |
 | [Odd-cycle checks](sbo-icp-session/code/oddcycles/README.md) | Supplementary. Includes the two possible local exchange patterns in Theorem 8.2 and the main paper’s example with capacities. |
-| [Four-element checker](sbo-icp-session/code/shared6/README.md) | **Part of the proof.** Lemma 11.2 is used by Theorem B and Corollary 12.1 of the companion. The verifier rebuilds the chain families and checks positivity, pivot closure and every required repair. |
-| [Independent companion calculation](sbo-icp-session/code/companion/README.md) | Supplementary cross-check of Lemmas 9.1 and 11.2. Regenerates the four-element ranks, templates, positive bases, pivots and repairs in Python using arbitrary-precision integers. See the [companion proof audit](sbo-icp-session/subagents/companion_REPORT.md). |
+| [State removal](sbo-icp-session/code/whole/README.md) | Compares the removal formula against direct enumeration of bases and tests the switch lemma and earlier reductions. |
+| [Six-symbol checks](sbo-icp-session/code/joint/README.md) | Checks the local rank inequalities on all four-element ranks and tests the projected matroid argument by exact enumeration. |
+| [Four-element checker](sbo-icp-session/code/shared6/README.md) | Part of the earlier computer-assisted proof only. The verifier rebuilds the chain families and checks positivity, pivot closure and every required repair. |
+| [Independent companion calculation](sbo-icp-session/code/companion/README.md) | Supplementary cross-check of the earlier finite proof. Regenerates the four-element ranks, templates, positive bases, pivots and repairs in Python using arbitrary-precision integers. See the [companion proof audit](sbo-icp-session/subagents/companion_REPORT.md). |
 | [Earlier controls](sbo-icp-session/code/line/README.md) | The opposite-pair example fails integer decomposition. The ten-vertex lattice example distinguishes it from affine ICP. These serve as controls on the wider research project. |
 
-The historical [four-element report](sbo-icp-session/subagents/shared6_REPORT.md) uses the numbering of [the original draft](https://github.com/EliotCassidy/Maths/blob/6046fc1/integer-caratheodory-property/theory/shared6.tex). The revised companion uses Theorem B, Lemmas 9.1, 11.1 and 11.2 and Corollary 12.1 for the excluded-minor theorem, pairing reduction, blocking argument, finite calculation and block extension. The recovery step is Lemma 8.1. The [audit](sbo-icp-session/subagents/companion_REPORT.md) maps all numbers from the preceding preprint.
+The historical [four-element report](sbo-icp-session/subagents/shared6_REPORT.md) uses the numbering of [the original draft](https://github.com/EliotCassidy/Maths/blob/6046fc1/integer-caratheodory-property/theory/shared6.tex). The [preceding version](https://github.com/EliotCassidy/Maths/blob/f652a71/integer-caratheodory-property/theory/shared6.tex) and its [audit](sbo-icp-session/subagents/companion_REPORT.md) use Lemma 11.2 for the finite calculation. In the current text Lemma 9.2 is simultaneous removal, Lemma 10.1 is the switch, Lemma 11.1 classifies the tests and Lemma 11.2 treats complementary maxima. Theorem B and Corollary 12.1 keep their numbers.

@@ -4,11 +4,13 @@
 
 This is the historical project index. Section and theorem numbers below refer to the earlier drafts. The four-element argument is now part of the common-bases companion.
 
-**PROVED, follow-up to companion Theorem B.** [Whole-state removal](sbo-icp-session/subagents/whole_REPORT.md) gives a maximum-mass formula in arbitrary rank and overlap, a hand proof for two-element states and their complements under the four-element theorem’s hypotheses, and a sufficient condition for arbitrary overlap allowing coupled bounds. Section 6 treats part of the six-symbol middle case. [Exact checks](sbo-icp-session/code/whole/README.md). A full hand proof of Theorem B and the general SBO question remain open.
+**PROVED.** The [companion, §§9–11](papers/common-bases.pdf#page=12) now proves Theorem B by hand, including the three-element states on six symbols. The two independence tests may share up to four elements if both inputs exclude $M(K_4)$ minors or both final partners are SBO. Corollary 12.1 for three shared elements per block is also independent of computation. [Proof and audit](sbo-icp-session/subagents/joint_REPORT.md) · [Supplementary checks](sbo-icp-session/code/joint/README.md). Lemma 9.2 gives an exact simultaneous removal test for arbitrary overlap. Recovering the weights beyond four shared elements and the general SBO question remain open.
+
+**PROVED, earlier removal criterion.** [Whole-state removal](sbo-icp-session/subagents/whole_REPORT.md) gives a maximum-mass formula in arbitrary rank and overlap, a hand proof for two-element states and their complements under the four-element theorem’s hypotheses, and a sufficient condition for arbitrary overlap allowing coupled bounds. Section 6 treats part of the six-symbol middle case. [Exact checks](sbo-icp-session/code/whole/README.md). The report above completes the middle case.
 
 **PROVED, companion Theorem 8.2.** [Size-independent repair](sbo-icp-session/subagents/oddcycles_REPORT.md) for two-element states or complements with SBO inputs and individual edge bounds. [Supplementary checks](sbo-icp-session/code/oddcycles/README.md). Unrestricted coupled rank rows and general SBO pairs remain open.
 
-Research archive through 30 December 2026
+Earlier research through 30 December 2026
 
 **[Four shared elements](https://github.com/EliotCassidy/Maths/blob/6046fc1/integer-caratheodory-property/theory/shared6.tex) · COMPUTER-ASSISTED.** The [proof report](sbo-icp-session/subagents/shared6_REPORT.md) gives a weak unimodular cover (WUC), hence affine ICP, by choosing state weights that avoid the two half triangles and repairing the remaining determinants in at most two steps. The [exact replay](sbo-icp-session/code/shared6/README.md) checks 171,983 starting bases of equations. Regular unimodular triangulability at four and unrestricted SBO pairs remain open.
 

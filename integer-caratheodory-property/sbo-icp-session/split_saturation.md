@@ -4,9 +4,13 @@ Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS)
 
 The [main paper audit](subagents/publication_REPORT.md) covers the separate branching construction, its algorithm and the special common-base case in Theorem 7.1. Lemma SS remains open.
 
+## Complementary maxima and the hand proof of Theorem B
+
+**PROVED.** The [companion, §§9–11](../papers/common-bases.pdf#page=12) now proves Theorem B by hand, including the three-element states on six symbols. The two independence tests may share up to four elements if both inputs exclude $M(K_4)$ minors or both final partners are SBO. Corollary 12.1 for three shared elements per block is also independent of computation. [Proof and audit](subagents/joint_REPORT.md) · [Supplementary checks](code/joint/README.md). Lemma 9.2 gives an exact simultaneous removal test for arbitrary overlap. Recovering the weights beyond four shared elements and the general SBO question remain open.
+
 ## Removing all columns of one state
 
-**PROVED.** [Whole-state removal](subagents/whole_REPORT.md) uses a private polymatroid sum to find the largest removable mass. A unit tight equation recovers it, and two tight chains recover both private splits. For two-element states the only possible nonunit obstruction involves distinct nonsingleton parallel classes in one private contraction. Components of the graph of those pairs may have size three, or four when both inputs exclude $M(K_4)$. This permits coupled bounds for unbounded overlap. [Exact replay](code/whole/README.md). The middle slice has a separate sufficient condition in Theorem 4. A full hand proof of Theorem B and Lemma SS remain open.
+**PROVED.** [Whole-state removal](subagents/whole_REPORT.md) uses a private polymatroid sum to find the largest removable mass. A unit tight equation recovers it, and two tight chains recover both private splits. For two-element states the only possible nonunit obstruction involves distinct nonsingleton parallel classes in one private contraction. Components of the graph of those pairs may have size three, or four when both inputs exclude $M(K_4)$. This permits coupled bounds for unbounded overlap. [Exact replay](code/whole/README.md). The middle slice has a separate sufficient condition in Theorem 4. The new hand proof above treats the full middle case.
 
 ## Two-element states without a size bound
 
