@@ -1,0 +1,12 @@
+2 points: largest index 1 classes []
+3 points: largest index 1 classes []
+4 points: largest index 2 classes [('1/2', '1/2', '1/2', '1/2')]
+5 points: largest index 3 classes [('0', '1/2', '1/2', '1/2', '1/2'), ('1/3', '1/3', '1/3', '1/3', '2/3'), ('1/3', '2/3', '2/3', '2/3', '2/3')]
+insertion lemma: random instances 300 all within the bound, index formulas confirmed
+1 exchanges: least bad level 600303/2500000000 least integrated log index 0.000386460 over 28 simplices
+2 exchanges: least bad level 2295051/2000000000 least integrated log index 0.000795404 over 322 simplices
+3 exchanges: least bad level 0 least integrated log index 0 
+start: index 6 bad level 200101/1000000000 integrated log index 0.000358533 ; both matroids strongly base orderable, common bases 36
+C10P: an uncovered point where every simplex has bad level at least 142/3125 = 0.04544
+checked 236 targets; exchanges 2679 split conditions 7
+checked 36 targets; simplices 7138 split conditions 218

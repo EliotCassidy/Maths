@@ -9,7 +9,7 @@
 * **EXACT, example 1.** Excluding $M(K_4)$ minors does not give integer decomposition (IDP). A matroid of rank four on eight elements has no $M(K_4)$ minor, and its intersection with the partition matroid of four pairs fails IDP in degree two.
 * **EXACT, example 3.** Local improvement by exchanging at most two vertices fails for strongly base orderable (SBO) pairs. There is an SBO pair, a simplex of index two and a generic point $x$ in it such that no simplex containing $x$ and sharing at least six of the eight vertices has index one. Three exchanges suffice there. Failure for one vertex was [known](../README.md).
 * **SAMPLING over points, COMPUTER-ASSISTED for each point.** At 414 points with $n=9$, $r=4$, *every* SBO pair having the nine given sets as common bases covers the point by a unimodular simplex. The pairs are not sampled.
-* **SAMPLING, same method.** At 538 points, 450 with $n=8$ and 88 with $n=9$, the same conclusion holds for *all* matroid pairs in which certain lattice points of $2Q$ split into two common bases. SBO is not used. At 36 further points with $n=9$ the search was not decided.
+* **SAMPLING, same method.** At 538 points, 450 with $n=8$ and 88 with $n=9$, the same conclusion holds for *all* matroid pairs in which certain lattice points of $2Q$ split into two common bases. SBO is not used. The search left 36 further points with $n=9$ undecided. **UPDATE.** All 36 are now [covered](level_REPORT.md), with [certificates](../code/allpairs/certificates36.jsonl) accepted by the same checker.
 
 **CONJECTURE (sharper form of an [earlier one](../README.md)).** If $Q=B(M_1)\cap B(M_2)$ and every lattice point of $2Q$ is a sum of two common bases, then $Q$ has a weak unimodular cover. This would answer Question 1, since SBO pairs have IDP. In the runs the condition in higher degree was never needed.
 
@@ -47,6 +47,8 @@ In the recorded examples the weight of $x$ lies mostly on four vertices $v_1,\do
 **OPEN.** Whether the number of exchanges is bounded at all. The [transfer report](transfer_REPORT.md) has a related obstruction to bounded dimension.
 
 ## 4. What this suggests
+
+**UPDATE.** The [next report](level_REPORT.md) gives such a quantity when the weight is concentrated on the four vertices.
 
 **First unmet condition for a proof.** Given a simplex of index two around $x$ and the split $\tfrac12(v_1+\dots+v_4)=a+b$, find a quantity that decreases when $a$ and $b$ are inserted, without a bound on the number of other vertices replaced. The index alone does not work.
 

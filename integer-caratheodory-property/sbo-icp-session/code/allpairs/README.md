@@ -10,6 +10,7 @@ sh run.sh
 
 * [examples.py](examples.py) checks the examples of the report from the definitions in rational arithmetic. Both matroids, all strong orderings and all common bases are checked. The pairs for examples 2 and 3 are in [nopivot.json](nopivot.json) and [notwo.json](notwo.json), with sets written as bit masks.
 * [check.py](check.py) checks [certificates.jsonl](certificates.jsonl), a selection of 42 of the 952 certificates from the recorded runs. It shares no code with the search.
+* [certificates36.jsonl](certificates36.jsonl) covers the 36 points first left undecided. It is checked in the [next package](../level/README.md).
 * [tamper.py](tamper.py) confirms that the checker rejects altered certificates.
 * [three.py](three.py) checks the statement in §2 on bases that differ in three elements, over all matroids of rank three on six elements with two fixed complementary bases.
 

@@ -6,6 +6,8 @@ This index preserves earlier drafts and their original numbering. **Four excepti
 
 ## Current research notes
 
+**PROVED, [Lemma 1 and Theorem 2](sbo-icp-session/subagents/level_REPORT.md).** If lattice points of degree two split, inserting a split strictly lowers a potential when the weight of a point is concentrated on four vertices of a simplex of index two. So every generic point lies in a simplex whose vertices of weight above $1/5$ span a saturated lattice. With splitting in degree three the constant is $2/11$. Two exchanges are not enough in general, by an exact example. Question 1 remains open.
+
 **EXACT examples and SAMPLING, [all pairs at once](sbo-icp-session/subagents/allpairs_REPORT.md).** Work on the full question, with no counterexample and no proof. A solver tests one point against every matroid pair having given common bases. All 414 points checked with $n=9$, $r=4$ are covered for every SBO pair. Splitting in degree two sufficed in place of SBO at 538 points. Excluding $M(K_4)$ minors does not give IDP, and exchanging at most two vertices need not lower the index of a simplex.
 
 **PROVED, computer-assisted, [Theorems 1 and 2](sbo-icp-session/subagents/shapes_REPORT.md).** In the case of zero restriction rank, the possible shapes of three or four groups are classified. There are two families of any degree, a box and a cross, and flat ends of degrees $(1,1,0)$ or $(1,1,0,0)$. Besides these there are 14 exceptions with four groups and 22 with three, all of total degree at most four. It is open whether parity steps end for these shapes, so zero restriction rank stays open. [Exact replay](sbo-icp-session/code/shapes/README.md).

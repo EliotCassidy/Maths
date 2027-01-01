@@ -6,6 +6,8 @@ The [main paper audit](subagents/publication_REPORT.md) covers the separate bran
 
 ## The full question
 
+**PROVED, [Lemma 1 and Theorem 2](subagents/level_REPORT.md).** If lattice points of degree two split, inserting a split strictly lowers a potential when the weight of a point is concentrated on four vertices of a simplex of index two. So every generic point lies in a simplex whose vertices of weight above $1/5$ span a saturated lattice. With splitting in degree three the constant is $2/11$. Two exchanges are not enough in general, by an exact example. Question 1 remains open.
+
 **EXACT examples and SAMPLING, [all pairs at once](subagents/allpairs_REPORT.md).** Work on the full question, with no counterexample and no proof. A solver tests one point against every matroid pair having given common bases. All 414 points checked with $n=9$, $r=4$ are covered for every SBO pair. Splitting in degree two sufficed in place of SBO at 538 points. Excluding $M(K_4)$ minors does not give IDP, and exchanging at most two vertices need not lower the index of a simplex.
 
 ## Four exceptions and pair sums
