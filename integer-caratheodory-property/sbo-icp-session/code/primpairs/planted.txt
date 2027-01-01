@@ -1,0 +1,6 @@
+planted pair: 78 common bases
+distance 0.300: no index-one basis met at 0 of 60 points
+distance 0.100: no index-one basis met at 27 of 60 points
+distance 0.030: no index-one basis met at 60 of 60 points
+distance 0.010: no index-one basis met at 60 of 60 points
+distance 0.003: no index-one basis met at 60 of 60 points

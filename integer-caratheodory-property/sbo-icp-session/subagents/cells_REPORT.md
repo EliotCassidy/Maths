@@ -5,6 +5,7 @@
 - **PROVED, Lemma 1.** In a smallest failure of WUC the bad point lies in no proper SBO cell of either matroid.
 - **PROVED, Theorem 2.** No list of nodes of bounded size gives enough cells, already for SBO matroids of rank three.
 - **EXACT.** Explicit SBO matroids on 7, 8 and 9 elements that have a point in no proper SBO cell.
+- **SAMPLING.** No failure among pairs of the 464 nine-element types at points where both are primitive.
 
 Earlier work: [Theorem GC](vconj_REPORT.md) for gammoid cells, [Theorems CL, SP, T and CC](gcnine_REPORT.md), and [coning](coning_REPORT.md) for recursive classes. That $AG(2,3)$ and $P_7$ have no gammoid cell at their centres was known.
 
@@ -53,8 +54,28 @@ Let $M'$ be a cell with $c\in B(M')$ and at most $K$ parallel classes. It has no
 
 **Scope.** This does not refute a cover by an infinite class of cells. Every SBO matroid of rank three is a single [weak node](weak_REPORT.md), so Corollary 3 produces no open pair by itself. It shows that a proof by cells needs nodes of unbounded size, with a uniform argument for them. A finite list of cell types, checked by computer, cannot suffice.
 
-## 4. Checks and next step
+## 4. Pairs of primitive types on nine elements
 
-[`code/cells`](../code/cells/README.md) replays the exact certificates. Theorem 2 is checked by hand only.
+Here are the 464 certified types of rank four against each other. By Lemma 1 only points where **both** matroids are primitive matter. [Theorem KF](nine_REPORT.md) covers a pair if both have at most 91 bases, or if there are at most 55 common bases. All 464 types have at least 94 bases. No labelled pair drawn here had fewer than 56 common bases.
+
+**COMPUTER-ASSISTED.** For each type a SAT search lists all inclusion-maximal proper SBO cells. There are 34 to 195 per type and 58,419 in total. So primitivity at a point is decided by linear inequalities.
+
+**SAMPLING.** No failure of WUC was found.
+
+- There are 107,880 pairs of types, counting a type with itself. For 100,695 of them a relabelling and a shared primitive point were found and tested. For the other 7,185 none was found in about 400 relabellings. This does not show that none exists.
+- Two climbing runs moved towards points with few index-one simplices. They tested 2,229,153 further points on 15,602 labelled pairs.
+- At each point a random walk over the simplices containing it met one of index one.
+
+**EXACT.** The 60 hardest recorded points were checked in rational arithmetic. Each is primitive on both sides and lies in an explicit index-one simplex of common bases.
+
+**Control.** A pair with a face that is $M(K_4)$ against its opposite pairs, times a simplex, fails WUC near the centre of that face. The same walk reports failure at all 60 points at each of the distances 0.03, 0.01 and 0.003, and at 27 of 60 at distance 0.1. The control was started near the failure. It shows that the test sees a failure, not that the search would find a small one.
+
+**Observation.** Of the 60 hardest points, 28 are within 0.15 in every coordinate of $(\frac12,\dots,\frac12,1,0,0)$ up to order. These are centres of six-element minors of rank three. The known failure, $M(K_4)$ against its opposite pairs, sits at such a centre, and SBO excludes it.
+
+**Limits.** One or a few points per pair of types is a thin sample. The number of labelled pairs is far larger. The 846 types without a certificate are not included, nor are matroids on nine elements that are not rigid. So this is evidence and no proof for nine elements.
+
+## 5. Checks and next step
+
+[`code/cells`](../code/cells/README.md) replays the exact certificates, and [`code/primpairs`](../code/primpairs/README.md) the pairs. Theorem 2 is checked by hand only.
 
 By Lemma 1 the first open case is a pair of primitive matroids at one point $x$. **First unmet condition:** use primitivity. If $M$ is primitive at $x$, no dependency can be added to $M$ that keeps SBO and $x$. This should force many rank bounds to be nearly tight at $x$, or many near $M(K_4)$ configurations. A usable form of this statement is not known.

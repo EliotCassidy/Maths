@@ -1,0 +1,15 @@
+type pairs wanted 35960, reached 33393, without a shared point found 2567
+types 464 labelled pairs 2666912 (few common 0) with shared primitive point 33393, type pairs 33393, candidate points 158988214, tested points 33393, pivots 10097900, FAIL 0
+fraction of index-one bases, histogram by 5%: 10 39 356 2029 5608 8463 7843 5003 2484 989 381 121 46 17 4 0 0 0 0 0 0
+type pairs wanted 35960, reached 33744, without a shared point found 2216
+types 464 labelled pairs 2455205 (few common 0) with shared primitive point 33744, type pairs 33744, candidate points 146270576, tested points 33744, pivots 10163200, FAIL 0
+fraction of index-one bases, histogram by 5%: 9 30 353 1998 5561 8741 8110 4994 2409 981 381 115 44 11 5 2 0 0 0 0 0
+type pairs wanted 35960, reached 33558, without a shared point found 2402
+types 464 labelled pairs 2613789 (few common 0) with shared primitive point 33558, type pairs 33558, candidate points 155787410, tested points 33558, pivots 10067400, FAIL 0
+fraction of index-one bases, histogram by 5%: 7 32 346 2042 5485 8584 7963 5037 2462 1031 363 129 49 13 10 4 1 0 0 0 0
+type pairs wanted 0, reached 12980, without a shared point found 0
+types 464 labelled pairs 145048 (few common 0) with shared primitive point 12980, type pairs 10429, candidate points 8689612, tested points 957957, pivots 287427100, FAIL 0
+fraction of index-one bases, histogram by 5%: 6 264 7101 39969 50739 27873 12701 5382 1891 664 185 47 16 8 1 0 0 0 0 0 0
+type pairs wanted 0, reached 2622, without a shared point found 0
+types 464 labelled pairs 29125 (few common 0) with shared primitive point 2622, type pairs 2495, candidate points 1744859, tested points 1271196, pivots 381358800, FAIL 0
+fraction of index-one bases, histogram by 5%: 5 336 8189 20944 12053 5561 2631 1008 416 119 46 15 0 2 0 0 0 0 0 0 0

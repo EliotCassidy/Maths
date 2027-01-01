@@ -1,0 +1,38 @@
+// Pairs of primitive types at shared primitive points.
+// args: cells file, seed, seconds, mode (0 random type pairs, 1 ignore primitivity, 2 every type pair), climb steps, shard, shards
+#include <bits/stdc++.h>
+using namespace std;typedef unsigned U;typedef unsigned __int128 W;mt19937_64 g;double rd(){return (g()>>11)*(1.0/9007199254740992.0);}int ri(int a){return g()%a;}
+const int n=9,r=4;vector<U>R;int id[512];
+struct Ty{int name;W m;vector<vector<pair<int,int>>>cell;mutable vector<int>last;};vector<Ty>T;
+W uh(const string&s){W q=0;for(char c:s)q=q<<4|(W)(isdigit(c)?c-'0':c-'a'+10);return q;}
+vector<int> rk(W m){vector<int>q(512,0);for(int i=0;i<126;i++)if(m>>i&1)for(int s=0;s<512;s++)q[s]=max(q[s],__builtin_popcount(R[i]&s));return q;}
+bool prim(const Ty&t,const double*x){double y[512];y[0]=0;for(int s=1;s<512;s++)y[s]=y[s&(s-1)]+x[__builtin_ctz(s)];for(size_t c=0;c<t.cell.size();c++){auto&L=t.cell[c];int&h=t.last[c];if(y[L[h].first]>L[h].second+1e-7)continue;bool out=0;for(size_t i=0;i<L.size();i++)if(y[L[i].first]>L[i].second+1e-7){h=i;out=1;break;}if(!out)return 0;}return 1;}
+struct Bs{int b[9];double inv[9][9],w[9],det;};
+vector<array<double,9>>C;vector<U>CM;
+bool setup(Bs&B){double a[9][18];for(int i=0;i<9;i++)for(int j=0;j<9;j++){a[i][j]=C[B.b[j]][i];a[i][9+j]=i==j;}B.det=1;for(int c=0;c<9;c++){int p=c;for(int i=c;i<9;i++)if(fabs(a[i][c])>fabs(a[p][c]))p=i;if(fabs(a[p][c])<1e-7)return 0;if(p!=c){swap_ranges(a[p],a[p]+18,a[c]);B.det=-B.det;}B.det*=a[c][c];double d=a[c][c];for(int j=0;j<18;j++)a[c][j]/=d;for(int i=0;i<9;i++)if(i!=c&&a[i][c]){double f=a[i][c];for(int j=0;j<18;j++)a[i][j]-=f*a[c][j];}}for(int i=0;i<9;i++)for(int j=0;j<9;j++)B.inv[i][j]=a[i][9+j];return 1;}
+int pivot(Bs&B,int c){double d[9];for(int i=0;i<9;i++){d[i]=0;for(int j=0;j<9;j++)if(C[c][j])d[i]+=B.inv[i][j];}int l=-1;double t=1e9;for(int i=0;i<9;i++)if(d[i]>1e-7&&B.w[i]/d[i]<t){t=B.w[i]/d[i];l=i;}if(l<0)return 0;for(int i=0;i<9;i++)B.w[i]=i==l?t:max(0.,B.w[i]-t*d[i]);B.det*=d[l];for(int j=0;j<9;j++)B.inv[l][j]/=d[l];for(int i=0;i<9;i++)if(i!=l&&fabs(d[i])>1e-12)for(int j=0;j<9;j++)B.inv[i][j]-=d[i]*B.inv[l][j];B.b[l]=c;return 1;}
+long steps=0;
+double frac(Bs&B,int N,const double*x){int u=0;for(int s=0;s<N;s++){pivot(B,ri(C.size()));if(s%40==39){setup(B);for(int i=0;i<9;i++){B.w[i]=0;for(int j=0;j<9;j++)B.w[i]+=B.inv[i][j]*x[j];B.w[i]=max(B.w[i],0.);}}u+=fabs(fabs(B.det)-4)<.01;}steps+=N;return (double)u/N;}
+int main(int c,char**v){g.seed(atoi(v[2]));double secs=atof(v[3]);int mode=atoi(v[4]),climb=atoi(v[5]),sh=c>6?atoi(v[6]):0,N=c>7?atoi(v[7]):1;for(U s=0;s<512;s++)if(__builtin_popcount(s)==4){id[s]=R.size();R.push_back(s);}
+ {ifstream f(v[1]);string l;while(getline(f,l)){istringstream q(l);Ty t;int nb;string h;q>>t.name>>nb>>h;t.m=uh(h);auto a=rk(t.m);while(q>>h){auto b=rk(uh(h));vector<pair<int,int>>L;for(int s=1;s<511;s++)if(b[s]<a[s])L.push_back({s,b[s]});t.cell.push_back(L);}t.last.assign(t.cell.size(),0);T.push_back(t);}}
+ auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
+ long pairs=0,tried=0,pts=0,fail=0,used=0,small=0;set<pair<int,int>>tp;vector<pair<double,string>>hard;vector<long>hist(21,0);
+ vector<pair<int,int>>todo;if(mode==2){long z=0;for(size_t a=0;a<T.size();a++)for(size_t b=a;b<T.size();b++)if(z++%N==sh)todo.push_back({a,b});}size_t at=0;long miss=0,tries=0;
+ while(el()<secs){int i,j;if(mode==2){if(at==todo.size())break;i=todo[at].first;j=todo[at].second;if(tries++>400){miss++;at++;tries=0;continue;}}else i=ri(T.size()),j=ri(T.size());int p[9],pi[9];iota(p,p+9,0);shuffle(p,p+9,g);for(int e=0;e<9;e++)pi[p[e]]=e;W m2=0;for(int z=0;z<126;z++)if(T[j].m>>z&1){U t=0;for(int e=0;e<9;e++)if(R[z]>>e&1)t|=1u<<p[e];m2|=(W)1<<id[t];}
+  C.clear();CM.clear();W cm=T[i].m&m2;for(int z=0;z<126;z++)if(cm>>z&1){array<double,9>a;for(int e=0;e<9;e++)a[e]=R[z]>>e&1;C.push_back(a);CM.push_back(R[z]);}pairs++;if(C.size()<56){small++;continue;}
+  auto ok=[&](const double*x){if(mode==1)return true;double y[9];for(int e=0;e<9;e++)y[e]=x[p[e]];return prim(T[i],x)&&prim(T[j],y);};
+  bool any=0;for(int q=0;q<30&&!(mode==2&&any);q++){Bs B;int t=0;do{for(int k=0;k<9;k++)B.b[k]=ri(C.size());}while(!setup(B)&&++t<200);if(t>=200)break;for(int s=0;s<60&&fabs(B.det)<7;s++){Bs D=B;D.b[ri(9)]=ri(C.size());if(setup(D)&&fabs(D.det)>=fabs(B.det)-.01)B=D;}
+   double w[9],tot=0;if(fabs(B.det)>7){double z[9];int sm=0;for(int e=0;e<9;e++){z[e]=ri(5);sm+=z[e];}z[0]+=(4-sm%4)%4;double eta=rd()*rd();for(int k=0;k<9;k++){double f=0;for(int e=0;e<9;e++)f+=B.inv[k][e]*z[e];f-=floor(f+1e-9);w[k]=max(f,0.)+eta*rd()+1e-3*rd();tot+=w[k];}}else for(double&a:w)tot+=a=rd()+.01;
+   double x[9]={};for(int k=0;k<9;k++){B.w[k]=w[k]/tot;for(int e=0;e<9;e++)x[e]+=B.w[k]*C[B.b[k]][e];}
+   tried++;if(!ok(x)){ // pull towards the centre of the common bases
+     double a=rd();double m=0;double cen[9]={};for(auto&k:C){for(int e=0;e<9;e++)cen[e]+=k[e];m++;}double y[9];for(int e=0;e<9;e++)y[e]=(1-a)*x[e]+a*cen[e]/m;tried++;if(!ok(y))continue;
+     // re-express y: move from x to y by successive columns
+     vector<double>lam(C.size(),a/m);for(int k=0;k<9;k++)B.w[k]*=(1-a);for(size_t z=0;z<C.size();z++){ // add mass lam on column z
+       double d[9];for(int i2=0;i2<9;i2++){d[i2]=0;for(int j2=0;j2<9;j2++)d[i2]+=B.inv[i2][j2]*C[z][j2];}double L=lam[z];while(1){double tt=1e9;int l=-1;for(int i2=0;i2<9;i2++)if(d[i2]<-1e-7&&B.w[i2]/-d[i2]<tt){tt=B.w[i2]/-d[i2];l=i2;}if(tt>=L){for(int i2=0;i2<9;i2++)B.w[i2]=max(0.,B.w[i2]+L*d[i2]);break;}/*drop l, z enters with remaining mass*/for(int i2=0;i2<9;i2++)B.w[i2]=max(0.,B.w[i2]+tt*d[i2]);B.b[l]=z;B.w[l]=L-tt;if(!setup(B)){break;}break;}}
+     memcpy(x,y,sizeof x);if(!setup(B))continue;bool gd=1;for(int k=0;k<9;k++){B.w[k]=0;for(int e=0;e<9;e++)B.w[k]+=B.inv[k][e]*x[e];if(B.w[k]<-1e-7)gd=0;B.w[k]=max(B.w[k],0.);}if(!gd)continue;}
+   any=1;pts++;double f=frac(B,300,x);
+   auto rec=[&](double f){hist[min(20,(int)(f*20))]++;if(f==0){double h=frac(B,20000,x);if(h==0)h=frac(B,2000000,x);if(h==0)fail++;f=h;}if(hard.size()<40||f<hard.back().first){ostringstream o;o<<T[i].name<<" "<<T[j].name<<" perm";for(int e:p)o<<" "<<e;o<<" common "<<C.size()<<" x";o.precision(9);for(double e:x)o<<" "<<e;hard.push_back({f,o.str()});sort(hard.begin(),hard.end());if(hard.size()>40)hard.pop_back();}if(f==0&&fail<5){printf("FAIL %s\n",hard[0].second.c_str());fflush(stdout);}};
+   rec(f);
+   for(int k=0;k<climb;k++){Bs D=B;double y[9];int z=ri(C.size());double a=rd()*rd()*.4;for(int e=0;e<9;e++)y[e]=(1-a)*x[e]+a*C[z][e];if(!ok(y))continue;for(double&q2:D.w)q2*=1-a;double d[9];for(int i2=0;i2<9;i2++){d[i2]=0;for(int j2=0;j2<9;j2++)d[i2]+=D.inv[i2][j2]*C[z][j2];}double tt=1e9;int l=-1;for(int i2=0;i2<9;i2++)if(d[i2]<-1e-7&&D.w[i2]/-d[i2]<tt){tt=D.w[i2]/-d[i2];l=i2;}if(tt>=a)for(int i2=0;i2<9;i2++)D.w[i2]=max(0.,D.w[i2]+a*d[i2]);else{for(int i2=0;i2<9;i2++)D.w[i2]=max(0.,D.w[i2]+tt*d[i2]);D.b[l]=z;D.w[l]=a-tt;if(!setup(D))continue;}pts++;double h=frac(D,300,y);if(h<=f+.01){B=D;memcpy(x,y,sizeof x);f=h;rec(f);}}
+  }if(any){at++;tries=0;used++;tp.insert({min(i,j),max(i,j)});}}
+ printf("type pairs wanted %zu, reached %zu, without a shared point found %ld\ntypes %zu labelled pairs %ld (few common %ld) with shared primitive point %ld, type pairs %zu, candidate points %ld, tested points %ld, pivots %ld, FAIL %ld\nfraction of index-one bases, histogram by 5%%:",todo.size(),at-miss,miss,T.size(),pairs,small,used,tp.size(),tried,pts,steps,fail);for(long h:hist)printf(" %ld",h);puts("");for(size_t k=0;k<hard.size()&&k<12;k++)printf("%.5f %s\n",hard[k].first,hard[k].second.c_str());}

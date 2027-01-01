@@ -10,7 +10,7 @@ The entries below record progress at different stages. Later proofs can supersed
 
 **PROVED reduction, [Theorem 1](subagents/rounding_REPORT.md).** Suppose that for every point $x$ of $Q$ there are two laminar families such that every joint rounding of $x$ is a common base. Then $Q$ has a WUC, hence ICP in every degree. **COUNTEREXAMPLE, [exact](subagents/onefamily_REPORT.md).** Such families do not always exist for SBO pairs: $P_7$ against a gammoid fails at $x=(\frac37,\dots,\frac37)$. That point still has a saturated simplex. So the method fails, and Question 1 remains open.
 
-**PROVED, [Lemma 1, Theorem 2 and Corollary 3](subagents/cells_REPORT.md).** If WUC fails for an SBO pair, it fails at a point that lies in no proper SBO cell of either matroid. Cells built from nodes of bounded size do not cover all SBO matroids, already in rank three. **EXACT.** 464 of the 2,714 rigid types on nine elements have a point in no proper SBO cell. Question 1 remains open.
+**PROVED, [Lemma 1, Theorem 2 and Corollary 3](subagents/cells_REPORT.md).** If WUC fails for an SBO pair, it fails at a point that lies in no proper SBO cell of either matroid. Cells built from nodes of bounded size do not cover all SBO matroids, already in rank three. **EXACT.** 464 of the 2,714 rigid types on nine elements have a point in no proper SBO cell. **SAMPLING.** Pairs of these types showed no failure at shared points. Question 1 remains open.
 
 **Refuted statements and dead ends** are listed in [REFUTED.md](../REFUTED.md). Search it before starting.
 

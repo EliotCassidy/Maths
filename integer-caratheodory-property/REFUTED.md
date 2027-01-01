@@ -35,6 +35,8 @@
 
 - Random and annealed searches over **paving** matroids missed the first two refutations. Include parallel elements and matroids that are not paving.
 - Uniformly random points are a weak test. Use points near the fractional part of a simplex of index above one ([allpairs](sbo-icp-session/subagents/allpairs_REPORT.md)).
+- Pairs of the 464 certified nine-element types were swept at shared primitive points with no failure ([cells §4](sbo-icp-session/subagents/cells_REPORT.md)). Repeating this sweep is of little use.
+- Annealing on the share of index-one simplices did no better than plain sampling there, also on matroids that are not SBO.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered
