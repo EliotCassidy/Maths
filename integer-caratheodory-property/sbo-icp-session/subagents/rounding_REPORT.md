@@ -2,7 +2,9 @@
 
 This concerns points with no heavy common base. The method uses no base at all.
 
-**Status.** Theorem 1 is PROVED and short. It reduces [Question 1](../README.md) to Conjecture 2, a statement about one point at a time. Conjecture 2 is open. It survived all searches described below. Question 1 remains open.
+**CORRECTION.** Conjecture 2 below is **false**. [Exact counterexample](onefamily_REPORT.md): $P_7$ against a gammoid at $x=(\frac37,\dots,\frac37)$. The searches below missed it, since their matroids were almost all paving. The point has a saturated simplex, so Question 1 is not affected.
+
+**Status.** Theorem 1 is PROVED and short, and remains valid as a sufficient condition. Question 1 remains open.
 
 Let $M_1,M_2$ be matroids of rank $r$ on $E$, and $Q=B(M_1)\cap B(M_2)$. Let $x\in Q$ and let $\mathcal L_1,\mathcal L_2$ be laminar families on $E$. A **joint rounding** of $x$ is an $r$-set $B$ with
 $$\lfloor x(S)\rfloor\le|B\cap S|\le\lceil x(S)\rceil$$
@@ -14,9 +16,9 @@ for all $S\in\mathcal L_1\cup\mathcal L_2$ and all single elements $S$. Call $x$
 
 At a vertex each constraint $f\ge0$ has value 0 or 1. Take a vertex $v$ of the smallest face containing $x$, and subtract the largest multiple of $v$ that keeps the rest in the cone over $P$. If the rest is not zero, some constraint $f$ now vanishes, with $f(v)=1$. Continue in the face $f=0$. If an integer vector $w$ lies in the span of the vertices found, then $w-f(w)v$ is an integer vector in the span of the later ones. By induction the vertices are independent and span a saturated lattice. $\square$
 
-**Conjecture 2.** For two strongly base orderable (SBO) matroids, every point of $Q$ is jointly roundable.
+**Conjecture 2 (REFUTED).** For two strongly base orderable (SBO) matroids, every point of $Q$ is jointly roundable.
 
-By Theorem 1 this would answer Question 1 for all SBO pairs.
+By Theorem 1 this would have answered Question 1 for all SBO pairs.
 
 ## Relation to gammoid covers
 
@@ -36,8 +38,8 @@ The matroids come from random paving matroids and twelve rigid types of rank fou
 * **EXACT.** In eight pairs on seven elements, every lattice point of $2Q$ is a sum of two common bases, but the matroids are not SBO. Each pair has a point where all pairs of the 945 trees fail. So splitting in degree two does not imply joint rounding. These points do not refute a cover, only the method.
 * **SAMPLING.** In pairs of matroids that are not SBO, 1,524 of 417,380 random points fail, and the adversarial search reaches a failure in 785 of 788 runs.
 
-This separates the two hypotheses. The [earlier results](level_REPORT.md) use only splitting. Conjecture 2 has to use SBO.
+With the correction above, joint rounding at every point is not implied by SBO either.
 
-## First unmet condition
+## Next
 
-Show that an SBO pair has such families at every $x$. At $x=\tfrac12(B+B')$ SBO gives one: the pairs of a bijection between $B\setminus B'$ and $B'\setminus B$. Whether a pair of families exists depends only on the integers $\lfloor x(S)\rfloor$ and $\lceil x(S)\rceil$, so for each matroid pair there are finitely many cases. A natural next step is to decide all of them for SBO pairs on six elements, and then to see how the families change across a wall $x(S)\in\mathbb Z$.
+See the [counterexample report](onefamily_REPORT.md).

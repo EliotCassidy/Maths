@@ -1,6 +1,6 @@
 # Joint rounding
 
-Replay for the [report](../../subagents/rounding_REPORT.md). Python 3.10+ standard library only, about ten seconds on four cores.
+Replay for the [report](../../subagents/rounding_REPORT.md). Its Conjecture 2 is [refuted](../onefamily/README.md). Python 3.10+ standard library only, about ten seconds on four cores.
 
 ```sh
 sh run.sh | diff - results.txt

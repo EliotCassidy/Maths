@@ -1,0 +1,17 @@
+// Exact decision of Conjecture S at one point by branch and bound over pairwise compatible splits of the 2r elements.
+// Choose an uncovered bad transversal with fewest allowed killers; after an option fails it is excluded from the siblings.
+#define LIB
+#include "dp.h"
+struct BBx{U N;vector<B>kill;vector<U>sp;vector<vector<uint64_t>>com,kb;int w,nb;long nodes=0,lim=0;B full,base;vector<U>sol;
+ void setup(const vector<int>&bad,const vector<ll>&p,ll D){nb=bad.size();N=1u<<n;vector<ll>x(n);for(int i=0;i<r;i++){x[i]=p[i];x[i+r]=D-p[i];}vector<U>bs;for(int t:bad){U s=0;for(int i=0;i<r;i++)s|=1u<<(t>>i&1?i:i+r);bs.push_back(s);}full.reset();for(int i=0;i<nb;i++)full[i]=1;
+  base.reset();for(U S=1;S<N/2;S++){ll y=0;for(int i=0;i<n;i++)if(S>>i&1)y+=x[i];ll lo=y/D,hi=(y+D-1)/D;B k;for(int i=0;i<nb;i++){int z=__builtin_popcount(bs[i]&S);if(z<lo||z>hi)k[i]=1;}if(k.any()){if(!(S&(S-1)))base|=k;else{sp.push_back(S);kill.push_back(k);}}}
+  {ll y=x[n-1];ll lo=y/D,hi=(y+D-1)/D;for(int i=0;i<nb;i++){int z=bs[i]>>(n-1)&1;if(z<lo||z>hi)base[i]=1;}}
+  int m=sp.size();w=(m+63)/64;com.assign(m,vector<uint64_t>(w,0));for(int i=0;i<m;i++)for(int j=0;j<m;j++){U a=sp[i],b=sp[j],c=a&b;if(!c||c==a||c==b)com[i][j>>6]|=1ull<<(j&63);}
+  kb.assign(nb,vector<uint64_t>(w,0));for(int i=0;i<m;i++)for(int b=0;b<nb;b++)if(kill[i][b])kb[b][i>>6]|=1ull<<(i&63);}
+ int go(B cov,vector<uint64_t> al){if(lim&&nodes>lim)return -1;nodes++;B rem=full&~cov;if(rem.none())return 1;int bc=1<<30,bb=-1;for(int b=0;b<nb;b++)if(rem[b]){int c=0;for(int z=0;z<w;z++)c+=__builtin_popcountll(al[z]&kb[b][z]);if(c<bc){bc=c;bb=b;if(!c)return 0;}}
+  vector<pair<int,int>>o;for(int z=0;z<w;z++)for(uint64_t q=al[z]&kb[bb][z];q;q&=q-1){int i=z*64+__builtin_ctzll(q);o.push_back({-(int)(kill[i]&rem).count(),i});}sort(o.begin(),o.end());
+  for(auto&q:o){int i=q.second;vector<uint64_t>a2(w);for(int z=0;z<w;z++)a2[z]=al[z]&com[i][z];sol.push_back(sp[i]);int z=go(cov|kill[i],a2);if(z==1)return 1;sol.pop_back();if(z<0)return -1;al[i>>6]&=~(1ull<<(i&63));}return 0;}
+ int run(long L){lim=L;nodes=0;sol.clear();vector<uint64_t>al(w,~0ull);if(sp.size()&63)al[w-1]=(1ull<<(sp.size()&63))-1;if(!w)return (full&~base).none();return go(base,al);}};
+int main(int c,char**v){ // n r hexA hexB "x" D nodelimit
+ if(string(v[1])=="test"){r=4;n=8;mt19937 g(3);int dis=0,y=0,tot=0;for(int it=0;it<3000;it++){vector<int>G,bad;for(int t=0;t<16;t++)(g()%3?G:bad).push_back(t);if(G.size()<5)continue;ll D=7+g()%20;vector<ll>p(4);for(auto&t:p)t=1+g()%(D-1);if(!inhull(G,p,D))continue;BBx b;b.setup(bad,p,D);int u=b.run(0),q=solve(bad,p,D,0);tot++;dis+=u!=q;y+=u;}printf("crosscheck with DP: %d instances, %d yes, %d disagreements\n",tot,y,dis);return 0;}
+ int nn=atoi(v[1]),rk=atoi(v[2]);r=nn;n=2*nn;auto un=[&](string h){set<U>s;unsigned __int128 q=0;for(char ch:h)q=q<<4|(unsigned)(isdigit(ch)?ch-'0':ch-'a'+10);int i=0;for(U t=0;t<(1u<<nn);t++)if(__builtin_popcount(t)==rk){if(q>>i&1)s.insert(t);i++;}return s;};auto A=un(v[3]),B2=un(v[4]);vector<ll>p;istringstream q(v[5]);ll t;while(q>>t)p.push_back(t);ll D=atoll(v[6]);vector<int>bad,good;for(U s=0;s<(1u<<nn);s++)(A.count(s)&&B2.count(s)?good:bad).push_back(s);BBx b;b.setup(bad,p,D);int z=b.run(atol(v[7]));printf("good %zu bad %zu hull %d splits %zu : one family suffices %d (0 = exhaustively no, -1 = undecided) nodes %ld;",good.size(),bad.size(),(int)inhull(good,p,D),b.sp.size(),z,b.nodes);for(U s:b.sol){printf(" {");for(int i=0;i<n;i++)if(s>>i&1)printf("%d%s",i%nn,i>=nn?"'":"");printf("}");}puts("");}

@@ -1,0 +1,15 @@
+route A: matroids and SBO checked, 16 common bases, 945 trees, every pair leaves a bad rounding; fewest: 1
+route B: jointly roundable (False, 945)
+x lies in a saturated simplex of 6 common bases
+good 16 bad 112 hull 1 splits 7680 : one family suffices 0 (0 = exhaustively no, -1 = undecided) nodes 4149646;
+crosscheck with DP: 1927 instances, 1910 yes, 0 disagreements
+r=1: 1 full-dimensional sets triangulated, 2 lower-dimensional
+r=2: 5 full-dimensional sets triangulated, 2 lower-dimensional
+r=3: 33 full-dimensional sets triangulated, 0 lower-dimensional
+r=4 exceptional set: 19 unimodular simplices fill volume 19
+[(1, 2, 4, 6, 15), (1, 2, 4, 8, 10), (1, 2, 4, 10, 11), (1, 2, 4, 11, 15), (1, 2, 6, 7, 15), (1, 2, 7, 11, 15), (1, 4, 6, 7, 15), (1, 4, 7, 13, 15), (1, 4, 8, 10, 11), (1, 4, 8, 11, 12), (1, 4, 11, 12, 13), (1, 4, 11, 13, 15), (1, 8, 11, 12, 13), (2, 4, 6, 10, 15), (2, 4, 10, 11, 15), (4, 6, 10, 12, 15), (4, 8, 10, 11, 12), (4, 10, 11, 12, 15), (4, 11, 12, 13, 15)]
+r=4: 597 sets, steps [127, 1007, 59], 1 points left to the exceptional set
+r=5: peeling steps with no opposite constraint / first choice / second choice: [34, 2731, 1235]
+r=6: peeling steps with no opposite constraint / first choice / second choice: [0, 1207, 293]
+r=7: peeling steps with no opposite constraint / first choice / second choice: [0, 326, 74]
+control: four even vertices deleted, centre of the 3-cube is a mean of four vertices but does not split
