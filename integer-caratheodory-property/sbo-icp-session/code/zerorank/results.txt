@@ -1,0 +1,22 @@
+chambers per unit cube 10, starting regions 48
+regions of width at most 7: 5682, in a prism 3506, others 2176 with width at most 4
+larger regions reached in one step 3456, not in a prism 0
+maximal: widths of u1,u2,u3,u4 3 3 3 2, of pairs 3 3 3, integral points 13, prism 0, bounds [0,3] [0,3] [0,3] [0,3] [0,3] [0,3] [3,5]
+maximal: widths of u1,u2,u3,u4 2 2 2 2, of pairs 4 2 2, integral points 10, prism 0, bounds [0,2] [0,2] [0,4] [1,3] [1,3] [1,3] [3,5]
+maximal: widths of u1,u2,u3,u4 2 2 2 2, of pairs 2 2 2, integral points 10, prism 0, bounds [1,3] [1,3] [2,4] [1,3] [2,4] [2,4] [3,5]
+maximal: widths of u1,u2,u3,u4 4 4 4 4, of pairs 2 2 2, integral points 13, prism 0, bounds [1,5] [1,5] [5,7] [1,5] [5,7] [5,7] [7,11]
+maximal bounded types 4
+random regions 949467, missing the class 90423, in a prism 85419, the rest inside one of the four types
+seed 1 regions 60 skipped 0 maxpts 441 maxstates 98405 traps 0 rounds 1:20 2:9 3:12 5:2 7:6 8:7 9:1 10:3
+seed 2 regions 2000 skipped 0 maxpts 397 maxstates 1646 traps 0 rounds 1:1688 2:263 3:49
+TRAP seed 9 W 0 0 0 -2 class 13 pts 413 states 4974
+  X 0 -1 -1 -2 e (0;-1,0,2) (0;0,4,0) (0;4,-1,2)
+  X 0 -1 -1 -2 e (0;-1,1,2) (0;4,2,2)
+  X 0 -1 -1 -2 e (0;-1,2,0) (0;0,1,4) (0;4,0,0)
+seed 9 regions 3 skipped 0 maxpts 434 maxstates 43658 traps 2 rounds 9:1 10:2
+seed 1 s 1 regions 100 over 0 states 104601 maxstates 2658 traps 0 rounds 1:100
+seed 2 s 1 regions 100 over 0 states 583 maxstates 11 traps 0 rounds 1:100
+seed 3 s 1 regions 30 over 0 states 212 maxstates 10 traps 0 rounds 1:30
+seed 4 s 2 regions 60 over 0 states 108 maxstates 11 traps 0 rounds 1:60
+seed 5 s 2 regions 60 over 0 states 418 maxstates 11 traps 0 rounds 1:60
+seed 6 s 0 regions 30 over 0 states 22930 maxstates 1870 traps 0 rounds 1:30

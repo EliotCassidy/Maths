@@ -10,7 +10,7 @@ This removes the last restriction from the [previous step](adjacent_REPORT.md), 
 
 **SBO or IDP.** Only IDP and the two matroid rank systems are used. Strong base orderability enters only as a source of IDP.
 
-**OPEN.** Four exceptional elements when all restrictions vanish, five or more exceptional elements, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
+**UPDATE.** The rules and certificates were [audited](#6-audit). The [next report](zerorank_REPORT.md) starts the case where all restrictions vanish. **OPEN.** Four exceptional elements when all restrictions vanish, five or more exceptional elements, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
 
 ## 1. Setup
 
@@ -106,3 +106,11 @@ a contradiction. So $W=2M+(F-\nu)+3z_2$ is a decomposition into partitions and c
 **Controls.** The opposite-pair control on $M(K_4)$ lacks IDP, which every rule uses. C10P has IDP but lacks the [matroid chart](alln_REPORT.md), so its slacks need not have the form $\ell d+ax+by$ with $a,b\in\{0,\pm1\}$.
 
 **Next step.** Four exceptional elements when all low restrictions vanish. Then $K=K_0$ has dimension four, with coordinates $d$ and four counts $u_1,\dots,u_4$ of sum $(r-|H|)d$. The annihilated bases are vertices of a hypersimplex. The same three rules apply once there is a reduction to low counts zero and three. The **first unmet condition** is the analogue of the [outside projection lemma](twobase_REPORT.md) in dimension four. It is stated so far only for $\dim K=3$.
+
+## 6. Audit
+
+This was done by the same author after publication, before building on the result. No error was found.
+
+* **Rules (hand check).** Rules T, B and F, the bounds on $\kappa$ and the list of cases were rederived. In Rule F the base $z_A$ automatically has $c(z_A)=0$, since $c(W-3U)\ge-2$ and $c(W-3U)+3c(z_A)<0$. All multisets of three available bases and all 27 residues are listed, and the four available sets cover all sets of at least two corners up to symmetry.
+* **Certificates (EXACT).** A [second checker](../code/square/audit.py) was written from §2 and shares no code with the first. It treats all large $\ell$ symbolically, so it does not use the estimate in §3. It accepts all 1,026 cases.
+* **Dropped steps (EXACT).** The first test removed 12 random lines, and two of the damaged files were accepted. Both lacked only a redundant application of Rule F. All 4,080 single lines were then removed in turn. The two checkers agree on every damaged case. They accept 689 of them, always after removal of a derived step and never of a split or a closing line. Each accepted file is a complete proof for the second checker too, so the search had recorded more steps than needed.

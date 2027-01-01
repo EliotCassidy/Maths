@@ -3,6 +3,10 @@ cases 1026 failed 0
 damaged certificates, drop step: 10 of 12 rejected
 damaged certificates, blocking claim: 12 of 12 rejected
 damaged certificates, drop case: 12 of 12 rejected
+second checker: 1026 cases proved, 4080 lines, constants at most 24
+one derived step removed: 1568 files, 689 still proofs
+one split or closing line removed: 2512 files, 0 still proofs
+verdicts that differ from check.cpp: 0
 n 9 rank 4 degree 14 common bases 107 restriction u1+u2-d, annihilated bases 23 43
   multisets of three copies that fit: (23, 23, 23) (23, 23, 43) (23, 43, 43) (43, 43, 43)
   nonbases admitted without split 13|24, 14|23: 106 39
