@@ -4,6 +4,10 @@ Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS)
 
 The [main paper audit](subagents/publication_REPORT.md) covers the separate branching construction, its algorithm and the special common-base case in Theorem 7.1. Lemma SS remains open.
 
+## The full question
+
+**EXACT examples and SAMPLING, [all pairs at once](subagents/allpairs_REPORT.md).** Work on the full question, with no counterexample and no proof. A solver tests one point against every matroid pair having given common bases. All 414 points checked with $n=9$, $r=4$ are covered for every SBO pair. Splitting in degree two sufficed in place of SBO at 538 points. Excluding $M(K_4)$ minors does not give IDP, and exchanging at most two vertices need not lower the index of a simplex.
+
 ## Four exceptions and pair sums
 
 **PROVED, computer-assisted, [Theorems 1 and 2](subagents/shapes_REPORT.md).** In the case of zero restriction rank, the possible shapes of three or four groups are classified. There are two families of any degree, a box and a cross, and flat ends of degrees $(1,1,0)$ or $(1,1,0,0)$. Besides these there are 14 exceptions with four groups and 22 with three, all of total degree at most four. It is open whether parity steps end for these shapes, so zero restriction rank stays open. [Exact replay](code/shapes/README.md).

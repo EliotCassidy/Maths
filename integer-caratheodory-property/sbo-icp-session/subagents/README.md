@@ -2,11 +2,13 @@
 
 [Project proof guide](../../README.md) · [Verification](../../VERIFICATION.md) · [Session history](../README.md) · [Handoff](../HANDOFF_PROMPT.md)
 
-Start with [four exceptional elements](fourplane_REPORT.md) for the current problem or the [two preprints](../../README.md) for the manuscripts. Each link below opens the full report. The short names also identify the corresponding folders in the [code archive](../code/) where available.
+Start with [all pairs at once](allpairs_REPORT.md) for the current problem, [four exceptional elements](fourplane_REPORT.md) for the paused special case, or the [two preprints](../../README.md) for the manuscripts. Each link below opens the full report. The short names also identify the corresponding folders in the [code archive](../code/) where available.
 
 **Reading the record.** The reports include hand proofs, computer-assisted arguments, exact examples, searches and refutations of proposed methods. Check the statement and scope at the start of each report. A result labelled proved is an internal research claim. An older open case may be settled in a later report. Theorem numbers are local to the cited text.
 
 ## The current question
+
+[allpairs](allpairs_REPORT.md) works on the full question. It tests a point against all matroid pairs at once and shows why two local mechanisms fail. The four-exception reports below are paused.
 
 [shapes](shapes_REPORT.md) → [zerorank](zerorank_REPORT.md) → [square](square_REPORT.md) → [adjacent](adjacent_REPORT.md) → [twobase](twobase_REPORT.md) → [onebase](onebase_REPORT.md) → [diamond](diamond_REPORT.md) → [fourplane](fourplane_REPORT.md) → [threefree](threefree_REPORT.md) → [uniformtail](uniformtail_REPORT.md) → [reserve](reserve_REPORT.md)
 

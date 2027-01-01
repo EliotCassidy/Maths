@@ -1,0 +1,6 @@
+example 1: bases 50 M(K4) minors 0 SBO False complementary base pairs 18 in the intersection 0; (1,...,1) is half the sum of 4 common bases ['0246', '0347', '1257', '1356']
+example 2: both SBO; common bases 56 index 2 best index after one pivot 2 fewest pivots to a unimodular simplex 2
+example 3: both SBO; common bases 27 index 2 least index after exchanging one vertex 2 two vertices 2 ; fewest exchanges that lower it 3
+checked 42 targets; simplices 5115 split conditions 3
+altered certificates rejected: 2
+matroids with two fixed complementary bases 487 without a strong ordering 18 all M(K4)

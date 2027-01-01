@@ -2,6 +2,13 @@
 
 Search dates 20 and 21 December 2026. I searched for the exact questions and combinations of *arborescence packing*, *branchings*, *Carathéodory rank*, *free Hilbert cover*, *strongly base orderable*, *common bases*, *integer decomposition* and *unimodular triangulation*. I checked arXiv, journal records, full texts where available and subsequent papers citing the relevant results. This is a targeted review. The absence of a particular theorem in these searches cannot establish priority or open status.
 
+## Search on 1 January 2027 on the full question
+
+Two further web searches looked for a resolution of Question 1 or a new method for intersections of SBO base polytopes. None was found. I read search summaries only.
+
+- [Regular dyadic triangulations of delta-matroid polytopes](https://arxiv.org/abs/2609.18331). Candidate lemma: the paired form of the problem is a delta-matroid. First unmet condition: its facet function need not be bisubmodular.
+- [Matroid toric ideals without quadratic Gröbner bases](https://arxiv.org/abs/2606.11014) concerns one matroid. It gives no statement on covers of an intersection.
+
 ## Search on 1 January 2027 before the pair-equation theorem
 
 I searched the web and GitHub for Question 1, strongly base orderable matroids, integer Carathéodory results, lattice-free bodies and parity rounding. I found no resolution and no method that settles the general question. The arXiv listing interface was unavailable, so recent submissions were checked only through web search. The first three items below were read only as abstracts or search summaries.

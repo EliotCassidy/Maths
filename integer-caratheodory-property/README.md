@@ -74,6 +74,7 @@ An element $e$ is **exceptional** if $\min(w_e,k-w_e)>3$. This depends on the de
 
 | Scope | Proof or evidence |
 |---|---|
+| All matroid pairs at a fixed point | [Solver test and two obstructions](sbo-icp-session/subagents/allpairs_REPORT.md), evidence only |
 | Arbitrary SBO pairs | [Strong exchanges at a fixed demand](sbo-icp-session/subagents/defect_REPORT.md) generate each partner’s face-direction lattice separately. The signed directions still have to yield one nonnegative integral decomposition. |
 | Computer-assisted proofs in the archive | [Degree at most 11](higher/README.md), [at most eight elements](matroids/eight_elements.md), [rank or corank at most three](matroids/rank_three.md), [sparse paving pairs](matroids/extension.md) and [WUC through face dimension six](sbo-icp-session/subagents/alln_REPORT.md). Each link states its own hypotheses. |
 | Minimal counterexamples | [Separation and relaxation arguments](sbo-icp-session/subagents/onesided_REPORT.md) restrict the partners. The [nine-element census](sbo-icp-session/subagents/nine_REPORT.md) has explicit base-count limits and includes an obstruction to removing a single base. |

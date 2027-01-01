@@ -2,9 +2,13 @@
 
 **Open for arbitrary SBO pairs.** The [project proof guide](../README.md) explains the current results. For a new investigation, start with the [agent handoff](HANDOFF_PROMPT.md) and [reports by topic](subagents/README.md).
 
-[Four exceptions](#four-exceptions-and-pair-sums) · [Three exceptions](#three-exceptional-elements-without-further-restrictions) · [Fixed-demand exchanges](#exchanges-at-a-fixed-integer-demand) · [Preprints](../README.md) · [Exact checks](code/) · [Notebook](split_saturation.md)
+[Full question](#the-full-question) · [Four exceptions](#four-exceptions-and-pair-sums) · [Three exceptions](#three-exceptional-elements-without-further-restrictions) · [Fixed-demand exchanges](#exchanges-at-a-fixed-integer-demand) · [Preprints](../README.md) · [Exact checks](code/) · [Notebook](split_saturation.md)
 
 The entries below record progress at different stages. Later proofs can supersede earlier open cases. Theorem numbers belong to the linked reports.
+
+## The full question
+
+**EXACT examples and SAMPLING, [all pairs at once](subagents/allpairs_REPORT.md).** Work on the full question, with no counterexample and no proof. A solver tests one point against every matroid pair having given common bases. All 414 points checked with $n=9$, $r=4$ are covered for every SBO pair. Splitting in degree two sufficed in place of SBO at 538 points. Excluding $M(K_4)$ minors does not give IDP, and exchanging at most two vertices need not lower the index of a simplex.
 
 ## Four exceptions and pair sums
 
