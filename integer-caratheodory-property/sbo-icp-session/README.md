@@ -1,6 +1,10 @@
-# Gijswijt–Regts Question 1 (ICP for two SBO base polytopes): session of 22 Dec 2026
+# Gijswijt–Regts Question 1 · Research history
 
-**Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
+**Open for arbitrary SBO pairs.** The [project proof guide](../README.md) explains the current results. For a new investigation, start with the [agent handoff](HANDOFF_PROMPT.md) and [reports by topic](subagents/README.md).
+
+[Four exceptions](#four-exceptions-and-pair-sums) · [Three exceptions](#three-exceptional-elements-without-further-restrictions) · [Fixed-demand exchanges](#exchanges-at-a-fixed-integer-demand) · [Preprints](../README.md) · [Exact checks](code/) · [Notebook](split_saturation.md)
+
+The entries below record progress at different stages. Later proofs can supersede earlier open cases. Theorem numbers belong to the linked reports.
 
 ## Four exceptions and pair sums
 

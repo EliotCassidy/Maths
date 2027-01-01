@@ -1,6 +1,6 @@
 # Verification for the two preprints
 
-[Back to the papers](README.md) · [Research archive](RESEARCH_INDEX.md)
+[Proof guide and papers](README.md) · [Research archive](RESEARCH_INDEX.md) · [Checks for exceptional elements](#checks-for-exceptional-elements)
 
 ## Rebuild both PDFs
 
@@ -77,3 +77,23 @@ Both current papers have proofs independent of computation. Sections 9–11 of t
 | [Earlier controls](sbo-icp-session/code/line/README.md) | The opposite-pair example fails integer decomposition. The ten-vertex lattice example distinguishes it from affine ICP. These serve as controls on the wider research project. |
 
 The historical [four-element report](sbo-icp-session/subagents/shared6_REPORT.md) uses the numbering of [the original draft](https://github.com/EliotCassidy/Maths/blob/6046fc1/integer-caratheodory-property/theory/shared6.tex). The [preceding version](https://github.com/EliotCassidy/Maths/blob/f652a71/integer-caratheodory-property/theory/shared6.tex) and its [audit](sbo-icp-session/subagents/companion_REPORT.md) use Lemma 11.2 for the finite calculation. In the current text Lemma 9.2 is simultaneous removal, Lemma 10.1 is the switch, Lemma 11.1 classifies the tests and Lemma 11.2 treats complementary maxima. Theorem B and Corollary 12.1 keep their numbers.
+
+## Checks for exceptional elements
+
+The [three-exception theorem](sbo-icp-session/subagents/threefree_REPORT.md) and [four-exception criteria](sbo-icp-session/subagents/fourplane_REPORT.md) are separate research notes. Their hand proofs are supplemented by the following replays. Run from the project directory with the tools listed above.
+
+```sh
+set -eu
+cd sbo-icp-session/code
+out=$(timeout 5 mktemp -d)
+timeout 30 c++ -O3 -std=c++17 ngam/sbo.cpp -o "$out/sbo"
+for test in threefree fourplane
+do
+    (cd "$test" && timeout 60 python3 -B replay.py "$out/sbo") > "$out/$test"
+    timeout 5 diff -u "$test/results.txt" "$out/$test"
+done
+```
+
+[Three-exception scope](sbo-icp-session/code/threefree/README.md) · [Four-exception scope](sbo-icp-session/code/fourplane/README.md) · [Earlier reduction](sbo-icp-session/code/uniformtail/README.md) · [Reserved layer](sbo-icp-session/code/reserve/README.md) · [Exchange lattices](sbo-icp-session/code/defect/README.md)
+
+The four-exception replay enumerates bounded families and checks the quotient argument in binary coordinates. Its seven-element split examples have local dimension at most one. The proof of the split criterion in arbitrary dimension is in Theorem 5.

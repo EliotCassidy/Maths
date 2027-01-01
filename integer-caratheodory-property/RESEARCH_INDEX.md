@@ -1,8 +1,10 @@
 # Research archive for integer Carathéodory
 
-[Current preprints](README.md) · [Verification](VERIFICATION.md)
+[Proof guide and preprints](README.md) · [Reports by topic](sbo-icp-session/subagents/README.md) · [Verification](VERIFICATION.md) · [Agent handoff](sbo-icp-session/HANDOFF_PROMPT.md)
 
-This is the historical project index. Section and theorem numbers below refer to the earlier drafts. The four-element argument is now part of the common-bases companion.
+This index preserves earlier drafts and their original numbering. **Four exceptional elements** concern the counts at a demand. **Four shared elements** concern the overlap of the two independence tests in the companion. The latter theorem is now part of the paper. The former problem remains open in general.
+
+## Current research notes
 
 **PROVED, [Theorem 1](sbo-icp-session/subagents/fourplane_REPORT.md).** Allow four exceptional elements with minority counts above three. Restrict the rank slacks of value at most three to the homogeneous kernel of the chosen low bits and base size. Affine ICP holds in every degree if these restrictions have rank at least two, fix degree to zero or determine a single exceptional coordinate from degree. The proof handles all pair-sum bounds when degree is fixed. The remaining possibilities are zero restriction rank and a single independent pair equation. Corollary 3 covers some of the latter.
 

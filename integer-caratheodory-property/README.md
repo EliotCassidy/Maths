@@ -1,49 +1,86 @@
-# Integer Carathéodory for branchings and common bases
+# Integer Carathéodory property
 
 Eliot Cassidy · Université Paris Dauphine–PSL
 
-**[Corollary 1.1](papers/branchings.pdf#page=2) answers [Gijswijt–Regts Question 2 (2012)](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=9) affirmatively.** The rooted arborescence polytope $P_r$ has the integer Carathéodory property. For every integer $k\ge 1$, each lattice point in $kP_r$ is a sum of $k$ incidence vectors of spanning arborescences rooted at $r$. Repetitions are allowed, and the distinct vectors can be chosen affinely independent.
+**[Question 2 of Gijswijt and Regts](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=9) has an affirmative answer in [Corollary 1.1](papers/branchings.pdf#page=2).** The rooted arborescence polytope has the integer Carathéodory property in every degree.
 
-**Question 1 remains open** for general pairs of strongly base orderable matroids. The [companion](papers/common-bases.pdf) develops tools for that question. Both preprints await independent review.
+**Question 1 remains open.** Does the same property hold for the common bases of any two strongly base orderable (SBO) matroids? The companion gives structural results. Separate research notes prove the [three-exception theorem](sbo-icp-session/subagents/threefree_REPORT.md) and give [partial results for four exceptions](sbo-icp-session/subagents/fourplane_REPORT.md).
 
-| Preprint | Read | Source | arXiv files |
+| Preprint | Read | Source | Submission files |
 |---|---|---|---|
 | Regular unimodular triangulations of matroid-restricted $b$-branching polytopes | [PDF · 13 pages](papers/branchings.pdf) | [LaTeX](theory/completion.tex) | [ZIP](papers/branchings-arxiv.zip) |
 | Prescribed sets and weak unimodular covers for common matroid bases | [PDF · 21 pages](papers/common-bases.pdf) | [LaTeX](theory/overlap.tex) | [ZIP](papers/common-bases-arxiv.zip) |
 
-## What the main paper adds
+Both preprints contain hand proofs and await independent review. The later results on exceptional elements are research drafts outside the papers.
 
-A planner needs several directed networks. Each has to reach every vertex from its roots. Incoming arcs at a vertex may be incompatible, and a shared arc has a capacity across all networks. **Theorem 5.1** tests feasibility by local matroid ranks and directed cuts. For integral capacities and profile multiplicities, a minimum-cost aggregate has an integral optimal realization for any linear costs on total arc use. **Theorem B** treats a specified aggregate instead.
+[Main proof](#rooted-arborescences-and-branchings) · [Companion proof](#common-bases-and-shared-elements) · [SBO research](#exceptional-elements-in-a-demand) · [All reports by topic](sbo-icp-session/subagents/README.md) · [Verification](VERIFICATION.md) · [Agent handoff](sbo-icp-session/HANDOFF_PROMPT.md)
 
-**Theorem A** provides the geometric structure behind these packings. A single choice of heights works for every feasible aggregate. Within each simplex the multiplicities are linear in the homogenized demand and integral on lattice points. This holds both for unrestricted indegrees and for a list of complete indegree profiles with labels. Corollary 1.1 follows by taking unit bounds and a single profile with indegree zero at the root and one elsewhere.
+## What the proofs have to show
 
-**Proposition 6.1** computes the selected packing for a given aggregate in strongly polynomial time with rank oracles, even when multiplicities are written in binary. Under capacities the minimum-cost version takes polynomial time. Neither algorithm needs to list the triangulation.
+For a polytope $P$ with incidence vectors as vertices, fix a positive integer $k$ and an integral demand $w\in kP$. The **integer Carathéodory property (ICP)** asks for distinct vertices $v_1,\ldots,v_s$ and positive integers $m_1,\ldots,m_s$ satisfying
 
-Earlier [packing bounds](https://doi.org/10.1007/s10107-015-0948-4) already give a route to the rooted affine-independence conclusion, explained in §1.2. The main advance claimed here is the **regular unimodular triangulation** and its scope. [Kakimura, Kamiyama and Takazawa](https://arxiv.org/abs/1802.02381) prove packing and integer decomposition for ordinary $b$-branchings and study optimization with local matroids. The paper imposes local independence separately in each member of a packing. [Backman and Liu](https://arxiv.org/abs/2309.10229) prove regular unimodular triangulability for a single matroid base polytope. The additional step here is to choose a reachable forest before completing the incoming sets to bases.
+$$
+\sum_i m_i=k,\qquad \sum_i m_i v_i=w,\qquad
+\operatorname{rank}_{\mathbb Q}\big[(1,v_i)\big]_{i=1}^s=s.
+$$
 
-## How the companion advances Question 1
+The rank condition says the support is affinely independent. The integer decomposition property (IDP) asks only for the two equalities. IDP is known for SBO pairs. The difficulty is to achieve independence while keeping the multiplicities integral and nonnegative.
 
-Can an integral demand for common bases of two strongly base orderable matroids always be realized using affinely independent common bases? **The general case remains open.** The main paper’s Theorem 7.1 gives a triangulation when one partner is a direct sum and the other requires spanning a matroid of rank at most one on each block. The companion asks what happens when several elements must be chosen together.
+A **weak unimodular cover** (WUC) puts each point in a simplex whose homogenised vertices recover integral coefficients from every integral vector in their span. Apply this to $w/k$ and scale by $k$ to get ICP. A **regular unimodular triangulation** gives such simplices from one lifting, with compatible choices across their common faces.
 
-- **Theorem 3.1** characterises exactly when every prescribed distribution can be completed. Any failure already occurs with two unit masses.
-- **Theorems A and 6.1** give regular unimodular triangulations when the selected and omitted independence tests cover the ground set and share at most three elements, or two per block with a single global size constraint. The examples include two highly connected non-gammoid partners.
-- **Theorem 8.2** repairs two disjoint odd cycles for two-element states on arbitrarily many symbols, assuming strongly base orderable inputs and individual edge bounds on both sides.
-- **Theorem B** gives a weak unimodular cover through four shared elements when both inputs exclude the cycle matroid of $K_4$ as a minor or both final partners are strongly base orderable. **Corollary 12.1** allows arbitrary local tests sharing up to three elements per block. Both now have proofs independent of computation.
+## Rooted arborescences and branchings
 
-**How the proof handles division by two.** [Lemma 9.2](papers/common-bases.pdf#page=13) tests simultaneous removal of states at arbitrary overlap. For three-element states on six symbols, [Lemma 11.2](papers/common-bases.pdf#page=16) shows that one kind of doubled coefficient forces two complementary maxima in the same distribution. A two-column exchange handles the other kind. The [proof report](sbo-icp-session/subagents/joint_REPORT.md) gives the full argument and its limits. The [earlier removal theorem](sbo-icp-session/subagents/whole_REPORT.md) also handles two-element states under a condition on parallel classes with no bound on overlap.
+The [main paper](papers/branchings.pdf) allows a different matroid on the arcs entering each vertex. It also lets a packing specify how many members have each indegree profile. The proof separates reachability from the remaining local choices.
 
-**Four exceptional elements.** The [new proof](sbo-icp-session/subagents/fourplane_REPORT.md) handles all pair-sum bounds when the low counts and rank slacks of value at most three determine the degree. It also covers the case where they determine one exceptional coordinate from degree. A separate [split criterion](sbo-icp-session/subagents/fourplane_REPORT.md#6-a-second-approach-via-coordinate-splits) works in every dimension. In particular a unique integral split on an exceptional element suffices even if the split polytope has no integral vertex. [Exact checks](sbo-icp-session/code/fourplane/README.md). A single pair equation or no extra equation can still leave the problem open.
+1. **Choose a reachable forest (§4).** Grow each forest from its roots. When an arc reaches a new vertex, the amount that can use it is limited by the mass still available, the arc capacity and the entering cuts that would lose slack. The growth lemma shows that the cut conditions suffice and that a fixed order of choices works for every demand.
+2. **Complete the local bases (§§2–3).** The forest prescribes at most one incoming arc at each vertex. The completion lemma shows how to fill the remaining places without changing the prescribed forest weights. The transfer theorem combines the two selections into a single list of linear objectives. A unique choice that is integral on integral data yields the regular unimodular triangulation.
+3. **Recover the packing (Theorems A and B, §§5–6).** For fixed total use, check indegree totals, local ranks and entering cuts. For variable indegrees, dummy arcs from a new root fill deficits. Under capacities, Theorem 5.1 gives an integral feasible aggregate polytope for integral data, so linear costs on total use admit integral optima. Proposition 6.1 computes the packing for a given aggregate in strongly polynomial time with rank oracles.
+4. **Specialise to a single root (Corollary 1.1).** Set the root indegree to zero and every other indegree to one. The cuts force reachability. In a unimodular simplex containing $w/k$, the barycentric weights multiplied by $k$ are integers. Keeping the positive weights proves the claim.
+5. **Transfer to common bases (§7).** One partner is a direct sum over blocks. The other requires a set of the same size to span a matroid of rank at most one on each block. A basis of that matroid plays the role of the forest, so the same completion argument works.
 
-**Three exceptional elements in every degree.** A new [hand proof](sbo-icp-session/subagents/threefree_REPORT.md) gives affine ICP for every SBO pair at every integral demand $w$ in degree $k$ for which at most three elements satisfy $\min(w_e,k-w_e)>3$. There is no condition on how many bases avoid the chosen bits. The proof closes all three patterns in the [earlier reduction](sbo-icp-session/subagents/uniformtail_REPORT.md) and uses a redistribution between two groups of bases in the two hardest cases. [Exact checks](sbo-icp-session/code/threefree/README.md) include explicit examples of all three patterns.
+**Other routes to Question 2.** The [direct construction](theory/branchings.md) recovers the weights by an integer left inverse. The [fixed-order refinement](theory/triangulation.md) gives a triangulation. The [short proof](theory/short_proof.md) combines an earlier packing bound with a rank argument. The main paper goes further by treating local matroid restrictions and labelled profiles. See [literature and scope](LITERATURE.md) and the [main proof audit](sbo-icp-session/subagents/publication_REPORT.md).
 
-**Further research on Question 1.** A [separate hand proof](sbo-icp-session/subagents/defect_REPORT.md) recovers each partner’s full lattice of face directions from strong exchanges between common bases occurring together at a fixed integral demand, for all SBO pairs. In a least-degree failure of ICP, even removing a maximum number of copies of one base must preserve both exchange component partitions. [Exact checks](sbo-icp-session/code/defect/README.md) include six-element examples showing why the separate exchange lattices do not directly give a single independent support.
+## Common bases and shared elements
 
-## Open questions
+In the [companion](papers/common-bases.pdf), partition the ground set into $A,B,C$. A fixed-size set must pass an independence test on the elements selected from $B\cup C$ and another on those omitted from $A\cup C$. The **shared elements** are the elements of $C$. They depend on the presentation of the matroids. Taking $C=E$ can encode the unrestricted common-base problem.
 
-Can the main triangulation be extended to prescribed cardinalities with unspecified indegrees? Can the removal argument handle connected graphs of competing parallel pairs on five or more labels? Can complementary maxima be used to recover weights on larger sets of symbols? See §8 of the main paper and §13 of the companion.
+| Result | Why the argument works |
+|---|---|
+| **Theorem 3.1** · Prescribed sets | A hyperplane test on ordered pairs of layers determines whether every feasible aggregate respecting the prescriptions can be completed. Any failure already occurs with two unit masses. |
+| **Theorem A** · At most three shared elements | Round each private count to one of two adjacent integers. Two extra symbols record the rounding choices. With at most five symbols the remaining nontrivial states can be treated as edges or their complements. The rank bounds reduce to individual edge bounds, and the integral selection gives a regular unimodular triangulation. |
+| **Theorem 8.2** · Arbitrary overlap under extra hypotheses | For two-element states or complements, SBO inputs and individual edge bounds on both sides allow exchanges that repair disjoint odd cycles. The [proof](theory/oddcycles.tex) gives a saturated simplex at the target. Coupled bounds remain a separate difficulty. |
+| **Theorem B** · At most four shared elements | If neither input has an $M(K_4)$ minor, or both final partners are SBO, the polytope has a WUC. [Sections 9–11](theory/shared6.tex) remove several states together. Lemma 9.2 tests feasibility at any overlap. With six symbols, a switch and two complementary maxima recover weights that would otherwise require division by two. |
+| **Theorem 6.1 and Corollary 12.1** · Many blocks | With both tests split across the same blocks and a single global size, round the block sizes together. Two shared elements per block give a regular unimodular triangulation. Three per block give a WUC. |
 
-## Verification and sources
+The [six-symbol hand proof](sbo-icp-session/subagents/joint_REPORT.md) supersedes an [earlier finite calculation](sbo-icp-session/subagents/shared6_REPORT.md). The [companion audit](sbo-icp-session/subagents/companion_REPORT.md) records that earlier version. [Verification notes](VERIFICATION.md) identify the changes in numbering and proof dependencies.
 
-[Main proof audit](sbo-icp-session/subagents/publication_REPORT.md) · [Companion proof audit](sbo-icp-session/subagents/companion_REPORT.md) · [Exact replays and build instructions](VERIFICATION.md) · [Literature and scope](LITERATURE.md) · [Research archive](RESEARCH_INDEX.md)
+## Exceptional elements in a demand
 
-Neither paper now depends on computation. The [new exact checks](sbo-icp-session/code/joint/README.md) test the rank inequalities and projected matroids. The [previous finite argument](https://github.com/EliotCassidy/Maths/blob/f652a71/integer-caratheodory-property/theory/shared6.tex) checked 171,983 starting bases of equations. A [standalone Python calculation](sbo-icp-session/code/companion/README.md) independently reproduces all four cases, including 29 assignments requiring two moves under the stated test. Both papers describe the use of AI assistance. The source archives each contain a standalone build with `main.tex`.
+An element $e$ is **exceptional** if $\min(w_e,k-w_e)>3$. This depends on the demand and can change even for a fixed pair. A bound on exceptions and a bound on shared elements answer different questions.
+
+**At most three exceptions.** The [all-degree theorem](sbo-icp-session/subagents/threefree_REPORT.md) applies to any intersection of two matroid base polytopes with IDP. The proof has three steps.
+
+1. Record the less frequent bit at every other element. Its total is at most three. When a selection of distinct columns sums to an even vector, decompose its half by IDP and use the new columns twice. [Small slacks](sbo-icp-session/subagents/seven_REPORT.md), [descent](sbo-icp-session/subagents/descent_REPORT.md) and the [midpoint argument](sbo-icp-session/subagents/line_REPORT.md) control which groups of columns can change.
+2. [Reserve one layer](sbo-icp-session/subagents/reserve_REPORT.md) before doubling the remainder. With three free elements, the rank inequalities at fixed degree become individual intervals cut by one sum. The [reduction](sbo-icp-session/subagents/uniformtail_REPORT.md) removes the outside columns and leaves three residue patterns when several bases avoid all chosen bits.
+3. In the [final cases](sbo-icp-session/subagents/threefree_REPORT.md), failed exchanges force tight inequalities. Redistributing the exceptional counts between two groups allows a replacement that contradicts the assumed failure. [Exact examples](sbo-icp-session/code/threefree/README.md) cover all three patterns.
+
+**Four exceptions.** The new issue is that rank inequalities can constrain pair sums. On homogeneous changes $(d,u)$, set the chosen bit forms to zero and impose base size. Restrict to that space every rank slack $d\,r(S)-u(S)$ of value at most three at $(k,w)$, from either partner.
+
+- [Theorem 1](sbo-icp-session/subagents/fourplane_REPORT.md) proves ICP at the demand if the restrictions have rank at least two, force $d=0$, or determine one exceptional coordinate from $d$. For fixed degree, a rounding lemma handles all three complementary pair splits. An integral centre permits simultaneous replacement.
+- [Theorem 5](sbo-icp-session/subagents/fourplane_REPORT.md#6-a-second-approach-via-coordinate-splits) splits on an exception according to whether each base contains it. A parity test allows the two child supports to be chosen jointly in any local dimension. A unique integral split suffices, even if neither endpoint of a segment is integral.
+- **Two cases remain in general.** Either the restrictions all vanish or their span gives just one pair equation $u_i+u_j=a d$. These equations concern changes, so the demand itself need not satisfy them. [Corollary 3](sbo-icp-session/subagents/fourplane_REPORT.md#5-a-pair-equation-with-only-one-further-pair-split) handles part of the pair case. [Exact checks](sbo-icp-session/code/fourplane/README.md) document the tested ranges.
+
+## Other approaches and limits
+
+| Scope | Proof or evidence |
+|---|---|
+| Arbitrary SBO pairs | [Strong exchanges at a fixed demand](sbo-icp-session/subagents/defect_REPORT.md) generate each partner’s face-direction lattice separately. The signed directions still have to yield one nonnegative integral decomposition. |
+| Computer-assisted proofs in the archive | [Degree at most 11](higher/README.md), [at most eight elements](matroids/eight_elements.md), [rank or corank at most three](matroids/rank_three.md), [sparse paving pairs](matroids/extension.md) and [WUC through face dimension six](sbo-icp-session/subagents/alln_REPORT.md). Each link states its own hypotheses. |
+| Minimal counterexamples | [Separation and relaxation arguments](sbo-icp-session/subagents/onesided_REPORT.md) restrict the partners. The [nine-element census](sbo-icp-session/subagents/nine_REPORT.md) has explicit base-count limits and includes an obstruction to removing a single base. |
+| Unresolved methods | [Split saturation](sbo-icp-session/split_saturation.md), [coordinate splits](splitting_search/README.md) and [unimodular-cover searches](cover/README.md). A failed removal or a failed cover does not establish failure of ICP. |
+
+## Verification and further reading
+
+[Build the papers and replay the checks](VERIFICATION.md) · [Literature](LITERATURE.md) · [Research archive](RESEARCH_INDEX.md) · [Reports by topic](sbo-icp-session/subagents/README.md) · [Session history](sbo-icp-session/README.md) · [Next-agent handoff](sbo-icp-session/HANDOFF_PROMPT.md)
+
+The [main paper](theory/completion.tex) and [companion](theory/overlap.tex) describe the use of AI assistance. The reports have local theorem numbers. Older entries preserve the status at the time of writing.

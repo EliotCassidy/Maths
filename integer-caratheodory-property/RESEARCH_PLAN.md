@@ -1,5 +1,7 @@
 # Integer Carathéodory research plan
 
+This is the original investigation log. The list below follows the order of investigation. For the published question numbering and current proof status, see the [project guide](README.md). For new work, use the [agent handoff](sbo-icp-session/HANDOFF_PROMPT.md).
+
 ## Questions and conventions
 
 1. For a finite digraph with distinguished root r, let P be the convex hull of incidence vectors of spanning out-arborescences rooted at r. Does P have ICP?
