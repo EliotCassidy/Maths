@@ -4,6 +4,8 @@
 
 **Question 1 and the splitting conjecture remain open.** This report proves the step that was missing when the weight is concentrated on four vertices. It also gives a bound that holds at every point.
 
+**UPDATE.** The [next report](local_REPORT.md) covers points near a common base with at most three exchanges.
+
 ## Results
 
 * **PROVED, Lemma 1.** Let a simplex of index two contain $x$, and let $\tfrac12(v_1+\dots+v_4)=a+b$. If the total weight is less than six times the least weight on $v_1,\dots,v_4$, then inserting $a$ and $b$ strictly lowers the **bad level** defined below. Any split works. At most two vertices change. The index need not drop.

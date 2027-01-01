@@ -1,0 +1,8 @@
+{'covered by common bases': 299, 'points': 300, 'sets that are not common bases, 4 exchanges': 1} exchanges used {1: 1056, 2: 312, 3: 25, 4: 2}
+{'covered by common bases': 299, 'points': 300, 'sets that are not common bases, 4 exchanges': 1} exchanges used {1: 1138, 2: 299, 3: 24, 4: 2}
+{'covered by common bases': 299, 'points': 300, 'sets that are not common bases, 4 exchanges': 1} exchanges used {1: 1083, 2: 276, 3: 24, 4: 2}
+{'covered by common bases': 300, 'points': 300} exchanges used {1: 1063, 2: 283, 3: 35}
+no unit set: nodes 10 no two-cycle, irreducible sets 39 all at distance two or more from a facet
+no flow: digraph on 5 nodes, the point lies in 23 unimodular cones of irreducible sets, each with a reducible cycle in every union of cycles
+M(K4) with opposite pairs: reported as not covered, one set of three exchanges that does not split
+altered certificates rejected: 20 of 20

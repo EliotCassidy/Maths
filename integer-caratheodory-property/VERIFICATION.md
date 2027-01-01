@@ -126,8 +126,11 @@ timeout 5 diff -u results.txt "$out/allpairs"
 cd ../level
 timeout 600 sh run.sh > "$out/level"
 timeout 5 diff -u results.txt "$out/level"
+cd ../local
+timeout 120 sh run.sh > "$out/local"
+timeout 5 diff -u results.txt "$out/local"
 ```
 
-[Pair-equation scope](sbo-icp-session/code/diamond/README.md) · [One annihilated base](sbo-icp-session/code/onebase/README.md) · [Two annihilated bases](sbo-icp-session/code/twobase/README.md) · [Adjacent bases](sbo-icp-session/code/adjacent/README.md) · [Whole pair case](sbo-icp-session/code/square/README.md) · [Zero restriction rank](sbo-icp-session/code/zerorank/README.md) · [Shapes](sbo-icp-session/code/shapes/README.md) · [All pairs at a point](sbo-icp-session/code/allpairs/README.md) and [Bad level](sbo-icp-session/code/level/README.md), which need `python-sat` · [Three-exception scope](sbo-icp-session/code/threefree/README.md) · [Four-exception scope](sbo-icp-session/code/fourplane/README.md) · [Earlier reduction](sbo-icp-session/code/uniformtail/README.md) · [Reserved layer](sbo-icp-session/code/reserve/README.md) · [Exchange lattices](sbo-icp-session/code/defect/README.md)
+[Pair-equation scope](sbo-icp-session/code/diamond/README.md) · [One annihilated base](sbo-icp-session/code/onebase/README.md) · [Two annihilated bases](sbo-icp-session/code/twobase/README.md) · [Adjacent bases](sbo-icp-session/code/adjacent/README.md) · [Whole pair case](sbo-icp-session/code/square/README.md) · [Zero restriction rank](sbo-icp-session/code/zerorank/README.md) · [Shapes](sbo-icp-session/code/shapes/README.md) · [All pairs at a point](sbo-icp-session/code/allpairs/README.md) and [Bad level](sbo-icp-session/code/level/README.md), which need `python-sat` · [Near a common base](sbo-icp-session/code/local/README.md) · [Three-exception scope](sbo-icp-session/code/threefree/README.md) · [Four-exception scope](sbo-icp-session/code/fourplane/README.md) · [Earlier reduction](sbo-icp-session/code/uniformtail/README.md) · [Reserved layer](sbo-icp-session/code/reserve/README.md) · [Exchange lattices](sbo-icp-session/code/defect/README.md)
 
 The four-exception replay enumerates bounded families and checks the quotient argument in binary coordinates. Its seven-element split examples have local dimension at most one. The proof of the split criterion in arbitrary dimension is in Theorem 5.
