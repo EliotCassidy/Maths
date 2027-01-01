@@ -94,7 +94,7 @@ do
 done
 ```
 
-The [pair-equation theorem](sbo-icp-session/subagents/diamond_REPORT.md) uses a finite enumeration as **part of its proof**. The [theorem for one annihilated base](sbo-icp-session/subagents/onebase_REPORT.md) relies on it, and its replay repeats the enumeration with separate code. Run from the project directory.
+The [pair-equation theorem](sbo-icp-session/subagents/diamond_REPORT.md) uses a finite enumeration as **part of its proof**. The [theorem for one annihilated base](sbo-icp-session/subagents/onebase_REPORT.md) relies on it, and its replay repeats the enumeration with separate code. The [reduction for two such bases](sbo-icp-session/subagents/twobase_REPORT.md) adds a second, smaller enumeration. Run from the project directory.
 
 ```sh
 set -eu
@@ -105,8 +105,11 @@ timeout 5 diff -u results.txt "$out/diamond"
 cd ../onebase
 timeout 400 sh run.sh > "$out/onebase"
 timeout 5 diff -u results.txt "$out/onebase"
+cd ../twobase
+timeout 600 sh run.sh > "$out/twobase"
+timeout 5 diff -u results.txt "$out/twobase"
 ```
 
-[Pair-equation scope](sbo-icp-session/code/diamond/README.md) · [One annihilated base](sbo-icp-session/code/onebase/README.md) · [Three-exception scope](sbo-icp-session/code/threefree/README.md) · [Four-exception scope](sbo-icp-session/code/fourplane/README.md) · [Earlier reduction](sbo-icp-session/code/uniformtail/README.md) · [Reserved layer](sbo-icp-session/code/reserve/README.md) · [Exchange lattices](sbo-icp-session/code/defect/README.md)
+[Pair-equation scope](sbo-icp-session/code/diamond/README.md) · [One annihilated base](sbo-icp-session/code/onebase/README.md) · [Two annihilated bases](sbo-icp-session/code/twobase/README.md) · [Three-exception scope](sbo-icp-session/code/threefree/README.md) · [Four-exception scope](sbo-icp-session/code/fourplane/README.md) · [Earlier reduction](sbo-icp-session/code/uniformtail/README.md) · [Reserved layer](sbo-icp-session/code/reserve/README.md) · [Exchange lattices](sbo-icp-session/code/defect/README.md)
 
 The four-exception replay enumerates bounded families and checks the quotient argument in binary coordinates. Its seven-element split examples have local dimension at most one. The proof of the split criterion in arbitrary dimension is in Theorem 5.

@@ -1,0 +1,19 @@
+rigid candidates 288904 missing 24 largest entry 3
+two groups, two bases: tested 1226534 missing 4, all equal to the cone on a diamond
+one point off the plane: 617400 tests, missing 640 (adjacent, u=1) and 3368 (degree zero), others 0
+two copies of a third base: 440 tests, none missing
+states 9720
+from n=1 types=2  to n=1 two types FULL: 8
+   e:(0;-2,2) r=1,0,0,1 z3sp=(1,1) J1 E0 v=(0;-1,1) q=1,0,0,1 e'=(0;1,-1)
+   e:(0;2,-2) r=1,0,0,1 z3sp=(1,1) J1 E0 v=(0;1,-1) q=1,0,0,1 e'=(0;-1,1)
+   e:(0;-2,-2) r=1,0,0,1 z3sp=(1,-1) J1 E0 v=(0;-1,-1) q=1,0,0,1 e'=(0;1,1)
+   e:(0;2,2) r=1,0,0,1 z3sp=(1,-1) J1 E0 v=(0;1,1) q=1,0,0,1 e'=(0;-1,-1)
+from n=2 types=1  to n=1 two types PLANE: 8
+   e:(0;-1,-1)(0;-1,1) r=1,0,0,0 z3sp=(1,1) J3 E0 v=(0;-1,0) q=1,2,0,0 e'=(1;2,0)
+   e:(0;-1,-1)(0;1,-1) r=1,0,0,0 z3sp=(1,1) J3 E0 v=(0;0,-1) q=1,0,2,0 e'=(1;0,2)
+   e:(0;-1,-1)(0;-1,1) r=1,0,0,0 z3sp=(1,-1) J3 E0 v=(0;-1,0) q=1,2,0,0 e'=(1;2,0)
+   e:(0;-1,1)(0;1,1) r=1,0,0,0 z3sp=(1,-1) J3 E0 v=(0;0,1) q=1,0,2,0 e'=(1;0,-2)
+n 11 rank 6 degree 10 common bases 286 restriction u1+u2, annihilated bases 159 287
+  both occur in one decomposition, no three copies fit; nonbases admitted without split 13|24, 14|23: 846 1223
+  independent support 10
+second enumeration: tested 1226534 missing 4 same shapes

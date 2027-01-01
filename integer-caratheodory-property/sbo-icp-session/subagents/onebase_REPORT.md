@@ -12,7 +12,7 @@ Optimal means that the number of rows of $G$ covered by a triple, and then the n
 
 **SBO or IDP.** The proof uses IDP and the two matroid rank systems only. Strong base orderability enters just as a [known source of IDP](defect_REPORT.md#balancing-while-retaining-a-witness). See [§5](#5-where-each-hypothesis-is-used).
 
-**OPEN.** The pair case with two distinct annihilated bases in one optimal decomposition, the case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
+**UPDATE.** The [next step](twobase_REPORT.md) settles the pair case with two such bases unless three copies fit in one decomposition. **OPEN.** The rest of the pair case with two distinct annihilated bases in one optimal decomposition, the case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
 
 ## 1. Setup
 

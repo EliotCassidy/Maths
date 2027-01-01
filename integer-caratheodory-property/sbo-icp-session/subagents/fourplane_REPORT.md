@@ -31,7 +31,7 @@ This classification is on the kernel of the chosen bits. The equations need not 
 
 **PROVED, [Lemma 4 and Theorem 5](#6-a-second-approach-via-coordinate-splits).** A relative form of the three-exception proof gives a parity criterion for coordinate splits, including splits without integral vertices. In particular a unique integral split on an exceptional element suffices in every dimension. The proof combines two relative independence tests by reducing the directions shared by the children to a quotient of dimension at most two.
 
-**UPDATE.** The [pair-equation theorem](diamond_REPORT.md) settles the pair case when no common base in the minimal face annihilates the low rows, with any number of further splits. The [next step](onebase_REPORT.md) allows one such base at a time. **OPEN.** The two remaining cases without additional hypotheses, hence the unrestricted four-exception problem and general Gijswijt–Regts Question 1.
+**UPDATE.** The [pair-equation theorem](diamond_REPORT.md) settles the pair case when no common base in the minimal face annihilates the low rows, with any number of further splits. The [next step](onebase_REPORT.md) allows one such base at a time, and a [further step](twobase_REPORT.md) allows two unless three copies fit in one decomposition. **OPEN.** The two remaining cases without additional hypotheses, hence the unrestricted four-exception problem and general Gijswijt–Regts Question 1.
 
 ## 1. Low slacks and the dimension test
 
