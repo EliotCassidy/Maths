@@ -1,0 +1,22 @@
+shard 0 points 124 pairs 114 strongly base orderable matroids 201 points without a unit exit 14 largest number of joint roundings 37
+shard 1 points 124 pairs 115 strongly base orderable matroids 200 points without a unit exit 14 largest number of joint roundings 25
+shard 2 points 124 pairs 116 strongly base orderable matroids 194 points without a unit exit 14 largest number of joint roundings 37
+shard 3 points 124 pairs 115 strongly base orderable matroids 199 points without a unit exit 14 largest number of joint roundings 37
+M(K4) with opposite pairs | strongly base orderable [False, True] | unit exits 0 of 4 | jointly roundable False | trees 105
+seven-point pair | strongly base orderable [False, False] | unit exits 11 of 21 | jointly roundable False | trees 945
+   all 190 lattice points of 2Q are sums of two common bases
+seven-point pair | strongly base orderable [False, False] | unit exits 14 of 21 | jointly roundable False | trees 945
+   all 190 lattice points of 2Q are sums of two common bases
+seven-point pair | strongly base orderable [False, False] | unit exits 8 of 22 | jointly roundable False | trees 945
+   all 206 lattice points of 2Q are sums of two common bases
+seven-point pair | strongly base orderable [False, False] | unit exits 21 of 21 | jointly roundable False | trees 945
+   all 190 lattice points of 2Q are sums of two common bases
+seven-point pair | strongly base orderable [False, False] | unit exits 17 of 21 | jointly roundable False | trees 945
+   all 190 lattice points of 2Q are sums of two common bases
+seven-point pair | strongly base orderable [False, False] | unit exits 19 of 21 | jointly roundable False | trees 945
+   all 190 lattice points of 2Q are sums of two common bases
+seven-point pair | strongly base orderable [False, False] | unit exits 14 of 21 | jointly roundable False | trees 945
+   all 190 lattice points of 2Q are sums of two common bases
+seven-point pair | strongly base orderable [False, False] | unit exits 17 of 21 | jointly roundable False | trees 945
+   all 190 lattice points of 2Q are sums of two common bases
+shortened certificates rejected 20 of 20

@@ -8,6 +8,8 @@ The entries below record progress at different stages. Later proofs can supersed
 
 ## The full question
 
+**PROVED reduction, [Theorem 1](subagents/rounding_REPORT.md).** Suppose that for every point $x$ of $Q$ there are two laminar families such that every joint rounding of $x$ is a common base. Then $Q$ has a WUC, hence ICP in every degree. **CONJECTURE.** This holds for all SBO pairs, which would answer Question 1. No failure was found in adversarial searches. It fails for some pairs that are not SBO, even when degree two splits. Question 1 remains open.
+
 **PROVED, [Theorem 1](subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.
 
 **PROVED, [Lemma 1 and Theorem 2](subagents/level_REPORT.md).** If lattice points of degree two split, inserting a split strictly lowers a potential when the weight of a point is concentrated on four vertices of a simplex of index two. So every generic point lies in a simplex whose vertices of weight above $1/5$ span a saturated lattice. With splitting in degree three the constant is $2/11$. Two exchanges are not enough in general, by an exact example. Question 1 remains open.

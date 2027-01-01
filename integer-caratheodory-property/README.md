@@ -74,6 +74,7 @@ An element $e$ is **exceptional** if $\min(w_e,k-w_e)>3$. This depends on the de
 
 | Scope | Proof or evidence |
 |---|---|
+| All SBO pairs | [Reduced](sbo-icp-session/subagents/rounding_REPORT.md) to a conjecture on rounding each point along two laminar families |
 | Two matroids with IDP, near a common base | [Covered](sbo-icp-session/subagents/local_REPORT.md) when at most three elements of the base are exchanged |
 | Any 0/1 polytope with splitting in degree two | [Vertices of weight above 1/5](sbo-icp-session/subagents/level_REPORT.md) can be made to span a saturated lattice |
 | All matroid pairs at a fixed point | [Solver test and two obstructions](sbo-icp-session/subagents/allpairs_REPORT.md), evidence only |

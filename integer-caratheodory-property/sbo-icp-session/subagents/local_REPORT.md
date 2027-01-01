@@ -1,5 +1,7 @@
 # Points near a common base
 
+**UPDATE.** The [next report](rounding_REPORT.md) treats points with no heavy base.
+
 This treats light vertices when one common base $v$ carries most of the point. The [previous report](level_REPORT.md) left light vertices open, and C10P showed that matroid axioms are needed there.
 
 **Status.** Theorem 1 is PROVED by hand and has been checked internally only. It does not use strong base orderability (SBO). The splitting conjecture and Question 1 remain open.
