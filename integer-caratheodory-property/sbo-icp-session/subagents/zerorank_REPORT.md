@@ -19,7 +19,7 @@ So the outside columns can be removed in case (a) as in dimension three. Case (b
 
 **EXACT.** [Replay](../code/zerorank/README.md) · [Output](../code/zerorank/results.txt). The hand proofs are checked by their author only.
 
-**OPEN.** Cases (a) and (b), hence the case of zero restriction rank. Also five or more exceptional elements, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552).
+**UPDATE.** The [next report](shapes_REPORT.md) supplies the list of shapes with three or four generators. **OPEN.** Cases (a) and (b), hence the case of zero restriction rank. Also five or more exceptional elements, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552).
 
 ## 1. Setup
 

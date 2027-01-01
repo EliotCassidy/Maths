@@ -42,4 +42,6 @@ int main(int ac,char**av){const int L=atoi(av[1]);
  // maximal regions up to permutations of the four coordinates, sign and translation by even vectors
  set<vector<R>> orb;map<string,int> types;for(auto&r:maxi){if(prism(r)&&width(r)>=L-1)continue;vector<R> o;array<int,4> p{0,1,2,3};do for(int sg=0;sg<2;sg++){R t;for(int s=1;s<8;s++){int mk=0;for(int i=0;i<3;i++)if(s>>i&1)mk|=1<<p[i];auto v=iv(r,mk);if(sg)v={-v[1],-v[0]};t[s-1]=v[0];t[s+6]=v[1];}o.push_back(norm(t));}while(next_permutation(p.begin(),p.end()));sort(o.begin(),o.end());o.erase(unique(o.begin(),o.end()),o.end());if(!orb.insert(o).second)continue;
   R t=o[0];int n=0;grid(t,1,[&](int,int,int){n++;return false;});printf("maximal: widths of u1,u2,u3,u4 %d %d %d %d, of pairs %d %d %d, integral points %d, prism %d, bounds",t[7]-t[0],t[8]-t[1],t[10]-t[3],t[13]-t[6],t[9]-t[2],t[11]-t[4],t[12]-t[5],n,prism(t));for(int s=0;s<7;s++)printf(" [%d,%d]",t[s],t[s+7]);puts("");}
- printf("maximal bounded types %zu\n",orb.size());}
+ printf("maximal bounded types %zu\n",orb.size());
+ if(ac>2){FILE*f=fopen(av[2],"w");assert(f);for(auto&r:seen){fprintf(f,"%d",prism(r));for(int x:r)fprintf(f," %d",x);fprintf(f,"\n");}fclose(f);} // used by ../shapes
+}
