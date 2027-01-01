@@ -3,9 +3,9 @@
 **Status.** Question 1 remains open.
 
 - **COUNTEREXAMPLE, exact.** [Conjecture 2](rounding_REPORT.md) is false. So is a weaker form with one laminar family. This refutes the method, not ICP or WUC.
-- **PROVED, with exact finite base cases, Theorem 2.** A full answer when one matroid is a partition into pairs and the other is any sparse paving matroid. Splitting in degree two is enough here, and SBO is not assumed.
+- **PROVED, Theorem 2, a second proof.** WUC when one matroid is a partition into pairs and the other is a sparse paving matroid whose nonbases contain no tetrahedron. Splitting in degree two gives this condition.
 
-When the sparse paving matroid is SBO, the cover in Theorem 2 already follows from [Theorem 16](nodecube_REPORT.md), against every gammoid. What is new is the weaker hypothesis and a short direct proof.
+**CORRECTION.** An earlier version called Theorem 2 new. It is not. [Conjecture P](conjP_REPORT.md) was proved before under the same condition, called (N), without SBO and without finite cases. That IDP implies (N) is Proposition 7(b) of [ssproof](ssproof_REPORT.md). The proof below is different and is kept as a check. Either proof gives (N) implies IDP, which ssproof had checked for $r\le5$.
 
 ## 1. The counterexample
 
@@ -20,7 +20,7 @@ Both are SBO. They have 16 common bases, and $x$ satisfies every proper rank bou
 
 **EXACT.** The point is in a saturated simplex of common bases, with weights $\frac17(1,1,1,1,1,2)$ on 012, 023, 034, 245, 346, 156. The whole polytope has a WUC by [Theorem 12](onenode_REPORT.md), as $P_7$ and gammoids are allowed there.
 
-**One family.** Let $M$ have rank $r$ on $2r$ elements, partitioned into pairs, and let $x$ be a convex combination of bases that are transversals of the pairs. Conjecture S said that, for $M$ SBO, there is one laminar family for which every transversal rounding $x$ is a base. For $M=M_1\oplus M_2^*$ with pairs $\{e,e'\}$ the transversal bases are the common bases, by $B\mapsto B\cup(E\setminus B)'$. So Conjecture S also implies Question 1. It allows sets that mix elements and copies, and follows from Conjecture 2 for such sums.
+**One family.** Let $M$ have rank $r$ on $2r$ elements, partitioned into pairs, and let $x$ be a convex combination of bases that are transversals of the pairs. Conjecture S said that, for $M$ SBO, there is one laminar family for which every transversal rounding $x$ is a base. For $M=M_1\oplus M_2^*$ with pairs $\{e,e'\}$ the transversal bases are the common bases, by $B\mapsto B\cup(E\setminus B)'$. So Conjecture S also implies Question 1. This is the reduction of [Theorem 15](nodecube_REPORT.md). It allows sets that mix elements and copies, and follows from Conjecture 2 for such sums.
 
 **EXACT, two programs without shared code.** Conjecture S is false for the same pair, with $x_e=\frac37$ and $x_{e'}=\frac47$. Exhaustive search over compatible families of the 7,680 useful splits finds none.
 
@@ -85,4 +85,4 @@ If $r=4$, we are left with $X\supseteq\{x,\ y,\ x+e_1+e_2,\ x+e_1+e_3,\ x+e_1+e_
 
 ## 4. First unmet condition
 
-Two laminar families are too rigid once $P_7$ appears. The proof of [Theorem 1](rounding_REPORT.md) needs only cells that are themselves covered. A replacement should allow cells from gammoids together with $P_7$-type nodes, which are covered by [Theorem 12](onenode_REPORT.md). The first unmet condition is a rule that chooses such cells for two arbitrary SBO matroids. Any candidate should be tested first at the point above, and with partners that have parallel elements. The cover by cells of one matroid at a time is limited by [AG(2,3)](ag23_REPORT.md).
+Two laminar families are too rigid once $P_7$ appears. The proof of [Theorem 1](rounding_REPORT.md) needs only cells that are themselves covered. A replacement should allow cells from gammoids together with $P_7$-type nodes, as in [coning](coning_REPORT.md). **UPDATE.** No list of nodes of bounded size is enough, by the [cells report](cells_REPORT.md). Any candidate should be tested first at the point above, and with partners that have parallel elements. The cover by cells of one matroid at a time is limited by [AG(2,3)](ag23_REPORT.md).

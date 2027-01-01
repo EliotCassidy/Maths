@@ -1,0 +1,13 @@
+// for SBO types M: fraction of B(M) covered by proper SBO submatroids. args n r catalog(all types) targets(hex per line, full) samples
+#include "lib.h"
+int main(int c,char**v){n=atoi(v[1]);r=atoi(v[2]);int S=atoi(v[5]);Cat C(n,r);setR(n,r,R,id);vector<vector<W>> ge(1u<<n,vector<W>(r+2,0));for(U s=0;s<(1u<<n);s++)for(size_t i=0;i<R.size();i++)for(int k=0;k<=__builtin_popcount(R[i]&s);k++)ge[s][k]|=(W)1<<i;
+ vector<W>A,T;{ifstream f(v[3]);string h;int b,l;while(f>>h>>b>>l)if(b)A.push_back(unhex(h));}{ifstream f(v[4]);string h;string rest;while(f>>h){getline(f,rest);T.push_back(unhex(h));}}
+ // perm action on base indices by tables: for all perms, test subset for every target
+ vector<vector<W>>sub(T.size());vector<vector<int>>AB;for(W m:A){vector<int>b;for(W q=m;q;q&=q-1)b.push_back(ctzw(q));AB.push_back(b);}
+ vector<int>p(n);iota(p.begin(),p.end(),0);vector<int>mp(R.size());do{for(size_t i=0;i<R.size();i++){U t=0;for(U s=R[i];s;s&=s-1)t|=1u<<p[__builtin_ctz(s)];mp[i]=id[t];}
+  for(size_t k=0;k<T.size();k++){static vector<char>in;in.assign(R.size(),0);for(size_t i=0;i<R.size();i++)in[i]=T[k]>>mp[i]&1;for(size_t a=0;a<A.size();a++){if(AB[a].size()>=(size_t)pcw(T[k]))continue;bool ok=1;for(int i:AB[a])if(!in[i]){ok=0;break;}if(ok){W o=0;for(int i:AB[a])o|=(W)1<<mp[i];sub[k].push_back(o);}}}}while(next_permutation(p.begin(),p.end()));
+ mt19937_64 g(7);auto rd=[&]{return (g()>>11)/9007199254740992.0;};
+ for(size_t k=0;k<T.size();k++){auto&s=sub[k];sort(s.begin(),s.end());s.erase(unique(s.begin(),s.end()),s.end());sort(s.begin(),s.end(),[](W a,W b){return pcw(a)>pcw(b);});vector<W>mx;for(W a:s){bool d=0;for(W b:mx)if(!(a&~b)){d=1;break;}if(!d)mx.push_back(a);}
+  vector<vector<int>>rk;for(W m:mx){vector<int>q(1u<<n);for(U z=0;z<(1u<<n);z++){int t=min(r,__builtin_popcount(z));while(!(m&ge[z][t]))t--;q[z]=t;}rk.push_back(q);}
+  vector<U>B;for(W q=T[k];q;q&=q-1)B.push_back(R[ctzw(q)]);long un=0;vector<long>wx;double wm=-9;for(int it=0;it<=S;it++){vector<long>x(n,0);long tot=0;double pw=it%3==0?1:it%3==1?3:8;if(it==S){for(auto&t:x)t=r;tot=n;}else for(U b:B){long w=(long)(40*pow(rd(),pw));tot+=w;for(int e=0;e<n;e++)if(b>>e&1)x[e]+=w;}if(!tot)continue;vector<long>y(1u<<n,0);for(U z=1;z<(1u<<n);z++)y[z]=y[z&(z-1)]+x[__builtin_ctz(z)];double worst=9;bool cov=0;for(auto&q:rk){long vio=0;for(U z=1;z<(1u<<n);z++)vio=max(vio,y[z]-q[z]*tot);worst=min(worst,(double)vio/tot);if(vio==0){cov=1;break;}}if(!cov){un++;if(worst>wm){wm=worst;wx=x;wx.push_back(tot);}if(it==S)printf("[centre uncovered] ");}}
+  printf("%s bases %d subs %zu maximal %zu uncovered %ld/%d depth %.4f x",hexw(T[k]).c_str(),pcw(T[k]),s.size(),mx.size(),un,S+1,un?wm:0.);for(long t:wx)printf(" %ld",t);puts("");fflush(stdout);}}

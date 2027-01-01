@@ -1,0 +1,43 @@
+# Refuted conjectures and dead ends
+
+**Before working on a statement or a direction, search this list and the reports.** Use `grep -rni "keyword" --include=*.md .` from this directory. Add every new refutation here, with a link, in the same commit. Each entry concerns a method or an auxiliary statement. None refutes [Question 1](README.md).
+
+## General mechanisms
+
+| Statement | Status | Where |
+|---|---|---|
+| Every point of an SBO pair can be rounded along two laminar families | False: $P_7$ against a gammoid at $(3/7)^7$ | [onefamily §1](sbo-icp-session/subagents/onefamily_REPORT.md) |
+| One laminar family suffices for an SBO matroid against pairs | False, same pair | [onefamily §1](sbo-icp-session/subagents/onefamily_REPORT.md) |
+| Every SBO matroid is covered by gammoid cells | False: $AG(2,3)$, $P_7$ | [gcnine §4](sbo-icp-session/subagents/gcnine_REPORT.md) |
+| Cells built from nodes of bounded size cover every SBO matroid | False, already in rank three | [cells §3](sbo-icp-session/subagents/cells_REPORT.md) |
+| Conjecture V | False for SBO pairs | [vconj §4](sbo-icp-session/subagents/vconj_REPORT.md) |
+| Conjecture Peel: one base can always be removed at height one | False, 15 elements; also at the barrier point KF-P | [peel](sbo-icp-session/subagents/peel_REPORT.md), [nine](sbo-icp-session/subagents/nine_REPORT.md) |
+| Conjecture T, and one base for SBO against pairs | False, 12 and 14 elements, gammoids | [convt](sbo-icp-session/subagents/convt_REPORT.md) |
+| Local reduction to gammoids for each matroid separately | False | [proof](sbo-icp-session/subagents/proof_REPORT.md) |
+| Conjecture D (forest version), two-block forest property | False, even for gammoids | [proof §5](sbo-icp-session/subagents/proof_REPORT.md) |
+| Excluding $M(K_4)$ minors gives IDP | False in rank four | [allpairs §2](sbo-icp-session/subagents/allpairs_REPORT.md) |
+| Exchanging at most two vertices lowers the index of a simplex | False for an SBO pair | [allpairs §3](sbo-icp-session/subagents/allpairs_REPORT.md) |
+
+## Selection rules and special classes
+
+| Statement | Status | Where |
+|---|---|---|
+| Every fractional element has a good vertex, also in lexicographic form | False for SBO against pairs | [lemmaSS](sbo-icp-session/subagents/lemmaSS_REPORT.md) |
+| The antipodal pair rule AP-c | False for SBO | [caps §4](sbo-icp-session/subagents/caps_REPORT.md) |
+| Conjecture AV | False | [core §3](sbo-icp-session/subagents/core_REPORT.md) |
+| The ω-rule | False in dimension five | [ssproof](sbo-icp-session/subagents/ssproof_REPORT.md) |
+| (PY) without SBO with capacities | False: Fano plane | [pavpart §6.3](sbo-icp-session/subagents/pavpart_REPORT.md) |
+| One forbidden line per node, for two nodes | False; 287,000 random systems had shown no exception | [multiweak](sbo-icp-session/subagents/multiweak_REPORT.md) |
+| Gluing along a middle slab from $N_i\oplus_2$ uniform pieces | False for general matroids | [onesided](sbo-icp-session/subagents/onesided_REPORT.md) |
+| Entry times: a good wall is always met before a bad one | False at most sampled points | [coning §7](sbo-icp-session/subagents/coning_REPORT.md) |
+
+## Lessons for searches
+
+- Random and annealed searches over **paving** matroids missed the first two refutations. Include parallel elements and matroids that are not paving.
+- Uniformly random points are a weak test. Use points near the fractional part of a simplex of index above one ([allpairs](sbo-icp-session/subagents/allpairs_REPORT.md)).
+- Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
+
+## Already proved, and rediscovered
+
+- Sparse paving matroids against a partition into pairs: [conjP](sbo-icp-session/subagents/conjP_REPORT.md).
+- Reduction of all SBO pairs to one SBO matroid against a partition into pairs: [Theorem 15](sbo-icp-session/subagents/nodecube_REPORT.md).

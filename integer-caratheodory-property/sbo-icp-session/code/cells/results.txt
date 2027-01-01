@@ -1,0 +1,6 @@
+witnesses.jsonl shard 0/1: 13 SBO matroids with a point in no proper SBO cell, 30 to 63 bases
+control: the centre of U_2,4 has a proper SBO cell
+witnesses9.jsonl shard 0/3: 155 SBO matroids with a point in no proper SBO cell, 94 to 115 bases
+control: the centre of U_2,4 has a proper SBO cell
+witnesses9.jsonl shard 1/3: 155 SBO matroids with a point in no proper SBO cell, 96 to 116 bases
+witnesses9.jsonl shard 2/3: 154 SBO matroids with a point in no proper SBO cell, 100 to 115 bases
