@@ -8,9 +8,9 @@ Start with [four exceptional elements](fourplane_REPORT.md) for the current prob
 
 ## The current question
 
-[adjacent](adjacent_REPORT.md) → [twobase](twobase_REPORT.md) → [onebase](onebase_REPORT.md) → [diamond](diamond_REPORT.md) → [fourplane](fourplane_REPORT.md) → [threefree](threefree_REPORT.md) → [uniformtail](uniformtail_REPORT.md) → [reserve](reserve_REPORT.md)
+[square](square_REPORT.md) → [adjacent](adjacent_REPORT.md) → [twobase](twobase_REPORT.md) → [onebase](onebase_REPORT.md) → [diamond](diamond_REPORT.md) → [fourplane](fourplane_REPORT.md) → [threefree](threefree_REPORT.md) → [uniformtail](uniformtail_REPORT.md) → [reserve](reserve_REPORT.md)
 
-Start with the pair equation when the bases annihilating the low rows are adjacent, which leaves only faces with an opposite pair. The second report reduces to low counts zero and three. The third settles the case where no optimal decomposition uses two such bases. The fourth settles the case without them and supplies the lattice lemma. The fifth gives the four-exception criteria. The other three give the all-degree theorem, its reduction to three residue patterns and the method of reserving one layer before a parity replacement.
+Start with the theorem that settles the pair equation. The second report is a hand proof when the bases annihilating the low rows are adjacent. The third reduces to low counts zero and three. The fourth settles the case where no optimal decomposition uses two such bases. The fifth settles the case without them and supplies the lattice lemma. The sixth gives the four-exception criteria. The other three give the all-degree theorem, its reduction to three residue patterns and the method of reserving one layer before a parity replacement.
 
 [seven](seven_REPORT.md) → [descent](descent_REPORT.md) → [line](line_REPORT.md) → [orbit](orbit_REPORT.md) → [intact](intact_REPORT.md)
 

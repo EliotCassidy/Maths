@@ -1,0 +1,9 @@
+opposite pair 108, adjacent pair 108, three bases 270, four bases 540: all cases proved, 4080 steps, offsets at most 10
+cases 1026 failed 0
+damaged certificates, drop step: 10 of 12 rejected
+damaged certificates, blocking claim: 12 of 12 rejected
+damaged certificates, drop case: 12 of 12 rejected
+n 9 rank 4 degree 14 common bases 107 restriction u1+u2-d, annihilated bases 23 43
+  multisets of three copies that fit: (23, 23, 23) (23, 23, 43) (23, 43, 43) (43, 43, 43)
+  nonbases admitted without split 13|24, 14|23: 106 39
+  independent support 7

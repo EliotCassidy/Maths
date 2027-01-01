@@ -12,7 +12,7 @@ The argument below is a hand proof, checked by its author only. Computer assista
 
 **SBO or IDP.** Only IDP and the two matroid rank systems are used. Strong base orderability enters only as a source of IDP.
 
-**OPEN.** The pair case with two opposite annihilated bases in the face, the case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
+**UPDATE.** The [next step](square_REPORT.md) settles the pair case with opposite annihilated bases, hence the whole pair case. **OPEN.** The case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
 
 ## 1. Setup
 
