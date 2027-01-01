@@ -16,7 +16,7 @@ The finite parts are the enumeration in [Lemma 1 of the first step](diamond_REPO
 
 **SBO or IDP.** As before, only IDP and the two matroid rank systems are used. Strong base orderability enters only as a source of IDP.
 
-**OPEN.** The reduced demands $W$ in (b) and (c), the case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
+**UPDATE.** The [next step](adjacent_REPORT.md) solves the reduced demands when no two opposite annihilated bases are in the face. **OPEN.** The remaining reduced demands $W$ in (b) and (c), the case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals, not a weak unimodular cover.
 
 This is the analogue of the [outside projection lemma](uniformtail_REPORT.md#2-the-outside-columns-survive-projection) for three exceptions. That proof uses that the slices are triangles. Here they are diamonds, and the argument is different.
 

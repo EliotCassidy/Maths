@@ -1,0 +1,5 @@
+charges below 14 group differences in box 9 sweeps 241 all contradictions confirmed
+n 11 rank 6 degree 11 common bases 287 restriction u1+u2, annihilated bases 159 287
+  multisets of three copies that fit: (159, 159, 159) (159, 159, 287) (159, 287, 287) (287, 287, 287)
+  nonbases admitted without split 13|24, 14|23: 1369 813
+  independent support 10
