@@ -1,0 +1,11 @@
+n 6 bases 16 matroid 1 SBO 0 pairs 120 bad 6
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+K4 all-ones in degree 2, no IDP split
+C10P no positive integral slack <= 3 at the degree-10 obstruction
+C10P primitive facet [1, 1, -2, -1, -2] excludes the matroid chart
+Charge and rounding contradictions 70
+Group and interpolation contradictions 552
+Partition identities on 24 permutations of four formal coordinates
+n 17 degree 16 residues (0, 2, 2) types 2 max copies 3 homogeneous rank 15
+n 13 degree 13 residues (1, 2, 1) types 2 max copies 3 homogeneous rank 12
+n 23 degree 13 residues (1, 1, 2) types 3 max copies 3 homogeneous rank 13

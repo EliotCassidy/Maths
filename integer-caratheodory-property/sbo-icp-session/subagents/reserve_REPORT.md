@@ -8,7 +8,7 @@ This removes the degree and dimension bounds of [Corollary 76](orbit_REPORT.md) 
 
 **EXACT.** [Replay](../code/reserve/README.md) · [Output](../code/reserve/results.txt). The computations supplement the argument.
 
-**OPEN.** The case of two or three distinct bases taking none of the chosen bits together at three exceptions, unrestricted numbers of exceptions and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). We prove affine independence over the rationals. A weak unimodular cover is a stronger goal.
+**UPDATE.** The [three-exception theorem](threefree_REPORT.md) removes the restriction on simultaneous zero bases. **OPEN.** Unrestricted numbers of exceptions and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). We prove affine independence over the rationals. A weak unimodular cover is a stronger goal.
 
 ## 1. The reduction to three independent signed directions
 

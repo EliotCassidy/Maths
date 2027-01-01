@@ -4,9 +4,13 @@ Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS)
 
 The [main paper audit](subagents/publication_REPORT.md) covers the separate branching construction, its algorithm and the special common-base case in Theorem 7.1. Lemma SS remains open.
 
+## Three exceptional elements without further restrictions
+
+**PROVED, [Theorem 1](subagents/threefree_REPORT.md).** In every degree $k$, an integral demand $w$ for two SBO matroids has a decomposition with affinely independent support if at most three elements satisfy $\min(w_e,k-w_e)>3$. The theorem applies to any intersection of two matroid base polytopes with IDP. It closes all three patterns in the [reduction](subagents/uniformtail_REPORT.md). Two impossible exchanges give tight rank inequalities, which force the group degrees and permit an integral redistribution. [Exact checks](code/threefree/README.md) include all three patterns. Question 1 remains open in general with four or more exceptions.
+
 ## Reduction to three residue patterns
 
-**PROVED, [Theorems 1 and 2](subagents/uniformtail_REPORT.md).** For an SBO pair, exempt three elements and on each other element choose a bit of prescribed count at most three. Affine ICP holds if every decomposition uses at most two copies in total of bases avoiding the chosen bits, even when two distinct such bases occur together. Any failure with three exceptions reduces to chosen counts zero or three, no triple of a base taking a chosen bit, and a maximum of exactly three avoiding copies. The reduced degree is one modulo three. Only three patterns of exceptional residues remain up to the symmetries in the proof. [Exact checks](code/uniformtail/README.md) include a degree-thirteen example. Those patterns and general Question 1 remain open.
+**PROVED, [Theorems 1 and 2](subagents/uniformtail_REPORT.md).** For an SBO pair, exempt three elements and on each other element choose a bit of prescribed count at most three. Affine ICP holds if every decomposition uses at most two copies in total of bases avoiding the chosen bits, even when two distinct such bases occur together. Any failure with three exceptions reduces to chosen counts zero or three, no triple of a base taking a chosen bit, and a maximum of exactly three avoiding copies. The reduced degree is one modulo three. The reduction leaves three patterns up to the symmetries in the proof. [Exact checks](code/uniformtail/README.md) include a degree-thirteen example. The theorem above settles these patterns.
 
 ## Three exceptional elements in arbitrary degree
 

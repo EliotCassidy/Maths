@@ -15,7 +15,7 @@ In particular the reduced degree is **one modulo three**. The reduction can decr
 
 **EXACT.** [Replay](../code/uniformtail/README.md) · [Results](../code/uniformtail/results.txt). The proofs are independent of computation.
 
-**OPEN.** The reduced demands, larger numbers of exceptional elements and the general SBO conjecture. The conclusion concerns rational affine independence.
+**UPDATE.** The [three-exception theorem](threefree_REPORT.md) closes the reduced demands. **OPEN.** Four or more exceptions in general and the SBO conjecture. The conclusion concerns rational affine independence.
 
 ## 1. Setup and the two types of motion
 
