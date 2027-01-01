@@ -2,6 +2,12 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Four exceptions and pair sums
+
+**PROVED, [Theorem 1](subagents/fourplane_REPORT.md).** Allow four exceptional elements with minority counts above three. Restrict the rank slacks of value at most three to the homogeneous kernel of the chosen low bits and base size. Affine ICP holds in every degree if these restrictions have rank at least two, fix degree to zero or determine a single exceptional coordinate from degree. The proof handles all pair-sum bounds when degree is fixed. The remaining possibilities are zero restriction rank and a single independent pair equation. Corollary 3 covers some of the latter.
+
+**PROVED, [Theorem 5 and Corollary 6](subagents/fourplane_REPORT.md#6-a-second-approach-via-coordinate-splits).** A relative independence lemma gives a parity test in every dimension. In particular a unique integral split on an exceptional element suffices even if the split polytope has no integral vertex. If a split on an exception is a segment, failure requires exactly two integral splits and every varying low count must be three. [Exact replay](code/fourplane/README.md). Unrestricted four exceptions and general Question 1 remain open.
+
 ## Three exceptional elements without further restrictions
 
 **PROVED, [Theorem 1](subagents/threefree_REPORT.md).** In every degree $k$, an integral demand $w$ for two SBO matroids has a decomposition with affinely independent support if at most three elements satisfy $\min(w_e,k-w_e)>3$. The theorem applies to any intersection of two matroid base polytopes with IDP. It closes all three patterns in the [reduction](subagents/uniformtail_REPORT.md). Two impossible exchanges give tight rank inequalities, which force the group degrees and permit an integral redistribution. [Exact checks](code/threefree/README.md) include all three patterns. Question 1 remains open in general with four or more exceptions.

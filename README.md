@@ -31,7 +31,9 @@ Question 1 remains open for general pairs of strongly base orderable matroids. B
 
 The companion’s simultaneous removal criterion works at any overlap. The argument for recovering all the weights uses four shared elements. [Exact checks](./integer-caratheodory-property/sbo-icp-session/code/joint/README.md) supplement the proof. Question 1 remains open.
 
-[Three exceptional elements in every degree](./integer-caratheodory-property/sbo-icp-session/subagents/threefree_REPORT.md) · For every SBO pair, a demand $w$ in degree $k$ admits an integral decomposition with affinely independent support whenever at most three elements satisfy $\min(w_e,k-w_e)>3$. The proof closes all three remaining residue patterns. [Exact checks](./integer-caratheodory-property/sbo-icp-session/code/threefree/README.md). The general case with four or more exceptions remains open.
+[Four exceptional elements and pair sums](./integer-caratheodory-property/sbo-icp-session/subagents/fourplane_REPORT.md) · In every degree, affine ICP holds when the low counts and rank slacks of value at most three determine the degree or determine one exceptional coordinate from degree. A unique integral split on an exceptional element also suffices in every dimension. [Exact checks](./integer-caratheodory-property/sbo-icp-session/code/fourplane/README.md). The full four-exception case remains open.
+
+[Three exceptional elements in every degree](./integer-caratheodory-property/sbo-icp-session/subagents/threefree_REPORT.md) · For every SBO pair, a demand $w$ in degree $k$ admits an integral decomposition with affinely independent support whenever at most three elements satisfy $\min(w_e,k-w_e)>3$. The proof closes all three remaining residue patterns. [Exact checks](./integer-caratheodory-property/sbo-icp-session/code/threefree/README.md).
 
 [Research update on Question 1](./integer-caratheodory-property/sbo-icp-session/subagents/defect_REPORT.md) · For all strongly base orderable pairs, exchanges between common bases occurring together at a given demand recover each partner’s lattice of face directions separately. Recovering a single affinely independent decomposition remains open.
 
