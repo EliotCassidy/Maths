@@ -8,9 +8,9 @@ Start with [all pairs at once](allpairs_REPORT.md) for the current problem, [fou
 
 ## The current question
 
-[cells](cells_REPORT.md) → [onefamily](onefamily_REPORT.md) → [rounding](rounding_REPORT.md) → [local](local_REPORT.md) → [level](level_REPORT.md) → [allpairs](allpairs_REPORT.md)
+[nearface](nearface_REPORT.md) → [hunt](hunt_REPORT.md) → [cells](cells_REPORT.md) → [onefamily](onefamily_REPORT.md) → [rounding](rounding_REPORT.md) → [local](local_REPORT.md) → [level](level_REPORT.md) → [allpairs](allpairs_REPORT.md)
 
-The first report studies which matroids every cover by cells needs. The second refutes the rounding conjecture of the third. The fourth covers points near a common base. The fifth proves the step for concentrated weight and a bound at every point. The sixth works on the full question. It tests a point against all matroid pairs at once and shows why two local mechanisms fail. The four-exception reports below are paused.
+The first report covers points near faces of small codimension. The second records a search outside the settled cases. The third studies which matroids every cover by cells needs. The fourth refutes the rounding conjecture of the fifth. The sixth covers points near a common base. The seventh proves the step for concentrated weight and a bound at every point. The eighth works on the full question. It tests a point against all matroid pairs at once and shows why two local mechanisms fail. The four-exception reports below are paused.
 
 [shapes](shapes_REPORT.md) → [zerorank](zerorank_REPORT.md) → [square](square_REPORT.md) → [adjacent](adjacent_REPORT.md) → [twobase](twobase_REPORT.md) → [onebase](onebase_REPORT.md) → [diamond](diamond_REPORT.md) → [fourplane](fourplane_REPORT.md) → [threefree](threefree_REPORT.md) → [uniformtail](uniformtail_REPORT.md) → [reserve](reserve_REPORT.md)
 

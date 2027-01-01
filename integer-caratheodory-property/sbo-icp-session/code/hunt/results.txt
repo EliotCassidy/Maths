@@ -1,0 +1,10 @@
+X8 X8d AG AGd ok
+X8 X8d AG AGd ok
+X8 X8d X8 X8d ok
+X8 X8d X8 X8d ok
+types 2104 1110 ok
+types 2104 2104 ok
+types 1012 254 ok
+types 1012 2104 ok
+types 1598 209 ok
+types 433 1454 ok

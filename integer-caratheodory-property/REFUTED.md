@@ -16,6 +16,7 @@
 | Local reduction to gammoids for each matroid separately | False | [proof](sbo-icp-session/subagents/proof_REPORT.md) |
 | Conjecture D (forest version), two-block forest property | False, even for gammoids | [proof §5](sbo-icp-session/subagents/proof_REPORT.md) |
 | Excluding $M(K_4)$ minors gives IDP | False in rank four | [allpairs §2](sbo-icp-session/subagents/allpairs_REPORT.md) |
+| IDP alone covers 0/1 cones of dimension six | False: the cone over C10P. True up to dimension five | [nearface §2](sbo-icp-session/subagents/nearface_REPORT.md) |
 | Exchanging at most two vertices lowers the index of a simplex | False for an SBO pair | [allpairs §3](sbo-icp-session/subagents/allpairs_REPORT.md) |
 
 ## Selection rules and special classes
@@ -37,6 +38,8 @@
 - Uniformly random points are a weak test. Use points near the fractional part of a simplex of index above one ([allpairs](sbo-icp-session/subagents/allpairs_REPORT.md)).
 - Pairs of the 464 certified nine-element types were swept at shared primitive points with no failure ([cells §4](sbo-icp-session/subagents/cells_REPORT.md)). Repeating this sweep is of little use.
 - Annealing on the share of index-one simplices did no better than plain sampling there, also on matroids that are not SBO.
+- Points near faces of small codimension are [covered](sbo-icp-session/subagents/nearface_REPORT.md). Small margins at centres of six-element minors with no tight rank inequality are not a sign of a counterexample.
+- The [latest search](sbo-icp-session/subagents/hunt_REPORT.md) lists more dead ends: dense types at random points, paired forms with at most six pairs, and heuristic tests for being primitive.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

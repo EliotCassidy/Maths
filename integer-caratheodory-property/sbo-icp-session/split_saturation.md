@@ -10,6 +10,8 @@ The [main paper audit](subagents/publication_REPORT.md) covers the separate bran
 
 **PROVED, [Lemma 1, Theorem 2 and Corollary 3](subagents/cells_REPORT.md).** If WUC fails for an SBO pair, it fails at a point that lies in no proper SBO cell of either matroid. Cells built from nodes of bounded size do not cover all SBO matroids, already in rank three. **EXACT.** 464 of the 2,714 rigid types on nine elements have a point in no proper SBO cell. Question 1 remains open.
 
+**PROVED, [Corollary 2](subagents/nearface_REPORT.md).** For IDP polytopes, points near a covered face of codimension at most three are covered. **COMPUTER-ASSISTED, Theorem 3.** The same holds up to codimension five for matroid pairs when the face only fixes coordinates. So a smallest failure of WUC stays away from these faces.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](../REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

@@ -70,7 +70,7 @@ Here are the 464 certified types of rank four against each other. By Lemma 1 onl
 
 **Control.** A pair with a face that is $M(K_4)$ against its opposite pairs, times a simplex, fails WUC near the centre of that face. The same walk reports failure at all 60 points at each of the distances 0.03, 0.01 and 0.003, and at 27 of 60 at distance 0.1. The control was started near the failure. It shows that the test sees a failure, not that the search would find a small one.
 
-**Observation.** Of the 60 hardest points, 28 are within 0.15 in every coordinate of $(\frac12,\dots,\frac12,1,0,0)$ up to order. These are centres of six-element minors of rank three. The known failure, $M(K_4)$ against its opposite pairs, sits at such a centre, and SBO excludes it.
+**Observation.** Of the 60 hardest points, 28 are within 0.15 in every coordinate of $(\frac12,\dots,\frac12,1,0,0)$ up to order. These are centres of six-element minors of rank three. The known failure, $M(K_4)$ against its opposite pairs, sits at such a centre, and SBO excludes it. **UPDATE.** The [next report](nearface_REPORT.md) proves that all 28 are covered, by a general argument for points near a face.
 
 **Limits.** One or a few points per pair of types is a thin sample. The number of labelled pairs is far larger. The 846 types without a certificate are not included, nor are matroids on nine elements that are not rigid. So this is evidence and no proof for nine elements.
 
