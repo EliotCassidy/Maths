@@ -1,0 +1,13 @@
+n 6 bases 16 matroid 1 SBO 0 pairs 120 bad 6
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+K4 all-ones in degree 2, no IDP split
+C10P no positive integral slack <= 3 at the degree-10 obstruction
+C10P primitive facet [1, 1, -2, -1, -2] excludes the matroid chart
+Full-dimensional degree patterns [((0,), (1, 1)), ((0, 1), (1,))]
+Wider intervals 5..100 and even insertions 4..200
+Positive equality (u,r,a) [(1, 1, 0)]
+Two distinct copies cannot persist after consumption under cap two
+Two available, remaining residues at maximum three [(0, 2, 2), (1, 2, 1)]
+Three available, remaining residues up to permutation [(2, 1, 1)]
+Charge checks [('three', 2673), ('two', 1800)]
+Degree 13 example, common bases 1379 rank 13 zero bases [4159, 8255] maximum zero copies 2, small proper rank masks 12

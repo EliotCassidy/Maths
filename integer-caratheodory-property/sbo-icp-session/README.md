@@ -2,9 +2,13 @@
 
 **Status: STILL OPEN.** No proof and no counterexample were found. Everything below is either a computer screen (evidence only) or a partial result.
 
+## Reduction to three residue patterns
+
+**PROVED, [Theorems 1 and 2](subagents/uniformtail_REPORT.md).** For an SBO pair, exempt three elements and on each other element choose a bit of prescribed count at most three. Affine ICP holds if every decomposition uses at most two copies in total of bases avoiding the chosen bits, even when two distinct such bases occur together. Any failure with three exceptions reduces to chosen counts zero or three, no triple of a base taking a chosen bit, and a maximum of exactly three avoiding copies. The reduced degree is one modulo three. Only three patterns of exceptional residues remain up to the symmetries in the proof. [Exact checks](code/uniformtail/README.md) include a degree-thirteen example. Those patterns and general Question 1 remain open.
+
 ## Three exceptional elements in arbitrary degree
 
-**PROVED, [Theorems 1 and 4](subagents/reserve_REPORT.md).** For an SBO pair, exempt three elements and on each remaining element choose a bit occurring at most three times in the demand. Affine ICP holds in every degree if no two distinct bases avoiding all chosen bits occur together in an optimal decomposition. In particular at most one such base in the target face suffices. This removes the degree and dimension bounds of [Corollary 76](subagents/orbit_REPORT.md) for these pairs. The proof reserves one partition of the rows and duplicates a decomposition of the integral half-remainder. [Exact checks](code/reserve/README.md) include pair G in degrees 26 and 33. Two or three simultaneous avoiding bases and unrestricted SBO pairs remain open.
+**PROVED, [Theorems 1 and 4](subagents/reserve_REPORT.md).** For an SBO pair, exempt three elements and on each remaining element choose a bit occurring at most three times in the demand. Affine ICP holds in every degree if no two distinct bases avoiding all chosen bits occur together in an optimal decomposition. In particular at most one such base in the target face suffices. This removes the degree and dimension bounds of [Corollary 76](subagents/orbit_REPORT.md) for these pairs. The proof reserves one partition of the rows and duplicates a decomposition of the integral half-remainder. [Exact checks](code/reserve/README.md) include pair G in degrees 26 and 33.
 
 ## Exchanges at a fixed integer demand
 
