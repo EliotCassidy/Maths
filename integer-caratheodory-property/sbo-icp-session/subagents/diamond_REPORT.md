@@ -8,7 +8,7 @@ The finite part is an exhaustive enumeration in [Lemma 1](#2-regions-that-miss-a
 
 **EXACT.** [Replay](../code/diamond/README.md) · [Output](../code/diamond/results.txt).
 
-**OPEN.** The pair case with annihilated bases, the case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals. It does not give a weak unimodular cover.
+**UPDATE.** The [next step](onebase_REPORT.md) settles the pair case when no optimal decomposition uses two distinct annihilated bases. It also [rechecks Lemmas 1 and 5](onebase_REPORT.md#6-audit-of-the-previous-step) with separate code. **OPEN.** The pair case with two such bases in one decomposition, the case of zero restriction rank, and [Gijswijt–Regts Question 1](https://arxiv.org/abs/1004.4552). The conclusion is affine independence over the rationals. It does not give a weak unimodular cover.
 
 **What is new in the method.** The normals $x+y$ and $x-y$ have determinant two, so slices can have half-integral vertices. Rounding is avoided as follows. In each degree of the missing parity, a slice must avoid the interiors of half the cells of a checkerboard of diamonds, so it lies in a single diamond. This confines a failure to a few shapes, and the parity replacements then terminate.
 

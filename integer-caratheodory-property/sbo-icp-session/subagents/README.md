@@ -8,9 +8,9 @@ Start with [four exceptional elements](fourplane_REPORT.md) for the current prob
 
 ## The current question
 
-[diamond](diamond_REPORT.md) → [fourplane](fourplane_REPORT.md) → [threefree](threefree_REPORT.md) → [uniformtail](uniformtail_REPORT.md) → [reserve](reserve_REPORT.md)
+[onebase](onebase_REPORT.md) → [diamond](diamond_REPORT.md) → [fourplane](fourplane_REPORT.md) → [threefree](threefree_REPORT.md) → [uniformtail](uniformtail_REPORT.md) → [reserve](reserve_REPORT.md)
 
-Start with the pair equation when no base annihilates the low rows, which settles that part of the four-exception problem. The second report gives the four-exception criteria. The other three give the all-degree theorem, its reduction to three residue patterns and the method of reserving one layer before a parity replacement.
+Start with the pair equation when no optimal decomposition uses two distinct bases annihilating the low rows. The second report settles the case without such bases and supplies the lattice lemma. The third gives the four-exception criteria. The other three give the all-degree theorem, its reduction to three residue patterns and the method of reserving one layer before a parity replacement.
 
 [seven](seven_REPORT.md) → [descent](descent_REPORT.md) → [line](line_REPORT.md) → [orbit](orbit_REPORT.md) → [intact](intact_REPORT.md)
 
