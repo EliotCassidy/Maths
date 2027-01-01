@@ -2,6 +2,14 @@
 
 Search dates 20 and 21 December 2026. I searched for the exact questions and combinations of *arborescence packing*, *branchings*, *Carathéodory rank*, *free Hilbert cover*, *strongly base orderable*, *common bases*, *integer decomposition* and *unimodular triangulation*. I checked arXiv, journal records, full texts where available and subsequent papers citing the relevant results. This is a targeted review. The absence of a particular theorem in these searches cannot establish priority or open status.
 
+## GitHub and arXiv search on converting signed directions into nonnegative supports
+
+A further search covered integer relations, sparse solutions of integer systems, affine monoids, triangulations and symmetric exchanges. The [reserved-layer proof](sbo-icp-session/subagents/reserve_REPORT.md) uses exact parity of the remainder at the prescribed demand. I did not find a general solution in the following sources.
+
+- [4ti2](https://github.com/4ti2/4ti2) and the [Py4ti2 interface](https://github.com/alfsan/Py4ti2) provide tools for circuits and integer relations. A signed relation in the kernel can exceed the available multiplicities in both directions. The new argument checks nonnegativity by membership in the cone before applying integer decomposition.
+- [Normaliz](https://github.com/Normaliz/Normaliz) provides cone, triangulation and Hilbert basis computations. [UniTriSat](https://github.com/krhuang/UniTriSat) searches for unimodular triangulations via satisfiability. These are potential fixed-instance tests. The checks here use the repository’s own exact programs. [Kuhlmann](https://arxiv.org/abs/2306.04264) proves support bounds for simplicial cones with controlled multiplicity. A subcone of the common-base cone may need additional Hilbert generators, so directly applying that bound inside a simplex would require more justification.
+- [Exchange distance of basis sequences in split matroids](https://arxiv.org/abs/2612.05473) studies connectivity of sequences at fixed multiset union for a single matroid. The challenge here is to preserve feasibility in both matroids and obtain independent support. The argument in the new report handles a case where just three coordinates escape the small-count restriction.
+
 ## Follow-up search for an argument in arbitrary rank
 
 I searched GitHub and arXiv for common-base counting, exchange moves, common colorings, group labels and triangulations, as well as direct references to [Gijswijt–Regts Question 1](https://www.math.ucdavis.edu/~deloera/TEACHING/READINGSEMINAR/PAPERS/gijswijt%2Bregts.pdf#page=9). I found a useful intermediate state space. I did not locate a proof of the general assertion in the sources checked.

@@ -1,0 +1,15 @@
+n 6 bases 16 matroid 1 SBO 0 pairs 120 bad 6
+n 6 bases 8 matroid 1 SBO 1 pairs 28 bad 0
+K4 all-ones in degree 2, no IDP split
+C10P no positive integral slack <= 3 at the degree-10 obstruction
+C10P primitive facet [1, 1, -2, -1, -2] excludes the matroid chart
+Box slices by number of realized parities [(3, 1024), (4, 5376)]
+Parallelepipeds by number of realized parities [(6, 232), (8, 8552)]
+Missing classes by increments and degree parity [(((0, 1, 1), 0), 464)]
+Allocation vertex tests, including repeats 1536
+Zero-column corrections 780
+Zero-column changes 20
+n 13 bases 1366 matroid 1 SBO 1 pairs 932295 bad 0
+n 13 bases 1376 matroid 1 SBO 1 pairs 946000 bad 0
+G degree 26 exceptions [0, 1, 4] zero columns [] independent support [(187, 3), (5177, 3), (5273, 3), (5283, 2), (5292, 3), (5352, 3), (5544, 3), (5800, 3), (7329, 1), (7336, 2)]
+G degree 33 exceptions [0, 1, 2] zero columns [5292] independent support [(1197, 3), (4267, 3), (5165, 3), (5262, 3), (5292, 6), (5297, 3), (5352, 3), (5544, 3), (5800, 3), (7336, 3)]

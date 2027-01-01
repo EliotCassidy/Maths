@@ -31,6 +31,8 @@ Question 1 remains open for general pairs of strongly base orderable matroids. B
 
 The companion’s simultaneous removal criterion works at any overlap. The argument for recovering all the weights uses four shared elements. [Exact checks](./integer-caratheodory-property/sbo-icp-session/code/joint/README.md) supplement the proof. Question 1 remains open.
 
+[All-degree result for three exceptional elements](./integer-caratheodory-property/sbo-icp-session/subagents/reserve_REPORT.md) · For SBO pairs, choose a bit of prescribed count at most three on each nonexempt element. Affine ICP holds if at most one common base in the target face avoids all chosen bits. The general question remains open.
+
 [Research update on Question 1](./integer-caratheodory-property/sbo-icp-session/subagents/defect_REPORT.md) · For all strongly base orderable pairs, exchanges between common bases occurring together at a given demand recover each partner’s lattice of face directions separately. Recovering a single affinely independent decomposition remains open.
 
 [Sources and arXiv archives](./integer-caratheodory-property/README.md) · [Verification](./integer-caratheodory-property/VERIFICATION.md) · [Literature](./integer-caratheodory-property/LITERATURE.md)

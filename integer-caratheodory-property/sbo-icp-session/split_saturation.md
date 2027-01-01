@@ -4,6 +4,10 @@ Status: the reduction (Theorem 1) is proved below. The lemma it needs (Lemma SS)
 
 The [main paper audit](subagents/publication_REPORT.md) covers the separate branching construction, its algorithm and the special common-base case in Theorem 7.1. Lemma SS remains open.
 
+## Three exceptional elements in arbitrary degree
+
+**PROVED, [Theorems 1 and 4](subagents/reserve_REPORT.md).** For an SBO pair, exempt three elements and on each remaining element choose a bit occurring at most three times in the demand. Affine ICP holds in every degree if no two distinct bases avoiding all chosen bits occur together in an optimal decomposition. In particular at most one such base in the target face suffices. This removes the degree and dimension bounds of [Corollary 76](subagents/orbit_REPORT.md) for these pairs. The proof reserves one partition of the rows and duplicates a decomposition of the integral half-remainder. [Exact checks](code/reserve/README.md) include pair G in degrees 26 and 33. Two or three simultaneous avoiding bases and unrestricted SBO pairs remain open.
+
 ## Exchanges at a fixed integer demand
 
 **PROVED, [Theorem 1](subagents/defect_REPORT.md).** At every integral demand for an arbitrary SBO pair, strong orderings of common bases that occur together in decompositions of that demand generate each partner’s entire minimal-face direction lattice separately. In a least-degree ICP failure, removing any feasible number of copies of one base must preserve both exchange component partitions. [Two six-element examples](subagents/defect_REPORT.md#4-two-limits-of-the-method) show why one decomposition need not suffice and why attainable common columns may miss directions. [Exact replay](code/defect/README.md). Obtaining one independent support for the general case remains open.
