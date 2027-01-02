@@ -40,7 +40,7 @@
 - Annealing on the share of index-one simplices did no better than plain sampling there, also on matroids that are not SBO.
 - Points near faces of small codimension are [covered](sbo-icp-session/subagents/nearface_REPORT.md). Small margins at centres of six-element minors with no tight rank inequality are not a sign of a counterexample.
 - The [latest search](sbo-icp-session/subagents/hunt_REPORT.md) lists more dead ends: dense types at random points, paired forms with at most six pairs, and heuristic tests for being primitive.
-- Annealing against Conjecture Peel 2* over $X_8$, $AG(2,3)$, $P_7$, nine-element and transversal nodes [found no failure](sbo-icp-session/subagents/deep_REPORT.md). For 0/1 polytopes in general the averaging bound there is sharp, so counting critical facets cannot finish the proof without SBO.
+- Annealing against Conjecture Peel 2* over $X_8$, $AG(2,3)$, $P_7$, nine-element and transversal nodes [found no failure](sbo-icp-session/subagents/deep_REPORT.md). For 0/1 polytopes in general the averaging bound there is sharp, so counting critical facets cannot finish the proof without IDP or SBO. With IDP it is strict, but the blocking sum $L$ need not be at least 2 at every base: it is $\frac32$ at a base of a pair on 14 elements.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

@@ -1,6 +1,6 @@
 """Nodes and common bases. A problem has nodes, and each node element is a variable or its complement."""
 ND={}
-for l in open('nodes.txt'):
+for l in [*open("nodes.txt"),*open("extra.txt")]:
     t=l.split(); k=int(t[3]); ND[t[0]]=(int(t[1]),int(t[2]),list(map(int,t[4:4+k])))
 def common(names,var,m):
     out=[];off=0;cons=[]

@@ -6,3 +6,11 @@ control.jsonl points 1 no single base 1 criterion T<1 at 0
 blocked.jsonl {'two bases': 163, 'one base': 3}
 random.jsonl {'one base': 424}
 control.jsonl {'neither': 1}
+control.jsonl points 1 blocked 1 strict 0 nonmultiple vertices 0
+  least T 1 = 1.00000 at K4, fewest rows 4, values of L there 1 to 1
+blocked.jsonl points 166 blocked 163 strict 163 nonmultiple vertices 163
+  least T 5/2 = 2.50000 at P7 P7d, fewest rows 7, values of L there 5/2 to 5/2
+low.jsonl points 20 blocked 20 strict 20 nonmultiple vertices 20
+  least T 491369/200000 = 2.45684 at h170 h170d, fewest rows 7, values of L there 2 to 3
+fourteen.jsonl points 8 blocked 8 strict 8 nonmultiple vertices 8
+  least T 17754848107/6000000000 = 2.95914 at R5, fewest rows 8, values of L there 3/2 to 14/3

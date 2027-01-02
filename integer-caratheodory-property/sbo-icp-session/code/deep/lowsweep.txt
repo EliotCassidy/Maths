@@ -1,0 +1,8 @@
+== nodes.txt:P7 nodes.txt:P7d instances 879 points 24973050 blocked 55646 FAIL 0 min critical rows 4 min crit*m 1.229 dims 6:879 | final pair share min 0.0000 med 0.6381
+== hA.txt hB.txt instances 683 points 9677962 blocked 531466 FAIL 0 min critical rows 5 min crit*m 1.689 dims 6:21 7:278 8:288 9:96 | final pair share min 0.0000 med 0.5749
+== hA.txt hB.txt instances 712 points 10043002 blocked 530131 FAIL 0 min critical rows 4 min crit*m 1.346 dims 6:25 7:264 8:318 9:105 | final pair share min 0.0000 med 0.5741
+== nodes.txt:P7 nodes.txt:P7d nodes.txt:U:2:4 instances 682 points 13074731 blocked 8772 FAIL 0 min critical rows 4 min crit*m 1.260 dims 7:669 8:13 | final pair share min 0.0000 med 0.6418
+== hC.txt hD.txt instances 322 points 11963107 blocked 612346 FAIL 0 min critical rows 4 min crit*m 1.364 dims 5:2 6:13 7:116 8:155 9:36 | final pair share min 0.0000 med 0.6038
+== hC.txt hD.txt instances 310 points 11550990 blocked 533219 FAIL 0 min critical rows 4 min crit*m 1.356 dims 6:8 7:118 8:134 9:50 | final pair share min 0.0000 med 0.5911
+== hA.txt hB.txt instances 116 points 10722249 blocked 423225 FAIL 0 min critical rows 7 min crit*m 2.464 dims 6:3 7:53 8:44 9:16 | final pair share min 0.0000 med 0.5705
+== nodes.txt:P7 nodes.txt:P7d instances 545 points 30615273 blocked 26668 FAIL 0 min critical rows 4 min crit*m 1.249 dims 6:545 | final pair share min 0.0000 med 0.6456
