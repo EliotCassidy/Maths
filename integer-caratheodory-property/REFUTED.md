@@ -44,6 +44,7 @@
 - Removing two bases with equal weights: the largest total is not always $1-m$ or more ($U_{1,3}$ with itself at $(\frac12,\frac14,\frac14)$). That a total $m$ is possible [also held](sbo-icp-session/subagents/twowall_REPORT.md) at all sampled points for $M(K_4)$ with opposite pairs, so it cannot prove a cover.
 - At a gap wall, one base on each side always gives a saturated simplex around the point: [false](sbo-icp-session/subagents/gapwall_REPORT.md) for gluings of $P_7$, $X_8$ and $AG(2,3)$. Random points do not show it.
 - The digraph conjecture of the [local report](sbo-icp-session/subagents/local_REPORT.md) survived an adversarial search on up to 10 vertices. Repeating it there is of little use.
+- For delta-matroid polytopes with IDP, every coordinate has a saturated split: [false](sbo-icp-session/subagents/selfdual_REPORT.md) for $\emptyset$, all pairs and all triples on four elements. Some coordinate always worked in the tests.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

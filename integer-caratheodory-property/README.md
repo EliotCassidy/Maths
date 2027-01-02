@@ -81,6 +81,7 @@ An element $e$ is **exceptional** if $\min(w_e,k-w_e)>3$. This depends on the de
 | Pairs without a gap wall | [Covered](sbo-icp-session/subagents/gapwall_REPORT.md), if there is a saturated simplex of full dimension |
 | Two matroids with IDP, near a common base | [Covered](sbo-icp-session/subagents/local_REPORT.md) when at most three elements of the base are exchanged |
 | One matroid against pairs, near a common base with symmetric exchanges | [Covered](sbo-icp-session/subagents/symmetric_REPORT.md) in every rank, given IDP |
+| A matroid carried to its dual by swapping pairs, against these pairs | [Every point is in a simplex of index a power of two](sbo-icp-session/subagents/selfdual_REPORT.md). Coverage is open |
 | Any 0/1 polytope with splitting in degree two | [Vertices of weight above 1/5](sbo-icp-session/subagents/level_REPORT.md) can be made to span a saturated lattice |
 | All matroid pairs at a fixed point | [Solver test and two obstructions](sbo-icp-session/subagents/allpairs_REPORT.md), evidence only |
 | Arbitrary SBO pairs | [Strong exchanges at a fixed demand](sbo-icp-session/subagents/defect_REPORT.md) generate each partner’s face-direction lattice separately. The signed directions still have to yield one nonnegative integral decomposition. |

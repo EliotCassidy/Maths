@@ -6,7 +6,8 @@ Search dates 20 and 21 December 2026. I searched for the exact questions and com
 
 Four web searches covered Question 1, covers of common base polytopes, cones of cycle sets of digraphs, and Minkowski sums of matroid polytopes. I found no resolution of Question 1 and no earlier source for the cone of cycle sets. I read search summaries only.
 
-- [Quadratic triangulations of unimodular zonotopes](https://arxiv.org/abs/2612.49341) (December 2026) is new here. According to the summary every unimodular zonotope has a regular unimodular flag triangulation. The text was not accessible. First unmet condition: a common base polytope is a slice of a projection, not a zonotope.
+- [Quadratic triangulations of unimodular zonotopes](https://arxiv.org/abs/2612.49341) (December 2026) is new here. Every unimodular zonotope has a regular unimodular flag triangulation. **UPDATE.** I have read the full text. It refines tilings by unit cubes, which common base polytopes need not have.
+- [Regular dyadic triangulations of delta-matroid polytopes](https://arxiv.org/abs/2609.18331), now read in full, is used in the [self-dual report](sbo-icp-session/subagents/selfdual_REPORT.md).
 - [The Gröbner version of White's conjecture is false](https://arxiv.org/abs/2606.13960) concerns the Fano matroid alone. So a quadratic triangulation cannot be expected in general. This says nothing on covers.
 
 ## Search on 1 January 2027 on the full question

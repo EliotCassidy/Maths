@@ -1,0 +1,5 @@
+D4 is a delta-matroid, decomposition in degrees 1 to 4: True
+point 9/20 8/25 33/100 27/100 | (saturated, not) for each coordinate: (0, 6) (6, 7) (5, 6) (7, 8)
+point 11/25 7/20 61/100 47/100 | (saturated, not) for each coordinate: (6, 7) (7, 8) (0, 6) (5, 6)
+tetrahedron decomposition: False | splits at the centre: (0, 1) (0, 1) (0, 1)
+with the set 123 added: True | splits: (7, 1) (7, 1) (7, 1)

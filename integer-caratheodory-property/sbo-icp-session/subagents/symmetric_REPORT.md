@@ -46,4 +46,4 @@ By [Theorem 15](nodecube_REPORT.md) every SBO pair reduces to one SBO matroid $M
 ## 4. What is missing
 
 - **Arbitrary digraphs.** For them a basic circulation has a forest as support in each bipartite graph, and its cycles can be reducible with no good replacement of this kind. The [local report](local_REPORT.md) has an example.
-- **Points far from every common base.** The theorem is local. For the self-dual class it applies at every common base, so this class is the natural next one to try globally.
+- **Points far from every common base.** The theorem is local. For the self-dual class it applies at every common base, so this class is the natural next one to try globally. **UPDATE.** See the [self-dual report](selfdual_REPORT.md).
