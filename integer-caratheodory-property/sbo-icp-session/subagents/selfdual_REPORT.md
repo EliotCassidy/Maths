@@ -64,7 +64,7 @@ I read the full text of [Backman and Santos](https://arxiv.org/abs/2612.49341). 
 
 The tests suggested two shortcuts. Both are false. Here a coordinate **fails** at $p$ if it has no saturated split there.
 
-**REFUTED (PROVED from the exact example): two coordinates cannot both fail.** Take $D_4\oplus D_4$ and the point of Section 3 in each copy. Faces of the product are products, and the direction lattices split. So a saturated split of the product at a coordinate of one copy gives one of that copy. The first coordinate of each copy therefore fails. The tests of Section 4 did not include direct sums by design. The direct sum is covered since both parts are.
+**REFUTED (PROVED from the exact example): two coordinates cannot both fail.** Take $D_4\oplus D_4$ and the point of Section 3 in each copy. Faces of the product are products, and the direction lattices split. So a saturated split of the product at a coordinate of one copy gives one of that copy. The first coordinate of each copy therefore fails. The tests of Section 4 did not include direct sums by design. The direct sum is covered if both parts are.
 
 **REFUTED (EXACT): the coordinate nearest to 0 or 1 works.** For $D_4$ at $(59,49,42,48)/100$ the first coordinate is the nearest, and it fails.
 
@@ -88,6 +88,32 @@ The base $\emptyset$ of $D_4$ has no loops. So its whole region of failure is in
 
 **SAMPLING.** In 17,136 further points on 4 to 6 elements, for delta-matroids with a base without loops, six coordinate failures occurred, all on four elements and all in case 3. In the direct test of the nearest coordinate no coordinate failed at 13,999 points on 5 to 7 elements. For $D_4$ times a segment, split at the segment, no failure occurred at 64,928 points. So failures are rare outside $D_4$.
 
-## 7. First unmet condition
+## 7. Search for a point where every coordinate fails
 
-Show that if every coordinate fails at $p$, then $p$ is in case 2 or 3, or $Q$ is a direct sum. No point where every coordinate fails is known. See [`code/selfdual`](../code/selfdual/README.md).
+**None was found.**
+
+**COMPUTER-ASSISTED enumeration.** There are 5,959 labelled delta-matroids on four elements. Up to permutations and reflections there are 90 types on four elements and 2,901 on five. Of these, 54 and 1,684 have full dimension and decomposition in degree two. One program did this.
+
+**SAMPLING at all these types.** The points were random, or random in cells of index above one. A coordinate counted as failing after 2,040 random objectives without a saturated split.
+
+| Elements | Points | Types with a failing coordinate | Most failures at one point |
+|---|---|---|---|
+| 4 | 2,086,637 | 1, namely $D_4$ | 1 |
+| 5 | 5,452,313 | 58 | 1 |
+
+**SAMPLING on gluings.** Two or more copies of $D_4$ and of 46 of the 58 types on five elements were glued by Bouchet's composition along one element, with further changes that keep the exchange axiom. The point was annealed to make coordinates fail.
+
+| Elements | Points | Most failures at one point |
+|---|---|---|
+| 6 to 8, connected | 3,683,557 | 1 |
+| 8, direct sums allowed | 7,734 | 2 |
+
+The last line is a **CONTROL**. The search finds the two failures that direct sums must have. SBO was not tested.
+
+**REFUTED (EXACT): failures occur only near a base as in Theorem 4.** [`far.py`](../code/selfdual/far.py) gives a delta-matroid with 23 sets on five elements, with decomposition in degrees 1 to 3. Every common base has a loop. At $(97,40,55,37,54)/100$ the least distance to a base is $1.79$, and the fourth coordinate fails. The other four work. In a sample of failures on five elements 1,661 of 2,250 were outside cases 2 and 3. So these cases cannot absorb all failures, and a proof must use another coordinate.
+
+**No proof was found.** Lemma 2 gives a move from every unsaturated split, but I have no quantity that always improves along the moves. Counting circuits does not work, since $D_4$ has points where every split at one coordinate has one.
+
+## 8. First unmet condition
+
+**CONJECTURE.** If $Q$ has IDP and is not a direct sum, at most one coordinate fails at any interior point. With the induction of Theorem 3 on faces, and since direct sums of covered polytopes are covered, this would cover the whole self-dual class. It needs an argument that compares two coordinates. See [`code/selfdual`](../code/selfdual/README.md).

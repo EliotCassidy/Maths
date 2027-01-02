@@ -45,7 +45,8 @@
 - At a gap wall, one base on each side always gives a saturated simplex around the point: [false](sbo-icp-session/subagents/gapwall_REPORT.md) for gluings of $P_7$, $X_8$ and $AG(2,3)$. Random points do not show it.
 - The digraph conjecture of the [local report](sbo-icp-session/subagents/local_REPORT.md) survived an adversarial search on up to 10 vertices. Repeating it there is of little use.
 - For delta-matroid polytopes with IDP, every coordinate has a saturated split: [false](sbo-icp-session/subagents/selfdual_REPORT.md) for $\emptyset$, all pairs and all triples on four elements. Some coordinate always worked in the tests.
-- There, two coordinates cannot both fail: [false](sbo-icp-session/subagents/selfdual_REPORT.md#6-how-to-choose-the-coordinate) for a direct sum of two copies. The coordinate nearest to 0 or 1 always works: false for one copy.
+- There, two coordinates cannot both fail: [false](sbo-icp-session/subagents/selfdual_REPORT.md#6-how-to-choose-the-coordinate) for a direct sum of two copies. The coordinate nearest to 0 or 1 always works: false for one copy. Failures occur only near a base: [false](sbo-icp-session/subagents/selfdual_REPORT.md#7-search-for-a-point-where-every-coordinate-fails) on five elements.
+- A point where every coordinate fails was not found, over all types on at most five elements and gluings on up to eight. Repeating this search is of little use.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

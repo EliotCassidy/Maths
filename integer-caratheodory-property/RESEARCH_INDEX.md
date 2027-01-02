@@ -20,7 +20,7 @@ This index preserves earlier drafts and their original numbering. **Four excepti
 
 **PROVED, [symmetric exchanges](sbo-icp-session/subagents/symmetric_REPORT.md).** Near a common base whose exchange digraph on the pairs is symmetric, every point is covered, in every rank, given IDP. This proves the digraph conjecture for symmetric digraphs. The obstruction $M(K_4)$ with opposite pairs is a missing odd circuit. Question 1 remains open.
 
-**PROVED, [self-dual matroids against pairs](sbo-icp-session/subagents/selfdual_REPORT.md).** Common bases form a delta-matroid, so every point lies in a simplex whose index is a power of two. Full coverage of this class follows if some coordinate always has a saturated split. This held at all tested points and is not proved. That every coordinate has one, that only one coordinate can lack one, and that the coordinate nearest to 0 or 1 has one are all **refuted**. Question 1 remains open.
+**PROVED, [self-dual matroids against pairs](sbo-icp-session/subagents/selfdual_REPORT.md).** Common bases form a delta-matroid, so every point lies in a simplex whose index is a power of two. Full coverage of this class follows if some coordinate always has a saturated split. This held at all tested points, including all types on at most five elements, and is not proved. That every coordinate has one, that only one coordinate can lack one, and that the coordinate nearest to 0 or 1 has one are all **refuted**. Question 1 remains open.
 
 **Refuted statements and dead ends** are listed in [REFUTED.md](REFUTED.md). Search it before starting.
 

@@ -1,0 +1,4 @@
+bases 23 decomposition in degrees 1 to 3: True
+bases without loops: 0
+least distance to a base: 179/100
+point 97/100 2/5 11/20 37/100 27/50 | (saturated, not) for each coordinate: (12, 0) (14, 16) (15, 15) (0, 18) (14, 14)

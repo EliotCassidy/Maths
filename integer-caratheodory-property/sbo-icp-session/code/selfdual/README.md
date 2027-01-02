@@ -17,3 +17,14 @@ Sampling, with NumPy and SciPy, not part of the replay. All stop by time.
 Counts depend on the speed of the machine.
 
 For Section 6 of the report: `python3 -B coordinate.py | diff - coordinate.txt` is exact, about fifteen seconds. `near.py seed seconds size` and `loopless.py seed seconds size` are sampling. Runs: `near.py` with `1 55 4`, `2 55 5`, `3 55 6`, `4 55 7`, and `loopless.py` with `1 45 4`, `2 45 5`, `3 45 6`, `4 45 6`. `segment.py seed seconds 5` is the test of $D_4$ times a segment, with seeds 1 to 3 and 40 seconds.
+
+For Section 7: `python3 -B far.py | diff - far.txt` is exact, about thirty-five seconds on four cores. The folder `hunt` has the enumeration and the searches in C++. Run them there.
+
+```sh
+g++ -O3 -std=c++17 -pthread types.cpp -o types && ./types
+g++ -O3 -std=c++17 -pthread small.cpp -o small && ./small t4.txt 4 10 && ./small t5.txt 5 70
+g++ -O3 -std=c++17 -pthread far.cpp -o far && ./far five.txt 5 50
+g++ -O3 -std=c++17 glue.cpp -o glue && ./glue 1 80 6 6 0
+```
+
+`types` writes `t4.txt` and `t5.txt`, where a type is a bit mask over all subsets. The other runs of `glue` were `2 80 7 8 0`, `3 80 6 7 0` and `4 80 8 8 1`. Searches use floating point and stop by time, so counts vary.
