@@ -2,7 +2,7 @@
 
 **Status.** Theorems 2 and 5 are PROVED by hand for lattice polytopes with IDP. The bounds for all SBO pairs also use [Theorem D6](alln_REPORT.md), which is COMPUTER-ASSISTED. They bound the number of distinct bases. They do not give independence, and Question 1 remains open.
 
-**Checked first.** The repository had no bound on the number of bases that holds for all SBO pairs. The general bounds for a cone of dimension $N$ are $2N-2$ for all integral points ([Sebő](https://www.math.uwaterloo.ca/~bico/bellairs/seboipco.pdf)) and $\lfloor3N/2\rfloor$ for almost all of them ([Aliev, Henk, Hogan, Kuhlmann and Oertel](https://arxiv.org/abs/2211.03150), Theorem 1). I read the second paper and the paper of [Gijswijt and Regts](https://arxiv.org/abs/1004.4552) in full for this. A web search found no better bound for two matroids.
+**Checked first.** The repository had no bound on the number of bases that holds for all SBO pairs. The general bounds for a cone of dimension $N$ are $2N-2$ for all integral points ([Sebő](https://www.math.uwaterloo.ca/~bico/bellairs/seboipco.pdf)) and $\lfloor3N/2\rfloor$ for almost all of them ([Aliev, Henk, Hogan, Kuhlmann and Oertel](https://arxiv.org/abs/2211.03150), Theorem 1). For this I read the proofs of Theorems 1 and 2 of the second paper, and §§2–3 of [Gijswijt and Regts](https://arxiv.org/abs/1004.4552). A web search found no better bound for two matroids.
 
 Let $Q$ be a lattice polytope with IDP and $N=\dim Q+1$. Let $L$ be the lattice of integral points in the span of the vectors $(1,q)$, $q\in Q$. Common base polytopes have only common bases as integral points. For an SBO pair on $n$ elements $N\le n$. ICP says that $N$ bases suffice.
 

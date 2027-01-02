@@ -6,9 +6,9 @@ Search dates 20 and 21 December 2026. I searched for the exact questions and com
 
 Eight web searches covered Question 1, covers of common base polytopes, strongly base orderable matroids, bounds on the integer Carathéodory rank, delta-matroids and parity of covers. I also searched the file list of [openai/math](https://github.com/openai/math), still of 31 December 2026. I found no resolution of Question 1.
 
-- [New Bounds for the Integer Carathéodory Rank](https://arxiv.org/abs/2211.03150) (Aliev, Henk, Hogan, Kuhlmann, Oertel), full text read. Almost all integral points of a cone of dimension $N$ need at most $\lfloor3N/2\rfloor$ elements of the Hilbert basis. Its treatment of demands far from the walls is used in the [report on one extra base](sbo-icp-session/subagents/extra_REPORT.md).
+- [New Bounds for the Integer Carathéodory Rank](https://arxiv.org/abs/2211.03150) (Aliev, Henk, Hogan, Kuhlmann, Oertel), §§1–3 read. Almost all integral points of a cone of dimension $N$ need at most $\lfloor3N/2\rfloor$ elements of the Hilbert basis. Its treatment of demands far from the walls is used in the [report on one extra base](sbo-icp-session/subagents/extra_REPORT.md).
 - [Gijswijt and Regts](https://arxiv.org/abs/1004.4552), proof of Theorem 1 read again. It needs an integral **vertex** of $rP_1\cap(w-(k-r)P_2)$ for one coordinate. First unmet condition: for SBO pairs IDP gives an integral point there, not a vertex. [Coordinate splits](sbo-icp-session/subagents/fourplane_REPORT.md#6-a-second-approach-via-coordinate-splits) and [saturated splits](sbo-icp-session/subagents/selfdual_REPORT.md) follow this idea.
-- [On the Carathéodory rank of polymatroid bases](https://arxiv.org/abs/1003.1079) cites the bound $n+r-1$ of de Pina and Soares for one matroid. In the form with pairs it is not better than $2N-2$.
+- [On the Carathéodory rank of polymatroid bases](https://arxiv.org/abs/1003.1079), summary only, cites the bound $n+r-1$ of de Pina and Soares for one matroid. In the form with pairs it is not better than $2N-2$.
 - [Integer Carathéodory results with bounded multiplicity](https://arxiv.org/abs/2306.04264), summary only. It needs a bound on the index of simplices.
 - [Characterisations of strong Δ-matroids](https://arxiv.org/abs/2607.02419), summary only. It concerns edges of the polytope, not covers.
 
