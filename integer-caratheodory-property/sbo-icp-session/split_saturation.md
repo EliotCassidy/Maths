@@ -28,6 +28,8 @@ The [main paper audit](subagents/publication_REPORT.md) covers the separate bran
 
 **PROVED, [one prime at a time](subagents/prime_REPORT.md).** For every lattice polytope with IDP, so for **every SBO pair**, and every prime $p$, each point is in a simplex of index prime to $p$. So an uncovered point needs at least two primes. C10P has such points, with indices 2 and 3 only. All delta-matroid types on at most five elements with decomposition in degree two have a unimodular cover of odd multiplicity. Question 1 remains open: one simplex must work for all primes.
 
+**PROVED, [comparable pairs](subagents/comparable_REPORT.md).** Take an SBO matroid against pairs without WUC, of least dimension. Then in no pair can one element always be exchanged for the other. The homology that would combine all primes vanishes for all 210 random transversal matroids tested, and is nonzero for $M(K_4)$ and C10P. For delta-matroids with IDP it does not always vanish. Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](../REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

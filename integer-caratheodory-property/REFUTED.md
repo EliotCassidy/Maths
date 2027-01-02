@@ -52,6 +52,8 @@
 - With IDP, simplices of index prime to two given primes cover: [false](sbo-icp-session/subagents/prime_REPORT.md) for C10P and the primes 2 and 3. It is true for one prime.
 - Unimodular simplices span all simplices modulo two: false for 800 of 1,738 small delta-matroid types. The polytope itself was always in the span.
 - Joined cells of index two are always left with odd index: false, the sublattice changes between cells.
+- The complex of saturated vertex sets of a delta-matroid polytope with IDP has homology only in the top degree: [false](sbo-icp-session/subagents/comparable_REPORT.md) for one type on five elements. No failure is known for SBO matroids against pairs.
+- Every point is in a unimodular simplex with an edge in a given direction $e_i$: false in samples. Some direction worked each time.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

@@ -1,0 +1,3 @@
+delta-matroids rank 4 | polytopes 54 | with a monotone pair 29 | points 116 | unimodular simplex found by the proof 116
+transversal matroids against pairs rank 5 | polytopes 150 | with a monotone pair 144 | points 576 | unimodular simplex found by the proof 576
+transversal matroids rank 6 | polytopes 60 | with a monotone pair 51

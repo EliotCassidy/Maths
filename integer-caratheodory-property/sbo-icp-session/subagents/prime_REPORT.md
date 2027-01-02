@@ -2,7 +2,7 @@
 
 **Status.** Theorem 1 is PROVED by hand. It holds for every lattice polytope with IDP, so for every SBO pair: **for each prime $p$, every point lies in a simplex of index prime to $p$.** Question 1 asks for one simplex that works for all primes. That step is open, and C10P shows that IDP alone does not give it.
 
-**Checked first.** The repository had the idea of a mod 2 cycle of saturated simplices as an [unfinished route](alln_REPORT.md). The theorem was not there. [Morales](https://arxiv.org/abs/2609.02778) lists unimodular binary covers in a hierarchy of properties and proves that some delta-matroid polytopes are not normal. [Oertel and Wengiel](https://arxiv.org/abs/2612.29222) show that $kP$ has a unimodular cover for $k\ge2d$. I saw only the abstract and an outline of that paper, since arXiv is not reachable here. I found Theorem 1 in none of the sources. It may still be known.
+**Checked first.** The repository had the idea of a mod 2 cycle of saturated simplices as an [unfinished route](alln_REPORT.md). The theorem was not there. [Morales](https://arxiv.org/abs/2609.02778) lists unimodular binary covers in a hierarchy of properties and proves that some delta-matroid polytopes are not normal. [Oertel and Wengiel](https://arxiv.org/abs/2612.29222) show that $kP$ has a unimodular cover for $k\ge2d$. **UPDATE.** I have since read the full text. It uses projections and lifts, not homology. I found Theorem 1 in none of the sources. It may still be known.
 
 ## 1. The theorem
 
@@ -73,6 +73,6 @@ A **unimodular binary cover** is a set of unimodular simplices that covers each 
 
 ## 6. First unmet condition
 
-Show that the class of $\sum c(G)$ vanishes in $K_0(F)$, for intersections of two matroid base polytopes. By C10P this needs the matroids. In the self-dual class it is enough to treat one prime, if one can stay within simplices whose index is a power of two. This leads to a smaller complex. I do not know if its part independent modulo two has the required homology.
+Show that the class of $\sum c(G)$ vanishes in $K_0(F)$, for intersections of two matroid base polytopes. By C10P this needs the matroids. In the self-dual class it is enough to treat one prime, if one can stay within simplices whose index is a power of two. This leads to a smaller complex. I do not know if its part independent modulo two has the required homology. **UPDATE.** The [next report](comparable_REPORT.md) computes the homology of $K_0$ in small cases and excludes comparable pairs.
 
 See [`code/prime`](../code/prime/README.md).
