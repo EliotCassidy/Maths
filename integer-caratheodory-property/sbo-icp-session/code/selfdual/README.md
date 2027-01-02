@@ -28,3 +28,11 @@ g++ -O3 -std=c++17 glue.cpp -o glue && ./glue 1 80 6 6 0
 ```
 
 `types` writes `t4.txt` and `t5.txt`, where a type is a bit mask over all subsets. The other runs of `glue` were `2 80 7 8 0`, `3 80 6 7 0` and `4 80 8 8 1`. Searches use floating point and stop by time, so counts vary.
+
+For the [report on swaps](../../subagents/swaps_REPORT.md): `python3 -B swaps.py | diff - swaps.txt` is exact, about ten seconds. In `hunt`, compile with `g++ -O3 -std=c++17 -pthread` and run
+
+* `swapall t4.txt 4 6`, `swapall t5.txt 5 25`, `swapbig s6.txt 6 30`, `swapbig s7.txt 7 60` for the numbers of swaps,
+* `hyp t4.txt 4 5`, `hyp t5.txt 5 40`, `hyp s6.txt 6 25`, `hyp s7.txt 7 25` for the hypothesis of the lemma,
+* `wall t4.txt 4 10`, `wall t5.txt 5 40` for the flip rule.
+
+`s6.txt` and `s7.txt` list delta-matroids by their sets as bit masks. They are sampling runs and stop by time.

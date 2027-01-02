@@ -1,0 +1,3 @@
+simplices of index two 4080 | half-sum of four vertices 3885 | hypothesis of the lemma holds 3881
+six elements, index 2 | after one, two, three swaps: None None 1
+five elements, gap wall: indices reached with one base on each side: [2, 3, 4, 5]

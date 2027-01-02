@@ -22,6 +22,8 @@ This index preserves earlier drafts and their original numbering. **Four excepti
 
 **PROVED, [self-dual matroids against pairs](sbo-icp-session/subagents/selfdual_REPORT.md).** Common bases form a delta-matroid, so every point lies in a simplex whose index is a power of two. Full coverage of this class follows if some coordinate always has a saturated split. This held at all tested points, including all types on at most five elements, and is not proved. That every coordinate has one, that only one coordinate can lack one, and that the coordinate nearest to 0 or 1 has one are all **refuted**. Question 1 remains open.
 
+**PROVED, [swapping vertices](sbo-icp-session/subagents/swaps_REPORT.md).** In a polytope that decomposes in degree two, a simplex of index two with a half-sum of four vertices can be made unimodular around any generic point by two swaps, if the new base has coordinates at most one. For the self-dual class three swaps lowered the index at every tested point, which would give full coverage and is a conjecture. Two swaps are **refuted**. Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](sbo-icp-session/subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

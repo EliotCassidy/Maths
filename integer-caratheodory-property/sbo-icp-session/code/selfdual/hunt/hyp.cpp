@@ -1,0 +1,14 @@
+// simplices of index two: size of the half-sum, and whether some decomposition into bases has coordinates at most one in absolute value. args: list n secs
+#include <bits/stdc++.h>
+using namespace std;typedef vector<double> Vd;
+int main(int c,char**a){int n=atoi(a[2]),m=n+1;double secs=atof(a[3]);ifstream f(a[1]);vector<vector<int>>L;string ln;while(getline(f,ln)){vector<int>v;if(n<=5){unsigned u=stoul(ln);for(int S=0;S<1<<n;S++)if(u>>S&1)v.push_back(S);}else{istringstream q(ln);int z;while(q>>z)v.push_back(z);}L.push_back(v);}
+ atomic<size_t>nx{0};auto t0=chrono::steady_clock::now();mutex mu;map<int,array<long,3>>R;set<size_t>ft;string ex;vector<thread>th;
+ for(int w=0;w<4;w++)th.emplace_back([&,w]{mt19937_64 g(17+w);while(chrono::duration<double>(chrono::steady_clock::now()-t0).count()<secs){size_t k=nx++%L.size();auto&F=L[k];int N=F.size();
+  for(int tr=0;tr<80;tr++){vector<int>B(N);iota(B.begin(),B.end(),0);shuffle(B.begin(),B.end(),g);B.resize(m);vector<Vd>A(m,Vd(m+N,0));for(int i=0;i<m;i++){for(int j=0;j<m;j++)A[i][j]=i==n?1:(F[B[j]]>>i&1);for(int s=0;s<N;s++)A[i][m+s]=i==n?1:(F[s]>>i&1);}double d=1;bool sg=0;for(int z=0;z<m;z++){int q=z;for(int i=z;i<m;i++)if(fabs(A[i][z])>fabs(A[q][z]))q=i;if(fabs(A[q][z])<1e-9){sg=1;break;}swap(A[q],A[z]);double y=A[z][z];d*=y;for(auto&t:A[z])t/=y;for(int i=0;i<m;i++)if(i!=z&&A[i][z]){double e=A[i][z];for(int j=z;j<m+N;j++)A[i][j]-=e*A[z][j];}}
+   if(sg||lround(fabs(d))!=2)continue;vector<vector<int>>C(N,vector<int>(m));int Im=0;for(int s=0;s<N;s++){int o=0;for(int i=0;i<m;i++){C[s][i]=lround(2*A[i][m+s]);if(C[s][i]&1)o|=1<<i;}if(o)Im=o;}int z=__builtin_popcount(Im),j=z/2;
+   set<vector<int>>dummy;map<vector<int>,int>at;for(int s=0;s<N;s++)at[C[s]]=s;auto small=[&](int s){for(int x:C[s])if(abs(x)>2||((x&1)&&abs(x)>1))return false;return true;};vector<int>t(m);for(int i=0;i<m;i++)t[i]=Im>>i&1;
+   bool any=0,sm=0;function<void(vector<int>,int,int,bool)>rec=[&](vector<int>r,int left,int from,bool ok){if(sm)return;if(left==1){auto it=at.find(r);if(it!=at.end()&&it->second>=from){any=1;if(ok&&small(it->second))sm=1;}return;}for(int s=from;s<N;s++){vector<int>q=r;for(int i=0;i<m;i++)q[i]-=C[s][i];rec(q,left-1,s,ok&&small(s));}};if(j<=3)rec(t,j,0,1);
+   if(j==2&&any&&!sm){ // only the base off the lattice matters
+     for(int s=0;s<N;s++){vector<int>q=t;for(int i=0;i<m;i++)q[i]-=C[s][i];if(at.count(q)){bool od=0;for(int x:C[s])od|=x&1;if(od&&small(s))sm=1;}}}
+   lock_guard<mutex>l(mu);auto&r=R[z];r[0]++;r[1]+=any;r[2]+=sm;if(any&&!sm){ft.insert(k);if(ex.empty()){ex="type "+to_string(k)+" size "+to_string(z)+":";for(int b:B)ex+=" "+to_string(F[b]);}}}}});
+ for(auto&t:th)t.join();printf("n %d\n",n);for(auto&z:R)printf("  half-sum of %d vertices: simplices %ld decomposed %ld with small coordinates %ld\n",z.first,z.second[0],z.second[1],z.second[2]);printf("  types with exceptions %zu %s\n",ft.size(),ex.c_str());}

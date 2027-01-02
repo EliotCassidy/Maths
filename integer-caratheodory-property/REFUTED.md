@@ -47,6 +47,7 @@
 - For delta-matroid polytopes with IDP, every coordinate has a saturated split: [false](sbo-icp-session/subagents/selfdual_REPORT.md) for $\emptyset$, all pairs and all triples on four elements. Some coordinate always worked in the tests.
 - There, two coordinates cannot both fail: [false](sbo-icp-session/subagents/selfdual_REPORT.md#6-how-to-choose-the-coordinate) for a direct sum of two copies. The coordinate nearest to 0 or 1 always works: false for one copy. Failures occur only near a base: [false](sbo-icp-session/subagents/selfdual_REPORT.md#7-search-for-a-point-where-every-coordinate-fails) on five elements.
 - A point where every coordinate fails was not found, over all types on at most five elements and gluings on up to eight. Repeating this search is of little use.
+- For delta-matroid polytopes with IDP, two swaps always lower the index: [false](sbo-icp-session/subagents/swaps_REPORT.md) on six elements, though true at 20 million points on at most five. The flip rule at gap walls is false there too, on five elements.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

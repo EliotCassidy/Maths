@@ -116,4 +116,4 @@ The last line is a **CONTROL**. The search finds the two failures that direct su
 
 ## 8. First unmet condition
 
-**CONJECTURE.** If $Q$ has IDP and is not a direct sum, at most one coordinate fails at any interior point. With the induction of Theorem 3 on faces, and since direct sums of covered polytopes are covered, this would cover the whole self-dual class. It needs an argument that compares two coordinates. See [`code/selfdual`](../code/selfdual/README.md).
+**CONJECTURE.** If $Q$ has IDP and is not a direct sum, at most one coordinate fails at any interior point. With the induction of Theorem 3 on faces, and since direct sums of covered polytopes are covered, this would cover the whole self-dual class. It needs an argument that compares two coordinates. **UPDATE.** The [next report](swaps_REPORT.md) gives a different route, by swapping vertices of simplices. See [`code/selfdual`](../code/selfdual/README.md).
