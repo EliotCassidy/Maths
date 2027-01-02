@@ -16,6 +16,8 @@ This index preserves earlier drafts and their original numbering. **Four excepti
 
 **PROVED, [two-base wall rule](sbo-icp-session/subagents/twowall_REPORT.md).** Two bases can be removed onto any wall of a cover of a proper face, and the index is the lattice height of that wall. So in a smallest WUC failure all walls met in this way have height at least two. This weakens what is needed from Conjecture Peel 2*, which is still open.
 
+**PROVED, [gap walls](sbo-icp-session/subagents/gapwall_REPORT.md).** An uncovered point forces a saturated simplex with a wall beyond which no base has height one. SBO restricts the exchanges across such a wall. Crossing it with one base on each side is not always possible, which is **refuted** by exact examples. So Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](sbo-icp-session/subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

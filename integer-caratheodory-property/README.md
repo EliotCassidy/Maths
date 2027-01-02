@@ -78,6 +78,7 @@ An element $e$ is **exceptional** if $\min(w_e,k-w_e)>3$. This depends on the de
 | Two matroids with IDP, near a face of codimension at most three | [Covered](sbo-icp-session/subagents/nearface_REPORT.md) if the face is, and up to codimension five when only coordinates are fixed (computer-assisted) |
 | Any two matroids, far from all but one high rank facet | [One base can be removed](sbo-icp-session/subagents/deep_REPORT.md) onto a proper face, so covered if the proper faces are |
 | Removing two bases at once | [Allowed onto any wall of height one](sbo-icp-session/subagents/twowall_REPORT.md) of a cover of a proper face. That such a wall always exists is open |
+| Pairs without a gap wall | [Covered](sbo-icp-session/subagents/gapwall_REPORT.md), if there is a saturated simplex of full dimension |
 | Two matroids with IDP, near a common base | [Covered](sbo-icp-session/subagents/local_REPORT.md) when at most three elements of the base are exchanged |
 | Any 0/1 polytope with splitting in degree two | [Vertices of weight above 1/5](sbo-icp-session/subagents/level_REPORT.md) can be made to span a saturated lattice |
 | All matroid pairs at a fixed point | [Solver test and two obstructions](sbo-icp-session/subagents/allpairs_REPORT.md), evidence only |

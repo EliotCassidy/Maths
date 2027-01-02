@@ -1,0 +1,8 @@
+== t9.txt t9d.txt inst 15997 saturated simplices 2438844 walls 21949473 gap walls 30 points 180 ZERO 0
+== nodes.txt:AG nodes.txt:AGd inst 32958 saturated simplices 5216460 walls 43643810 gap walls 18201 points 18476 ZERO 0
+== s9.txt t9d.txt inst 19002 saturated simplices 2949744 walls 26543909 gap walls 967 points 2342 ZERO 0
+== hA.txt hB.txt inst 30255 saturated simplices 4713816 walls 40885787 gap walls 107 points 107 ZERO 0
+== nodes.txt:P7 nodes.txt:P7d nodes.txt:P7 nodes.txt:P7d inst 6863 saturated simplices 816279 walls 9787903 gap walls 144 points 3219 ZERO 0
+== nodes.txt:X8 nodes.txt:X8d nodes.txt:Y8 inst 9379 saturated simplices 1259762 walls 13753286 gap walls 402 points 4177 ZERO 0
+== nodes.txt:X8 nodes.txt:X8d nodes.txt:P7 nodes.txt:P7d inst 4737 saturated simplices 519075 walls 6700278 gap walls 79 points 1854 ZERO 0
+== t9.txt s9d.txt inst 19562 saturated simplices 3036876 walls 27328497 gap walls 827 points 1777 ZERO 0
