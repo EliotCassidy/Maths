@@ -1,0 +1,8 @@
+blocked.jsonl points 166 no single base 163 criterion T<1 at 0
+ blocked: min T 2.500 min cM 2.891 min c 7
+random.jsonl points 600 no single base 0 criterion T<1 at 516
+control.jsonl points 1 no single base 1 criterion T<1 at 0
+ blocked: min T 1.000 min cM 2.000 min c 4
+blocked.jsonl {'two bases': 163, 'one base': 3}
+random.jsonl {'one base': 424}
+control.jsonl {'neither': 1}

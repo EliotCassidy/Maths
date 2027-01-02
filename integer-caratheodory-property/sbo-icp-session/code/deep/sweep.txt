@@ -1,0 +1,12 @@
+== t9.txt t9d.txt instances 277 points 5299947 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 8:277 | final pair share min 0.2007 med 0.5975
+== nodes.txt:X8 nodes.txt:X8d instances 947 points 17927194 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 6:172 7:775 | final pair share min 0.0159 med 0.4963
+== nodes.txt:AG nodes.txt:AGd instances 611 points 11316951 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 6:176 8:435 | final pair share min 0.0159 med 0.4727
+== nodes.txt:X8 nodes.txt:X8d nodes.txt:Y8 instances 222 points 1661234 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 9:24 10:198 | final pair share min 0.2096 med 0.5062
+== nodes.txt:P7 nodes.txt:P7d instances 1047 points 29693312 blocked 56387 FAIL 0 min critical rows 4 min crit*m 1.237 dims 6:1047 | final pair share min 0.1839 med 0.6338
+== nodes.txt:X8 nodes.txt:X8d nodes.txt:X8 nodes.txt:X8d instances 79 points 359253 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 9:1 10:4 12:2 13:72 | final pair share min 0.2394 med 0.4860
+== nodes.txt:X8 nodes.txt:X8d nodes.txt:AG nodes.txt:AGd instances 64 points 280345 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 10:4 11:1 12:3 13:2 14:54 | final pair share min 0.1197 med 0.4607
+== nodes.txt:P7 nodes.txt:P7d nodes.txt:P7 nodes.txt:P7d instances 105 points 823970 blocked 2345 FAIL 0 min critical rows 11 min crit*m 4.062 dims 10:3 11:102 | final pair share min 0.3831 med 0.6159
+== s9.txt s9d.txt instances 428 points 8500964 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 8:428 | final pair share min 0.4649 med 0.5808
+== tr10.txt instances 3750 points 72600931 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 3:109 4:1541 5:2100 | final pair share min 0.0323 med 0.6558
+== tr12.txt instances 2597 points 50184122 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 3:64 4:459 5:1275 6:799 | final pair share min 0.0159 med 0.6720
+== tr14.txt instances 1044 points 20262218 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 5:389 6:520 7:135 | final pair share min 0.0079 med 0.6675

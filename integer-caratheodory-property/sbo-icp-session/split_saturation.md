@@ -12,6 +12,8 @@ The [main paper audit](subagents/publication_REPORT.md) covers the separate bran
 
 **PROVED, [Corollary 2](subagents/nearface_REPORT.md).** For IDP polytopes, points near a covered face of codimension at most three are covered. **COMPUTER-ASSISTED, Theorem 3.** The same holds up to codimension five for matroid pairs when the face only fixes coordinates. So a smallest failure of WUC stays away from these faces.
 
+**PROVED, [Theorem 1](subagents/deep_REPORT.md).** For every 0/1 polytope, a point that is not close to several rank facets of height at least two lets one vertex be removed onto a proper face. So in a smallest WUC failure every uncovered point is close to at least two such facets. The bound is sharp for $M(K_4)$ with opposite pairs. Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](../REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.
