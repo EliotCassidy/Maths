@@ -1,0 +1,5 @@
+slab theorem: polytopes 147 points 588 least pairs with height above one 90
+least pair: base 0 height 3 good simplices 0 of 1
+the point is in a unimodular simplex: True
+second point, base 0: height 3 good simplices 0 of 1 | in a unimodular simplex: True
+CONTROL C10P: least ratio 3/10 pairs 10 heights [3] good simplices 0

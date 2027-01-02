@@ -1,0 +1,7 @@
+m 3 b 1 facet 12 group 48 subsets 25 tau 14 cases 50 time 0.0
+m 4 b 1 facet 8 group 48 subsets 3 tau 2 cases 14 time 0.0
+m 4 b 2 facet 12 group 48 subsets 24 tau 12 cases 24 time 0.0
+m 5 b 1 facet 5 group 120 subsets 1 tau 1 cases 3 time 0.0
+m 5 b 2 facet 10 group 120 subsets 6 tau 4 cases 15 time 0.0
+m 5 b 3 facet 10 group 120 subsets 6 tau 4 cases 4 time 0.0
+all 110

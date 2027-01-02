@@ -1,0 +1,11 @@
+m 3 b 1 facet 24 group 288 subsets 657 tau 263 cases 1932 time 0.1
+m 4 b 1 facet 16 group 192 subsets 82 tau 30 cases 464 time 0.0
+m 4 b 2 facet 24 group 192 subsets 897 tau 365 cases 1423 time 0.1
+m 5 b 1 facet 10 group 240 subsets 6 tau 3 cases 35 time 0.0
+m 5 b 2 facet 20 group 240 subsets 230 tau 102 cases 1088 time 0.1
+m 5 b 3 facet 20 group 240 subsets 230 tau 102 cases 197 time 0.1
+m 6 b 1 facet 6 group 720 subsets 1 tau 1 cases 4 time 0.0
+m 6 b 2 facet 15 group 720 subsets 21 tau 8 cases 116 time 0.0
+m 6 b 3 facet 20 group 720 subsets 94 tau 40 cases 237 time 0.1
+m 6 b 4 facet 15 group 720 subsets 21 tau 8 cases 8 time 0.0
+all 5504
