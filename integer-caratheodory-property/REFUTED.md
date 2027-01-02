@@ -43,6 +43,7 @@
 - Annealing against Conjecture Peel 2* over $X_8$, $AG(2,3)$, $P_7$, nine-element and transversal nodes [found no failure](sbo-icp-session/subagents/deep_REPORT.md). For 0/1 polytopes in general the averaging bound there is sharp, so counting critical facets cannot finish the proof without IDP or SBO. With IDP it is strict, but the blocking sum $L$ need not be at least 2 at every base: it is $\frac32$ at a base of a pair on 14 elements.
 - Removing two bases with equal weights: the largest total is not always $1-m$ or more ($U_{1,3}$ with itself at $(\frac12,\frac14,\frac14)$). That a total $m$ is possible [also held](sbo-icp-session/subagents/twowall_REPORT.md) at all sampled points for $M(K_4)$ with opposite pairs, so it cannot prove a cover.
 - At a gap wall, one base on each side always gives a saturated simplex around the point: [false](sbo-icp-session/subagents/gapwall_REPORT.md) for gluings of $P_7$, $X_8$ and $AG(2,3)$. Random points do not show it.
+- The digraph conjecture of the [local report](sbo-icp-session/subagents/local_REPORT.md) survived an adversarial search on up to 10 vertices. Repeating it there is of little use.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered
