@@ -54,6 +54,7 @@
 - Joined cells of index two are always left with odd index: false, the sublattice changes between cells.
 - The complex of saturated vertex sets of a delta-matroid polytope with IDP has homology only in the top degree: [false](sbo-icp-session/subagents/comparable_REPORT.md) for one type on five elements. It is false for [SBO matroids against pairs](sbo-icp-session/subagents/binary_REPORT.md) too, by the same polytope. Do not try to prove Question 1 by showing that this homology vanishes. Unimodular binary covers existed in all cases.
 - Every point is in a unimodular simplex with an edge in a given direction $e_i$: false in samples. Some direction worked each time.
+- IDP and covered facets give a unimodular cover: false for C10P. They give [one extra point](sbo-icp-session/subagents/extra_REPORT.md) at most, and C10P needs it. An argument that uses SBO only through IDP cannot do better.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

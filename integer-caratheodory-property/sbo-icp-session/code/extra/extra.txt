@@ -1,0 +1,5 @@
+SBO polytopes 51
+C10P, uncovered point {'chains': 10, 'points covered directly': 0, 'points': 1, ('height', 3): 10, ('leaving index', 2): 20}
+C10P, random points {'chains': 80, 'points covered directly': 8, 'points': 8, ('height', 1): 33, ('height', 2): 27, ('height', 3): 20, ('leaving index', 1): 60, ('leaving index', 2): 52}
+SBO {'chains': 1118, 'points covered directly': 102, 'points': 102, ('height', 1): 1023, ('height', 2): 92, ('height', 3): 3, ('leaving index', 1): 259, ('leaving index', 2): 110, ('leaving index', 3): 14, ('leaving index', 4): 1}
+C10P, demands near 1000 times the uncovered point, number of bases: [(6, 63), (7, 12)]
