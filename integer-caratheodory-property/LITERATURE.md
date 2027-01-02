@@ -2,6 +2,13 @@
 
 Search dates 20 and 21 December 2026. I searched for the exact questions and combinations of *arborescence packing*, *branchings*, *Carathéodory rank*, *free Hilbert cover*, *strongly base orderable*, *common bases*, *integer decomposition* and *unimodular triangulation*. I checked arXiv, journal records, full texts where available and subsequent papers citing the relevant results. This is a targeted review. The absence of a particular theorem in these searches cannot establish priority or open status.
 
+## Search on 2 January 2027 before the symmetric theorem
+
+Four web searches covered Question 1, covers of common base polytopes, cones of cycle sets of digraphs, and Minkowski sums of matroid polytopes. I found no resolution of Question 1 and no earlier source for the cone of cycle sets. I read search summaries only.
+
+- [Quadratic triangulations of unimodular zonotopes](https://arxiv.org/abs/2612.49341) (December 2026) is new here. According to the summary every unimodular zonotope has a regular unimodular flag triangulation. The text was not accessible. First unmet condition: a common base polytope is a slice of a projection, not a zonotope.
+- [The Gröbner version of White's conjecture is false](https://arxiv.org/abs/2606.13960) concerns the Fano matroid alone. So a quadratic triangulation cannot be expected in general. This says nothing on covers.
+
 ## Search on 1 January 2027 on the full question
 
 Two further web searches looked for a resolution of Question 1 or a new method for intersections of SBO base polytopes. None was found. I read search summaries only.

@@ -1,0 +1,4 @@
+points 2871 sets 16372 by size {1: 907, 2: 14116, 3: 1322, 5: 27}
+circuits 1644 shortened 520
+control over GF(2): sets that are not common bases 1349
+control: the three edges of a triangle are not saturated

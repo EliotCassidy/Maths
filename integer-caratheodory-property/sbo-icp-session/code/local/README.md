@@ -12,3 +12,5 @@ sh run.sh | diff - results.txt
 * [search.cpp](search.cpp) is the floating-point search on random digraphs. It is sampling, not verification, and is not part of the replay. Use `g++ -O3 -std=c++17`, with arguments least nodes, most nodes, seed, seconds.
 
 `dig.cpp` is the adversarial search for the digraph conjecture, in floating point. It is not part of the replay. Each size $n$ was run as `g++ -O3 -std=c++17 dig.cpp -o dig && ./dig n 55 n`. It stops by time.
+
+`symmetric.py` is the exact test for the [symmetric report](../../subagents/symmetric_REPORT.md), about three seconds: `python3 -B symmetric.py | diff - symmetric.txt`.

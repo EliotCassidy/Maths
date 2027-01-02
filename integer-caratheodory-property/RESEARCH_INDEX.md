@@ -18,6 +18,8 @@ This index preserves earlier drafts and their original numbering. **Four excepti
 
 **PROVED, [gap walls](sbo-icp-session/subagents/gapwall_REPORT.md).** An uncovered point forces a saturated simplex with a wall beyond which no base has height one. SBO restricts the exchanges across such a wall. Crossing it with one base on each side is not always possible, which is **refuted** by exact examples. So Question 1 remains open.
 
+**PROVED, [symmetric exchanges](sbo-icp-session/subagents/symmetric_REPORT.md).** Near a common base whose exchange digraph on the pairs is symmetric, every point is covered, in every rank, given IDP. This proves the digraph conjecture for symmetric digraphs. The obstruction $M(K_4)$ with opposite pairs is a missing odd circuit. Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](sbo-icp-session/subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

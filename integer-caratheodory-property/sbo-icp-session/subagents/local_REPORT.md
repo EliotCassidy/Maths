@@ -54,4 +54,6 @@ For $M(K_4)$ with opposite pairs, IDP fails. The method then returns one set of 
 
 **SAMPLING, adversarial.** A later search changed the digraph and the point together to make unimodular cones rare. It saw 375,408 digraphs on 7 to 10 vertices and 2,110,776 points, with simplices of index up to 136. A unimodular cone was found at every point. So the conjecture is not refuted by this either, and it is not proved. A failure would be a natural start for a counterexample to a cover near a common base, if the digraph comes from an SBO pair.
 
+**UPDATE.** The conjecture is [proved for symmetric digraphs](symmetric_REPORT.md).
+
 **First unmet condition.** A reducible cycle with four exchanges has to be replaced by its two parts while the family stays saturated.
