@@ -4,6 +4,8 @@
 
 **Checked first.** The [level report](level_REPORT.md#3-what-the-insertion-does-to-the-lattice) already has the determinant formulas for simplices and names large coordinates on light vertices as the obstacle. I found no published result on lowering an index of two in this setting.
 
+**UPDATE.** The [next report](prime_REPORT.md) shows that every point of these cells is in a simplex of odd index.
+
 ## 1. Simplices: the case is a real obstruction
 
 **REFUTED (EXACT).** Two swaps need not suffice for a half-sum of four vertices. The [known failure](swaps_REPORT.md) on six elements has such a half-sum. It has one decomposition into two bases, and its half-integral base has coordinates $\frac12,\frac12,2,1,-\frac12,-\frac32,-1$. So the bound in Lemma 1 there cannot be dropped.

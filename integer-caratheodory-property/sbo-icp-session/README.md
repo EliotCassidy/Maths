@@ -28,6 +28,8 @@ The entries below record progress at different stages. Later proofs can supersed
 
 **PROVED, [cells of faces](subagents/cellface_REPORT.md).** In the self-dual class the facets of a split cell have normals with entries in $\{0,\pm1\}$ or $\{0,\pm\frac12\}$. A cell of index two is covered if a decomposed half-sum has small heights on them. About half of the sampled cells qualify. For single simplices large coordinates do break the two-swap argument. Question 1 remains open.
 
+**PROVED, [one prime at a time](subagents/prime_REPORT.md).** For every lattice polytope with IDP, so for **every SBO pair**, and every prime $p$, each point is in a simplex of index prime to $p$. So an uncovered point needs at least two primes. C10P has such points, with indices 2 and 3 only. All delta-matroid types on at most five elements with decomposition in degree two have a unimodular cover of odd multiplicity. Question 1 remains open: one simplex must work for all primes.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](../REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

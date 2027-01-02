@@ -49,6 +49,9 @@
 - A point where every coordinate fails was not found, over all types on at most five elements and gluings on up to eight. Repeating this search is of little use.
 - For delta-matroid polytopes with IDP, two swaps always lower the index: [false](sbo-icp-session/subagents/swaps_REPORT.md) on six elements, though true at 20 million points on at most five. The flip rule at gap walls is false there too, on five elements.
 - Two swaps suffice for a half-sum of four vertices whatever the coordinates: [false](sbo-icp-session/subagents/cellface_REPORT.md) on six elements. A split cell with one decomposed half-sum, or with all of them, always covers itself: false in samples on five and six elements. Other common bases are needed.
+- With IDP, simplices of index prime to two given primes cover: [false](sbo-icp-session/subagents/prime_REPORT.md) for C10P and the primes 2 and 3. It is true for one prime.
+- Unimodular simplices span all simplices modulo two: false for 800 of 1,738 small delta-matroid types. The polytope itself was always in the span.
+- Joined cells of index two are always left with odd index: false, the sublattice changes between cells.
 - Count integers $x(S)$ exactly. Rounding errors on facets produced false failures.
 
 ## Already proved, and rediscovered

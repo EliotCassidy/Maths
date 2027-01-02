@@ -1,0 +1,6 @@
+random 0/1 polytopes of dimension four with decomposition 60 | points 180 | no simplex of index prime to 2, 3 or 5: 0 | with index one: 180
+C10P at w/10, all simplices: {2: 20, 3: 5} | on a proper face: False
+C10P near it, generic point: {2: 20, 3: 5}
+C10P near it, generic point: {2: 20, 3: 5}
+C10P near it, generic point: {2: 20, 3: 5}
+M(K4) tetrahedron at its centre: {2: 1} | decomposition: False
