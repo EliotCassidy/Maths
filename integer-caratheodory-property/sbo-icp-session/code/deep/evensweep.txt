@@ -1,0 +1,4 @@
+== nodes.txt:P7 nodes.txt:P7d instances 1198 points 4767335 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 6:1198 | final pair share min 0.0000 med 0.0000
+== hA.txt hB.txt instances 578 points 1709484 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 6:37 7:207 8:225 9:109 | final pair share min 0.0000 med 0.0000
+== hC.txt hD.txt instances 623 points 1839764 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 5:2 6:22 7:220 8:299 9:80 | final pair share min 0.0000 med 0.0000
+== tr10.txt instances 5732 points 17058780 blocked 0 FAIL 0 min critical rows 99 min crit*m 99.000 dims 3:153 4:2354 5:3225 | final pair share min 0.0000 med 0.0000

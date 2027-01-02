@@ -14,6 +14,8 @@ The [main paper audit](subagents/publication_REPORT.md) covers the separate bran
 
 **PROVED, [Theorem 1](subagents/deep_REPORT.md).** For every 0/1 polytope, a point that is not close to several rank facets of height at least two lets one vertex be removed onto a proper face. So in a smallest WUC failure every uncovered point is close to at least two such facets. The bound is sharp for $M(K_4)$ with opposite pairs. **PROVED, Theorem 4.** It is strict for two matroids with IDP. **CONJECTURE 6.** For SBO pairs it can be doubled. Question 1 remains open.
 
+**PROVED, [two-base wall rule](subagents/twowall_REPORT.md).** Two bases can be removed onto any wall of a cover of a proper face, and the index is the lattice height of that wall. So in a smallest WUC failure all walls met in this way have height at least two. This weakens what is needed from Conjecture Peel 2*, which is still open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](../REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

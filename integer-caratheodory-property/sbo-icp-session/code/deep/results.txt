@@ -14,3 +14,6 @@ low.jsonl points 20 blocked 20 strict 20 nonmultiple vertices 20
   least T 491369/200000 = 2.45684 at h170 h170d, fewest rows 7, values of L there 2 to 3
 fourteen.jsonl points 8 blocked 8 strict 8 nonmultiple vertices 8
   least T 17754848107/6000000000 = 2.95914 at R5, fewest rows 8, values of L there 3/2 to 14/3
+control.jsonl points 1 {'walls': 0, 'unit': 0, 'inner': 0, 'covered': 0}
+low.jsonl points 20 {'walls': 468, 'unit': 305, 'inner': 227, 'covered': 20}
+blocked.jsonl points 166 {'walls': 4628, 'unit': 3023, 'inner': 2165, 'covered': 166}
