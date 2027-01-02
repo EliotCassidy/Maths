@@ -1,0 +1,7 @@
+matroid of rank 5 on 10 elements, bases: 122
+strongly base orderable: all ordered pairs of bases checked 14884
+common bases with the pairs: 12 [16, 4, 26, 22, 14, 1, 25, 5, 21, 13, 11, 7]
+saturated sets by size: [1, 12, 66, 220, 470, 592, 286]
+reduced homology by size of sets, field 2 [0, 0, 0, 0, 0, 1, 0]
+reduced homology by size of sets, field 3 [0, 0, 0, 0, 0, 1, 0]
+reduced homology by size of sets, field Q [0, 0, 0, 0, 0, 1, 0]

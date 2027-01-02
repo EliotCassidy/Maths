@@ -32,6 +32,8 @@ The entries below record progress at different stages. Later proofs can supersed
 
 **PROVED, [comparable pairs](subagents/comparable_REPORT.md).** Take an SBO matroid against pairs without WUC, of least dimension. Then in no pair can one element always be exchanged for the other. The homology that would combine all primes vanishes for all 210 random transversal matroids tested, and is nonzero for $M(K_4)$ and C10P. For delta-matroids with IDP it does not always vanish. Question 1 remains open.
 
+**REFUTED (EXACT) and PROVED, [binary covers](subagents/binary_REPORT.md).** The complex of saturated sets can have lower homology for an SBO matroid against pairs, so that route to Question 1 is closed. The needed statement is weaker: a unimodular cover of odd multiplicity. It held for all 1,197 solver-made SBO matroids of rank five and six that were tested. It is proved for comparable pairs, given the facets. Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](../REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

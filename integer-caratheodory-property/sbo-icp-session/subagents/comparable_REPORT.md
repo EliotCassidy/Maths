@@ -45,9 +45,9 @@ Let $K_0(Q)$ be the complex of all sets of common bases that span a saturated la
 
 In both controls there is exactly one class, in the degree that matters. So this homology sees the obstruction.
 
-**REFUTED (COMPUTER-ASSISTED, two programs).** IDP does not make the homology vanish for delta-matroid polytopes. The type with the twelve sets 1, 4, 5, 7, 11, 13, 14, 16, 21, 22, 25, 26 (as bit masks) has IDP, checked exactly in degrees 2 to 4, which suffices in dimension five. Its complex has one class in degree four. It still has a [unimodular binary cover](prime_REPORT.md#4-unimodular-binary-covers), so the class is not the one of the boundary. I do not know if this polytope comes from an SBO matroid. All transversal matroids tested had no such class, and they are SBO.
+**REFUTED (COMPUTER-ASSISTED, two programs).** IDP does not make the homology vanish for delta-matroid polytopes. The type with the twelve sets 1, 4, 5, 7, 11, 13, 14, 16, 21, 22, 25, 26 (as bit masks) has IDP, checked exactly in degrees 2 to 4, which suffices in dimension five. Its complex has one class in degree four. It still has a [unimodular binary cover](prime_REPORT.md#4-unimodular-binary-covers), so the class is not the one of the boundary. **UPDATE.** It [comes from an SBO matroid](binary_REPORT.md). All transversal matroids tested had no such class, and they are SBO.
 
-**CONJECTURE.** For an SBO matroid against pairs the complex $K_0(Q)$ has no reduced homology below the top degree. This would answer Question 1.
+**REFUTED.** I conjectured that for an SBO matroid against pairs the complex $K_0(Q)$ has no reduced homology below the top degree. This is [false](binary_REPORT.md). The delta-matroid type above comes from an SBO matroid. The corrected conjecture asks for a unimodular binary cover only.
 
 ## 3. Directions
 
@@ -55,6 +55,6 @@ In both controls there is exactly one class, in the degree that matters. So this
 
 ## 4. First unmet condition
 
-Two bases $B,B'$ as in Corollary 2 exist for every pair. SBO gives a bijection between $B$ and $B'$ with many common exchanges. I have not found a way to use it to connect the simplex below $x$ to the one above $x$ through unimodular simplices of the projection. That connection is what the vanishing of homology would provide.
+Two bases $B,B'$ as in Corollary 2 exist for every pair. SBO gives a bijection between $B$ and $B'$ with many common exchanges. I have not found a way to use it to connect the simplex below $x$ to the one above $x$ through unimodular simplices of the projection. The [next report](binary_REPORT.md) shows that the homology does not always vanish.
 
 See [`code/prime`](../code/prime/README.md).
