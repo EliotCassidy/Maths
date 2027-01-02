@@ -24,6 +24,8 @@ This index preserves earlier drafts and their original numbering. **Four excepti
 
 **PROVED, [swapping vertices](sbo-icp-session/subagents/swaps_REPORT.md).** In a polytope that decomposes in degree two, a simplex of index two with a half-sum of four vertices can be made unimodular around any generic point by two swaps, if the new base has coordinates at most one. For the self-dual class three swaps lowered the index at every tested point, which would give full coverage and is a conjecture. Two swaps are **refuted**. Question 1 remains open.
 
+**PROVED, [cells of faces](sbo-icp-session/subagents/cellface_REPORT.md).** In the self-dual class the facets of a split cell have normals with entries in $\{0,\pm1\}$ or $\{0,\pm\frac12\}$. A cell of index two is covered if a decomposed half-sum has small heights on them. About half of the sampled cells qualify. For single simplices large coordinates do break the two-swap argument. Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](sbo-icp-session/subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

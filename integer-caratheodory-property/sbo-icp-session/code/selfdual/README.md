@@ -36,3 +36,5 @@ For the [report on swaps](../../subagents/swaps_REPORT.md): `python3 -B swaps.py
 * `wall t4.txt 4 10`, `wall t5.txt 5 40` for the flip rule.
 
 `s6.txt` and `s7.txt` list delta-matroids by their sets as bit masks. They are sampling runs and stop by time.
+
+For the [report on cells](../../subagents/cellface_REPORT.md): `python3 -B cells.py | diff - cells.txt` is exact, a few seconds. `cells_in.txt` has the cells, written by `hunt/dump.cpp`. In `hunt`, `cell t4.txt 4 5 1`, `cell t5.txt 5 35 1` and `cell s6.txt 6 40 1` are the sampling runs on coverage, and `heights.py` with a file from `dump` gives the table of heights. It needs NumPy.

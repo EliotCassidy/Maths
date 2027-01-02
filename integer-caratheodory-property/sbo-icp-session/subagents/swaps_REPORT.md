@@ -2,6 +2,8 @@
 
 **Status.** Lemma 1 is PROVED by hand, for every lattice polytope that decomposes in degree two. A conjecture on three swaps would cover the whole [self-dual class](selfdual_REPORT.md). It held at all tested points and is not proved. Question 1 remains open.
 
+**CORRECTION.** The determinants used in Lemma 1 were already in [Section 3 of the level report](level_REPORT.md#3-what-the-insertion-does-to-the-lattice), and a conjecture on three exchanges for a related potential is in its Section 4. What Lemma 1 adds is that one of the two ends is always unimodular. **UPDATE.** The [next report](cellface_REPORT.md) treats large coordinates.
+
 ## 1. Why not compare coordinates
 
 The [previous report](selfdual_REPORT.md) asks for a coordinate with a saturated split into **faces**. Suppose $p$ is in a unimodular simplex $\sigma$. For any coordinate $e$ the vertices of $\sigma$ with $x_e=0$ and those with $x_e=1$ span two simplices, and $\sigma$ is their saturated join. So at a covered point every coordinate works for **simplices**. A coordinate fails only because the two simplices need not fill the faces that contain them. This suggests working with simplices directly.

@@ -1,0 +1,6 @@
+cells 1000 | index two 1000
+facet lemma against brute force: {True: 851}
+cells of index two with a pair of heights at most one 999 | all hypotheses of the theorem 520
+points 3537 | with a corner of index one 3537
+two-swap failure on six elements: half-sum of 4 vertices
+  decomposition with coordinates 1/2 1/2 2 1 -1/2 -3/2 -1
