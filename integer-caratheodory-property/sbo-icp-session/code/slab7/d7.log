@@ -1,0 +1,36 @@
+slab m 3 b 1 h 2: cases 204232, by faces 41754, trees 1714 (lemmas 0), leaves 22806, IDP 1683, hyperplane 31, height one 0, without proof 160764
+slab m 4 b 1 h 2: cases 34224, by faces 17929, trees 938 (lemmas 0), leaves 13044, IDP 928, hyperplane 122, height one 0, without proof 15357
+slab m 4 b 1 h 3: cases 9116, by faces 1338, trees 3 (lemmas 0), leaves 47, IDP 4, hyperplane 0, height one 0, without proof 7775
+slab m 4 b 2 h 2: cases 201608, by faces 70698, trees 3518 (lemmas 0), leaves 38804, IDP 3405, hyperplane 113, height one 0, without proof 127392
+slab m 5 b 1 h 2: cases 1242, by faces 1135, trees 291 (lemmas 188), leaves 20296, IDP 457, hyperplane 1575, height one 0, without proof 4
+slab m 5 b 1 h 3: cases 739, by faces 463, trees 151 (lemmas 144), leaves 5978, IDP 203, hyperplane 387, height one 0, without proof 269
+slab m 5 b 1 h 4: cases 205, by faces 26, trees 9 (lemmas 9), leaves 161, IDP 8, hyperplane 6, height one 0, without proof 179
+slab m 5 b 2 h 2: cases 160958, by faces 42353, trees 3209 (lemmas 0), leaves 37229, IDP 3178, hyperplane 31, height one 0, without proof 115396
+slab m 5 b 2 h 3: cases 32936, by faces 5188, trees 2 (lemmas 0), leaves 21, IDP 2, hyperplane 1, height one 0, without proof 27746
+slab m 5 b 3 h 2: cases 32936, by faces 21229, trees 2888 (lemmas 0), leaves 42933, IDP 1894, hyperplane 3613, height one 1, without proof 8819
+slab m 6 b 1 h 2: cases 24, by faces 24, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 0 CLOSED
+slab m 6 b 1 h 3: cases 22, by faces 22, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 0 CLOSED
+slab m 6 b 1 h 4: cases 16, by faces 11, trees 56 (lemmas 55), leaves 1376, IDP 65, hyperplane 50, height one 0, without proof 4
+slab m 6 b 1 h 5: cases 6, by faces 1, trees 2 (lemmas 2), leaves 61, IDP 2, hyperplane 0, height one 0, without proof 5
+slab m 6 b 2 h 2: cases 18470, by faces 8722, trees 647 (lemmas 0), leaves 12762, IDP 790, hyperplane 555, height one 0, without proof 9101
+slab m 6 b 2 h 3: cases 7664, by faces 2171, trees 3 (lemmas 0), leaves 23, IDP 2, hyperplane 2, height one 0, without proof 5490
+slab m 6 b 2 h 4: cases 1370, by faces 106, trees 1 (lemmas 1), leaves 21, IDP 2, hyperplane 0, height one 0, without proof 1264
+slab m 6 b 3 h 2: cases 65104, by faces 22111, trees 2487 (lemmas 0), leaves 30002, IDP 2262, hyperplane 389, height one 0, without proof 40506
+slab m 6 b 3 h 3: cases 11160, by faces 3827, trees 6 (lemmas 0), leaves 72, IDP 7, hyperplane 6, height one 0, without proof 7327
+slab m 6 b 4 h 2: cases 1370, by faces 1262, trees 108 (lemmas 0), leaves 1217, IDP 53, hyperplane 88, height one 0, without proof 0 CLOSED
+slab m 7 b 1 h 2: cases 1, by faces 1, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 0 CLOSED
+slab m 7 b 1 h 3: cases 1, by faces 1, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 0 CLOSED
+slab m 7 b 1 h 4: cases 1, by faces 1, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 0 CLOSED
+slab m 7 b 1 h 5: cases 1, by faces 1, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 0 CLOSED
+slab m 7 b 1 h 6: cases 1, by faces 0, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 1
+slab m 7 b 2 h 2: cases 439, by faces 324, trees 144 (lemmas 105), leaves 4408, IDP 204, hyperplane 484, height one 0, without proof 76
+slab m 7 b 2 h 3: cases 284, by faces 161, trees 108 (lemmas 107), leaves 2223, IDP 118, hyperplane 215, height one 0, without proof 122
+slab m 7 b 2 h 4: cases 109, by faces 35, trees 16 (lemmas 16), leaves 349, IDP 24, hyperplane 13, height one 0, without proof 74
+slab m 7 b 2 h 5: cases 23, by faces 1, trees 6 (lemmas 6), leaves 262, IDP 16, hyperplane 21, height one 0, without proof 22
+slab m 7 b 3 h 2: cases 12608, by faces 3600, trees 459 (lemmas 0), leaves 6513, IDP 431, hyperplane 281, height one 0, without proof 8549
+slab m 7 b 3 h 3: cases 4337, by faces 901, trees 0 (lemmas 0), leaves 0, IDP 0, hyperplane 0, height one 0, without proof 3436
+slab m 7 b 3 h 4: cases 674, by faces 96, trees 20 (lemmas 20), leaves 547, IDP 24, hyperplane 48, height one 0, without proof 578
+slab m 7 b 4 h 2: cases 4337, by faces 2432, trees 549 (lemmas 31), leaves 10540, IDP 526, hyperplane 904, height one 8, without proof 1387
+slab m 7 b 4 h 3: cases 674, by faces 408, trees 229 (lemmas 225), leaves 6167, IDP 269, hyperplane 683, height one 2, without proof 262
+slab m 7 b 5 h 2: cases 23, by faces 22, trees 1 (lemmas 0), leaves 7, IDP 0, hyperplane 0, height one 1, without proof 0 CLOSED
+slabs 35, closed 8, cases 806915, without proof 541905

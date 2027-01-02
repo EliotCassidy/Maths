@@ -36,6 +36,8 @@ This index preserves earlier drafts and their original numbering. **Four excepti
 
 **PROVED, [the slab around an uncovered point](sbo-icp-session/subagents/slab_REPORT.md).** Take a WUC counterexample of least dimension and the least ratio $g(x)/g(v)$ over facets and bases. Then $g$ is a rank inequality, the whole polytope lies in $0\le g\le g(v)$ with $g(v)\ge2$, and $x$ stays feasible after removing that share of **any** base. This reduces dimension seven to 806,915 explicit cases, which are not proved. Three rules for choosing the bases are refuted. Question 1 remains open.
 
+**COMPUTER-ASSISTED, [dimension seven through slabs](sbo-icp-session/subagents/slab7_REPORT.md).** Of the 806,915 cases 265,010 are proved and 8 of 35 types of slab are closed, with a prover and a checker that share no code. Dimension seven is not settled. PROVED: all results that use SBO only through IDP hold for the larger class of strongly base reorderable matroids of Bérczi and Schwarcz. Question 1 remains open.
+
 **Refuted statements and dead ends** are listed in [REFUTED.md](REFUTED.md). Search it before starting.
 
 **PROVED, [Theorem 1](sbo-icp-session/subagents/local_REPORT.md).** Let $v$ be a common base of two matroids whose intersection has IDP, and let $x(v)\ge r-1$. If at most three elements of $v$ have $x_e<1$, then $x$ lies in a unimodular simplex of common bases. So this holds for all such $x$ in rank or corank at most three. SBO is not needed. In higher rank only reducible cycles of four or more exchanges remain. Question 1 remains open.

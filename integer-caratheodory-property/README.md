@@ -88,6 +88,7 @@ An element $e$ is **exceptional** if $\min(w_e,k-w_e)>3$. This depends on the de
 | Smallest counterexample to covering, SBO matroid against pairs | [Has no comparable pair](sbo-icp-session/subagents/comparable_REPORT.md) |
 | Number of bases for almost all demands, every SBO pair | [At most one more than ICP for dimension seven, and a bound in general](sbo-icp-session/subagents/extra_REPORT.md) |
 | Smallest counterexample to covering, any SBO pair | [Lies in a slab of a rank inequality, and dimension seven is a finite problem](sbo-icp-session/subagents/slab_REPORT.md) |
+| Covering in dimension seven | [A third of the cases proved, 8 of 35 types closed, and the IDP results extended to reorderable matroids](sbo-icp-session/subagents/slab7_REPORT.md) |
 | Any 0/1 polytope with splitting in degree two | [Vertices of weight above 1/5](sbo-icp-session/subagents/level_REPORT.md) can be made to span a saturated lattice |
 | All matroid pairs at a fixed point | [Solver test and two obstructions](sbo-icp-session/subagents/allpairs_REPORT.md), evidence only |
 | Arbitrary SBO pairs | [Strong exchanges at a fixed demand](sbo-icp-session/subagents/defect_REPORT.md) generate each partner’s face-direction lattice separately. The signed directions still have to yield one nonnegative integral decomposition. |
