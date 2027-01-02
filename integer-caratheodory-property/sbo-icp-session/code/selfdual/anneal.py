@@ -9,7 +9,7 @@ def isdelta(F):
 def family():
     if mode=='4': return 4,D4
     while True:
-        n=int(mode); 
+        n=int(mode);
         # symmetric set families by size, or extensions with D4 as a minor
         if rng.random()<.4:
             ok={0,2,3}|{s for s in range(4,n+1) if rng.random()<.6}; F=[S for S in range(1<<n) if bin(S).count('1') in ok]
